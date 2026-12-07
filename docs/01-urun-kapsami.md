@@ -94,6 +94,7 @@ Format: [research/02-papierbasierter-testdaf-analizi.md](research/02-papierbasie
 | F-74 | Kendi görevini oluşturma (form tabanlı editör, aynı şema) + KI destekli taslak | – | P13 |
 | F-75 | Sunum modu: görevi tahtaya yansıtma (büyük yazı, ses kontrolü, çözümü sonradan açma) | – | P13 |
 | F-76 | Not defteri ve CSV dışa aktarma | – | P13 |
+| F-77 | Kendi sınavını / testini oluşturma: mevcut veya kendi görevlerinden sınav seti kurma (bölümler, süreler, sıra), sınıfa atama | – | P13 |
 
 ## H. Etkileşim ve oyunlaştırma
 
