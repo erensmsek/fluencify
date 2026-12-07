@@ -9,7 +9,7 @@ from app.core.errors import register_error_handlers
 app = FastAPI(
     title="Fluencify API",
     version="0.1.0",
-    description="Backend der digitalen TestDaF-Vorbereitungsplattform Fluencify.",
+    description="Backend der TestDaF-Vorbereitungsplattform Fluencify (digital und papierbasiert).",
 )
 register_error_handlers(app)
 app.include_router(auth_router)

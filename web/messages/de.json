@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Fluencify",
-    "beschreibung": "Ihre Vorbereitung auf den digitalen TestDaF – von A1 bis C1."
+    "beschreibung": "Ihre Vorbereitung auf den TestDaF – digital und papierbasiert, von A1 bis C1."
   },
   "nav": {
     "ueben": "Üben",
@@ -14,8 +14,8 @@
     "hauptnavigation": "Hauptnavigation"
   },
   "start": {
-    "titel": "Bereit für den digitalen TestDaF?",
-    "text": "Üben Sie Lesen, Hören, Schreiben und Sprechen im Prüfungsformat und erhalten Sie sofort Feedback.",
+    "titel": "Bereit für den TestDaF?",
+    "text": "Üben Sie Lesen, Hören, Schreiben und Sprechen im Prüfungsformat – für den digitalen und den papierbasierten TestDaF – und erhalten Sie sofort Feedback.",
     "registrieren": "Kostenlos registrieren",
     "anmelden": "Anmelden"
   },

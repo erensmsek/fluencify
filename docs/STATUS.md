@@ -29,6 +29,7 @@
 | P13 Öğretmen modülü (genişletilmiş) | Demodan sonra | – | |
 | P14 Okul pilotu ve işletme | Demodan sonra | – | |
 | P15 Tasarım ve UI iyileştirme | Bekliyor (opsiyonel) | 0/6 | Zaman kalırsa 17.12 12:00'den önce, yoksa demodan sonra |
+| P16 Kâğıt tabanlı TestDaF | Bekliyor | 0/7 | Demodan sonra; şema alanları (`exam_format`, `listen_count`) P02-T01'de baştan eklenir |
 
 ## Şu an üzerinde çalışılan
 
@@ -52,7 +53,7 @@
 
 | Tarih | Karar | Gerekçe |
 |---|---|---|
-| 2026-12-07 | Hedef sınav yalnızca **dijital TestDaF**; İngilizce/IELTS çıkarıldı. | Odak. Kâğıt TestDaF'ın formatı farklı. |
+| 2026-12-07 | Hedef sınav **TestDaF'ın iki sürümü: dijital ve kâğıt tabanlı**. Demoda öncelik dijital sürüm; kâğıt sürüm P16'da. İçerik şeması baştan iki sürümü destekler. (İlk karar "yalnızca dijital" idi, aynı gün değiştirildi.) İngilizce/IELTS çıkarıldı. | Kâğıt sürüm hâlâ uygulanıyor, yurt dışında birçok merkez yalnızca onu sunuyor. Item tipleri büyük ölçüde ortak, fark çoğunlukla sınav modu ve içerikte. |
 | 2026-12-07 | Platform **A1'den C1'e** "sıfırdan" hazırlık hedefler. Demoda öncelik TestDaF (B2–C1) hazırlığıdır. | Kullanıcı hedefi; demo süresi 11 gün. |
 | 2026-12-07 | Arayüz dili **Almanca**, dokümanlar **Türkçe**. Altyapı i18n destekli kurulur. | Öğrenci arayüzden de dil öğrensin; ileride TR yardım eklenebilir. |
 | 2026-12-07 | Yalnızca **ücretsiz açık kaynak / açık ağırlıklı** modeller kullanılır. LLM ve STT için **ücretsiz kotalı API**'ler, yerel model yedek olarak. | Bütçe yok, ekipte GPU yok, demo herkese açık değil. |

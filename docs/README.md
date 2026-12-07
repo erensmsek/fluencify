@@ -15,7 +15,8 @@
 | [05-icerik-uretim-sureci.md](05-icerik-uretim-sureci.md) | Yapay zekâ taslağı, otomatik kontroller ve insan incelemesiyle içerik üretimi; telif kuralları; ses üretimi |
 | [06-demo-plani.md](06-demo-plani.md) | 18.12.2026 demosu: kapsam, takvim, demo senaryosu, kesme listesi |
 | [research/01-testdaf-sinav-analizi.md](research/01-testdaf-sinav-analizi.md) | Dijital TestDaF'ın görev görev ayrıntılı analizi (kaynaklı) |
-| [phases/](phases/) | Faz dosyaları (P00–P15) |
+| [research/02-papierbasierter-testdaf-analizi.md](research/02-papierbasierter-testdaf-analizi.md) | Kâğıt tabanlı TestDaF'ın analizi ve dijital sürümle farkları (kaynaklı) |
+| [phases/](phases/) | Faz dosyaları (P00–P16) |
 | [ders/](ders/) | Ders teslim dokümanları (MS2 PDF'i; teorik ödev) |
 
 ## 2. Faz haritası
@@ -38,6 +39,7 @@
 | [P13](phases/P13-lehrkraefte-erweiterung.md) | Öğretmen modülü (genişletilmiş): materyal editörü, sunum modu | P08 | Demodan sonra |
 | [P14](phases/P14-schulpilot-ve-betrieb.md) | Okul pilotu ve işletme (KVKK, admin, izleme) | P09–P13 | Demodan sonra |
 | [P15](phases/P15-tasarim-ve-ui-iyilestirme.md) | Tasarım ve UI iyileştirme | P06 | Zaman kalırsa demodan önce, yoksa sonra |
+| [P16](phases/P16-papierbasierter-testdaf.md) | Kâğıt tabanlı TestDaF (LV, HV, SA, MA, kâğıt sınav modu) | P02–P06 | Demodan sonra (T01–T03 zaman kalırsa önce) |
 
 ### Bağımlılık grafiği (demo bölümü)
 

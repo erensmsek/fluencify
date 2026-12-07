@@ -6,6 +6,8 @@
 
 Dijital TestDaF'ın sınav koşullarını (sabit sıra, görev başına süre, geri dönememe, otomatik geçiş, tek dinleme) uygulayan bir **sınav motoru** kurmak. Bununla tam bir Lesen simülasyonu sunmak. Sonuçta tahmini 0–20 puanı ve TDN'yi, panelde de öğrencinin gelişimini göstermek.
 
+> Kâğıt tabanlı TestDaF'ın sınav modu (bölüm süresi, serbest gezinme, cevap kâğıdına aktarma) P16-T04'te bu motorun üzerine eklenir. Motor tasarlanırken `ExamSet.rules.timing_scope` alanı göz önünde tutulmalı.
+
 ## Ön koşullar
 
 P03 (Lesen görevleri ve içerik, ses oynatıcının exam modu), P04 (yazma ekranının sınav modu, opsiyonel), P02-T05.

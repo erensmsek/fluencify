@@ -1,7 +1,7 @@
 # Dijital TestDaF – Sınav Analizi
 
 > Durum: Araştırma notu (Faz 0). Kaynaklar dosyanın sonunda.
-> Kapsam: 2020'den beri uygulanan **dijital TestDaF**. Kâğıt TestDaF'ın formatı farklıdır; bu platform yalnızca dijital formatı hedefler.
+> Kapsam: 2020'den beri uygulanan **dijital TestDaF**. Kâğıt tabanlı TestDaF'ın formatı farklıdır, ayrı analizi: [02-papierbasierter-testdaf-analizi.md](02-papierbasierter-testdaf-analizi.md). Platform iki sürümü de hedefler.
 
 ---
 

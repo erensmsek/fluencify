@@ -18,7 +18,7 @@ P01 (özellikle T02, T03, T04, T05).
 ## Görevler
 
 - [ ] **P02-T01 – İçerik şeması (Pydantic)** ⚠️ *Erken bitmeli: P03 içerik yazımı ve P04 bu göreve bağlı.*
-  - **Ne:** `api/app/content/schema.py`: `Task`, `Stimulus`, item tipleri (`single_choice`, `gap_select`, `order`, `match`, `category`, `text_select`, `short_answer`, `open_text`, `speech`; discriminated union), `Timing`, `Scoring`, `Meta`, `ExamSet`, `StrategyCard`. Görev tipine özgü kurallar (§4 tablosu): item sayısı, seçenek sayısı, metin uzunluğu aralığı. `content/_examples/` altına her item tipi için bir örnek YAML.
+  - **Ne:** `api/app/content/schema.py`: `Task`, `Stimulus`, item tipleri (`single_choice`, `gap_select`, `order`, `match`, `category`, `text_select`, `short_answer`, `open_text`, `speech`; discriminated union), `Timing`, `Scoring`, `Meta`, `ExamSet`, `StrategyCard`. Şema baştan iki sınav sürümünü destekler: `exam_format` (`digital` | `papier` | `null`), `Timing.listen_count`, `ExamSet.rules.timing_scope` / `section_seconds` / `transfer_seconds` (bkz. 02 §3, §4b, §8). Kâğıt sürümün görev kuralları P16'da eklenir. Görev tipine özgü kurallar (§4 tablosu): item sayısı, seçenek sayısı, metin uzunluğu aralığı. `content/_examples/` altına her item tipi için bir örnek YAML.
   - **Dosyalar:** `api/app/content/schema.py`, `api/app/content/task_type_rules.py`, `content/_examples/*.yaml`
   - **Kabul:** Örnek YAML'lar şemadan geçer. Hatalı örnekler (eksik cevap, yanlış item sayısı) anlaşılır hata mesajıyla reddedilir (birim testleri). Şema sabitlendiğinde STATUS.md'ye "P02-T01 şema sabit" notu düşülür.
 

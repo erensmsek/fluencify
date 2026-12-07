@@ -46,7 +46,8 @@ content/
 ```yaml
 id: les3-0001                 # benzersiz ve kalıcı; dosya adıyla aynı
 schema_version: 1
-task_type: LES-3              # bkz. §4 (TestDaF kodu) veya §6 (GEN-*)
+task_type: LES-3              # bkz. §4 (dijital), §4b (kâğıt tabanlı) veya §6 (GEN-*)
+exam_format: digital          # digital | papier | null (sürümden bağımsız, ör. GEN-*)
 skill: lesen                  # lesen | hoeren | schreiben | sprechen | wortschatz | grammatik
 level: C1                     # A1 | A2 | B1 | B2 | C1
 topics: [medizin, forschung]  # sabit konu listesinden (§7)
@@ -60,7 +61,7 @@ timing:                       # yalnızca sınav modunda zorunlu uygulanır
   prep_seconds: null          # Sprechen: hazırlık süresi
   answer_seconds: null        # Sprechen: konuşma süresi
   stimulus_visible_seconds: null  # ör. SPR-3: metin 240 sn görünür
-  listen_once: false          # Hören: sınav modunda tek dinleme
+  listen_count: null          # Hören: sınav modunda kaç kez çalınır (dijital hep 1; kâğıt HV-3: 2)
 stimulus:
   - id: s1
     kind: text                # text | audio | video | image | chart | slide
@@ -102,7 +103,7 @@ meta:
 - `answer` değerleri gerçekten var olan seçenekleri göstermeli.
 - `approved` olmayan içerik yalnızca `CONTENT_INCLUDE_DRAFTS=true` ortamında yüklenir. Demo için içerik en az `format_reviewed` olmalı.
 
-## 4. TestDaF görev tipleri (23)
+## 4. Dijital TestDaF görev tipleri (23)
 
 Kaynak: [research/01-testdaf-sinav-analizi.md](research/01-testdaf-sinav-analizi.md). Süreler sınav modunda kullanılır.
 
@@ -150,6 +151,21 @@ Kaynak: [research/01-testdaf-sinav-analizi.md](research/01-testdaf-sinav-analizi
 | SPR-7 | Maßnahmen kritisieren | 1:30 | Duyuru/program | Evet | – |
 
 > **Hazırlık süreleri** resmi demo ses kayıtlarında söyleniyor, yazılı kaynaklarda yok. P05-T01'de demo ses kayıtlarından teyit edilip `timing.prep_seconds` alanına yazılacak. O zamana kadar geçici değerler: SPR-1 30 sn, SPR-2/4/7 60 sn, SPR-3 için metin 4 dk görünür + 30 sn, SPR-5 90 sn, SPR-6 60 sn.
+
+## 4b. Kâğıt tabanlı TestDaF görev tipleri (14)
+
+Kaynak: [research/02-papierbasierter-testdaf-analizi.md](research/02-papierbasierter-testdaf-analizi.md). `exam_format: papier`. ⚠️ işaretli değerler P16-T01'de resmi Modelltest'lerden teyit edilecek. Kâğıt sürümde süre **bölüm başınadır** (görev başına değil); bkz. §8 `timing_scope`.
+
+| Kod | Bölüm | Görev | Item tipi | Item | Not |
+|---|---|---|---|---|---|
+| LV-1 | Leseverstehen (60 dk) | Kısa metinleri eşleştirme | `match` | 10 | |
+| LV-2 | Leseverstehen | Gazete metni, Multiple-Choice | `single_choice` (3 seçenek ⚠️) | 10 | |
+| LV-3 | Leseverstehen | Akademik metin, Ja / Nein / Text sagt dazu nichts | `single_choice` (3 sabit seçenek) | 10 | |
+| HV-1 | Hörverstehen (~40 dk) | Diyalog, kısa cevap | `short_answer` | 8 | 1× dinleme |
+| HV-2 | Hörverstehen | Röportaj, Richtig / Falsch | `single_choice` (2 seçenek) | 10 | 1× dinleme |
+| HV-3 | Hörverstehen | Ders/röportaj, kısa cevap | `short_answer` | 7 | **2×** dinleme |
+| SA-1 | Schriftlicher Ausdruck (60 dk) | Grafik betimleme + argümantasyon | `open_text` | – | Kelime sınırı yok, gerçek sınavda el yazısı |
+| MA-1…7 | Mündlicher Ausdruck (~35 dk) | 7 konuşma görevi | `speech` | – | Görevler ve hazırlık/konuşma süreleri ⚠️ |
 
 ## 5. Item tipleri
 
@@ -209,9 +225,13 @@ kind: section_simulation      # section_simulation | full_exam | practice_set
 section: lesen
 title: "Lesen – Simulation 1"
 tasks: [les1-0003, les2-0003, les3-0002, les4-0002, les5-0001, les6-0001, les7-0001]
+exam_format: digital          # digital | papier
 rules:
   enforce_timing: true
-  allow_back: false
+  timing_scope: task          # task (dijital: görev başına süre) | section (kâğıt: bölüm başına süre)
+  section_seconds: null       # timing_scope: section ise bölüm süresi (ör. LV: 3000 = 50 dk)
+  transfer_seconds: null      # kâğıt: cevap kâğıdına aktarma süresi (ör. 600)
+  allow_back: false           # kâğıt modunda true (bölüm içinde serbest gezinme)
   auto_advance: true
   show_solutions: after_finish
 score_estimate: linear_v1     # bkz. §9
@@ -224,6 +244,8 @@ Resmi TestDaF puanı Rasch modeli ve test eşitlemesiyle hesaplanır, bunu bireb
 - **`linear_v1` (Lesen/Hören):** `skaliert = round(20 × doğru_oran)`. TDN bandı: 0–4 TDN 3 altı, 5–9 TDN 3, 10–15 TDN 4, 16–20 TDN 5.
 - **Schreiben:** 2 görev × 0–5 (KI) = 0–10 → ×2 = 0–20.
 - **Sprechen:** Puanlanan görevler (SPR-2…7) × 0–5. Toplam, çözülen görev sayısına oranlanarak 0–20'ye ölçeklenir. Demoda 2 puanlanan görev vardır.
+- **`papier_linear_v1` (kâğıt LV/HV):** Kâğıt sürümde resmi sayısal puan yok, yalnızca TDN var ve eşikler her test setinde değişiyor. Platform doğru oranından bir TDN tahmini gösterir (başlangıç eşikleri: <%40 TDN 3 altı, %40–59 TDN 3, %60–79 TDN 4, ≥%80 TDN 5; P16'da gözden geçirilir).
+- **Kâğıt SA/MA:** KI rubriği her ölçüt için TDN 3/4/5 tahmini verir, bölüm sonucu ölçütlerin ortancasıdır.
 - Arayüzde her zaman şu not yer alır: "Schätzung – kein offizielles TestDaF-Ergebnis".
 - P09'da ekipten ve pilot kullanıcılardan veri toplanırsa eşleme kalibre edilebilir.
 
