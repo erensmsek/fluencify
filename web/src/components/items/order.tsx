@@ -18,13 +18,13 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { cn } from "cn";
-import { ArrowDown, ArrowUp, GripVertical } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, GripVertical, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import type { Option, OrderItem } from "@/lib/tasks";
 
-import { asList, mark, type ItemProps } from "./types";
+import { asList, type ItemProps } from "./types";
 
 /** Sıralama: sürükle-bırak, sürükleme tutamacında boşluk + ok tuşları veya yukarı/aşağı düğmeleri. */
 export function Order({ item, value, onChange, disabled, result }: ItemProps<OrderItem, string[]>) {
@@ -49,7 +49,9 @@ export function Order({ item, value, onChange, disabled, result }: ItemProps<Ord
     move(order.indexOf(String(active.id)), order.indexOf(String(over.id)));
   }
 
-  // Sonuç: bir parçanın kendisinden sonraki parça doğruysa (doğru geçiş) yeşil.
+  // Puan geçiş başına verilir (02 §5): i. parçadan sonra doğru parça mı geliyor?
+  // Sonuç, satırlar boyanarak değil iki satırın ARASINDAKİ işaretle gösterilir; böylece
+  // doğru yerdeki bir parça, sonraki geçiş yanlış diye kırmızı görünmez.
   const nextOk = (i: number) => {
     const s = solution.indexOf(order[i]);
     return s >= 0 && solution[s + 1] === order[i + 1];
@@ -73,21 +75,20 @@ export function Order({ item, value, onChange, disabled, result }: ItemProps<Ord
         }}
       >
         <SortableContext items={order} strategy={verticalListSortingStrategy}>
-          <ol className="flex flex-col gap-2">
+          <ol className={cn("flex flex-col", result ? "gap-4" : "gap-2")}>
             {order.map((id, i) => {
               const part = byId.get(id);
               if (!part) return null;
-              const state =
-                result && i < order.length - 1 ? (nextOk(i) ? mark.correct : mark.wrong) : "";
+              const last = i === order.length - 1;
               return (
                 <SortableRow
                   key={id}
                   part={part}
                   index={i}
-                  last={i === order.length - 1}
+                  last={last}
                   disabled={disabled}
-                  className={state}
                   onMove={move}
+                  transitionOk={result && !last ? nextOk(i) : undefined}
                 />
               );
             })}
@@ -115,15 +116,16 @@ function SortableRow({
   index,
   last,
   disabled,
-  className,
   onMove,
+  transitionOk,
 }: {
   part: Option;
   index: number;
   last: boolean;
   disabled?: boolean;
-  className?: string;
   onMove: (from: number, to: number) => void;
+  /** Sonuç modunda: bu satırla bir sonraki arasındaki geçiş doğru mu? */
+  transitionOk?: boolean;
 }) {
   const t = useTranslations("items");
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } =
@@ -134,11 +136,25 @@ function SortableRow({
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition }}
       className={cn(
-        "flex items-center gap-2 rounded-lg border bg-background p-2",
-        isDragging && "relative z-10 shadow-lg",
-        className,
+        "relative flex items-center gap-2 rounded-lg border bg-background p-2",
+        isDragging && "z-10 shadow-lg",
       )}
     >
+      {transitionOk !== undefined && (
+        <span
+          className={cn(
+            "absolute -bottom-3.5 left-1/2 z-10 flex size-6 -translate-x-1/2 items-center justify-center rounded-full border-2 bg-background",
+            transitionOk
+              ? "border-emerald-600 text-emerald-700 dark:text-emerald-400"
+              : "border-red-600 text-red-700 dark:text-red-400",
+          )}
+        >
+          {transitionOk ? <Check className="size-3.5" /> : <X className="size-3.5" />}
+          <span className="sr-only">
+            {t(transitionOk ? "uebergangRichtig" : "uebergangFalsch", { a: index + 1, b: index + 2 })}
+          </span>
+        </span>
+      )}
       <button
         type="button"
         ref={setActivatorNodeRef}
