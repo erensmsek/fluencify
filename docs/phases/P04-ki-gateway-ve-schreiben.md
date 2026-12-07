@@ -87,3 +87,18 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
 ## Devir notları
 
 <!-- En yeni en üstte. P04-T01: sağlayıcı limitleri ve seçilen modeller buraya. -->
+
+**2026-12-08 · erenbag (Claude ile) · P04-T01 (devam ediyor)**
+
+- **Kod:** `api/app/ai/llm_gateway.py` (`complete_json(messages, schema, task_kind) -> LLMResult`), `api/app/ai/cache.py` (`ai_cache` tablosu + `DbCache`), migrasyon `0003_ai_cache`, `api/app/ai/models.yaml`, `api/app/ai/smoke.py` + `tools/llm_smoke.py`. Testler: `api/tests/test_llm_gateway.py` (mock'lu; CI gerçek API'ye çıkmaz).
+- **`ai_cache` tablosu T01'de eklendi** (faz dosyasında T04'te listeleniyordu; gateway önbelleği için şimdi gerekli). T04 yalnızca `submissions`, `feedback`, `error_annotations` tablolarını ekler.
+- **Önbellek anahtarı:** girdi (mesajlar + şema + `task_kind`) + sağlayıcı + model. `DEMO_MODE=true` iken modelden bağımsız olarak aynı girdiye ait herhangi bir yanıt kullanılır. Öğrenci metni tabloya ve loga yazılmaz, yalnızca hash'i anahtara girer.
+- **Yeniden deneme:** 429/5xx/zaman aşımında aynı sağlayıcıda `LLM_MAX_RETRIES` (varsayılan 1) kez üstel bekleme (1 sn, 2 sn …; `Retry-After` en fazla 10 sn), sonra sıradaki sağlayıcı. 401/400 gibi hatalarda beklemeden geçilir.
+- **Sağlayıcı limitleri (2026-12-08, ikincil kaynaklar; hesaplar açılınca konsoldan doğrulanmalı):**
+  | Sağlayıcı | Ücretsiz limit | Varsayılan model | Alternatifler (T02'de denenecek) |
+  |---|---|---|---|
+  | Groq | model başına ~30 istek/dk, ~1.000 istek/gün, ~200K token/gün | `openai/gpt-oss-120b` | `llama-3.3-70b-versatile`, `qwen/qwen3-32b` |
+  | OpenRouter | `:free` modellerde 20 istek/dk, 50 istek/gün (kredi alınmazsa) | `openai/gpt-oss-120b:free` | `meta-llama/llama-3.3-70b-instruct:free`, `qwen/qwen3-235b-a22b:free` |
+  | Cloudflare Workers AI | günde 10.000 Neuron (Free plan) | `@cf/meta/llama-3.3-70b-instruct-fp8-fast` | `@cf/openai/gpt-oss-120b`, `@cf/qwen/qwen3-30b-a3b-fp8` |
+  | Ollama (yerel) | kota yok, CPU'da yavaş | `qwen2.5:3b` | – |
+- **Açık:** gerçek anahtarlarla `python tools/llm_smoke.py` ve `--list-models` çalıştırılıp model adları ve süreler buraya yazılacak; ardından T01 `[x]` yapılacak.
