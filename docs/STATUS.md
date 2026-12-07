@@ -8,6 +8,7 @@
 - **Aktif hedef:** 18.12.2026 demosu (P01–P07; P08 zaman kalırsa).
 - **Kod durumu:** P01 ve P02 bitti: altyapı, kayıt/giriş, içerik şeması + doğrulayıcı + seed, görev kataloğu, 9 item tipiyle alıştırma ve otomatik puanlama. PR #1 ile `main` dalına alındı (2026-12-08).
 - **Sıradaki adım:** P03 (Lesen ve Hören içeriği ve ekranları) ve P04 (KI-Gateway ve Schreiben). İkisi paralel yürüyebilir.
+- **Son devir:** [devir/2026-12-08-eren-erenbag.md](devir/2026-12-08-eren-erenbag.md): Eren Şimşek → Eren Bağ (`erenbag`), önerilen ilk iş P04-T01.
 
 ## Faz durumu
 
