@@ -25,7 +25,7 @@ tools/ (çevrimdışı): validate_content · seed_content · tts_generate (Piper
 
 | Katman | Teknoloji | Not |
 |---|---|---|
-| Frontend | Next.js (App Router) · React · TypeScript | |
+| Frontend | Next.js 16 (App Router, Turbopack, Cache Components) · React 19 · TypeScript | API farkları için `web/node_modules/next/dist/docs/` |
 | UI | Tailwind CSS · shadcn/ui · lucide ikonları | Hızlı ve tutarlı bileşenler |
 | i18n | next-intl (`de` varsayılan) | Tüm metinler `web/messages/de.json` dosyasında |
 | Veri çekme | TanStack Query | Sorgulama (polling) ve önbellek |
@@ -77,22 +77,24 @@ fluencify_code/
 │   └── tests/
 └── web/
     ├── package.json
-    ├── messages/de.json
-    ├── app/[locale]/
+    ├── messages/de.json        # tüm arayüz metinleri (next-intl, dil yönlendirmesi yok)
+    ├── src/proxy.ts            # korumalı yollar (Next 16'da middleware → proxy)
+    ├── src/i18n/request.ts     # sabit dil: de
+    ├── src/app/
     │   ├── (auth)/login, register
-    │   ├── dashboard/
+    │   ├── (app)/dashboard, profil, fortschritt (+ aşağıdakiler)
     │   ├── ueben/              # görev kataloğu ve alıştırma
     │   ├── aufgabe/[id]/       # görev çözme ekranı
     │   ├── pruefung/[sessionId]/   # sınav simülasyonu
     │   └── klasse/             # P08
-    ├── components/
+    ├── src/components/
     │   ├── ui/                 # shadcn
     │   ├── items/              # SingleChoice, GapSelect, Order, Match, Category, TextSelect, ShortAnswer
     │   ├── stimulus/           # TextStimulus, AudioPlayer, ChartImage, SlideView
     │   ├── writing/            # Editor, WordCounter, UmlautBar, FeedbackView
     │   ├── speaking/           # Recorder, SopiFlow (hazırlık → kayıt), SpeechFeedbackView
     │   └── exam/               # ExamShell, TaskTimer, ProgressStepper
-    └── lib/                    # api client, auth, types (OpenAPI'dan üretilir)
+    └── src/lib/                # api client, auth, types (OpenAPI'dan üretilir)
 ```
 
 ## 4. Veri modeli

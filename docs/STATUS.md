@@ -6,15 +6,15 @@
 ## Genel durum
 
 - **Aktif hedef:** 18.12.2026 demosu (P01–P07; P08 zaman kalırsa).
-- **Kod durumu:** Henüz kod yok. MS2 dokümanı yalnızca teorik bir ödevdi, bu yüzden her şey sıfırdan yazılacak.
-- **Sıradaki adım:** P01-T01 (repo iskeleti ve Docker Compose).
+- **Kod durumu:** P01 bitti: Docker Compose (db, api, worker, web, languagetool), kayıt/giriş, Almanca arayüz iskeleti, CI. `eren` dalında, PR bekliyor.
+- **Sıradaki adım:** P02-T01 (içerik şeması). P01 PR'ı `main`'e alındıktan sonra başlanmalı.
 
 ## Faz durumu
 
 | Faz | Durum | İlerleme | Not |
 |---|---|---|---|
 | P00 Planlama | Tamamlandı | 6/6 | Ekip incelemesi bekleniyor |
-| P01 Temel altyapı | Bekliyor | 0/8 | |
+| P01 Temel altyapı | Tamamlandı | 8/8 | `eren` dalında; PR → main bekliyor. Dal koruması atlandı (ekip kararı) |
 | P02 İçerik modeli ve alıştırma motoru | Bekliyor | 0/9 | |
 | P03 Lesen ve Hören | Bekliyor | 0/9 | |
 | P04 KI-Gateway ve Schreiben | Bekliyor | 0/9 | |
@@ -34,12 +34,12 @@
 
 | Görev | Kim (= dal adı) | Başlangıç | Not |
 |---|---|---|---|
-| – | – | – | – |
 
 ## Son tamamlananlar
 
 | Tarih | Görev | Kim | Not |
 |---|---|---|---|
+| 2026-12-07 | P01 (T01–T08) | eren | Altyapı, auth, web iskeleti, CI. Ayrıntı: P01 devir notları |
 | 2026-12-07 | P00 (tamamı) | Planlama oturumu | Dokümanlar oluşturuldu |
 
 ## Engeller

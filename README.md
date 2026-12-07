@@ -6,7 +6,7 @@
 
 ## Durum
 
-Planlama tamamlandı, kodlama başlıyor. Güncel durum: [docs/STATUS.md](docs/STATUS.md) · İlk demo: **18.12.2026**
+P01 (temel altyapı) tamamlandı: kayıt/giriş, Almanca arayüz iskeleti, Docker ve CI çalışıyor. Güncel durum: [docs/STATUS.md](docs/STATUS.md) · İlk demo: **18.12.2026**
 
 ## Nereden başlamalı?
 
@@ -27,7 +27,42 @@ docs/
 └── ders/                        # ders teslim dokümanları (MS2)
 ```
 
-Kod klasörleri (`api/`, `web/`, `content/`, `tools/`) P01'de oluşturulacak ([docs/phases/P01-temel-altyapi.md](docs/phases/P01-temel-altyapi.md)).
+```
+api/        # FastAPI (Python 3.12): app/, alembic/, tests/
+web/        # Next.js (TypeScript): src/app, src/components, messages/de.json
+content/    # görev içerikleri (YAML), P02'den itibaren
+tools/      # yardımcı scriptler (validate_content.py vb.)
+infra/      # veritabanı başlangıç scriptleri
+```
+
+## Çalıştırma
+
+Gerekenler: Docker (Mac'te Docker Desktop veya Colima) ve Git.
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+| Adres | Ne |
+|---|---|
+| http://localhost:3000 | Web arayüzü |
+| http://localhost:8000/docs | API dokümantasyonu (Swagger) |
+| http://localhost:8000/api/health | Sağlık kontrolü → `{"status":"ok","db":"ok"}` |
+| http://localhost:8010 | LanguageTool |
+
+Sık kullanılan komutlar:
+
+```bash
+docker compose exec api pytest                 # backend testleri
+docker compose exec api ruff check . && docker compose exec api ruff format --check .
+docker compose exec api alembic upgrade head   # migrasyonlar (api açılırken otomatik çalışır)
+cd web && npm install && npm run lint && npx tsc --noEmit   # frontend kontrolleri (yerelde)
+```
+
+- Biri `api/pyproject.toml` dosyasına paket eklediyse: `docker compose up --build`.
+- Biri `web/package.json` dosyasına paket eklediyse web konteyneri açılışta paketleri kendisi kurar.
+- Proje harici bir diskteyse (`/Volumes/...`) ve Colima kullanıyorsanız, o diski Colima'ya bağlamanız gerekir (`~/.colima/default/colima.yaml` → `mounts`). Yoksa konteynerler klasörü boş görür.
 
 ## Teknoloji
 
