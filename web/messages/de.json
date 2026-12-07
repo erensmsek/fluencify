@@ -1,0 +1,89 @@
+{
+  "app": {
+    "name": "Fluencify",
+    "beschreibung": "Ihre Vorbereitung auf den digitalen TestDaF – von A1 bis C1."
+  },
+  "nav": {
+    "ueben": "Üben",
+    "pruefung": "Prüfung",
+    "fortschritt": "Fortschritt",
+    "profil": "Profil",
+    "abmelden": "Abmelden",
+    "menueOeffnen": "Menü öffnen",
+    "menueSchliessen": "Menü schließen",
+    "hauptnavigation": "Hauptnavigation"
+  },
+  "start": {
+    "titel": "Bereit für den digitalen TestDaF?",
+    "text": "Üben Sie Lesen, Hören, Schreiben und Sprechen im Prüfungsformat und erhalten Sie sofort Feedback.",
+    "registrieren": "Kostenlos registrieren",
+    "anmelden": "Anmelden"
+  },
+  "auth": {
+    "email": "E-Mail-Adresse",
+    "passwort": "Passwort",
+    "name": "Name",
+    "passwortHinweis": "Mindestens 8 Zeichen.",
+    "login": {
+      "titel": "Anmelden",
+      "beschreibung": "Melden Sie sich mit Ihrer E-Mail-Adresse an.",
+      "absenden": "Anmelden",
+      "laeuft": "Anmeldung läuft …",
+      "keinKonto": "Noch kein Konto?",
+      "zurRegistrierung": "Jetzt registrieren"
+    },
+    "register": {
+      "titel": "Konto erstellen",
+      "beschreibung": "Erstellen Sie ein kostenloses Konto, um mit dem Üben zu beginnen.",
+      "absenden": "Registrieren",
+      "laeuft": "Konto wird erstellt …",
+      "hatKonto": "Sie haben schon ein Konto?",
+      "zumLogin": "Zur Anmeldung"
+    },
+    "fehler": {
+      "allgemein": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "netzwerk": "Der Server ist nicht erreichbar. Bitte prüfen Sie Ihre Verbindung."
+    },
+    "feldfehler": {
+      "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+      "password": "Das Passwort muss mindestens 8 Zeichen lang sein.",
+      "display_name": "Bitte geben Sie Ihren Namen ein."
+    }
+  },
+  "dashboard": {
+    "begruessung": "Hallo, {name}!",
+    "leer": {
+      "titel": "Willkommen! Starten Sie Ihre erste Übung.",
+      "text": "Hier sehen Sie bald Ihren Fortschritt und Ihre geschätzten TDN-Stufen.",
+      "aktion": "Zu den Übungen"
+    }
+  },
+  "platzhalter": {
+    "baldVerfuegbar": "Dieser Bereich wird gerade gebaut und ist bald verfügbar."
+  },
+  "profil": {
+    "titel": "Mein Profil",
+    "rolle": "Rolle",
+    "rollen": {
+      "lernende": "Lernende/r",
+      "lehrkraft": "Lehrkraft",
+      "admin": "Administrator/in"
+    }
+  },
+  "allgemein": {
+    "laden": "Wird geladen …"
+  },
+  "footer": {
+    "text": "Fluencify · Projekt an der Türkisch-Deutschen Universität",
+    "hinweis": "Kein offizielles TestDaF-Angebot."
+  },
+  "meta": {
+    "ueben": "Üben",
+    "pruefung": "Prüfung",
+    "fortschritt": "Fortschritt",
+    "profil": "Profil",
+    "dashboard": "Übersicht",
+    "login": "Anmelden",
+    "register": "Registrieren"
+  }
+}
