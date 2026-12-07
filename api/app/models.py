@@ -8,3 +8,4 @@ from app.attempts.models import Attempt, ItemResponse  # noqa: F401
 from app.auth.models import User  # noqa: F401
 from app.content.models import ExamSetRow, StrategyCardRow, TaskRow  # noqa: F401
 from app.core.db import Base  # noqa: F401
+from app.submissions.models import ErrorAnnotation, Feedback, Submission  # noqa: F401

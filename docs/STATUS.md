@@ -17,7 +17,7 @@
 | P01 Temel altyapı | Tamamlandı | 8/8 | `main`'de (PR #1). Dal koruması atlandı (ekip kararı) |
 | P02 İçerik modeli ve alıştırma motoru | Tamamlandı | 9/9 | `main`'de (PR #1) |
 | P03 Lesen ve Hören | Bekliyor | 0/9 | |
-| P04 KI-Gateway ve Schreiben | Devam ediyor | 2/9 | T01 `main`'de (PR #3), T03 bitti (erenbag). Sırada T02/T04 |
+| P04 KI-Gateway ve Schreiben | Devam ediyor | 3/9 | T01 `main`'de (PR #3); T03 ve T04 bitti (erenbag). Sırada T05 (T02 ile birlikte) |
 | P05 Sprechen | Bekliyor | 0/8 | |
 | P06 Sınav simülasyonu ve ilerleme | Bekliyor | 0/7 | |
 | P07 Demo hazırlığı | Bekliyor | 0/8 | |
@@ -35,12 +35,13 @@
 
 | Görev | Kim (= dal adı) | Başlangıç | Not |
 |---|---|---|---|
-| P04-T04 | erenbag | 2026-12-08 | Gönderim tabloları ve worker |
+| – | – | – | – |
 
 ## Son tamamlananlar
 
 | Tarih | Görev | Kim | Not |
 |---|---|---|---|
+| 2026-12-08 | P04-T04 | erenbag | `submissions`/`feedback`/`error_annotations`, worker kuyruğu (SKIP LOCKED), gönderim API'si. Ayrıntı: P04 devir notları |
 | 2026-12-08 | P04-T03 | erenbag | LanguageTool istemcisi, kategori eşlemesi ve stil filtresi. Ayrıntı: P04 devir notları |
 | 2026-12-08 | P04-T01 | erenbag | LLM gateway (Groq → OpenRouter → Cloudflare → Ollama), `ai_cache`, smoke aracı. Ayrıntı: P04 devir notları |
 | 2026-12-08 | P02 (T01–T09) | eren | İçerik modeli, katalog, alıştırma motoru. Ayrıntı: P02 devir notları |

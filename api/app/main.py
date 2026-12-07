@@ -7,6 +7,7 @@ from app.auth.router import router as auth_router
 from app.content.router import router as content_router
 from app.core.db import get_db
 from app.core.errors import register_error_handlers
+from app.submissions.router import router as submissions_router
 
 app = FastAPI(
     title="Fluencify API",
@@ -17,6 +18,7 @@ register_error_handlers(app)
 app.include_router(auth_router)
 app.include_router(content_router)
 app.include_router(attempts_router)
+app.include_router(submissions_router)
 
 
 @app.get("/api/health", tags=["system"])
