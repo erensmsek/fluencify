@@ -114,7 +114,7 @@ Kaynak: [research/01-testdaf-sinav-analizi.md](research/01-testdaf-sinav-analizi
 | Kod | Görev tipi | Item tipi | Item sayısı | Metin | Süre | Demo |
 |---|---|---|---|---|---|---|
 | LES-1 | Lückentext ergänzen | `gap_select` (4 seçenek) | 5 | 150–200 kelime | 4 dk | M |
-| LES-2 | Textabschnitte ordnen | `order` (5 parça, 4 geçiş puanlanır) | 4 | 100–150 kelime | 5 dk | M |
+| LES-2 | Textabschnitte ordnen | `order` (5 parça, parça başına 1 puan) | 5 | 100–150 kelime | 5 dk | M |
 | LES-3 | Multiple-Choice | `single_choice` (4 seçenek) | 7 | 600–680 kelime | 15 dk | M |
 | LES-4 | Sprachhandlungen zuordnen | `match` (8 seçenekten 4'ü) | 4 | 220–270 kelime | 6 dk | M |
 | LES-5 | Aussagen Kategorien zuordnen | `category` (4 kategori) | 7 | 320–370 kelime | 9 dk | S |
@@ -175,7 +175,7 @@ Kaynak: [research/02-papierbasierter-testdaf-analizi.md](research/02-papierbasie
 |---|---|---|---|
 | `single_choice` | Radyo düğmeleri | `"b"` | Doğruysa 1 |
 | `gap_select` | Metin içinde açılır liste / seçenek kartları | `{gap_1: "c", ...}` | Doğru boşluk başına 1 |
-| `order` | Sürükle-bırak (mobilde ok tuşları) | `["p3","p1",...]` | Doğru komşu geçiş başına 1 (LES-2: 4 geçiş) |
+| `order` | Sürükle-bırak (mobilde ok tuşları) | `["anrede","problem",...]` | Doğru konumlanan parça başına 1 (LES-2: 5 parça = 5 puan). Parça doğru yerdeyse **veya** bir komşusuyla doğru ikili oluşturuyorsa puan alır; arayüzde aynı parçalar yeşil görünür (puan = yeşil satır sayısı). Cevap tam bir permütasyon değilse 0 |
 | `match` | Hedeflere seçenek atama (n'den m) | `{t1: "o5", ...}` | Doğru eşleşme başına 1; bir seçenek en fazla bir kez kullanılır |
 | `category` | Her ifade için kategori seçimi (tablo) | `{s1: "k2", ...}` | Doğru ifade başına 1 |
 | `text_select` | Metindeki cümle veya kelimeleri tıklayarak işaretleme | `["sent_4","sent_7"]` | Doğru işaret başına 1; fazla işaret yapılırsa ceza: puan = doğru − fazla (en az 0) |
@@ -183,7 +183,7 @@ Kaynak: [research/02-papierbasierter-testdaf-analizi.md](research/02-papierbasie
 | `open_text` | Editör, kelime sayacı | metin | `rubric_ai` (bkz. 04) |
 | `speech` | Kayıt bileşeni | ses dosyası → transkript | `rubric_ai` + akıcılık metrikleri |
 
-**Puan birimleri:** §4 tablolarındaki "item" sayısı aslında *puan birimi* (`max_score`) sayısıdır. Örneğin LES-1 tek bir `gap_select` item'ıdır ama 5 boşluğu vardır ve 5 puan eder. LES-2 tek bir `order` item'ıdır: 5 parça → 4 geçiş → 4 puan. Doğrulayıcı bu birimleri sayar.
+**Puan birimleri:** §4 tablolarındaki "item" sayısı aslında *puan birimi* (`max_score`) sayısıdır. Örneğin LES-1 tek bir `gap_select` item'ıdır ama 5 boşluğu vardır ve 5 puan eder. LES-2 tek bir `order` item'ıdır: 5 parça → 5 puan (gerçek sınav 4 geçişi puanlar; platformda öğrenciye daha anlaşılır olduğu için parça başına puan verilir, karar 2026-12-08). Doğrulayıcı bu birimleri sayar.
 
 **Kimlikler cevabı ele vermemeli:** Seçenek, parça ve segment `id`'leri öğrencinin tarayıcısına gider. `order` parçalarına `p1, p2, p3` gibi sırayı ele veren adlar verilmez; anlamlı adlar kullanılır (`anrede`, `problem`, `bitte` …). API parçaları her görev için sabit ama karışık bir sırayla gönderir. Cevap anahtarı (`answer`, `accepted`, `keywords_*`), açıklama ve transkript hiçbir zaman görev yanıtında yer almaz; açıklama ve çözüm yalnızca alıştırma modunda, gönderimden sonra döner.
 

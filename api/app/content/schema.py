@@ -193,7 +193,7 @@ class Part(_Model):
 
 
 class OrderItem(_ItemBase):
-    """Parçaları sıralama. Puan: doğru komşu geçiş başına 1."""
+    """Parçaları sıralama. Puan: doğru konumlanan parça başına 1 (02 §5)."""
 
     type: Literal["order"]
     parts: list[Part] = Field(min_length=3)
@@ -208,7 +208,7 @@ class OrderItem(_ItemBase):
         return self
 
     def max_points(self) -> int:
-        return len(self.parts) - 1
+        return len(self.parts)
 
 
 class MatchItem(_ItemBase):

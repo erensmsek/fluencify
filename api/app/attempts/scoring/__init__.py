@@ -61,12 +61,30 @@ def score_keyed(answer: dict[str, str], response: Any) -> int:
     return sum(1 for k, v in answer.items() if resp.get(k) == v)
 
 
+def order_rows_ok(response: list[str], answer: list[str]) -> list[bool]:
+    """Her parça için: doğru yerde mi VEYA bir komşusuyla doğru ikili mi oluşturuyor?
+
+    Arayüzdeki yeşil/kırmızı renklendirme de aynı kuralı kullanır, böylece
+    puan = yeşil satır sayısı olur (web/src/components/items/order.tsx).
+    """
+    pairs = set(zip(answer, answer[1:], strict=False))
+    n = len(response)
+
+    def pair_ok(i: int) -> bool:
+        return 0 <= i < n - 1 and (response[i], response[i + 1]) in pairs
+
+    return [response[i] == answer[i] or pair_ok(i) or pair_ok(i - 1) for i in range(n)]
+
+
 def score_order(item: OrderItem, response: Any) -> ItemScore:
-    """Doğru komşu geçiş başına 1 (her geçiş en fazla bir kez sayılır)."""
+    """Doğru konumlanan parça başına 1 (5 parça = 5 puan).
+
+    Cevap parçaların tam bir permütasyonu değilse (eksik, tekrar, bilinmeyen) 0 puan.
+    """
     resp = _as_list(response)
-    correct_pairs = set(zip(item.answer, item.answer[1:], strict=False))
-    given_pairs = set(zip(resp, resp[1:], strict=False))
-    return ItemScore(len(correct_pairs & given_pairs), item.max_points())
+    if len(resp) != len(item.answer) or set(resp) != set(item.answer):
+        return ItemScore(0, item.max_points())
+    return ItemScore(sum(order_rows_ok(resp, item.answer)), item.max_points())
 
 
 def score_match(item: MatchItem, response: Any) -> ItemScore:

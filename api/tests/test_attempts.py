@@ -99,3 +99,13 @@ def test_history_lists_recent_submitted(user_client):
     assert items[0]["task_title"]
     assert all(i["submitted_at"] for i in items)
     assert len(user_client.get("/api/attempts?limit=10").json()["items"]) == 6
+
+
+def test_order_task_scores_per_sentence(user_client):
+    att = _start(user_client, "ex-order")
+    body = user_client.post(
+        f"/api/attempts/{att['id']}/submit",
+        json={"responses": {"i1": ["anrede", "problem", "bitte", "versuch", "gruss"]}},
+    ).json()
+    # 5 cümle = 5 puan; anrede, problem ve gruss doğru, bitte/versuch yer değiştirmiş → 3/5
+    assert (body["raw_score"], body["max_score"]) == (3, 5)

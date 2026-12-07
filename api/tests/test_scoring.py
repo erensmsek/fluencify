@@ -121,12 +121,22 @@ def test_category():
     assert score_item(CAT, {"s1": "ja", "s2": "ja"}).points == 1
 
 
-def test_order_adjacent_transitions():
-    assert score_item(ORDER, list("abcde")).points == 4
-    # a-b ve d-e doğru, b-d / c yanlış yerde
-    assert score_item(ORDER, ["a", "b", "d", "e", "c"]).points == 2
-    assert score_item(ORDER, list("edcba")).points == 0
-    assert score_item(ORDER, ["a", "b", "a", "b"]).points == 1  # aynı geçiş bir kez sayılır
+def test_order_points_per_part():
+    assert score_item(ORDER, list("abcde")).points == 5  # 5 parça = 5 puan
+    assert score_item(ORDER, list("abcde")).max_points == 5
+    # a, b doğru yerde; d-e doğru ikili; c yanlış → 4
+    assert score_item(ORDER, ["a", "b", "d", "e", "c"]).points == 4
+    # kullanıcı örneği: a, b doğru; c-d yer değiştirmiş; e doğru yerde → 3
+    assert score_item(ORDER, ["a", "b", "d", "c", "e"]).points == 3
+    # hepsi bir kaymış: e başta, a-b-c-d zinciri doğru → 4
+    assert score_item(ORDER, ["e", "a", "b", "c", "d"]).points == 4
+    assert score_item(ORDER, list("edcba")).points == 1  # yalnızca c ortada doğru yerde
+
+
+def test_order_invalid_permutation_scores_zero():
+    assert score_item(ORDER, ["a", "b", "a", "b", "a"]).points == 0  # tekrar
+    assert score_item(ORDER, ["a", "b", "c", "d"]).points == 0  # eksik
+    assert score_item(ORDER, ["a", "b", "c", "d", "x"]).points == 0  # bilinmeyen
 
 
 def test_match_reused_option_scores_zero():

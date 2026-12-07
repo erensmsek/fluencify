@@ -49,13 +49,13 @@ export function Order({ item, value, onChange, disabled, result }: ItemProps<Ord
     move(order.indexOf(String(active.id)), order.indexOf(String(over.id)));
   }
 
-  // i. parçadan sonra doğru parça mı geliyor? (Puan bu geçişlere verilir, 02 §5.)
+  // i. parçadan sonra doğru parça mı geliyor?
   const nextOk = (i: number) => {
     const s = solution.indexOf(order[i]);
     return s >= 0 && solution[s + 1] === order[i + 1];
   };
   // Sonuç rengi: parça doğru yerdeyse VEYA bir komşusuyla doğru ikili oluşturuyorsa yeşil.
-  // (Yalnızca "sonraki geçiş"e bakmak, doğru yerdeki bir parçayı kırmızı gösteriyordu.)
+  // Puanlama da aynı kural (api/app/attempts/scoring → order_rows_ok): puan = yeşil satır sayısı.
   const rowOk = (i: number) =>
     solution[i] === order[i] || nextOk(i) || (i > 0 && nextOk(i - 1));
 

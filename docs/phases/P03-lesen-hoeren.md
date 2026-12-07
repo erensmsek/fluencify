@@ -21,7 +21,7 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 - [ ] **P03-T01 – Lesen düzenleri: LES-1…LES-4 (M)**
   - **Ne:** Görev tipine özgü sunumlar:
     - LES-1: boşluklar metnin içinde, seçenekler yan panelde.
-    - LES-2: 5 metin parçasını sıralama; ilk parça sabit gösterilir (gerçek sınavdaki gibi). Puan 4 geçiş üzerinden.
+    - LES-2: 5 metin parçasını sıralama; ilk parça sabit gösterilir (gerçek sınavdaki gibi). Puan parça başına (02 §5). İlk parça sabit gösterilirse o parça puanlamaya dahil edilmez; P03'te kararlaştırılır.
     - LES-3: uzun metin, kaydırılabilir; sorular sabit sağ panelde.
     - LES-4: işaretli metin bölümleri ↔ 8 Sprachhandlung seçeneği.
 

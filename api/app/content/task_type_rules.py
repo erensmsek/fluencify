@@ -5,7 +5,7 @@
 - warnings: içerik yüklenir ama gözden geçirilmeli (metin uzunluğu ±%10 dışında, süre farklı)
 
 "Puanlanan birim" (unit): bir görevin en yüksek puanı. Örnek: LES-1 tek bir `gap_select`
-item'ında 5 boşluktur → 5 birim. LES-2'de 5 parça sıralanır → 4 komşu geçiş → 4 birim.
+item'ında 5 boşluktur → 5 birim. LES-2'de 5 parça sıralanır → parça başına 1 → 5 birim.
 """
 
 from __future__ import annotations
@@ -62,7 +62,7 @@ RULES: dict[str, Rule] = {
         work_seconds=240,
     ),
     "LES-2": Rule(
-        "Textabschnitte ordnen", L, D, _t("order"), units=4, words=(100, 150), work_seconds=300
+        "Textabschnitte ordnen", L, D, _t("order"), units=5, words=(100, 150), work_seconds=300
     ),
     "LES-3": Rule(
         "Multiple-Choice",
@@ -275,7 +275,7 @@ def check_task_rules(task: Task) -> tuple[list[str], list[str]]:
     if rule.units is not None and task.max_score() != rule.units:
         errors.append(
             f"{task.task_type}: {rule.units} puanlanan birim olmalı ({task.max_score()} var). "
-            "Birim: soru, boşluk, eşleştirme hedefi, ifade veya sıralamadaki geçiş."
+            "Birim: soru, boşluk, eşleştirme hedefi, ifade veya sıralanan parça."
         )
 
     for item in task.items:

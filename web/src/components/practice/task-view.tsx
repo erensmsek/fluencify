@@ -234,18 +234,10 @@ function ItemFeedback({ result }: { result: ItemResult }) {
         {t(state)}
         {result.max_points > 1 && (
           <span className="font-normal text-muted-foreground">
-            ·{" "}
-            {result.type === "order"
-              ? t("uebergaenge", { points: result.points, max: result.max_points })
-              : t("punkteItem", { points: result.points, max: result.max_points })}
+            · {t("punkteItem", { points: result.points, max: result.max_points })}
           </span>
         )}
       </p>
-      {result.type === "order" && (
-        <p className="text-muted-foreground">
-          {t("reihenfolgeHinweis", { parts: result.max_points + 1, max: result.max_points })}
-        </p>
-      )}
       {result.needs_review && <p className="text-amber-700 dark:text-amber-400">{t("pruefen")}</p>}
       {result.explanation && (
         <p>
