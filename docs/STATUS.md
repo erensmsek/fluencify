@@ -1,21 +1,21 @@
 # Durum Takibi (STATUS)
 
 > Bu dosya projenin canlı durumunu gösterir. Her görev başlangıcında ve bitişinde güncellenir (bkz. [README §5](README.md#5-devam-etme-protokolü)).
-> Son güncelleme: 2026-12-07
+> Son güncelleme: 2026-12-08
 
 ## Genel durum
 
 - **Aktif hedef:** 18.12.2026 demosu (P01–P07; P08 zaman kalırsa).
-- **Kod durumu:** Henüz kod yok. MS2 dokümanı yalnızca teorik bir ödevdi, bu yüzden her şey sıfırdan yazılacak.
-- **Sıradaki adım:** P01-T01 (repo iskeleti ve Docker Compose).
+- **Kod durumu:** P01 ve P02 bitti: altyapı, kayıt/giriş, içerik şeması + doğrulayıcı + seed, görev kataloğu, 9 item tipiyle alıştırma ve otomatik puanlama. `eren` dalında, PR (eren → main) bekliyor.
+- **Sıradaki adım:** P03 (Lesen ve Hören içeriği ve ekranları) ve P04 (KI-Gateway ve Schreiben). İkisi paralel yürüyebilir.
 
 ## Faz durumu
 
 | Faz | Durum | İlerleme | Not |
 |---|---|---|---|
 | P00 Planlama | Tamamlandı | 6/6 | Ekip incelemesi bekleniyor |
-| P01 Temel altyapı | Bekliyor | 0/8 | |
-| P02 İçerik modeli ve alıştırma motoru | Bekliyor | 0/9 | |
+| P01 Temel altyapı | Tamamlandı | 8/8 | `eren` dalında; PR → main bekliyor. Dal koruması atlandı (ekip kararı) |
+| P02 İçerik modeli ve alıştırma motoru | Tamamlandı | 9/9 | `eren` dalında; PR → main bekliyor |
 | P03 Lesen ve Hören | Bekliyor | 0/9 | |
 | P04 KI-Gateway ve Schreiben | Bekliyor | 0/9 | |
 | P05 Sprechen | Bekliyor | 0/8 | |
@@ -28,6 +28,8 @@
 | P12 Canlı quiz ve oyunlaştırma | Demodan sonra | – | |
 | P13 Öğretmen modülü (genişletilmiş) | Demodan sonra | – | |
 | P14 Okul pilotu ve işletme | Demodan sonra | – | |
+| P15 Tasarım ve UI iyileştirme | Bekliyor (opsiyonel) | 0/6 | Zaman kalırsa 17.12 12:00'den önce, yoksa demodan sonra |
+| P16 Kâğıt tabanlı TestDaF | Bekliyor | 0/7 | Demodan sonra; şema alanları (`exam_format`, `listen_count`) P02-T01'de baştan eklenir |
 
 ## Şu an üzerinde çalışılan
 
@@ -39,6 +41,8 @@
 
 | Tarih | Görev | Kim | Not |
 |---|---|---|---|
+| 2026-12-08 | P02 (T01–T09) | eren | İçerik modeli, katalog, alıştırma motoru. Ayrıntı: P02 devir notları |
+| 2026-12-07 | P01 (T01–T08) | eren | Altyapı, auth, web iskeleti, CI. Ayrıntı: P01 devir notları |
 | 2026-12-07 | P00 (tamamı) | Planlama oturumu | Dokümanlar oluşturuldu |
 
 ## Engeller
@@ -51,7 +55,10 @@
 
 | Tarih | Karar | Gerekçe |
 |---|---|---|
-| 2026-12-07 | Hedef sınav yalnızca **dijital TestDaF**; İngilizce/IELTS çıkarıldı. | Odak. Kâğıt TestDaF'ın formatı farklı. |
+| 2026-12-08 | **Sıralama (`order`) görevleri parça başına puanlanır** (5 parça = 5 puan). Parça doğru yerdeyse veya bir komşusuyla doğru ikili oluşturuyorsa puan alır; ekrandaki yeşil satır sayısı = puan. | Kullanıcı kararı: "5 cümle var ama 4/4" öğrenciye anlaşılmaz geliyordu. Gerçek sınav 4 geçişi puanlar; tahmini puan hesabında (P06) bu fark dikkate alınmalı. |
+| 2026-12-08 | **Demo içeriği: çok görev tipi, her tipten 3–4 görev, farklı seviyelerde** (TestDaF tipleri B1/B2/C1, GEN alıştırmaları A1/A2/B1). 05 §7, P03-T07/T08, P04 Schreiben içeriği, P05 Sprechen içeriği ve 06 kesme listesi güncellendi. | Kullanıcı kararı: demo, platformun çeşitliliğini göstermeli; derinlik sonra gelir. |
+| 2026-12-08 | **Öğretmen hesaplarına alıştırma ve sınav ekleme alanları** eklenecek (kendi görevini ve kendi sınavını/testini oluşturup sınıfa atama). P13-T01–T03 ve yeni P13-T08 (F-77) olarak not edildi. | Kullanıcı isteği; okul işbirliği hedefi. Zamanlama ekipçe netleşecek (demo sonrası; P08 erken biterse temel sürüm öne çekilebilir). |
+| 2026-12-07 | Hedef sınav **TestDaF'ın iki sürümü: dijital ve kâğıt tabanlı**. Demoda öncelik dijital sürüm; kâğıt sürüm P16'da. İçerik şeması baştan iki sürümü destekler. (İlk karar "yalnızca dijital" idi, aynı gün değiştirildi.) İngilizce/IELTS çıkarıldı. | Kâğıt sürüm hâlâ uygulanıyor, yurt dışında birçok merkez yalnızca onu sunuyor. Item tipleri büyük ölçüde ortak, fark çoğunlukla sınav modu ve içerikte. |
 | 2026-12-07 | Platform **A1'den C1'e** "sıfırdan" hazırlık hedefler. Demoda öncelik TestDaF (B2–C1) hazırlığıdır. | Kullanıcı hedefi; demo süresi 11 gün. |
 | 2026-12-07 | Arayüz dili **Almanca**, dokümanlar **Türkçe**. Altyapı i18n destekli kurulur. | Öğrenci arayüzden de dil öğrensin; ileride TR yardım eklenebilir. |
 | 2026-12-07 | Yalnızca **ücretsiz açık kaynak / açık ağırlıklı** modeller kullanılır. LLM ve STT için **ücretsiz kotalı API**'ler, yerel model yedek olarak. | Bütçe yok, ekipte GPU yok, demo herkese açık değil. |

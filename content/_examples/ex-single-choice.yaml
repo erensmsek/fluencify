@@ -1,0 +1,59 @@
+id: ex-single-choice
+schema_version: 1
+task_type: GEN-READ
+exam_format: null
+skill: lesen
+level: B1
+topics: [hochschule_alltag]
+title: "Neue Regeln in der Universitätsbibliothek"
+instructions: >-
+  Lesen Sie den Text. Wählen Sie bei jeder Aufgabe die richtige Antwort.
+timing:
+  work_seconds: 300
+stimulus:
+  - id: s1
+    kind: text
+    title: "Liebe Studierende,"
+    body: |
+      ab dem 1. März ändern sich die Öffnungszeiten der Universitätsbibliothek. Von Montag bis Freitag ist die Bibliothek künftig von 8 bis 22 Uhr geöffnet, am Samstag von 10 bis 18 Uhr. Am Sonntag bleibt sie weiterhin geschlossen.
+
+      Neu ist außerdem, dass Gruppenräume nur noch online reserviert werden können. Eine Reservierung ist höchstens eine Woche im Voraus möglich und gilt für maximal drei Stunden.
+
+      Bücher aus dem Lesesaal dürfen nicht ausgeliehen werden. Sie können sie aber kostenlos scannen. Die Scanner finden Sie im ersten Stock neben dem Informationsschalter.
+items:
+  - id: i1
+    type: single_choice
+    prompt: "Wann ist die Bibliothek ab März am Samstag geöffnet?"
+    options:
+      - {id: a, text: "von 8 bis 22 Uhr"}
+      - {id: b, text: "von 10 bis 18 Uhr"}
+      - {id: c, text: "gar nicht"}
+    answer: b
+    explanation: "Absatz 1: „am Samstag von 10 bis 18 Uhr“."
+  - id: i2
+    type: single_choice
+    prompt: "Wie kann man einen Gruppenraum reservieren?"
+    options:
+      - {id: a, text: "nur im Internet"}
+      - {id: b, text: "am Informationsschalter"}
+      - {id: c, text: "telefonisch, bis zu drei Wochen vorher"}
+    answer: a
+    explanation: "Absatz 2: Gruppenräume können „nur noch online“ reserviert werden."
+  - id: i3
+    type: single_choice
+    prompt: "Was gilt für Bücher aus dem Lesesaal?"
+    options:
+      - {id: a, text: "Man kann sie für drei Stunden ausleihen."}
+      - {id: b, text: "Man muss für das Scannen bezahlen."}
+      - {id: c, text: "Man darf sie nicht mit nach Hause nehmen."}
+    answer: c
+    explanation: "Absatz 3: Sie „dürfen nicht ausgeliehen werden“; Scannen ist kostenlos."
+scoring:
+  mode: auto
+strategy_id: GEN-READ
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-07

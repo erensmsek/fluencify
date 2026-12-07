@@ -13,7 +13,7 @@ P02 (görevler ve denemeler). Öğrenci ekranları için P03 ve P04'ün çalış
 ## Kapsam / Kapsam dışı
 
 - **Kapsam:** F-70, F-71, F-72. Rol: `lehrkraft`.
-- **Kapsam dışı:** kendi görevini oluşturma, sunum modu, KI puanını düzeltme, not defteri dışa aktarma (P13). Okul ve kurum yönetimi (P14).
+- **Kapsam dışı:** kendi görevini ve kendi sınavını oluşturma (P13-T01, P13-T08), sunum modu, KI puanını düzeltme, not defteri dışa aktarma (P13). Okul ve kurum yönetimi (P14).
 
 ## Görevler
 

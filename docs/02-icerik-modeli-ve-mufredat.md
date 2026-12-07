@@ -20,7 +20,9 @@ Deck (kart destesi, P11) ─► Card ◄── kelime bankası (görevlerdeki ke
 ## 2. Depolama biçimi
 
 - İçerik `content/` klasöründe **YAML** dosyaları olarak tutulur. Almanca uzun metinler YAML'da JSON'dan çok daha rahat yazılır. Her görev ayrı bir dosyadır, git ile sürümlenir.
-- `tools/validate_content.py` dosyaları backend'deki Pydantic şemasına göre doğrular. `tools/seed_content.py` veritabanına yükler (upsert, `id` alanına göre).
+- `tools/validate_content.py` dosyaları backend'deki Pydantic şemasına göre doğrular. `tools/seed_content.py` veritabanına yükler (upsert, `id` alanına göre). Asıl kod `api/app/content/` altında (`schema.py`, `task_type_rules.py`, `loader.py`, `seed.py`); konteynerde `python -m app.content.validate` ve `python -m app.content.seed` olarak da çalışır.
+- Seed idempotenttir: değişmeyen görev yeniden yazılmaz (`content_hash`). Dosyası silinen görev veritabanından silinmez, `active=false` olur (eski denemeler görevi göstermeye devam eder).
+- `content/_examples/` her item tipinden bir örnek görev içerir. Yalnızca geliştirme ortamında (`CONTENT_INCLUDE_EXAMPLES=true` veya `--include-examples`) yüklenir ve katalogda "Beispiel" etiketiyle görünür. Yeni bir görev yazarken buradaki dosyalar şablon olarak kullanılabilir.
 - Medya dosyaları `content/media/` altında durur. Ses dosyaları Piper ile üretilir (bkz. 05). Kaynak dosyaları (diyalog senaryosu, grafik verisi) da repoda tutulur ki medya yeniden üretilebilsin.
 - İlerleyen fazlarda (P13/P14) öğretmen ve admin arayüzünden oluşturulan içerik doğrudan veritabanına yazılır. Şema aynıdır.
 
@@ -46,7 +48,8 @@ content/
 ```yaml
 id: les3-0001                 # benzersiz ve kalıcı; dosya adıyla aynı
 schema_version: 1
-task_type: LES-3              # bkz. §4 (TestDaF kodu) veya §6 (GEN-*)
+task_type: LES-3              # bkz. §4 (dijital), §4b (kâğıt tabanlı) veya §6 (GEN-*)
+exam_format: digital          # digital | papier | null (sürümden bağımsız, ör. GEN-*)
 skill: lesen                  # lesen | hoeren | schreiben | sprechen | wortschatz | grammatik
 level: C1                     # A1 | A2 | B1 | B2 | C1
 topics: [medizin, forschung]  # sabit konu listesinden (§7)
@@ -60,7 +63,7 @@ timing:                       # yalnızca sınav modunda zorunlu uygulanır
   prep_seconds: null          # Sprechen: hazırlık süresi
   answer_seconds: null        # Sprechen: konuşma süresi
   stimulus_visible_seconds: null  # ör. SPR-3: metin 240 sn görünür
-  listen_once: false          # Hören: sınav modunda tek dinleme
+  listen_count: null          # Hören: sınav modunda kaç kez çalınır (dijital hep 1; kâğıt HV-3: 2)
 stimulus:
   - id: s1
     kind: text                # text | audio | video | image | chart | slide
@@ -102,7 +105,7 @@ meta:
 - `answer` değerleri gerçekten var olan seçenekleri göstermeli.
 - `approved` olmayan içerik yalnızca `CONTENT_INCLUDE_DRAFTS=true` ortamında yüklenir. Demo için içerik en az `format_reviewed` olmalı.
 
-## 4. TestDaF görev tipleri (23)
+## 4. Dijital TestDaF görev tipleri (23)
 
 Kaynak: [research/01-testdaf-sinav-analizi.md](research/01-testdaf-sinav-analizi.md). Süreler sınav modunda kullanılır.
 
@@ -111,7 +114,7 @@ Kaynak: [research/01-testdaf-sinav-analizi.md](research/01-testdaf-sinav-analizi
 | Kod | Görev tipi | Item tipi | Item sayısı | Metin | Süre | Demo |
 |---|---|---|---|---|---|---|
 | LES-1 | Lückentext ergänzen | `gap_select` (4 seçenek) | 5 | 150–200 kelime | 4 dk | M |
-| LES-2 | Textabschnitte ordnen | `order` (5 parça, 4 geçiş puanlanır) | 4 | 100–150 kelime | 5 dk | M |
+| LES-2 | Textabschnitte ordnen | `order` (5 parça, parça başına 1 puan) | 5 | 100–150 kelime | 5 dk | M |
 | LES-3 | Multiple-Choice | `single_choice` (4 seçenek) | 7 | 600–680 kelime | 15 dk | M |
 | LES-4 | Sprachhandlungen zuordnen | `match` (8 seçenekten 4'ü) | 4 | 220–270 kelime | 6 dk | M |
 | LES-5 | Aussagen Kategorien zuordnen | `category` (4 kategori) | 7 | 320–370 kelime | 9 dk | S |
@@ -151,13 +154,28 @@ Kaynak: [research/01-testdaf-sinav-analizi.md](research/01-testdaf-sinav-analizi
 
 > **Hazırlık süreleri** resmi demo ses kayıtlarında söyleniyor, yazılı kaynaklarda yok. P05-T01'de demo ses kayıtlarından teyit edilip `timing.prep_seconds` alanına yazılacak. O zamana kadar geçici değerler: SPR-1 30 sn, SPR-2/4/7 60 sn, SPR-3 için metin 4 dk görünür + 30 sn, SPR-5 90 sn, SPR-6 60 sn.
 
+## 4b. Kâğıt tabanlı TestDaF görev tipleri (14)
+
+Kaynak: [research/02-papierbasierter-testdaf-analizi.md](research/02-papierbasierter-testdaf-analizi.md). `exam_format: papier`. ⚠️ işaretli değerler P16-T01'de resmi Modelltest'lerden teyit edilecek. Kâğıt sürümde süre **bölüm başınadır** (görev başına değil); bkz. §8 `timing_scope`.
+
+| Kod | Bölüm | Görev | Item tipi | Item | Not |
+|---|---|---|---|---|---|
+| LV-1 | Leseverstehen (60 dk) | Kısa metinleri eşleştirme | `match` | 10 | |
+| LV-2 | Leseverstehen | Gazete metni, Multiple-Choice | `single_choice` (3 seçenek ⚠️) | 10 | |
+| LV-3 | Leseverstehen | Akademik metin, Ja / Nein / Text sagt dazu nichts | `single_choice` (3 sabit seçenek) | 10 | |
+| HV-1 | Hörverstehen (~40 dk) | Diyalog, kısa cevap | `short_answer` | 8 | 1× dinleme |
+| HV-2 | Hörverstehen | Röportaj, Richtig / Falsch | `single_choice` (2 seçenek) | 10 | 1× dinleme |
+| HV-3 | Hörverstehen | Ders/röportaj, kısa cevap | `short_answer` | 7 | **2×** dinleme |
+| SA-1 | Schriftlicher Ausdruck (60 dk) | Grafik betimleme + argümantasyon | `open_text` | – | Kelime sınırı yok, gerçek sınavda el yazısı |
+| MA-1…7 | Mündlicher Ausdruck (~35 dk) | 7 konuşma görevi | `speech` | – | Görevler ve hazırlık/konuşma süreleri ⚠️ |
+
 ## 5. Item tipleri
 
 | Tip | Arayüz | Cevap biçimi | Puanlama |
 |---|---|---|---|
 | `single_choice` | Radyo düğmeleri | `"b"` | Doğruysa 1 |
 | `gap_select` | Metin içinde açılır liste / seçenek kartları | `{gap_1: "c", ...}` | Doğru boşluk başına 1 |
-| `order` | Sürükle-bırak (mobilde ok tuşları) | `["p3","p1",...]` | Doğru komşu geçiş başına 1 (LES-2: 4 geçiş) |
+| `order` | Sürükle-bırak (mobilde ok tuşları) | `["anrede","problem",...]` | Doğru konumlanan parça başına 1 (LES-2: 5 parça = 5 puan). Parça doğru yerdeyse **veya** bir komşusuyla doğru ikili oluşturuyorsa puan alır; arayüzde aynı parçalar yeşil görünür (puan = yeşil satır sayısı). Cevap tam bir permütasyon değilse 0 |
 | `match` | Hedeflere seçenek atama (n'den m) | `{t1: "o5", ...}` | Doğru eşleşme başına 1; bir seçenek en fazla bir kez kullanılır |
 | `category` | Her ifade için kategori seçimi (tablo) | `{s1: "k2", ...}` | Doğru ifade başına 1 |
 | `text_select` | Metindeki cümle veya kelimeleri tıklayarak işaretleme | `["sent_4","sent_7"]` | Doğru işaret başına 1; fazla işaret yapılırsa ceza: puan = doğru − fazla (en az 0) |
@@ -165,12 +183,20 @@ Kaynak: [research/01-testdaf-sinav-analizi.md](research/01-testdaf-sinav-analizi
 | `open_text` | Editör, kelime sayacı | metin | `rubric_ai` (bkz. 04) |
 | `speech` | Kayıt bileşeni | ses dosyası → transkript | `rubric_ai` + akıcılık metrikleri |
 
+**Puan birimleri:** §4 tablolarındaki "item" sayısı aslında *puan birimi* (`max_score`) sayısıdır. Örneğin LES-1 tek bir `gap_select` item'ıdır ama 5 boşluğu vardır ve 5 puan eder. LES-2 tek bir `order` item'ıdır: 5 parça → 5 puan (gerçek sınav 4 geçişi puanlar; platformda öğrenciye daha anlaşılır olduğu için parça başına puan verilir, karar 2026-12-08). Doğrulayıcı bu birimleri sayar.
+
+**Kimlikler cevabı ele vermemeli:** Seçenek, parça ve segment `id`'leri öğrencinin tarayıcısına gider. `order` parçalarına `p1, p2, p3` gibi sırayı ele veren adlar verilmez; anlamlı adlar kullanılır (`anrede`, `problem`, `bitte` …). API parçaları her görev için sabit ama karışık bir sırayla gönderir. Cevap anahtarı (`answer`, `accepted`, `keywords_*`), açıklama ve transkript hiçbir zaman görev yanıtında yer almaz; açıklama ve çözüm yalnızca alıştırma modunda, gönderimden sonra döner.
+
+**Bozuk cevaplar:** Yanlış biçimde gelen bir cevap (ör. `match` için liste) hata vermez, boş cevap gibi 0 puan alır.
+
 ### 5.1 Kısa cevap puanlaması (HOE-1/2/5)
 
 1. Normalleştirme: küçük harfe çevirme, baş/son boşluk ve noktalama temizliği, `ae/oe/ue/ss` ↔ `ä/ö/ü/ß` eşdeğerliği.
 2. `accepted` listesiyle tam eşleşme veya `keywords` kuralı (ör. "Bibliothek" ve "Montag" birlikte geçmeli).
 3. Yazım toleransı: 6 harften uzun kelimelerde Levenshtein ≤ 1.
-4. Belirsiz kalanlar demoda yanlış sayılır ve "manuel kontrol" işaretlenir. P09'da LLM hakem eklenecek.
+4. Belirsiz kalanlar demoda yanlış sayılır ve "manuel kontrol" işaretlenir (`needs_review`): cevap bir kabul edilen cevaba çok yakınsa (Levenshtein ≤ 2) veya anahtar kelimelerden yalnızca bir kısmını içeriyorsa. P09'da LLM hakem eklenecek.
+5. Kelime sınırı: doğru bilgi var ama `max_words` aşılmışsa puan verilir ve işaretlenir. Cevap `max_words`'ün iki katından uzunsa (muhtemelen metinden kopyalanmış) 0 puan + işaret.
+6. Uygulama: `api/app/attempts/scoring/` (`text.py` normalleştirme ve tolerans, `__init__.py` item tipine göre puanlama).
 
 ```yaml
 - id: i2
@@ -209,9 +235,13 @@ kind: section_simulation      # section_simulation | full_exam | practice_set
 section: lesen
 title: "Lesen – Simulation 1"
 tasks: [les1-0003, les2-0003, les3-0002, les4-0002, les5-0001, les6-0001, les7-0001]
+exam_format: digital          # digital | papier
 rules:
   enforce_timing: true
-  allow_back: false
+  timing_scope: task          # task (dijital: görev başına süre) | section (kâğıt: bölüm başına süre)
+  section_seconds: null       # timing_scope: section ise bölüm süresi (ör. LV: 3000 = 50 dk)
+  transfer_seconds: null      # kâğıt: cevap kâğıdına aktarma süresi (ör. 600)
+  allow_back: false           # kâğıt modunda true (bölüm içinde serbest gezinme)
   auto_advance: true
   show_solutions: after_finish
 score_estimate: linear_v1     # bkz. §9
@@ -224,6 +254,8 @@ Resmi TestDaF puanı Rasch modeli ve test eşitlemesiyle hesaplanır, bunu bireb
 - **`linear_v1` (Lesen/Hören):** `skaliert = round(20 × doğru_oran)`. TDN bandı: 0–4 TDN 3 altı, 5–9 TDN 3, 10–15 TDN 4, 16–20 TDN 5.
 - **Schreiben:** 2 görev × 0–5 (KI) = 0–10 → ×2 = 0–20.
 - **Sprechen:** Puanlanan görevler (SPR-2…7) × 0–5. Toplam, çözülen görev sayısına oranlanarak 0–20'ye ölçeklenir. Demoda 2 puanlanan görev vardır.
+- **`papier_linear_v1` (kâğıt LV/HV):** Kâğıt sürümde resmi sayısal puan yok, yalnızca TDN var ve eşikler her test setinde değişiyor. Platform doğru oranından bir TDN tahmini gösterir (başlangıç eşikleri: <%40 TDN 3 altı, %40–59 TDN 3, %60–79 TDN 4, ≥%80 TDN 5; P16'da gözden geçirilir).
+- **Kâğıt SA/MA:** KI rubriği her ölçüt için TDN 3/4/5 tahmini verir, bölüm sonucu ölçütlerin ortancasıdır.
 - Arayüzde her zaman şu not yer alır: "Schätzung – kein offizielles TestDaF-Ergebnis".
 - P09'da ekipten ve pilot kullanıcılardan veri toplanırsa eşleme kalibre edilebilir.
 

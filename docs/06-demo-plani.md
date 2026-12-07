@@ -15,7 +15,8 @@ Bir öğrencinin Fluencify ile TestDaF'ın **dört bölümünü gerçekçi forma
   - P06 Lesen simülasyonu + tahmini puan + ilerleme paneli
   - P07 demo güvencesi
 - **Olmalı (S):** LES-5…7, HOE-4, strateji kartları, profil (hedef TDN).
-- **Zaman kalırsa (C):** P08 öğretmen modülü, SPR-5, Hören simülasyonu, basit kelime kartları.
+- **Zaman kalırsa (C):** P15 tasarım ve UI iyileştirme, P08 öğretmen modülü, SPR-5, Hören simülasyonu, basit kelime kartları. P15 ile P08 arasında seçim gerekirse demo izlenimi için P15 öne alınabilir. Karar 15.12 karar noktasında verilir (§5).
+- **Demodan sonra (planlı):** P16 kâğıt tabanlı TestDaF. Zaman kalırsa P16-T01–T03 (LV/HV alıştırmaları) demoya eklenebilir; şema hazır olduğu için düşük risklidir.
 
 Ayrıntı: [01-urun-kapsami.md](01-urun-kapsami.md).
 
@@ -62,11 +63,12 @@ Aşağıdakilerin hepsi doğruysa P08 açılır, değilse P08 demodan sonraya ka
 ## 6. Kesme listesi (gecikme durumunda bu sırayla kesilir)
 
 1. P08 öğretmen modülü (zaten opsiyonel)
-2. SPR-5, Hören simülasyonu, kelime kartları
-3. LES-5…7 (simülasyon LES-1…4 ile kısaltılır; "Mini-Simulation" olarak sunulur)
-4. HOE-4
-5. Profil ve hedef TDN (panel genel kalır)
-6. HOE-7 (Hören'de yalnızca HOE-1 ve HOE-6 kalır)
+2. İçerik adedi: tip başına 3–4 görev yerine 2 görev (tip sayısı ve seviye çeşitliliği korunur; bkz. 05 §7)
+3. SPR-5, Hören simülasyonu, kelime kartları
+4. LES-5…7 (simülasyon LES-1…4 ile kısaltılır; "Mini-Simulation" olarak sunulur)
+5. HOE-4
+6. Profil ve hedef TDN (panel genel kalır)
+7. HOE-7 (Hören'de yalnızca HOE-1 ve HOE-6 kalır)
 
 **Asla kesilmeyecekler:** Schreiben + KI geri bildirimi, Sprechen + KI geri bildirimi, en az 4 görevli zaman sınırlı simülasyon. Bunlar projenin özüdür.
 

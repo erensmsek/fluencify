@@ -2,12 +2,12 @@
 
 ## Tek cümlede
 
-**Fluencify**, hiç Almanca bilmeyen bir öğrencinin bile yalnızca bu platformla A1'den başlayıp dijital TestDaF'ta hedeflediği seviyeye (TDN 4–5) ulaşabildiği, öğretmenlerin de derslerinde kullanabildiği, Almanca arayüzlü bir web platformudur.
+**Fluencify**, hiç Almanca bilmeyen bir öğrencinin bile yalnızca bu platformla A1'den başlayıp TestDaF'ta (dijital veya kâğıt tabanlı sürümde) hedeflediği seviyeye (TDN 4–5) ulaşabildiği, öğretmenlerin de derslerinde kullanabildiği, Almanca arayüzlü bir web platformudur.
 
 ## Problem
 
 - Almanya'da üniversite için genelde **dört bölümün hepsinde TDN 4** gerekir. Öğrenciler en çok **üretken becerilerde** (Yazma, Konuşma) zorlanır, ama bu becerilerde geri bildirim almak pahalı ve yavaştır.
-- Dijital TestDaF'ın kendine özgü bir formatı vardır: görev başına süre, geri dönememe, tek dinleme, bilgisayara konuşma, Almanca klavye. Formatı bilmemek tek başına puan kaybettirir.
+- TestDaF'ın iki sürümü vardır ve ikisinin de kendine özgü bir formatı vardır. **Dijital** sürümde görev başına süre, geri dönememe, tek dinleme, bilgisayara konuşma ve Almanca klavye; **kâğıt tabanlı** sürümde bölüm süresi, cevap kâğıdına aktarma ve el yazısıyla yazma. Formatı bilmemek tek başına puan kaybettirir. Platform iki sürüme de hazırlar (kâğıt sürüm: P16).
 - Mevcut dil uygulamaları B1'e kadar kelime ve dilbilgisinde iyidir, ama akademik Almancayı ve TestDaF'ın 23 görev tipini sistematik olarak çalıştırmaz.
 - Öğretmenler her öğrencinin metnini ve konuşmasını hızla değerlendiremez.
 

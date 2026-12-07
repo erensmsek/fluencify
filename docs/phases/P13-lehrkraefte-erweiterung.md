@@ -8,7 +8,9 @@
 
 ## Kapsam
 
-F-73…F-76.
+F-73…F-77.
+
+> **2026-12-08 · kullanıcı isteği (eren):** Öğretmen hesaplarında **alıştırma ve sınav ekleme yerleri** olacak: öğretmen kendi alıştırma görevini (T01–T03) ve kendi sınavını/testini (T08) oluşturup sınıfına atayabilmeli. Zamanlama ekipçe netleşecek; demo sonrası planlanıyor, P08 erken biterse temel bir sürümü öne çekilebilir.
 
 ## Görevler
 
@@ -18,6 +20,7 @@ F-73…F-76.
 - [ ] **P13-T04 – Sunum modu (F-75).** Herhangi bir görev veya ders "Präsentieren" ile tam ekranda açılır: büyük yazı, adım adım gösterim (önce metin, sonra sorular), ses kontrolü, çözümü sonradan açma, kalem ve işaretleme aracı (opsiyonel), canlı quize tek tıkla dönüştürme. **Kabul:** Projeksiyonda okunaklı, klavye kısayollarıyla yönetiliyor.
 - [ ] **P13-T05 – KI puanını onaylama ve düzeltme (F-73).** Öğretmen bir yazma veya konuşma gönderiminde KI puanını onaylar veya değiştirir, yorum ekler. Öğrenci düzeltilmiş puanı ve öğretmen yorumunu görür. Düzeltmeler (`feedback_overrides`) KI kalibrasyonu için anonim veri setine eklenebilir. **Kabul:** Düzeltme akışı ve öğrenci görünümü çalışıyor.
 - [ ] **P13-T06 – Not defteri ve dışa aktarma (F-76).** Sınıf × ödev matrisi, beceri bazında ortalamalar, gelişim grafiği, CSV/XLSX dışa aktarma. **Kabul:** Dışa aktarılan dosya Excel'de doğru açılıyor.
+- [ ] **P13-T08 – Sınav / test oluşturucu (F-77).** Öğretmen menüsünde "Prüfung erstellen": katalogdaki görevlerden ve kendi görevlerinden seçerek bir `exam_set` kurar (bölüm adları, sıra, bölüm veya görev süresi, dijital/kâğıt sürüm kuralları, sonuçların ne zaman gösterileceği). Taslak olarak kaydeder, önizler ve P08'deki ödev akışıyla sınıfa atar. Şema 02 §8'deki ExamSet ile aynıdır; veritabanında `owner_id` ve görünürlük (yalnızca ben / sınıflarım) alanları eklenir. **Kabul:** Bir öğretmen 5 dakikada 3 görevden oluşan süreli bir test kurup sınıfına atayabiliyor; öğrenci bunu sınav modunda (P06) çözüyor.
 - [ ] **P13-T07 – Sınıf içi analiz.** Sınıfın en zayıf görev tipleri ve hata kategorileri, buna göre önerilen ödevler. **Kabul:** Öneriler sınıf verisine göre değişiyor.
 
 ## Devir notları

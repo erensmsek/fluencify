@@ -1,12 +1,12 @@
 # Fluencify
 
-**Dijital TestDaF hazırlık platformu**: Almanca öğrenenleri A1'den TestDaF'ta TDN 4–5 seviyesine taşımayı hedefleyen, Almanca arayüzlü bir web platformu. Okuma, Dinleme, Yazma ve Konuşma'yı gerçek sınav formatında çalıştırır. Yazma ve Konuşma için ücretsiz açık kaynak yapay zekâ modelleriyle geri bildirim verir. Öğretmen modülü, canlı quiz ve kelime kartları yol haritasındadır.
+**TestDaF hazırlık platformu (dijital ve kâğıt tabanlı sürüm)**: Almanca öğrenenleri A1'den TestDaF'ta TDN 4–5 seviyesine taşımayı hedefleyen, Almanca arayüzlü bir web platformu. Okuma, Dinleme, Yazma ve Konuşma'yı gerçek sınav formatında çalıştırır. Yazma ve Konuşma için ücretsiz açık kaynak yapay zekâ modelleriyle geri bildirim verir. Öğretmen modülü, canlı quiz ve kelime kartları yol haritasındadır.
 
 > Türk-Alman Üniversitesi · INF303 Software Engineering Projekt · WiSe 2026/27
 
 ## Durum
 
-Planlama tamamlandı, kodlama başlıyor. Güncel durum: [docs/STATUS.md](docs/STATUS.md) · İlk demo: **18.12.2026**
+P01 (temel altyapı) ve P02 (içerik modeli ve alıştırma motoru) tamamlandı: kayıt/giriş, görev kataloğu, 9 item tipiyle alıştırma ve otomatik puanlama çalışıyor. Güncel durum: [docs/STATUS.md](docs/STATUS.md) · İlk demo: **18.12.2026**
 
 ## Nereden başlamalı?
 
@@ -22,12 +22,63 @@ Planlama tamamlandı, kodlama başlıyor. Güncel durum: [docs/STATUS.md](docs/S
 docs/
 ├── README.md, STATUS.md         # harita ve canlı durum
 ├── 00–06-*.md                   # vizyon, kapsam, içerik modeli, mimari, KI, içerik süreci, demo planı
-├── phases/P00…P14-*.md          # faz dosyaları (görevler, kabul kriterleri, devir notları)
+├── phases/P00…P16-*.md          # faz dosyaları (görevler, kabul kriterleri, devir notları)
 ├── research/                    # TestDaF sınav analizi
 └── ders/                        # ders teslim dokümanları (MS2)
 ```
 
-Kod klasörleri (`api/`, `web/`, `content/`, `tools/`) P01'de oluşturulacak ([docs/phases/P01-temel-altyapi.md](docs/phases/P01-temel-altyapi.md)).
+```
+api/        # FastAPI (Python 3.12): app/, alembic/, tests/
+web/        # Next.js (TypeScript): src/app, src/components, messages/de.json
+content/    # görev içerikleri (YAML), P02'den itibaren
+tools/      # yardımcı scriptler (validate_content.py vb.)
+infra/      # veritabanı başlangıç scriptleri
+```
+
+## Çalıştırma
+
+Gerekenler: Docker (Mac'te Docker Desktop veya Colima) ve Git.
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+| Adres | Ne |
+|---|---|
+| http://localhost:3000 | Web arayüzü |
+| http://localhost:8000/docs | API dokümantasyonu (Swagger) |
+| http://localhost:8000/api/health | Sağlık kontrolü → `{"status":"ok","db":"ok"}` |
+| http://localhost:8010 | LanguageTool |
+
+### Arayüz (web) üzerinde kod yazarken
+
+Docker içindeki web sunucusu Mac'te dosya değişikliklerini fark etmiyor; her değişiklikten sonra yeniden başlatmak gerekiyor. Arayüzde çalışırken web'i bilgisayarda doğrudan çalıştırın, diğer servisler Docker'da kalsın:
+
+```bash
+docker compose up -d db api worker languagetool   # web hariç her şey
+cd web && npm install && npm run dev               # http://localhost:3000, değişiklikler anında görünür
+```
+
+Gerekenler: Node.js 24 veya üstü. Docker'daki web açıksa önce `docker compose stop web` (ikisi aynı portu kullanır).
+
+Sık kullanılan komutlar:
+
+```bash
+docker compose exec api pytest                 # backend testleri
+docker compose exec api ruff check . && docker compose exec api ruff format --check .
+docker compose exec api alembic upgrade head   # migrasyonlar (api açılırken otomatik çalışır)
+docker compose exec api python -m app.content.validate /content   # content/ altındaki YAML dosyalarını doğrula
+python3 tools/validate_content.py              # aynısı Docker'sız (önce: pip install pyyaml pydantic)
+docker compose exec api python -m app.content.seed                # içeriği veritabanına yükle (api açılırken otomatik çalışır)
+cd web && npm install && npm run lint && npx tsc --noEmit   # frontend kontrolleri (yerelde)
+```
+
+- Geliştirme ortamında `content/_examples/` altındaki örnek görevler de yüklenir (`.env` → `CONTENT_INCLUDE_EXAMPLES=true`). Tüm item bileşenlerini görmek için: http://localhost:3000/dev/items (yalnızca geliştirme).
+- Biri `api/pyproject.toml` dosyasına paket eklediyse: `docker compose up --build`.
+- Biri `web/package.json` dosyasına paket eklediyse web konteyneri açılışta paketleri kendisi kurar. Web'i bilgisayarda çalıştırıyorsanız `cd web && npm install`.
+- Docker'daki web'de bir değişiklik görünmüyorsa: `docker compose restart web`.
+- Proje harici bir diskteyse (`/Volumes/...`) ve Colima kullanıyorsanız, o diski Colima'ya bağlamanız gerekir (`~/.colima/default/colima.yaml` → `mounts`). Yoksa konteynerler klasörü boş görür.
 
 ## Teknoloji
 

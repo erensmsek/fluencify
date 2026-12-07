@@ -1,6 +1,6 @@
 # Fluencify – Çalışma Talimatı
 
-Fluencify, **dijital TestDaF** sınavına (A1'den C1'e kadar) hazırlanan öğrenciler için bir web platformudur. Arayüz dili **Almanca**, proje dokümanları **Türkçe**dir.
+Fluencify, **TestDaF** sınavına (hem **dijital** hem **kâğıt tabanlı** sürüm) A1'den C1'e kadar hazırlanan öğrenciler için bir web platformudur. Arayüz dili **Almanca**, proje dokümanları **Türkçe**dir.
 
 ## 1. Git kuralı: herkes kendi dalında çalışır (EN ÖNEMLİ KURAL)
 
@@ -53,6 +53,16 @@ Sonra GitHub'da "Compare & pull request" ile `eren → main` PR'ı açılır. Bi
 - Arayüz metinleri koda gömülmez, `web/messages/de.json` (next-intl) dosyasından gelir.
 - API anahtarları ve şifreler yalnızca `.env` dosyasında durur, asla commit edilmez.
 
-## 4. Teknoloji
+## 4. Her değişiklikten sonra: "Şimdi kontrol et" notu (zorunlu)
+
+Ekipte yazılımı yeni öğrenenler var. Claude her değişikliğin (kod, doküman, ayar) sonunda, cevabının sonuna **"Şimdi kontrol etmen gerekenler"** başlıklı kısa bir liste ekler:
+
+- **Basit bir dille** yazılır, teknik terim gerekiyorsa bir cümleyle açıklanır.
+- Her madde **ne yapılacağını, nerede yapılacağını ve ne görülmesi gerektiğini** söyler. Örnek: "Tarayıcıda http://localhost:3000/register adresini aç, kayıt ol. Panelde 'Hallo, <adın>!' yazısını görmelisin."
+- Gerekiyorsa çalıştırılacak komut kopyalanabilir biçimde verilir.
+- Claude'un kendisinin zaten kontrol ettiği şeyler ayrıca belirtilir ("Ben kontrol ettim: testler geçiyor"), böylece kullanıcı yalnızca gözle bakılması gereken şeylere odaklanır.
+- Bir şey kontrol edilemediyse veya yarım kaldıysa bu açıkça yazılır.
+
+## 5. Teknoloji
 
 Next.js (React, TypeScript) · FastAPI (Python 3.12) · PostgreSQL 16 · SQLAlchemy 2 + Alembic · Docker Compose · LanguageTool · Whisper (Groq ücretsiz kotası veya yerel faster-whisper) · Piper TTS. Ayrıntılar: [docs/03-mimari.md](docs/03-mimari.md).

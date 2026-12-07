@@ -41,6 +41,19 @@
 | F-30 | Sprechen: SPR-4…SPR-7 | C (SPR-5) | P09 |
 | F-31 | Klavye eğitimi: Almanca karakterler ve hızlı yazma pratiği | C | P09 |
 
+## C2. Kâğıt tabanlı TestDaF (papierbasiert)
+
+Format: [research/02-papierbasierter-testdaf-analizi.md](research/02-papierbasierter-testdaf-analizi.md)
+
+| ID | Özellik | Demo | Faz |
+|---|---|---|---|
+| F-32 | Profilde sınav sürümü seçimi (digital / papierbasiert); katalog ve panel seçime göre | C | P16 |
+| F-33 | Leseverstehen LV-1…3 ve Hörverstehen HV-1…3 alıştırmaları (HV-3 iki kez dinlenir) | C | P16 |
+| F-34 | Kâğıt sınav modu: bölüm başına süre, bölüm içinde serbest gezinme, cevap kâğıdına aktarma süresi | – | P16 |
+| F-35 | Schriftlicher Ausdruck SA-1 (grafik + argümantasyon, 60 dk), KI geri bildirimi, yazdırılabilir yazma kâğıdı | – | P16 |
+| F-36 | Mündlicher Ausdruck MA-1…7 (P05 kayıt akışıyla) | – | P16 |
+| F-37 | Tam kâğıt deneme sınavı ve bölüm başına tahmini TDN | – | P16 |
+
 ## D. Sınav simülasyonu ve ilerleme
 
 | ID | Özellik | Demo | Faz |
@@ -81,6 +94,7 @@
 | F-74 | Kendi görevini oluşturma (form tabanlı editör, aynı şema) + KI destekli taslak | – | P13 |
 | F-75 | Sunum modu: görevi tahtaya yansıtma (büyük yazı, ses kontrolü, çözümü sonradan açma) | – | P13 |
 | F-76 | Not defteri ve CSV dışa aktarma | – | P13 |
+| F-77 | Kendi sınavını / testini oluşturma: mevcut veya kendi görevlerinden sınav seti kurma (bölümler, süreler, sıra), sınıfa atama | – | P13 |
 
 ## H. Etkileşim ve oyunlaştırma
 
@@ -105,7 +119,7 @@ Final ders dokümanında gerekçesiyle belirtilmeli:
 
 | MS2 | Yeni kapsam |
 |---|---|
-| Almanca + İngilizce, TestDaF + IELTS | Yalnızca Almanca, dijital TestDaF |
+| Almanca + İngilizce, TestDaF + IELTS | Yalnızca Almanca; TestDaF'ın dijital ve kâğıt tabanlı sürümü |
 | İki öğrenme yolu ("Alltag bis B1", "Akademisch ab B2") | A1–C1 öğrenme yolu + TestDaF eğitimi (23 görev tipi) |
 | Yalnızca "Lernende:r" rolü | + Lehrkraft (P08/P13), + Admin (P14) |
 | Telaffuz analizi kapsam dışı | Tahmini akıcılık metrikleri kapsamda, fonem analizi hâlâ kapsam dışı |

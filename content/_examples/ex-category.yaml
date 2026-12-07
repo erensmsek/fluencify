@@ -1,0 +1,46 @@
+id: ex-category
+schema_version: 1
+task_type: GEN-READ
+exam_format: null
+skill: lesen
+level: B2
+topics: [arbeit, digitalisierung]
+title: "Homeoffice – zwei Meinungen"
+instructions: >-
+  Lesen Sie die beiden Forumsbeiträge. Wer sagt was? Ordnen Sie jede Aussage zu.
+timing:
+  work_seconds: 360
+stimulus:
+  - id: s1
+    kind: text
+    title: "Forum: Lernen und Arbeiten von zu Hause"
+    body: |
+      Lena: Seit ich zu Hause arbeite, spare ich jeden Tag fast zwei Stunden Fahrzeit. Diese Zeit nutze ich für Sport. Allerdings fällt es mir schwer, abends wirklich abzuschalten, weil mein Laptop immer auf dem Küchentisch steht.
+
+      Tarek: Ich gehe lieber ins Büro. Zu Hause lasse ich mich zu leicht ablenken, und mir fehlen die kurzen Gespräche mit den Kollegen. Ein Vorteil des Homeoffice ist für mich nur, dass ich bei Krankheit der Kinder flexibler bin.
+items:
+  - id: i1
+    type: category
+    prompt: "Wer sagt das?"
+    categories:
+      - {id: k1, text: "Lena"}
+      - {id: k2, text: "Tarek"}
+      - {id: k3, text: "niemand"}
+    statements:
+      - {id: s1, text: "Durch das Homeoffice habe ich mehr Freizeit."}
+      - {id: s2, text: "Ich vermisse den Kontakt zu anderen."}
+      - {id: s3, text: "Zu Hause kann ich mich besser konzentrieren."}
+      - {id: s4, text: "Arbeit und Privatleben lassen sich schwer trennen."}
+    answer: {s1: k1, s2: k2, s3: k3, s4: k1}
+    explanation: >-
+      s1: Lena spart Fahrzeit. s2: Tarek vermisst die Gespräche. s3: Tarek sagt das Gegenteil, Lena
+      sagt dazu nichts. s4: Lena kann abends nicht abschalten.
+scoring:
+  mode: auto
+strategy_id: GEN-READ
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-07

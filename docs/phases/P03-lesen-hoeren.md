@@ -21,7 +21,7 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 - [ ] **P03-T01 – Lesen düzenleri: LES-1…LES-4 (M)**
   - **Ne:** Görev tipine özgü sunumlar:
     - LES-1: boşluklar metnin içinde, seçenekler yan panelde.
-    - LES-2: 5 metin parçasını sıralama; ilk parça sabit gösterilir (gerçek sınavdaki gibi). Puan 4 geçiş üzerinden.
+    - LES-2: 5 metin parçasını sıralama; ilk parça sabit gösterilir (gerçek sınavdaki gibi). Puan parça başına (02 §5). İlk parça sabit gösterilirse o parça puanlamaya dahil edilmez; P03'te kararlaştırılır.
     - LES-3: uzun metin, kaydırılabilir; sorular sabit sağ panelde.
     - LES-4: işaretli metin bölümleri ↔ 8 Sprachhandlung seçeneği.
 
@@ -62,12 +62,12 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
   - **Kabul:** LES-7 ve SCH-2 örnek görevleri için grafik üretilir, `validate_content` medya kontrolünden geçer.
 
 - [ ] **P03-T07 – İçerik üretim aracı ve Lesen içeriği**
-  - **Ne:** `tools/generate_task.py`: brief YAML → görev tipine özel istem şablonu (`tools/prompts/<KOD>.md`) → LLM gateway → taslak YAML (`review_status: draft`) → otomatik kontroller (validate + LanguageTool + "çözüm testi", bkz. [05 §2](../05-icerik-uretim-sureci.md#2-iş-akışı-her-görev-için)). Ardından Lesen demo içeriği üretilir ve format incelemesinden geçirilir: LES-1…4 için 2'şer, LES-5…7 için 1'er görev ([05 §7](../05-icerik-uretim-sureci.md#7-demo-için-içerik-hedefi-p03p05)).
+  - **Ne:** `tools/generate_task.py`: brief YAML → görev tipine özel istem şablonu (`tools/prompts/<KOD>.md`) → LLM gateway → taslak YAML (`review_status: draft`) → otomatik kontroller (validate + LanguageTool + "çözüm testi", bkz. [05 §2](../05-icerik-uretim-sureci.md#2-iş-akışı-her-görev-için)). Ardından demo içeriği üretilir ve format incelemesinden geçirilir: **LES-1…7 için 3–4'er görev (B1 · B2 · C1)** ve Wortschatz/Grammatik alıştırmaları için **GEN-MC, GEN-GAP, GEN-ORDER, GEN-MATCH, GEN-READ'den 3–4'er görev (A1 · A2 · B1)** ([05 §7](../05-icerik-uretim-sureci.md#7-demo-için-içerik-hedefi-p03p05); karar 2026-12-08: çok tip, her tipten birkaç seviye).
   - **Bağımlılık:** P04-T01 (gateway).
-  - **Kabul:** Görevlerin hepsi `format_reviewed` veya üstünde. Bir Lesen simülasyonu için gereken 7 görev hazır (`content/exam_sets/lesen-sim-01.yaml`).
+  - **Kabul:** Görevlerin hepsi `format_reviewed` veya üstünde. Katalogda her Lesen ve GEN tipi en az 3 görevle ve en az 2 farklı seviyede görünüyor. Bir Lesen simülasyonu için gereken 7 görev hazır (`content/exam_sets/lesen-sim-01.yaml`).
 
 - [ ] **P03-T08 – Hören içeriği**
-  - **Ne:** HOE-1, HOE-6, HOE-7 için 2'şer, HOE-4 için 1 görev: senaryo + TTS + sorular + transkript. Konuşma hızı ve bilgi sırası kontrol edilir.
+  - **Ne:** HOE-1, HOE-4, HOE-6, HOE-7 için **3–4'er görev (B1 · B2 · C1)**: senaryo + TTS + sorular + transkript. Konuşma hızı ve bilgi sırası kontrol edilir.
   - **Bağımlılık:** P03-T05, P03-T07.
   - **Kabul:** Görevler `format_reviewed`. Her sesi bir ekip üyesi baştan sona dinleyip sorularla eşleştiğini onaylamış.
 
