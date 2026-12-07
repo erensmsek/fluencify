@@ -17,7 +17,7 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
 
 ## Görevler
 
-- [~] **P04-T01 – LLM gateway ve sağlayıcı hesapları**
+- [x] **P04-T01 – LLM gateway ve sağlayıcı hesapları**
   - **Ne:**
     - Groq, OpenRouter ve Cloudflare (veya Gemini-Gemma) ücretsiz hesaplarını aç. Anahtarlar yalnızca `.env` dosyasına yazılır.
     - Her sağlayıcının **güncel** ücretsiz limitlerini ve açık ağırlıklı modellerini kendi sayfasından kontrol et, sonucu `api/app/ai/models.yaml` dosyasına ve bu dosyanın Devir notlarına yaz.
@@ -88,7 +88,7 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
 
 <!-- En yeni en üstte. P04-T01: sağlayıcı limitleri ve seçilen modeller buraya. -->
 
-**2026-12-08 · erenbag (Claude ile) · P04-T01 (devam ediyor)**
+**2026-12-08 · erenbag (Claude ile) · P04-T01 bitti**
 
 - **Kod:** `api/app/ai/llm_gateway.py` (`complete_json(messages, schema, task_kind) -> LLMResult`), `api/app/ai/cache.py` (`ai_cache` tablosu + `DbCache`), migrasyon `0003_ai_cache`, `api/app/ai/models.yaml`, `api/app/ai/smoke.py` + `tools/llm_smoke.py`. Testler: `api/tests/test_llm_gateway.py` (mock'lu; CI gerçek API'ye çıkmaz).
 - **`ai_cache` tablosu T01'de eklendi** (faz dosyasında T04'te listeleniyordu; gateway önbelleği için şimdi gerekli). T04 yalnızca `submissions`, `feedback`, `error_annotations` tablolarını ekler.
@@ -103,4 +103,6 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
   | Ollama (yerel) | kota yok, CPU'da yavaş | `qwen2.5:3b` | denenmedi | – |
 - **Dikkat:** Groq'ta `llama-3.3-70b-versatile` ve `qwen/qwen3-32b` artık yok; OpenRouter'daki `:free` listesi de çok değişken. Model adını değiştirmeden önce `python tools/llm_smoke.py --list-models` çalıştırın.
 - **Smoke:** `python tools/llm_smoke.py` (her sağlayıcıyı ayrı dener) ve `--chain` (zinciri bir kez çağırır). Repo kökündeki `.env` dosyasını okur. 2026-12-08'de üç sağlayıcı da geçerli JSON döndürdü.
-- **Açık:** `docker compose up` ile uçtan uca kontrol (Eren Bağ'ın bilgisayarında Docker yeni kuruldu). Ardından T01 `[x]`.
+- **Uçtan uca (Docker):** `docker compose up` ile api içinde `complete_json` gerçek Groq'a gitti (~1 sn), ikinci çağrı `ai_cache`'ten geldi (0 ms). 183 test geçti.
+- **Windows uyarısı:** Git, Windows'ta `.sh` dosyalarını CRLF'ye çeviriyordu ve `web` konteyneri `set: illegal option -` hatasıyla açılmıyordu. Kökte `.gitattributes` (`*.sh text eol=lf`) eklendi. Eski bir klonda hata hâlâ görülürse dosyayı silip yeniden çıkarın: `del web\docker-entrypoint.sh` ve `git checkout -- web/docker-entrypoint.sh`.
+- **Sıradaki:** T02 (kalibrasyon) gateway'i kullanır; T03 (LanguageTool) ve T04 (submissions + worker) bağımsız başlanabilir.
