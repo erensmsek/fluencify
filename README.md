@@ -6,7 +6,7 @@
 
 ## Durum
 
-P01 (temel altyapı) tamamlandı: kayıt/giriş, Almanca arayüz iskeleti, Docker ve CI çalışıyor. Güncel durum: [docs/STATUS.md](docs/STATUS.md) · İlk demo: **18.12.2026**
+P01 (temel altyapı) ve P02 (içerik modeli ve alıştırma motoru) tamamlandı: kayıt/giriş, görev kataloğu, 9 item tipiyle alıştırma ve otomatik puanlama çalışıyor. Güncel durum: [docs/STATUS.md](docs/STATUS.md) · İlk demo: **18.12.2026**
 
 ## Nereden başlamalı?
 
@@ -68,9 +68,13 @@ Sık kullanılan komutlar:
 docker compose exec api pytest                 # backend testleri
 docker compose exec api ruff check . && docker compose exec api ruff format --check .
 docker compose exec api alembic upgrade head   # migrasyonlar (api açılırken otomatik çalışır)
+docker compose exec api python -m app.content.validate /content   # content/ altındaki YAML dosyalarını doğrula
+python3 tools/validate_content.py              # aynısı Docker'sız (önce: pip install pyyaml pydantic)
+docker compose exec api python -m app.content.seed                # içeriği veritabanına yükle (api açılırken otomatik çalışır)
 cd web && npm install && npm run lint && npx tsc --noEmit   # frontend kontrolleri (yerelde)
 ```
 
+- Geliştirme ortamında `content/_examples/` altındaki örnek görevler de yüklenir (`.env` → `CONTENT_INCLUDE_EXAMPLES=true`). Tüm item bileşenlerini görmek için: http://localhost:3000/dev/items (yalnızca geliştirme).
 - Biri `api/pyproject.toml` dosyasına paket eklediyse: `docker compose up --build`.
 - Biri `web/package.json` dosyasına paket eklediyse web konteyneri açılışta paketleri kendisi kurar. Web'i bilgisayarda çalıştırıyorsanız `cd web && npm install`.
 - Docker'daki web'de bir değişiklik görünmüyorsa: `docker compose restart web`.

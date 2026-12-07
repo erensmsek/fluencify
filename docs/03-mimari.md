@@ -104,10 +104,11 @@ fluencify_code/
 | Tablo | Önemli alanlar |
 |---|---|
 | `users` | id (uuid), email (unique), password_hash, display_name, role (`lernende`/`lehrkraft`/`admin`), failed_logins, locked_until, target_tdn, exam_date, created_at |
-| `tasks` | id (text, içerikteki id), task_type, skill, level, topics (text[]), title, content (jsonb, tüm YAML), review_status, content_hash, updated_at |
-| `exam_sets` | id, kind, section, title, task_ids (text[]), rules (jsonb) |
+| `tasks` | id (text, içerikteki id), task_type, exam_format (`digital`/`papier`/null), skill, level, topics (text[]), title, content (jsonb, tüm YAML), review_status, is_example, active (silinen görev `false` olur), content_hash, updated_at |
+| `exam_sets` | id, kind, section, exam_format, title, task_ids (text[]), rules (jsonb), content, active, content_hash |
+| `strategy_cards` | id (görev tipi kodu, ör. LES-3), content (jsonb), active, content_hash |
 | `attempts` | id, user_id, task_id, mode (`practice`/`exam`/`assignment`), exam_session_id?, assignment_id?, started_at, submitted_at, raw_score, max_score, status |
-| `item_responses` | id, attempt_id, item_id, response (jsonb), is_correct, points, needs_review |
+| `item_responses` | id, attempt_id, item_id, response (jsonb), is_correct, points, max_points, needs_review |
 | `submissions` | id, attempt_id, kind (`writing`/`speaking`), text, audio_path?, transcript?, duration_sec?, status, attempts_count, error_code?, locked_at?, created_at |
 | `feedback` | id, submission_id, score (0–5), criteria (jsonb: kritere göre puan ve yorum), summary, improved_version, provider, model, latency_ms, from_cache, created_at |
 | `error_annotations` | id, feedback_id, start, end, category (`grammatik`/`rechtschreibung`/`wortschatz`/`kohaerenz`/`aufgabe`), source (`languagetool`/`llm`), original, suggestion, explanation |

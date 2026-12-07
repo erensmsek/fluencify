@@ -1,13 +1,13 @@
 # Durum Takibi (STATUS)
 
 > Bu dosya projenin canlı durumunu gösterir. Her görev başlangıcında ve bitişinde güncellenir (bkz. [README §5](README.md#5-devam-etme-protokolü)).
-> Son güncelleme: 2026-12-07
+> Son güncelleme: 2026-12-08
 
 ## Genel durum
 
 - **Aktif hedef:** 18.12.2026 demosu (P01–P07; P08 zaman kalırsa).
-- **Kod durumu:** P01 bitti: Docker Compose (db, api, worker, web, languagetool), kayıt/giriş, Almanca arayüz iskeleti, CI. `eren` dalında, PR bekliyor.
-- **Sıradaki adım:** P02-T01 (içerik şeması). P01 PR'ı `main`'e alındıktan sonra başlanmalı.
+- **Kod durumu:** P01 ve P02 bitti: altyapı, kayıt/giriş, içerik şeması + doğrulayıcı + seed, görev kataloğu, 9 item tipiyle alıştırma ve otomatik puanlama. `eren` dalında, PR (eren → main) bekliyor.
+- **Sıradaki adım:** P03 (Lesen ve Hören içeriği ve ekranları) ve P04 (KI-Gateway ve Schreiben). İkisi paralel yürüyebilir.
 
 ## Faz durumu
 
@@ -15,7 +15,7 @@
 |---|---|---|---|
 | P00 Planlama | Tamamlandı | 6/6 | Ekip incelemesi bekleniyor |
 | P01 Temel altyapı | Tamamlandı | 8/8 | `eren` dalında; PR → main bekliyor. Dal koruması atlandı (ekip kararı) |
-| P02 İçerik modeli ve alıştırma motoru | Devam ediyor | 0/9 | `eren` |
+| P02 İçerik modeli ve alıştırma motoru | Tamamlandı | 9/9 | `eren` dalında; PR → main bekliyor |
 | P03 Lesen ve Hören | Bekliyor | 0/9 | |
 | P04 KI-Gateway ve Schreiben | Bekliyor | 0/9 | |
 | P05 Sprechen | Bekliyor | 0/8 | |
@@ -35,12 +35,13 @@
 
 | Görev | Kim (= dal adı) | Başlangıç | Not |
 |---|---|---|---|
-| P02 (T01–T09) | eren | 2026-12-07 | Claude ile; tüm faz tek seferde |
+| – | – | – | – |
 
 ## Son tamamlananlar
 
 | Tarih | Görev | Kim | Not |
 |---|---|---|---|
+| 2026-12-08 | P02 (T01–T09) | eren | İçerik modeli, katalog, alıştırma motoru. Ayrıntı: P02 devir notları |
 | 2026-12-07 | P01 (T01–T08) | eren | Altyapı, auth, web iskeleti, CI. Ayrıntı: P01 devir notları |
 | 2026-12-07 | P00 (tamamı) | Planlama oturumu | Dokümanlar oluşturuldu |
 

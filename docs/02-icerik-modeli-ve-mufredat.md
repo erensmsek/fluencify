@@ -20,7 +20,9 @@ Deck (kart destesi, P11) ─► Card ◄── kelime bankası (görevlerdeki ke
 ## 2. Depolama biçimi
 
 - İçerik `content/` klasöründe **YAML** dosyaları olarak tutulur. Almanca uzun metinler YAML'da JSON'dan çok daha rahat yazılır. Her görev ayrı bir dosyadır, git ile sürümlenir.
-- `tools/validate_content.py` dosyaları backend'deki Pydantic şemasına göre doğrular. `tools/seed_content.py` veritabanına yükler (upsert, `id` alanına göre).
+- `tools/validate_content.py` dosyaları backend'deki Pydantic şemasına göre doğrular. `tools/seed_content.py` veritabanına yükler (upsert, `id` alanına göre). Asıl kod `api/app/content/` altında (`schema.py`, `task_type_rules.py`, `loader.py`, `seed.py`); konteynerde `python -m app.content.validate` ve `python -m app.content.seed` olarak da çalışır.
+- Seed idempotenttir: değişmeyen görev yeniden yazılmaz (`content_hash`). Dosyası silinen görev veritabanından silinmez, `active=false` olur (eski denemeler görevi göstermeye devam eder).
+- `content/_examples/` her item tipinden bir örnek görev içerir. Yalnızca geliştirme ortamında (`CONTENT_INCLUDE_EXAMPLES=true` veya `--include-examples`) yüklenir ve katalogda "Beispiel" etiketiyle görünür. Yeni bir görev yazarken buradaki dosyalar şablon olarak kullanılabilir.
 - Medya dosyaları `content/media/` altında durur. Ses dosyaları Piper ile üretilir (bkz. 05). Kaynak dosyaları (diyalog senaryosu, grafik verisi) da repoda tutulur ki medya yeniden üretilebilsin.
 - İlerleyen fazlarda (P13/P14) öğretmen ve admin arayüzünden oluşturulan içerik doğrudan veritabanına yazılır. Şema aynıdır.
 
@@ -181,12 +183,20 @@ Kaynak: [research/02-papierbasierter-testdaf-analizi.md](research/02-papierbasie
 | `open_text` | Editör, kelime sayacı | metin | `rubric_ai` (bkz. 04) |
 | `speech` | Kayıt bileşeni | ses dosyası → transkript | `rubric_ai` + akıcılık metrikleri |
 
+**Puan birimleri:** §4 tablolarındaki "item" sayısı aslında *puan birimi* (`max_score`) sayısıdır. Örneğin LES-1 tek bir `gap_select` item'ıdır ama 5 boşluğu vardır ve 5 puan eder. LES-2 tek bir `order` item'ıdır: 5 parça → 4 geçiş → 4 puan. Doğrulayıcı bu birimleri sayar.
+
+**Kimlikler cevabı ele vermemeli:** Seçenek, parça ve segment `id`'leri öğrencinin tarayıcısına gider. `order` parçalarına `p1, p2, p3` gibi sırayı ele veren adlar verilmez; anlamlı adlar kullanılır (`anrede`, `problem`, `bitte` …). API parçaları her görev için sabit ama karışık bir sırayla gönderir. Cevap anahtarı (`answer`, `accepted`, `keywords_*`), açıklama ve transkript hiçbir zaman görev yanıtında yer almaz; açıklama ve çözüm yalnızca alıştırma modunda, gönderimden sonra döner.
+
+**Bozuk cevaplar:** Yanlış biçimde gelen bir cevap (ör. `match` için liste) hata vermez, boş cevap gibi 0 puan alır.
+
 ### 5.1 Kısa cevap puanlaması (HOE-1/2/5)
 
 1. Normalleştirme: küçük harfe çevirme, baş/son boşluk ve noktalama temizliği, `ae/oe/ue/ss` ↔ `ä/ö/ü/ß` eşdeğerliği.
 2. `accepted` listesiyle tam eşleşme veya `keywords` kuralı (ör. "Bibliothek" ve "Montag" birlikte geçmeli).
 3. Yazım toleransı: 6 harften uzun kelimelerde Levenshtein ≤ 1.
-4. Belirsiz kalanlar demoda yanlış sayılır ve "manuel kontrol" işaretlenir. P09'da LLM hakem eklenecek.
+4. Belirsiz kalanlar demoda yanlış sayılır ve "manuel kontrol" işaretlenir (`needs_review`): cevap bir kabul edilen cevaba çok yakınsa (Levenshtein ≤ 2) veya anahtar kelimelerden yalnızca bir kısmını içeriyorsa. P09'da LLM hakem eklenecek.
+5. Kelime sınırı: doğru bilgi var ama `max_words` aşılmışsa puan verilir ve işaretlenir. Cevap `max_words`'ün iki katından uzunsa (muhtemelen metinden kopyalanmış) 0 puan + işaret.
+6. Uygulama: `api/app/attempts/scoring/` (`text.py` normalleştirme ve tolerans, `__init__.py` item tipine göre puanlama).
 
 ```yaml
 - id: i2
