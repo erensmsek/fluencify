@@ -1,0 +1,77 @@
+# LLM sağlayıcıları ve modelleri (P04-T01, 04 §2)
+#
+# Kural: yalnızca ÜCRETSİZ kota + AÇIK AĞIRLIKLI modeller. Ücretli model/plan eklenmez.
+# Sıra burada değil, .env içindeki LLM_PROVIDER_CHAIN ile belirlenir.
+# Anahtarı (veya adresi) .env'de boş olan sağlayıcı zincirde atlanır.
+#
+# Limitler sık değişir. "verified" alanı, bilginin sağlayıcının kendi sayfasından/konsolundan
+# en son ne zaman ve kim tarafından kontrol edildiğini gösterir. Hesaplar açılınca
+# `python tools/llm_smoke.py --list-models` ile model adlarını doğrulayın ve bu dosyayı güncelleyin.
+#
+# Alanlar:
+#   base_url        OpenAI uyumlu uç noktanın kökü (/chat/completions eklenir).
+#                   {account_id} → CLOUDFLARE_ACCOUNT_ID ile doldurulur.
+#   api_key_setting Settings içindeki anahtar alanı (boşsa anahtar gerekmez).
+#   base_url_setting Settings alanı; doluysa base_url yerine kullanılır (Ollama).
+#   model           Varsayılan model. models_by_task ile görev türüne göre değiştirilebilir.
+#   alternatives    Kalibrasyonda (P04-T02) denenecek diğer açık modeller.
+#   json_mode       true → response_format={"type": "json_object"} gönderilir.
+#   concurrency     Bu sağlayıcıya aynı anda en fazla kaç istek gider (varsayılan 2).
+
+providers:
+  groq:
+    base_url: https://api.groq.com/openai/v1
+    api_key_setting: groq_api_key
+    model: openai/gpt-oss-120b
+    alternatives:
+      - openai/gpt-oss-20b
+      - qwen/qwen3.8-27b
+    json_mode: true
+    concurrency: 2
+    free_tier:
+      # Üçüncü parti kaynaklara göre (2026-09/10). Kesin değer: console.groq.com → Settings → Limits
+      notes: "Model başına ~30 istek/dk, ~1.000 istek/gün, ~8K token/dk, ~200K token/gün. Kart gerekmez; limit aşılınca 429 döner, ücret alınmaz."
+      verified: "2026-12-08 · erenbag (Claude) · model adları API'den (/models) doğrulandı; limitler ikincil kaynak, konsolda Settings → Limits"
+
+  openrouter:
+    base_url: https://openrouter.ai/api/v1
+    api_key_setting: openrouter_api_key
+    model: nvidia/nemotron-3-ultra-550b-a55b:free
+    alternatives:
+      - google/gemma-4-31b-it:free
+      - google/gemma-4-26b-a4b-it:free
+    json_mode: true
+    concurrency: 2
+    free_tier:
+      # openrouter.ai/docs/api/reference/limits
+      notes: "Yalnızca ':free' ile biten modeller. 20 istek/dk; kredi alınmamışsa 50 istek/gün (başarısız istekler de sayılır), gün 00:00 UTC'de sıfırlanır. Kredi YÜKLEMEYİN (ücretli API kuralı)."
+      verified: "2026-12-08 · erenbag (Claude) · model adları API'den (/models) doğrulandı; limitler ikincil kaynak. Gemma :free modelleri sık 429 veriyor"
+
+  cloudflare:
+    base_url: https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1
+    api_key_setting: cloudflare_api_token
+    model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    alternatives:
+      - "@cf/openai/gpt-oss-120b"
+      - "@cf/qwen/qwen3.8-27b"
+      - "@cf/mistralai/mistral-small-3.1-24b-instruct"
+      - "@cf/google/gemma-4-26b-a4b-it"
+    json_mode: false
+    concurrency: 2
+    free_tier:
+      # developers.cloudflare.com/workers-ai/platform/pricing/
+      notes: "Workers Free planında günde 10.000 Neuron (00:00 UTC sıfırlanır). Büyük modeller kotayı hızlı tüketir. Workers Paid plana GEÇMEYİN."
+      verified: "2026-12-08 · erenbag (Claude) · resmi fiyat sayfası; model adları API'den (models/search) doğrulandı"
+
+  ollama:
+    # Yerel son çare: CPU'da yavaş (1–2 dk). OLLAMA_BASE_URL boşsa atlanır.
+    # Örnek: OLLAMA_BASE_URL=http://host.docker.internal:11434/v1
+    base_url: ""
+    base_url_setting: ollama_base_url
+    api_key_setting: ""
+    model: qwen2.5:3b
+    json_mode: true
+    concurrency: 1
+    free_tier:
+      notes: "Yerel; kota yok. Önce `ollama pull qwen2.5:3b`."
+      verified: "-"

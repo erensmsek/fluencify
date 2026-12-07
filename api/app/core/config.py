@@ -29,6 +29,25 @@ class Settings(BaseSettings):
 
     worker_poll_seconds: float = 2.0
 
+    # --- Yapay zekâ: LLM gateway (P04-T01, 04 §2) ---
+    # Yalnızca ücretsiz açık modeller. Anahtarlar yalnızca .env dosyasında durur.
+    llm_provider_chain: str = "groq,openrouter,cloudflare,ollama"
+    # Boşsa api/app/ai/models.yaml kullanılır.
+    llm_model_map_file: str = ""
+    llm_timeout_seconds: float = 45.0
+    # 429/5xx/zaman aşımında aynı sağlayıcıda kaç kez daha denensin (sonra sıradakine geçilir)
+    llm_max_retries: int = 1
+    llm_backoff_seconds: float = 1.0
+    llm_temperature: float = 0.2
+    groq_api_key: str = ""
+    openrouter_api_key: str = ""
+    cloudflare_account_id: str = ""
+    cloudflare_api_token: str = ""
+    ollama_base_url: str = ""
+    ai_cache_enabled: bool = True
+    # true: önbellekte bu girdiye ait herhangi bir yanıt varsa API çağrılmaz (demo güvencesi)
+    demo_mode: bool = False
+
 
 @lru_cache
 def get_settings() -> Settings:

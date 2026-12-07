@@ -16,7 +16,7 @@
 
 ## 2. LLM sağlayıcı zinciri
 
-`api/app/ai/llm_gateway.py` OpenAI uyumlu tek bir arayüz sunar: `complete_json(prompt, schema, task_kind) -> dict`. Sağlayıcılar `LLM_PROVIDER_CHAIN` sırasıyla denenir:
+`api/app/ai/llm_gateway.py` OpenAI uyumlu tek bir arayüz sunar: `complete_json(messages, schema, task_kind) -> LLMResult` (`schema` bir Pydantic modeli; `result.data` şemaya uyan dict, ayrıca `provider`, `model`, `latency_ms`, `cached`). Sağlayıcılar `LLM_PROVIDER_CHAIN` sırasıyla denenir:
 
 | Sıra | Sağlayıcı | Neden | Dikkat |
 |---|---|---|---|

@@ -1,0 +1,298 @@
+"""LLM gateway testleri (P04-T01). Gerçek API çağrılmaz; httpx.MockTransport kullanılır."""
+
+import json
+from dataclasses import dataclass
+
+import httpx
+import pytest
+from pydantic import BaseModel, Field
+
+from app.ai.cache import DbCache
+from app.ai.llm_gateway import (
+    LLMGateway,
+    LLMUnavailableError,
+    ProviderConfig,
+    extract_json,
+    load_providers,
+)
+from app.core.config import Settings
+
+
+class Answer(BaseModel):
+    score: int = Field(ge=0, le=5)
+    comment: str
+
+
+MESSAGES = [{"role": "user", "content": "Bewerte: Ich habe nach Berlin gefahren."}]
+GOOD = {"score": 3, "comment": "Perfekt mit 'sein'."}
+
+
+def _settings(**kw) -> Settings:
+    base = {"llm_max_retries": 1, "llm_backoff_seconds": 0.5, "demo_mode": False}
+    base.update(kw)
+    return Settings(**base)
+
+
+def _provider(name: str, model: str = "m") -> ProviderConfig:
+    return ProviderConfig(name=name, base_url=f"https://{name}.test/v1", api_key="k", model=model)
+
+
+def _chat(content: str, status: int = 200) -> httpx.Response:
+    if status != 200:
+        return httpx.Response(status, json={"error": "x"})
+    return httpx.Response(
+        200,
+        json={
+            "choices": [{"message": {"content": content}}],
+            "usage": {"total_tokens": 42},
+        },
+    )
+
+
+class Recorder:
+    """Sağlayıcı adına göre sıradaki yanıtı döndürür ve çağrıları kaydeder."""
+
+    def __init__(self, script: dict[str, list[httpx.Response]]):
+        self.script = script
+        self.calls: list[tuple[str, dict]] = []
+
+    def __call__(self, request: httpx.Request) -> httpx.Response:
+        host = request.url.host.split(".")[0]
+        body = json.loads(request.content)
+        self.calls.append((host, body))
+        responses = self.script[host]
+        return responses.pop(0) if len(responses) > 1 else responses[0]
+
+    def hosts(self) -> list[str]:
+        return [h for h, _ in self.calls]
+
+
+@dataclass
+class _Entry:
+    provider: str
+    model: str
+    response: dict
+    input_hash: str
+
+
+class MemoryCache:
+    def __init__(self):
+        self.rows: dict[str, _Entry] = {}
+
+    def get(self, key):
+        return self.rows.get(key)
+
+    def get_by_input(self, input_hash):
+        return next((e for e in self.rows.values() if e.input_hash == input_hash), None)
+
+    def put(self, *, key, input_hash, task_kind, provider, model, response):
+        self.rows[key] = _Entry(provider, model, response, input_hash)
+
+
+def _gateway(rec, providers, *, cache=None, **settings_kw):
+    sleeps: list[float] = []
+    gw = LLMGateway(
+        providers,
+        settings=_settings(**settings_kw),
+        cache=cache,
+        transport=httpx.MockTransport(rec),
+        sleep=sleeps.append,
+    )
+    return gw, sleeps
+
+
+# --- Sağlayıcı değişimi -------------------------------------------------------
+
+
+def test_429_switches_to_next_provider_after_backoff():
+    rec = Recorder({"groq": [_chat("", 429)], "openrouter": [_chat(json.dumps(GOOD))]})
+    gw, sleeps = _gateway(rec, [_provider("groq"), _provider("openrouter")])
+
+    result = gw.complete_json(MESSAGES, Answer, task_kind="test")
+
+    assert result.provider == "openrouter"
+    assert result.data == GOOD
+    assert result.cached is False
+    # groq: ilk deneme + 1 yeniden deneme (üstel bekleme), sonra openrouter
+    assert rec.hosts() == ["groq", "groq", "openrouter"]
+    assert sleeps == [0.5]
+
+
+def test_backoff_is_exponential():
+    rec = Recorder({"groq": [_chat("", 503)], "openrouter": [_chat(json.dumps(GOOD))]})
+    gw, sleeps = _gateway(rec, [_provider("groq"), _provider("openrouter")], llm_max_retries=3)
+    gw.complete_json(MESSAGES, Answer, task_kind="test")
+    assert sleeps == [0.5, 1.0, 2.0]
+
+
+def test_retry_on_same_provider_can_succeed():
+    rec = Recorder({"groq": [_chat("", 500), _chat(json.dumps(GOOD))]})
+    gw, _ = _gateway(rec, [_provider("groq"), _provider("openrouter")])
+    result = gw.complete_json(MESSAGES, Answer, task_kind="test")
+    assert result.provider == "groq"
+    assert rec.hosts() == ["groq", "groq"]
+
+
+def test_auth_error_switches_without_retry():
+    rec = Recorder({"groq": [_chat("", 401)], "openrouter": [_chat(json.dumps(GOOD))]})
+    gw, sleeps = _gateway(rec, [_provider("groq"), _provider("openrouter")])
+    result = gw.complete_json(MESSAGES, Answer, task_kind="test")
+    assert result.provider == "openrouter"
+    assert rec.hosts() == ["groq", "openrouter"]
+    assert sleeps == []
+
+
+def test_timeout_switches_provider():
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.host.startswith("groq"):
+            raise httpx.ReadTimeout("zu langsam", request=request)
+        return _chat(json.dumps(GOOD))
+
+    gw, _ = _gateway(handler, [_provider("groq"), _provider("openrouter")])
+    assert gw.complete_json(MESSAGES, Answer, task_kind="test").provider == "openrouter"
+
+
+def test_all_providers_fail_raises_llm_unavailable():
+    rec = Recorder({"groq": [_chat("", 429)], "openrouter": [_chat("", 503)]})
+    gw, _ = _gateway(rec, [_provider("groq"), _provider("openrouter")])
+    with pytest.raises(LLMUnavailableError) as exc_info:
+        gw.complete_json(MESSAGES, Answer, task_kind="test")
+    assert exc_info.value.code == "LLM_UNAVAILABLE"
+    assert len(exc_info.value.failures) == 2
+
+
+def test_no_providers_raises_llm_unavailable():
+    gw, _ = _gateway(Recorder({}), [])
+    with pytest.raises(LLMUnavailableError):
+        gw.complete_json(MESSAGES, Answer, task_kind="test")
+
+
+# --- JSON doğrulama ve düzeltme --------------------------------------------------
+
+
+def test_invalid_json_is_repaired_once():
+    rec = Recorder(
+        {"groq": [_chat("Hier ist meine Bewertung: score drei"), _chat(json.dumps(GOOD))]}
+    )
+    gw, _ = _gateway(rec, [_provider("groq")])
+
+    result = gw.complete_json(MESSAGES, Answer, task_kind="test")
+
+    assert result.data == GOOD
+    assert rec.hosts() == ["groq", "groq"]
+    repair_messages = rec.calls[1][1]["messages"]
+    assert repair_messages[-2]["role"] == "assistant"
+    assert "ungültig" in repair_messages[-1]["content"]
+
+
+def test_schema_violation_is_repaired():
+    bad = json.dumps({"score": 9, "comment": "zu hoch"})
+    rec = Recorder({"groq": [_chat(bad), _chat(json.dumps(GOOD))]})
+    gw, _ = _gateway(rec, [_provider("groq")])
+    assert gw.complete_json(MESSAGES, Answer, task_kind="test").data == GOOD
+    assert "score" in rec.calls[1][1]["messages"][-1]["content"]
+
+
+def test_still_invalid_after_repair_switches_provider():
+    rec = Recorder({"groq": [_chat("kein json")], "openrouter": [_chat(json.dumps(GOOD))]})
+    gw, _ = _gateway(rec, [_provider("groq"), _provider("openrouter")])
+    result = gw.complete_json(MESSAGES, Answer, task_kind="test")
+    assert result.provider == "openrouter"
+    assert rec.hosts() == ["groq", "groq", "openrouter"]
+
+
+def test_request_contains_schema_json_mode_and_temperature():
+    rec = Recorder({"groq": [_chat(json.dumps(GOOD))]})
+    gw, _ = _gateway(rec, [_provider("groq")])
+    gw.complete_json(MESSAGES, Answer, task_kind="test")
+    body = rec.calls[0][1]
+    assert body["response_format"] == {"type": "json_object"}
+    assert body["temperature"] == 0.2
+    assert '"score"' in body["messages"][-1]["content"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        '```json\n{"score": 2, "comment": "ok"}\n```',
+        '<think>hmm</think>{"score": 2, "comment": "ok"}',
+        'Antwort: {"score": 2, "comment": "ok"} Ende',
+    ],
+)
+def test_extract_json_tolerates_wrappers(text):
+    assert extract_json(text) == {"score": 2, "comment": "ok"}
+
+
+# --- Önbellek ----------------------------------------------------------------------
+
+
+def test_cache_hit_does_not_call_api():
+    cache = MemoryCache()
+    rec = Recorder({"groq": [_chat(json.dumps(GOOD))]})
+    gw, _ = _gateway(rec, [_provider("groq")], cache=cache)
+
+    first = gw.complete_json(MESSAGES, Answer, task_kind="test")
+    second = gw.complete_json(MESSAGES, Answer, task_kind="test")
+
+    assert first.cached is False
+    assert second.cached is True
+    assert second.data == GOOD
+    assert len(rec.calls) == 1
+
+
+def test_cache_is_per_model_outside_demo_mode():
+    cache = MemoryCache()
+    rec = Recorder({"groq": [_chat(json.dumps(GOOD))]})
+    gw, _ = _gateway(rec, [_provider("groq", model="a")], cache=cache)
+    gw.complete_json(MESSAGES, Answer, task_kind="test")
+
+    gw2, _ = _gateway(rec, [_provider("groq", model="b")], cache=cache)
+    assert gw2.complete_json(MESSAGES, Answer, task_kind="test").cached is False
+    assert len(rec.calls) == 2
+
+
+def test_demo_mode_uses_any_cached_answer_for_input():
+    cache = MemoryCache()
+    rec = Recorder({"groq": [_chat(json.dumps(GOOD))]})
+    gw, _ = _gateway(rec, [_provider("groq", model="a")], cache=cache)
+    gw.complete_json(MESSAGES, Answer, task_kind="test")
+
+    gw2, _ = _gateway(rec, [_provider("groq", model="b")], cache=cache, demo_mode=True)
+    result = gw2.complete_json(MESSAGES, Answer, task_kind="test")
+    assert result.cached is True
+    assert len(rec.calls) == 1
+
+
+def test_db_cache_roundtrip_no_second_api_call():
+    rec = Recorder({"groq": [_chat(json.dumps(GOOD))]})
+    gw, _ = _gateway(rec, [_provider("groq")], cache=DbCache())
+    gw.complete_json(MESSAGES, Answer, task_kind="test")
+    result = gw.complete_json(MESSAGES, Answer, task_kind="test")
+    assert result.cached is True
+    assert result.data == GOOD
+    assert len(rec.calls) == 1
+
+
+# --- Yapılandırma ---------------------------------------------------------------------
+
+
+def test_load_providers_skips_missing_keys_and_keeps_chain_order():
+    settings = _settings(
+        llm_provider_chain="openrouter,groq,cloudflare,ollama",
+        groq_api_key="g",
+        openrouter_api_key="o",
+        cloudflare_api_token="",
+        ollama_base_url="",
+    )
+    names = [p.name for p in load_providers(settings)]
+    assert names == ["openrouter", "groq"]
+
+
+def test_load_providers_fills_cloudflare_account_id():
+    settings = _settings(
+        llm_provider_chain="cloudflare",
+        cloudflare_api_token="t",
+        cloudflare_account_id="abc123",
+    )
+    [cf] = load_providers(settings)
+    assert cf.base_url == "https://api.cloudflare.com/client/v4/accounts/abc123/ai/v1"

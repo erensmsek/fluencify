@@ -1,6 +1,6 @@
 # P04 – KI-Gateway ve Schreiben
 
-**Durum:** Bekliyor · **Hedef:** Demo · **Önerilen pencere:** 09–16.12
+**Durum:** Devam ediyor · **Hedef:** Demo · **Önerilen pencere:** 09–16.12
 
 ## Amaç
 
@@ -17,7 +17,7 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
 
 ## Görevler
 
-- [ ] **P04-T01 – LLM gateway ve sağlayıcı hesapları**
+- [x] **P04-T01 – LLM gateway ve sağlayıcı hesapları**
   - **Ne:**
     - Groq, OpenRouter ve Cloudflare (veya Gemini-Gemma) ücretsiz hesaplarını aç. Anahtarlar yalnızca `.env` dosyasına yazılır.
     - Her sağlayıcının **güncel** ücretsiz limitlerini ve açık ağırlıklı modellerini kendi sayfasından kontrol et, sonucu `api/app/ai/models.yaml` dosyasına ve bu dosyanın Devir notlarına yaz.
@@ -87,3 +87,22 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
 ## Devir notları
 
 <!-- En yeni en üstte. P04-T01: sağlayıcı limitleri ve seçilen modeller buraya. -->
+
+**2026-12-08 · erenbag (Claude ile) · P04-T01 bitti**
+
+- **Kod:** `api/app/ai/llm_gateway.py` (`complete_json(messages, schema, task_kind) -> LLMResult`), `api/app/ai/cache.py` (`ai_cache` tablosu + `DbCache`), migrasyon `0003_ai_cache`, `api/app/ai/models.yaml`, `api/app/ai/smoke.py` + `tools/llm_smoke.py`. Testler: `api/tests/test_llm_gateway.py` (mock'lu; CI gerçek API'ye çıkmaz).
+- **`ai_cache` tablosu T01'de eklendi** (faz dosyasında T04'te listeleniyordu; gateway önbelleği için şimdi gerekli). T04 yalnızca `submissions`, `feedback`, `error_annotations` tablolarını ekler.
+- **Önbellek anahtarı:** girdi (mesajlar + şema + `task_kind`) + sağlayıcı + model. `DEMO_MODE=true` iken modelden bağımsız olarak aynı girdiye ait herhangi bir yanıt kullanılır. Öğrenci metni tabloya ve loga yazılmaz, yalnızca hash'i anahtara girer.
+- **Yeniden deneme:** 429/5xx/zaman aşımında aynı sağlayıcıda `LLM_MAX_RETRIES` (varsayılan 1) kez üstel bekleme (1 sn, 2 sn …; `Retry-After` en fazla 10 sn), sonra sıradaki sağlayıcı. 401/400 gibi hatalarda beklemeden geçilir.
+- **Sağlayıcılar ve modeller (2026-12-08; model adları her sağlayıcının API'sinden doğrulandı, limitler ikincil kaynak):**
+  | Sağlayıcı | Ücretsiz limit | Varsayılan model | Smoke süresi | Alternatifler (T02'de denenecek) |
+  |---|---|---|---|---|
+  | Groq | model başına ~30 istek/dk, ~1.000 istek/gün, ~200K token/gün | `openai/gpt-oss-120b` | 0,5–1,2 sn | `openai/gpt-oss-20b`, `qwen/qwen3.8-27b` |
+  | OpenRouter | `:free` modellerde 20 istek/dk, 50 istek/gün (kredi alınmazsa) | `nvidia/nemotron-3-ultra-550b-a55b:free` | ~3,5 sn | `google/gemma-4-31b-it:free`, `google/gemma-4-26b-a4b-it:free` (ikisi de testte sık 429 verdi) |
+  | Cloudflare Workers AI | günde 10.000 Neuron (Free plan) | `@cf/meta/llama-3.3-70b-instruct-fp8-fast` | 0,6–0,8 sn | `@cf/openai/gpt-oss-120b`, `@cf/qwen/qwen3.8-27b`, `@cf/mistralai/mistral-small-3.1-24b-instruct`, `@cf/google/gemma-4-26b-a4b-it` |
+  | Ollama (yerel) | kota yok, CPU'da yavaş | `qwen2.5:3b` | denenmedi | – |
+- **Dikkat:** Groq'ta `llama-3.3-70b-versatile` ve `qwen/qwen3-32b` artık yok; OpenRouter'daki `:free` listesi de çok değişken. Model adını değiştirmeden önce `python tools/llm_smoke.py --list-models` çalıştırın.
+- **Smoke:** `python tools/llm_smoke.py` (her sağlayıcıyı ayrı dener) ve `--chain` (zinciri bir kez çağırır). Repo kökündeki `.env` dosyasını okur. 2026-12-08'de üç sağlayıcı da geçerli JSON döndürdü.
+- **Uçtan uca (Docker):** `docker compose up` ile api içinde `complete_json` gerçek Groq'a gitti (~1 sn), ikinci çağrı `ai_cache`'ten geldi (0 ms). 183 test geçti.
+- **Windows uyarısı:** Git, Windows'ta `.sh` dosyalarını CRLF'ye çeviriyordu ve `web` konteyneri `set: illegal option -` hatasıyla açılmıyordu. Kökte `.gitattributes` (`*.sh text eol=lf`) eklendi. Eski bir klonda hata hâlâ görülürse dosyayı silip yeniden çıkarın: `del web\docker-entrypoint.sh` ve `git checkout -- web/docker-entrypoint.sh`.
+- **Sıradaki:** T02 (kalibrasyon) gateway'i kullanır; T03 (LanguageTool) ve T04 (submissions + worker) bağımsız başlanabilir.

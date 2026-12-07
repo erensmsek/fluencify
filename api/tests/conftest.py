@@ -39,7 +39,9 @@ def _migrate():
 def _clean_tables():
     with engine.begin() as conn:
         conn.execute(
-            text("TRUNCATE users, tasks, exam_sets, strategy_cards RESTART IDENTITY CASCADE")
+            text(
+                "TRUNCATE users, tasks, exam_sets, strategy_cards, ai_cache RESTART IDENTITY CASCADE"
+            )
         )
     yield
 
