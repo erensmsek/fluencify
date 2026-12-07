@@ -95,8 +95,11 @@ def test_order_parts_are_shuffled_and_stable(user_client, seeded):
     b = user_client.get("/api/tasks/ex-order").json()["items"][0]
     answer = seeded.tasks["ex-order"].items[0].answer
     shown = [p["id"] for p in a["parts"]]
-    assert shown != answer
     assert sorted(shown) == sorted(answer)
+    # İyice karışık: hiçbir parça doğru yerde değil, hiçbir komşu ikili doğru sırada değil.
+    assert all(s != t for s, t in zip(shown, answer, strict=True))
+    pairs = set(zip(answer, answer[1:], strict=False))
+    assert not any(p in pairs for p in zip(shown, shown[1:], strict=False))
     assert shown == [p["id"] for p in b["parts"]]  # her istekte aynı sıra
 
 

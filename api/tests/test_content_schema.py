@@ -294,3 +294,25 @@ def test_example_dict_is_not_mutated_between_tests():
     b = copy.deepcopy(a)
     a["items"][0]["answer"]["t1"] = "o6"
     assert example("ex-match") == b
+
+
+def test_order_shuffle_hides_answer_for_various_lengths():
+    """4+ parçada karışık sıra hiçbir doğru yer veya doğru ikili içermemeli (P02-T04)."""
+    from app.content.public import _order_hints, _shuffled_parts
+    from app.content.schema import OrderItem
+
+    for n in range(4, 9):
+        ids = [f"x{i}" for i in range(n)]
+        item = OrderItem.model_validate(
+            {
+                "id": "i1",
+                "type": "order",
+                "parts": [{"id": i, "text": i} for i in ids],
+                "answer": ids,
+            }
+        )
+        for seed in ("a", "b", "les2-0001"):
+            shown = [p.id for p in _shuffled_parts(item, seed)]
+            assert sorted(shown) == sorted(ids)
+            assert _order_hints(shown, ids) == 0, (n, seed, shown)
+            assert shown == [p.id for p in _shuffled_parts(item, seed)]  # sabit

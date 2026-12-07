@@ -199,14 +199,29 @@ def _opts(options) -> list[OptionOut]:
     return [OptionOut(id=o.id, text=o.text) for o in options]
 
 
+def _order_hints(ids: list[str], answer: list[str]) -> int:
+    """Karışık sıranın cevabı ne kadar ele verdiği: doğru yerdeki parça + doğru komşu ikili sayısı."""
+    in_place = sum(a == b for a, b in zip(ids, answer, strict=True))
+    pairs = set(zip(answer, answer[1:], strict=False))
+    return in_place + sum(p in pairs for p in zip(ids, ids[1:], strict=False))
+
+
 def _shuffled_parts(item: OrderItem, seed: str) -> list[OptionOut]:
+    """Parçaları iyice karıştırır: mümkünse hiçbir parça doğru yerde, hiçbir ikili doğru sırada olmaz.
+
+    Tohum sabit olduğundan aynı görev her istekte aynı karışık sırayla gelir.
+    """
     parts = list(item.parts)
-    rng = random.Random(f"{seed}:{item.id}")  # aynı görev için her seferinde aynı sıra
-    for _ in range(10):
+    rng = random.Random(f"{seed}:{item.id}")
+    best, best_score = list(parts), _order_hints([p.id for p in parts], item.answer)
+    for _ in range(500):
         rng.shuffle(parts)
-        if [p.id for p in parts] != item.answer:
-            break
-    return _opts(parts)
+        score = _order_hints([p.id for p in parts], item.answer)
+        if score < best_score:
+            best, best_score = list(parts), score
+            if score == 0:
+                break
+    return _opts(best)
 
 
 def public_item(item, task_id: str) -> ItemOut:

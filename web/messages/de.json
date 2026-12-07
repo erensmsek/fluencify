@@ -157,7 +157,9 @@
       "falsch": "Falsch",
       "punkteItem": "{points}/{max}",
       "pruefen": "Bitte prüfen Sie Ihre Antwort selbst: Sie ist nicht eindeutig richtig oder falsch.",
-      "erklaerung": "Erklärung"
+      "erklaerung": "Erklärung",
+      "uebergaenge": "{points} von {max} Übergängen richtig",
+      "reihenfolgeHinweis": "Bewertet wird jeder richtige Übergang zwischen zwei Abschnitten: {parts} Abschnitte = {max} Übergänge = {max} Punkte."
     }
   },
   "items": {
