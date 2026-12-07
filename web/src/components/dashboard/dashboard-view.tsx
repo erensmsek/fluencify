@@ -8,6 +8,8 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useCurrentUser } from "@/lib/auth";
 
+import { RecentAttempts } from "./recent-attempts";
+
 export function DashboardView() {
   const t = useTranslations("dashboard");
   const { data: user } = useCurrentUser();
@@ -30,6 +32,7 @@ export function DashboardView() {
           </Link>
         </CardContent>
       </Card>
+      <RecentAttempts />
     </div>
   );
 }

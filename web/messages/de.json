@@ -56,6 +56,12 @@
       "titel": "Willkommen! Starten Sie Ihre erste Übung.",
       "text": "Hier sehen Sie bald Ihren Fortschritt und Ihre geschätzten TDN-Stufen.",
       "aktion": "Zu den Übungen"
+    },
+    "zuletzt": {
+      "titel": "Zuletzt geübt",
+      "leer": "Sie haben noch keine Aufgabe abgegeben.",
+      "punkte": "{raw} von {max}",
+      "ohnePunkte": "ohne Punkte"
     }
   },
   "platzhalter": {
@@ -84,6 +90,109 @@
     "profil": "Profil",
     "dashboard": "Übersicht",
     "login": "Anmelden",
-    "register": "Registrieren"
+    "register": "Registrieren",
+    "aufgabe": "Aufgabe"
+  },
+  "fertigkeiten": {
+    "lesen": "Lesen",
+    "hoeren": "Hören",
+    "schreiben": "Schreiben",
+    "sprechen": "Sprechen",
+    "wortschatz": "Wortschatz",
+    "grammatik": "Grammatik"
+  },
+  "ueben": {
+    "untertitel": "Wählen Sie eine Fertigkeit und eine Aufgabe. Sie erhalten sofort Feedback.",
+    "fertigkeit": "Fertigkeit",
+    "filter": {
+      "aufgabentyp": "Aufgabentyp",
+      "niveau": "Niveau",
+      "alle": "Alle",
+      "zuruecksetzen": "Filter zurücksetzen"
+    },
+    "anzahl": "{n, plural, one {# Aufgabe} other {# Aufgaben}}",
+    "karte": {
+      "minuten": "{n} Min.",
+      "punkte": "{n, plural, one {# Punkt} other {# Punkte}}",
+      "zuletzt": "Zuletzt: {raw} von {max}",
+      "neu": "Noch nicht geübt",
+      "beispiel": "Beispiel",
+      "digital": "digital",
+      "papier": "papierbasiert"
+    },
+    "leer": {
+      "titel": "Keine passende Aufgabe",
+      "text": "Versuchen Sie ein anderes Niveau oder einen anderen Aufgabentyp.",
+      "aktion": "Alle Aufgaben dieser Fertigkeit anzeigen"
+    },
+    "fehler": "Die Aufgaben konnten nicht geladen werden. Bitte laden Sie die Seite neu."
+  },
+  "aufgabe": {
+    "zurueck": "Zurück zur Übersicht",
+    "strategie": "Strategie",
+    "strategieKarte": {
+      "ziel": "Ziel",
+      "schritte": "Schritt für Schritt",
+      "typischeFehler": "Typische Fehler",
+      "zeitmanagement": "Zeitmanagement",
+      "redemittel": "Nützliche Redemittel",
+      "fehlt": "Für diesen Aufgabentyp gibt es noch keine Strategie."
+    },
+    "zeit": "Bearbeitungszeit: {n} Min.",
+    "vorbereitung": "Vorbereitung: {prep} Sek. · Sprechzeit: {answer} Sek.",
+    "frage": "Aufgabe {n}",
+    "abgeben": "Abgeben",
+    "wirdAbgegeben": "Wird abgegeben …",
+    "offen": "{n, plural, one {# Aufgabe ist} other {# Aufgaben sind}} noch nicht vollständig beantwortet.",
+    "nochmal": "Nochmal üben",
+    "fehler": "Die Abgabe hat nicht funktioniert. Bitte versuchen Sie es erneut.",
+    "nichtGefunden": "Diese Aufgabe gibt es nicht.",
+    "ladefehler": "Die Aufgabe konnte nicht geladen werden.",
+    "ergebnis": {
+      "titel": "Ihr Ergebnis",
+      "punkte": "{raw} von {max} Punkten",
+      "nichtAutomatisch": "Diese Aufgabe wird nicht automatisch bewertet.",
+      "richtig": "Richtig",
+      "teilweise": "Teilweise richtig",
+      "falsch": "Falsch",
+      "punkteItem": "{points}/{max}",
+      "pruefen": "Bitte prüfen Sie Ihre Antwort selbst: Sie ist nicht eindeutig richtig oder falsch.",
+      "erklaerung": "Erklärung"
+    }
+  },
+  "items": {
+    "auswaehlen": "bitte wählen",
+    "luecke": "Lücke {n}",
+    "ziehenHinweis": "Drücken Sie die Leertaste, um den Abschnitt aufzunehmen. Verschieben Sie ihn mit den Pfeiltasten und legen Sie ihn mit der Leertaste wieder ab.",
+    "verschieben": "Abschnitt {n} verschieben",
+    "nachOben": "Nach oben",
+    "nachUnten": "Nach unten",
+    "richtigeReihenfolge": "Richtige Reihenfolge",
+    "optionen": "Antworten",
+    "vergeben": "schon vergeben",
+    "zuordnung": "Antwort für Situation {n}",
+    "markiert": "{n} von {max} markiert",
+    "woerter": "{n, plural, one {# Wort} other {# Wörter}}",
+    "maxWoerter": "höchstens {n} Wörter",
+    "empfohlen": "empfohlen: {min}–{max} Wörter",
+    "antwortPlatzhalter": "Ihre Antwort",
+    "textPlatzhalter": "Schreiben Sie hier Ihren Text …",
+    "moeglicheAntworten": "Mögliche Antworten",
+    "kiFolgt": "Ihr Text wurde gespeichert. Die KI-Einschätzung für Schreibaufgaben folgt in einer späteren Version.",
+    "aufnahmeBald": "Die Sprachaufnahme ist bald verfügbar. Bis dahin können Sie die Aufgabe lesen und laut üben.",
+    "dnd": {
+      "aufgenommen": "Abschnitt an Position {n} aufgenommen.",
+      "ueber": "Über Position {n}.",
+      "abgelegt": "Abschnitt an Position {n} abgelegt.",
+      "abgebrochen": "Verschieben abgebrochen."
+    }
+  },
+  "dev": {
+    "items": {
+      "titel": "Item-Komponenten (nur Entwicklung)",
+      "ergebnisZeigen": "Ergebnis anzeigen",
+      "ergebnisAus": "Ergebnis ausblenden",
+      "wert": "Aktueller Wert"
+    }
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 import { useCurrentUser } from "@/lib/auth";
@@ -14,13 +14,14 @@ import { useCurrentUser } from "@/lib/auth";
 export function AuthGuard() {
   const { data: user, isPending } = useCurrentUser();
   const router = useRouter();
-  const pathname = usePathname();
 
   useEffect(() => {
     if (!isPending && user === null) {
-      router.replace(`/login?next=${encodeURIComponent(pathname)}`);
+      // usePathname yerine window.location: dinamik rotalarda Suspense gerektirmez.
+      const here = window.location.pathname + window.location.search;
+      router.replace(`/login?next=${encodeURIComponent(here)}`);
     }
-  }, [isPending, user, router, pathname]);
+  }, [isPending, user, router]);
 
   return null;
 }

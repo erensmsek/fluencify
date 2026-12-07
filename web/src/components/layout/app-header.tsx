@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/layout/logo";
@@ -18,19 +18,16 @@ const NAV = [
   { href: "/profil", key: "profil" },
 ] as const;
 
-export function AppHeader() {
+/** Menü bağlantıları. Etkin sayfa vurgusu için adres gerekir. */
+function NavLinks({ pathname, onNavigate }: { pathname: string; onNavigate: () => void }) {
   const t = useTranslations("nav");
-  const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  const logout = useLogout();
-
-  const links = NAV.map(({ href, key }) => {
+  return NAV.map(({ href, key }) => {
     const active = pathname === href || pathname.startsWith(`${href}/`);
     return (
       <Link
         key={href}
         href={href}
-        onClick={() => setOpen(false)}
+        onClick={onNavigate}
         aria-current={active ? "page" : undefined}
         className={cn(
           "rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-muted",
@@ -41,6 +38,24 @@ export function AppHeader() {
       </Link>
     );
   });
+}
+
+function ActiveNavLinks({ onNavigate }: { onNavigate: () => void }) {
+  return <NavLinks pathname={usePathname()} onNavigate={onNavigate} />;
+}
+
+export function AppHeader() {
+  const t = useTranslations("nav");
+  const [open, setOpen] = useState(false);
+  const logout = useLogout();
+
+  // usePathname dinamik rotalarda (ör. /aufgabe/[id]) Suspense ister; yedek olarak vurgusuz menü.
+  const close = () => setOpen(false);
+  const links = (
+    <Suspense fallback={<NavLinks pathname="" onNavigate={close} />}>
+      <ActiveNavLinks onNavigate={close} />
+    </Suspense>
+  );
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">

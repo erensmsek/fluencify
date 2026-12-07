@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 
 type TitleKey =
   | "ueben"
+  | "aufgabe"
   | "pruefung"
   | "fortschritt"
   | "profil"

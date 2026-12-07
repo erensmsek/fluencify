@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 // API'deki ayarla aynı olmalı (api/app/core/config.py → cookie_name).
 const AUTH_COOKIE = "fluencify_token";
 
-const PROTECTED = ["/dashboard", "/ueben", "/pruefung", "/fortschritt", "/profil"];
+const PROTECTED = ["/dashboard", "/ueben", "/aufgabe", "/pruefung", "/fortschritt", "/profil"];
 const AUTH_PAGES = ["/login", "/register"];
 
 /**

@@ -1,11 +1,16 @@
-import { useTranslations } from "next-intl";
+import { Suspense } from "react";
 
+import { Loading } from "@/components/common/loading";
+import { CatalogView } from "@/components/practice/catalog-view";
 import { titleMetadata } from "@/lib/metadata";
-import { ComingSoon } from "@/components/common/coming-soon";
 
 export const generateMetadata = titleMetadata("ueben");
 
 export default function Page() {
-  const t = useTranslations("nav");
-  return <ComingSoon title={t("ueben")} />;
+  // CatalogView URL'deki filtreleri okur (useSearchParams), bu yüzden Suspense içinde.
+  return (
+    <Suspense fallback={<Loading />}>
+      <CatalogView />
+    </Suspense>
+  );
 }
