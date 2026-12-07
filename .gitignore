@@ -1,0 +1,37 @@
+# Gizli bilgiler – ASLA commit etme
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Yerel veri ve üretilen dosyalar
+uploads/
+tmp/
+*.log
+pg_data/
+models/            # yerel whisper / ollama model dosyaları
+
+# Editör ve sistem
+.DS_Store
+.idea/
+.vscode/
+*.swp

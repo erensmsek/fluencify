@@ -1,0 +1,86 @@
+# P03 – Lesen ve Hören (TestDaF Görevleri)
+
+**Durum:** Bekliyor · **Hedef:** Demo · **Önerilen pencere:** 10–15.12 (içerik yazımı 09.12'den itibaren paralel)
+
+## Amaç
+
+Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlamak. Hören için ses hattını ve tek dinleme kuralını kurmak. Demo için özgün içeriği üretmek.
+
+## Ön koşullar
+
+- Kod görevleri: P02 (T05, T07, T08).
+- İçerik görevleri: P02-T01 (şema sabit). `generate_task.py` için P04-T01 (LLM gateway).
+
+## Kapsam / Kapsam dışı
+
+- **Kapsam:** F-15, F-20…F-23. LES-1…7, HOE-1, HOE-4, HOE-6, HOE-7. Ses oynatıcı, TTS hattı, grafik üretimi, içerik üretim aracı, strateji kartları.
+- **Kapsam dışı:** HOE-2, HOE-3, HOE-5, video görevleri (P09), sınav modundaki süre zorlaması (P06; bu fazda yalnızca bileşenler hazırlanır).
+
+## Görevler
+
+- [ ] **P03-T01 – Lesen düzenleri: LES-1…LES-4 (M)**
+  - **Ne:** Görev tipine özgü sunumlar:
+    - LES-1: boşluklar metnin içinde, seçenekler yan panelde.
+    - LES-2: 5 metin parçasını sıralama; ilk parça sabit gösterilir (gerçek sınavdaki gibi). Puan 4 geçiş üzerinden.
+    - LES-3: uzun metin, kaydırılabilir; sorular sabit sağ panelde.
+    - LES-4: işaretli metin bölümleri ↔ 8 Sprachhandlung seçeneği.
+
+    `task_type` → düzen eşlemesi `components/tasks/registry.ts` dosyasında tutulur. Yeni görev tipi = yeni kayıt.
+  - **Kabul:** `_examples` içinde her tip için bir görev uçtan uca çözülür. Düzen 1280 px ve 360 px genişlikte kullanılabilir.
+
+- [ ] **P03-T02 – Lesen düzenleri: LES-5…LES-7 (S)**
+  - **Ne:**
+    - LES-5: 7 ifade × 4 kategori tablosu.
+    - LES-6: 4 ifade ↔ 8 seçenekli kavram çifti.
+    - LES-7: metin + grafik + özet; özet cümleleri tıklanabilir (`text_select`, tam 3 işaret).
+  - **Kabul:** Aynı şekilde uçtan uca çözülür. LES-7'de 3'ten fazla işaret yapılınca uyarı çıkar.
+
+- [ ] **P03-T03 – Ses oynatıcı (`AudioPlayer`)**
+  - **Ne:** İki mod:
+    - `practice`: oynat/durdur, ileri/geri sarma, 0,75×/1×, tekrar dinleme, dinledikten sonra transkripti göster.
+    - `exam`: soruları okuma süresi (`preview_seconds`) bitince otomatik başlar; sarma ve duraklatma yok; **bir kez** çalar; ardından `review_seconds` geri sayımı.
+
+    Durum aşamaları (`preview → listening → review → done`) bileşen dışına olay olarak verilir (P06 sınav motoru kullanacak). Medya `/media/...` üzerinden servis edilir.
+  - **Kabul:** Exam modunda sayfa yenilense bile ses baştan oynamaz (dinlenme durumu deneme kaydında `audio_played_at` olarak tutulur). Practice modunda bütün kontroller çalışır.
+
+- [ ] **P03-T04 – Hören düzenleri: HOE-1, HOE-6, HOE-7 (M), HOE-4 (S)**
+  - **Ne:**
+    - HOE-1: "Übersicht" tablosu ve hücrelerde `short_answer` alanları.
+    - HOE-6: 5 MC.
+    - HOE-7: yazılı metinde kayıtta geçmeyen 4 kelimeyi tıklama.
+    - HOE-4: 6 ifade × 4 kişi; demoda video yerine kişi görselleri + ses.
+
+    Alıştırma modunda gönderimden sonra transkript ve doğru cevapların yeri vurgulanır.
+  - **Kabul:** Her tip uçtan uca çözülür. Kısa cevap puanlaması P02-T05 kurallarıyla çalışır (umlaut ve yazım toleransı testleri).
+
+- [ ] **P03-T05 – TTS hattı (Piper)**
+  - **Ne:** `tools/tts_generate.py`: senaryo YAML'ı ([05 §4](../05-icerik-uretim-sureci.md#4-ses-üretimi-hören)) → Piper ile satır satır sentez → duraklamalarla birleştirme → ffmpeg ile ses düzeyi normalleştirme → `content/media/audio/<id>.mp3`. Transkripti görev dosyasının `stimulus.transcript` alanına yazar. Almanca Piper seslerinden en az 2 kadın + 2 erkek ses dinlenip seçilir ve `tools/voices.yaml` dosyasına kaydedilir.
+  - **Kabul:** 2 konuşmacılı örnek bir senaryo tek komutla mp3'e dönüşür. Sesler ayırt edilebilir. Script aynı girdiyle aynı çıktıyı verir.
+
+- [ ] **P03-T06 – Grafik üretimi**
+  - **Ne:** `tools/chart_generate.py`: CSV/JSON veri + başlık/eksen/kaynak → sınav tarzında sade PNG (matplotlib, Almanca etiketler, ondalık virgül). Çubuk, çizgi ve pasta grafik türleri. Veri ayrıca görev YAML'ına (`stimulus.data`) yazılır (LLM değerlendirmesi için, bkz. P04).
+  - **Kabul:** LES-7 ve SCH-2 örnek görevleri için grafik üretilir, `validate_content` medya kontrolünden geçer.
+
+- [ ] **P03-T07 – İçerik üretim aracı ve Lesen içeriği**
+  - **Ne:** `tools/generate_task.py`: brief YAML → görev tipine özel istem şablonu (`tools/prompts/<KOD>.md`) → LLM gateway → taslak YAML (`review_status: draft`) → otomatik kontroller (validate + LanguageTool + "çözüm testi", bkz. [05 §2](../05-icerik-uretim-sureci.md#2-iş-akışı-her-görev-için)). Ardından Lesen demo içeriği üretilir ve format incelemesinden geçirilir: LES-1…4 için 2'şer, LES-5…7 için 1'er görev ([05 §7](../05-icerik-uretim-sureci.md#7-demo-için-içerik-hedefi-p03p05)).
+  - **Bağımlılık:** P04-T01 (gateway).
+  - **Kabul:** Görevlerin hepsi `format_reviewed` veya üstünde. Bir Lesen simülasyonu için gereken 7 görev hazır (`content/exam_sets/lesen-sim-01.yaml`).
+
+- [ ] **P03-T08 – Hören içeriği**
+  - **Ne:** HOE-1, HOE-6, HOE-7 için 2'şer, HOE-4 için 1 görev: senaryo + TTS + sorular + transkript. Konuşma hızı ve bilgi sırası kontrol edilir.
+  - **Bağımlılık:** P03-T05, P03-T07.
+  - **Kabul:** Görevler `format_reviewed`. Her sesi bir ekip üyesi baştan sona dinleyip sorularla eşleştiğini onaylamış.
+
+- [ ] **P03-T09 – Strateji kartları**
+  - **Ne:** Demodaki tüm görev tipleri (LES-1…7, HOE-1/4/6/7, SCH-1/2, SPR-1/2/3) için `content/strategies/<KOD>.yaml`: amaç, adımlar, sık hatalar, süre yönetimi, (SCH/SPR için) Redemittel. TestDaF deneyimli üyeler yazar, sade Almanca. Görev ekranındaki "Strategie" panelinde gösterilir.
+  - **Kabul:** 13 kart var, doğrulamadan geçiyor ve görev ekranında açılıyor.
+
+## Fazın kabul kriterleri
+
+- Demo kapsamındaki Lesen ve Hören görev tipleri alıştırma modunda çalışır, sonuç ve çözüm gösterilir.
+- Exam modundaki ses oynatıcı tek dinleme kuralını uygular (P06 bunu kullanacak).
+- Demo içeriği ve 1 Lesen simülasyon seti hazır.
+
+## Devir notları
+
+<!-- En yeni en üstte -->

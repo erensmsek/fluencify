@@ -1,0 +1,63 @@
+# Durum Takibi (STATUS)
+
+> Bu dosya projenin canlı durumunu gösterir. Her görev başlangıcında ve bitişinde güncellenir (bkz. [README §5](README.md#5-devam-etme-protokolü)).
+> Son güncelleme: 2026-12-07
+
+## Genel durum
+
+- **Aktif hedef:** 18.12.2026 demosu (P01–P07; P08 zaman kalırsa).
+- **Kod durumu:** Henüz kod yok. MS2 dokümanı yalnızca teorik bir ödevdi, bu yüzden her şey sıfırdan yazılacak.
+- **Sıradaki adım:** P01-T01 (repo iskeleti ve Docker Compose).
+
+## Faz durumu
+
+| Faz | Durum | İlerleme | Not |
+|---|---|---|---|
+| P00 Planlama | Tamamlandı | 6/6 | Ekip incelemesi bekleniyor |
+| P01 Temel altyapı | Bekliyor | 0/8 | |
+| P02 İçerik modeli ve alıştırma motoru | Bekliyor | 0/9 | |
+| P03 Lesen ve Hören | Bekliyor | 0/9 | |
+| P04 KI-Gateway ve Schreiben | Bekliyor | 0/9 | |
+| P05 Sprechen | Bekliyor | 0/8 | |
+| P06 Sınav simülasyonu ve ilerleme | Bekliyor | 0/7 | |
+| P07 Demo hazırlığı | Bekliyor | 0/8 | |
+| P08 Öğretmen modülü (temel) | Bekliyor (opsiyonel) | 0/6 | Yalnızca P03–P06 15.12'ye kadar biterse |
+| P09 TestDaF komplett | Demodan sonra | – | |
+| P10 Öğrenme yolu A1–C1 | Demodan sonra | – | |
+| P11 Kelime kartları | Demodan sonra | – | |
+| P12 Canlı quiz ve oyunlaştırma | Demodan sonra | – | |
+| P13 Öğretmen modülü (genişletilmiş) | Demodan sonra | – | |
+| P14 Okul pilotu ve işletme | Demodan sonra | – | |
+
+## Şu an üzerinde çalışılan
+
+| Görev | Kim (= dal adı) | Başlangıç | Not |
+|---|---|---|---|
+| – | – | – | – |
+
+## Son tamamlananlar
+
+| Tarih | Görev | Kim | Not |
+|---|---|---|---|
+| 2026-12-07 | P00 (tamamı) | Planlama oturumu | Dokümanlar oluşturuldu |
+
+## Engeller
+
+| Görev | Engel | Ne gerekiyor |
+|---|---|---|
+| – | – | – |
+
+## Kararlar
+
+| Tarih | Karar | Gerekçe |
+|---|---|---|
+| 2026-12-07 | Hedef sınav yalnızca **dijital TestDaF**; İngilizce/IELTS çıkarıldı. | Odak. Kâğıt TestDaF'ın formatı farklı. |
+| 2026-12-07 | Platform **A1'den C1'e** "sıfırdan" hazırlık hedefler. Demoda öncelik TestDaF (B2–C1) hazırlığıdır. | Kullanıcı hedefi; demo süresi 11 gün. |
+| 2026-12-07 | Arayüz dili **Almanca**, dokümanlar **Türkçe**. Altyapı i18n destekli kurulur. | Öğrenci arayüzden de dil öğrensin; ileride TR yardım eklenebilir. |
+| 2026-12-07 | Yalnızca **ücretsiz açık kaynak / açık ağırlıklı** modeller kullanılır. LLM ve STT için **ücretsiz kotalı API**'ler, yerel model yedek olarak. | Bütçe yok, ekipte GPU yok, demo herkese açık değil. |
+| 2026-12-07 | Yığın PDF'teki gibi kalıyor: Next.js + FastAPI + PostgreSQL + Docker Compose. Eklenenler: LanguageTool, Piper TTS, Whisper. | Zorunlu bir değişiklik sebebi yok; Python yapay zekâ ekosistemi güçlü. |
+| 2026-12-07 | Tüm özellikler **tek ortak içerik/görev modelini** kullanır (alıştırma, sınav, ödev, canlı quiz, kartlar). | Öğretmen, quiz ve kart özelliklerini ucuzlatır. |
+| 2026-12-07 | Öğretmen modülü (P08) demoda **opsiyoneldir**; öncelik öğrencinin TestDaF hazırlığıdır. | Kullanıcı kararı. |
+| 2026-12-07 | MS2'de kapsam dışı olan akıcılık/telaffuz, **tahmini metrikler** olarak kapsama alındı. | TestDaF Sprechen'de resmi kriter. |
+| 2026-12-07 | **Herkes kendi isminde bir dalda çalışır**; `main` dalına yalnızca çalıştığı doğrulanmış değişiklikler PR ile alınır. Claude `main` dalına kendiliğinden merge veya push yapmaz. | Ekipte Git ve Claude'u yeni öğrenenler var; `main` her zaman çalışır kalmalı. |
+| 2026-12-07 | Ekipte C1 seviyesinde Almanca bilen yok. İçerik, yapay zekâ taslağı + LanguageTool + otomatik kontroller + TestDaF deneyimli üyelerin format incelemesiyle üretilir. | İçerik kalitesi riski (bkz. 05). |

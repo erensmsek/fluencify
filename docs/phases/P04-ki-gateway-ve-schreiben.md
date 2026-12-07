@@ -1,0 +1,89 @@
+# P04 – KI-Gateway ve Schreiben
+
+**Durum:** Bekliyor · **Hedef:** Demo · **Önerilen pencere:** 09–16.12
+
+## Amaç
+
+Ücretsiz açık modellere sağlayıcıdan bağımsız erişen **LLM gateway**'i ve asenkron **worker** akışını kurmak. Bunların üstünde SCH-1 ve SCH-2 için LanguageTool + LLM destekli, rubriğe dayalı yazma geri bildirimi üretmek. Gateway ve worker P05 (Sprechen) ve sonraki fazlar tarafından da kullanılır.
+
+## Ön koşullar
+
+P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
+
+## Kapsam / Kapsam dışı
+
+- **Kapsam:** F-25, F-26. Gateway, önbellek, worker, LanguageTool, rubrikler, yazma arayüzü, geri bildirim görünümü, kalibrasyon.
+- **Kapsam dışı:** öğretmenin puanı düzeltmesi (P13), belirsiz kısa cevaplar için LLM hakemi (P09).
+
+## Görevler
+
+- [ ] **P04-T01 – LLM gateway ve sağlayıcı hesapları**
+  - **Ne:**
+    - Groq, OpenRouter ve Cloudflare (veya Gemini-Gemma) ücretsiz hesaplarını aç. Anahtarlar yalnızca `.env` dosyasına yazılır.
+    - Her sağlayıcının **güncel** ücretsiz limitlerini ve açık ağırlıklı modellerini kendi sayfasından kontrol et, sonucu `api/app/ai/models.yaml` dosyasına ve bu dosyanın Devir notlarına yaz.
+    - `api/app/ai/llm_gateway.py` dosyasında `complete_json(messages, schema, task_kind)` fonksiyonunu yaz. Davranış: OpenAI uyumlu `httpx` istemcisi, `LLM_PROVIDER_CHAIN` sırası, 45 sn zaman aşımı, 429/5xx'te üstel bekleme ve sağlayıcı değişimi, sağlayıcı başına eşzamanlılık sınırı, `ai_cache` tablosu (`DEMO_MODE` desteğiyle), Pydantic doğrulama + bir kez düzeltme isteği. Bkz. [04 §2](../04-yapay-zeka-stratejisi.md#2-llm-sağlayıcı-zinciri).
+  - **Kabul:**
+    - Mock'lu testler geçer: ilk sağlayıcı 429 dönünce ikinciye geçer, geçersiz JSON düzeltilir, önbellek isabetinde API çağrılmaz.
+    - `tools/llm_smoke.py` gerçek sağlayıcılarla bir test isteği atıp sağlayıcı, model ve süreyi yazdırır.
+
+- [ ] **P04-T02 – Kalibrasyon seti ve model seçimi**
+  - **Ne:** `content/calibration/` altına SCH-1 ve SCH-2 için 12 metin ve her birinin beklenen bandı ([04 §3](../04-yapay-zeka-stratejisi.md#3-model-seçimi-ve-kalibrasyon-p04-t02)). `tools/eval_feedback.py`: aday modellerle seti çalıştırır, JSON geçerliliğini, banda uyumu (±1), tutarlılığı (3 tekrar) ve gecikmeyi raporlar.
+  - **Bağımlılık:** P04-T01. Tam çalıştırma için P04-T05.
+  - **Kabul:** En az 3 aday model karşılaştırılmış, sonuç tablosu Devir notlarında. Seçilen model zincirin başında, karar STATUS.md'de.
+
+- [ ] **P04-T03 – LanguageTool istemcisi**
+  - **Ne:** `api/app/ai/languagetool.py`: `/v2/check` (lang=de-DE) çağrısı. Kural kategorilerini platform kategorilerine eşler (`grammatik`, `rechtschreibung`, `zeichensetzung`). Stil ve öneri kurallarını filtreler (liste yapılandırılabilir). Sonuç: `[{start, end, category, original, suggestion, message}]`.
+  - **Kabul:** İçinde bilinen 10 hata olan bir test metninde beklenen hatalar dönüyor (entegrasyon testi, CI'da LanguageTool konteyneriyle veya kayıtlı yanıtla).
+
+- [ ] **P04-T04 – Gönderim tabloları ve worker**
+  - **Ne:** `submissions`, `feedback`, `error_annotations`, `ai_cache` tabloları + migrasyon. Durum makinesi ([03 §4](../03-mimari.md#submissionsstatus-durum-makinesi)). `worker.py`: `status='queued'` kayıtları `FOR UPDATE SKIP LOCKED` ile alır ve `kind` alanına göre işleyiciye (writing/speaking) yönlendirir. Takılı kalan işleri (`locked_at` > 5 dk) kurtarır. API uç noktaları: `POST /api/submissions/writing` (202), `GET /api/submissions/{id}`, `POST /api/submissions/{id}/retry` (en fazla 3 deneme).
+  - **Kabul:** İki worker aynı işi almıyor (eşzamanlılık testi). Başarısız iş metni kaybetmiyor, retry çalışıyor.
+
+- [ ] **P04-T05 – Schreiben rubrikleri ve değerlendirme hattı**
+  - **Ne:**
+    - `content/rubrics/SCH-1.yaml` ve `SCH-2.yaml`: 0–5 bant tanımları, kriterler ve göstergeler, 2'şer few-shot örnek.
+    - `api/app/ai/prompts/schreiben.md`: Almanca sistem istemi; geri bildirim sade Almanca.
+    - `api/app/submissions/writing_pipeline.py`: [04 §4](../04-yapay-zeka-stratejisi.md#4-schreiben-akışı-sch-1-sch-2) adımları. Ön kontrol → LanguageTool → LLM (SCH-2'de kaynak metin ve grafik verisiyle) → şema ve alıntı doğrulaması → sert kurallar (`rubric.py`) → birleştirme → kayıt.
+  - **Kabul:**
+    - Birim testleri: sert kurallar (kısa metin puan tavanı, konu dışı), alıntının metinde bulunup konuma çevrilmesi, bulunamayan alıntının atılması, LT ve LLM çakışmasında LT önceliği.
+    - Kalibrasyon setinde banda uyum ≥ %70.
+
+- [ ] **P04-T06 – Yazma ekranı**
+  - **Ne:** `components/writing/`:
+    - `Editor`: düz metin, paragraflar.
+    - `WordCounter`: hedef aralığı renkle gösterir (SCH-1 ≥ 200, SCH-2 100–150).
+    - `UmlautBar`: ä ö ü Ä Ö Ü ß düğmeleri ve klavye kısayolu ipucu.
+    - Taslağın tarayıcıya otomatik kaydı (localStorage).
+    - Alıştırma modunda opsiyonel süre, sınav modunda zorunlu süre (P06'da kullanılacak).
+
+    SCH-2 için solda metin + grafik, sağda editör. "Abgeben" → durum göstergesi ("Text wird geprüft … / Feedback wird erstellt …").
+  - **Kabul:** Sayfa yenilenince taslak kaybolmuyor. Gönderimden sonra durum sorgulaması çalışıyor. Hata durumunda metin editörde kalıyor ve "Erneut senden" düğmesi çıkıyor.
+
+- [ ] **P04-T07 – Geri bildirim görünümü**
+  - **Ne:** `FeedbackView`:
+    - Metin üzerinde kategori renkleriyle işaretli hatalar. Tıklanınca açıklama + öneri gösterilir.
+    - Genel puan (0–5) ve TDN yorumu.
+    - Kriter kartları (puan + yorum).
+    - "Stärken" ve "Verbesserungen" listeleri, Redemittel önerileri.
+    - "Verbesserter Absatz" (açılır-kapanır).
+    - "KI-Einschätzung – kein offizielles Ergebnis" rozeti.
+    - "Feedback melden" düğmesi (gerekçeyle birlikte kaydedilir).
+  - **Kabul:** Örnek geri bildirimlerle görsel kontrol, mobilde okunaklı. Bildirim kaydı veritabanına düşüyor.
+
+- [ ] **P04-T08 – Schreiben içeriği**
+  - **Ne:** SCH-1 için 2, SCH-2 için 2 görev (SCH-2: metin + grafik + veri; P03-T06 aracıyla). Her biri `format_reviewed`. Rubriğe göreve özgü beklentiler (ör. hangi görev noktaları) eklenir.
+  - **Bağımlılık:** P03-T06, P04-T05.
+  - **Kabul:** 4 görev doğrulamadan geçer, katalogda görünür ve geri bildirim üretir.
+
+- [ ] **P04-T09 – Sağlamlık ve performans**
+  - **Ne:** Sağlayıcı kesintisi ve zaman aşımı senaryolarını mock'larla ve elle test et. Kullanıcıya anlaşılır hata mesajları (`LLM_UNAVAILABLE`, `TEXT_TOO_SHORT`, `NOT_GERMAN`). Yapılandırılmış log (sağlayıcı, model, süre, önbellek). 20 gerçek istekle süre ölçümü.
+  - **Kabul:** 350 kelimelik metinde 20 istekten ≥ 18'i 60 sn içinde sonuçlanıyor (ölçüm Devir notlarında). Bütün sağlayıcılar kapalıyken veri kaybı yok.
+
+## Fazın kabul kriterleri
+
+- Öğrenci SCH-1 veya SCH-2 yazıp 60 saniye içinde işaretli hatalar, kriter puanları ve önerilerden oluşan bir geri bildirim alır.
+- Sağlayıcı sorunlarında sistem yedek sağlayıcıya geçer veya metni koruyarak anlaşılır bir hata verir.
+
+## Devir notları
+
+<!-- En yeni en üstte. P04-T01: sağlayıcı limitleri ve seçilen modeller buraya. -->
