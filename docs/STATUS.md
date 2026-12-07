@@ -35,7 +35,7 @@
 
 | Görev | Kim (= dal adı) | Başlangıç | Not |
 |---|---|---|---|
-| – | – | – | – |
+| P04-T05 | erenbag | 2026-12-08 | Schreiben rubrikleri ve değerlendirme hattı |
 
 ## Son tamamlananlar
 

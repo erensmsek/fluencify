@@ -39,7 +39,7 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
   - **Ne:** `submissions`, `feedback`, `error_annotations`, `ai_cache` tabloları + migrasyon. Durum makinesi ([03 §4](../03-mimari.md#submissionsstatus-durum-makinesi)). `worker.py`: `status='queued'` kayıtları `FOR UPDATE SKIP LOCKED` ile alır ve `kind` alanına göre işleyiciye (writing/speaking) yönlendirir. Takılı kalan işleri (`locked_at` > 5 dk) kurtarır. API uç noktaları: `POST /api/submissions/writing` (202), `GET /api/submissions/{id}`, `POST /api/submissions/{id}/retry` (en fazla 3 deneme).
   - **Kabul:** İki worker aynı işi almıyor (eşzamanlılık testi). Başarısız iş metni kaybetmiyor, retry çalışıyor.
 
-- [ ] **P04-T05 – Schreiben rubrikleri ve değerlendirme hattı**
+- [~] **P04-T05 – Schreiben rubrikleri ve değerlendirme hattı**
   - **Ne:**
     - `content/rubrics/SCH-1.yaml` ve `SCH-2.yaml`: 0–5 bant tanımları, kriterler ve göstergeler, 2'şer few-shot örnek.
     - `api/app/ai/prompts/schreiben.md`: Almanca sistem istemi; geri bildirim sade Almanca.
