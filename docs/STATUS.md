@@ -6,7 +6,7 @@
 ## Genel durum
 
 - **Aktif hedef:** 18.12.2026 demosu (P01–P07; P08 zaman kalırsa).
-- **Kod durumu:** P01 ve P02 bitti: altyapı, kayıt/giriş, içerik şeması + doğrulayıcı + seed, görev kataloğu, 9 item tipiyle alıştırma ve otomatik puanlama. `eren` dalında, PR (eren → main) bekliyor.
+- **Kod durumu:** P01 ve P02 bitti: altyapı, kayıt/giriş, içerik şeması + doğrulayıcı + seed, görev kataloğu, 9 item tipiyle alıştırma ve otomatik puanlama. PR #1 ile `main` dalına alındı (2026-12-08).
 - **Sıradaki adım:** P03 (Lesen ve Hören içeriği ve ekranları) ve P04 (KI-Gateway ve Schreiben). İkisi paralel yürüyebilir.
 
 ## Faz durumu
@@ -14,8 +14,8 @@
 | Faz | Durum | İlerleme | Not |
 |---|---|---|---|
 | P00 Planlama | Tamamlandı | 6/6 | Ekip incelemesi bekleniyor |
-| P01 Temel altyapı | Tamamlandı | 8/8 | `eren` dalında; PR → main bekliyor. Dal koruması atlandı (ekip kararı) |
-| P02 İçerik modeli ve alıştırma motoru | Tamamlandı | 9/9 | `eren` dalında; PR → main bekliyor |
+| P01 Temel altyapı | Tamamlandı | 8/8 | `main`'de (PR #1). Dal koruması atlandı (ekip kararı) |
+| P02 İçerik modeli ve alıştırma motoru | Tamamlandı | 9/9 | `main`'de (PR #1) |
 | P03 Lesen ve Hören | Bekliyor | 0/9 | |
 | P04 KI-Gateway ve Schreiben | Bekliyor | 0/9 | |
 | P05 Sprechen | Bekliyor | 0/8 | |

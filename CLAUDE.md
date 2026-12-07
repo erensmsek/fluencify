@@ -6,7 +6,7 @@ Fluencify, **TestDaF** sınavına (hem **dijital** hem **kâğıt tabanlı** sü
 
 Ekipte Git ve Claude'u yeni öğrenenler var. Kimsenin işi başkasının işini bozmasın diye:
 
-- **Herkes yalnızca kendi isminde bir dalda çalışır.** Dal adı küçük harfle ve Türkçe karakter olmadan yazılan ilk isimdir: `eren`, `mert`, `kayra`, `ali`, `emir`, `yigithan`, `muhammed`.
+- **Herkes yalnızca kendi isminde bir dalda çalışır.** Dal adı küçük harfle ve Türkçe karakter olmadan yazılan ilk isimdir: `eren` (Eren Şimşek), `mert`, `kayra`, `ali`, `emir`, `yigithan`, `muhammed`. İlk isim başka birinde zaten varsa ilk isim + soyadı kullanılır: `erenbag` (Eren Bağ).
 - **`main` dalına doğrudan commit veya push yapılmaz.** Değişiklikler ancak çalıştığı doğrulandıktan sonra (testler ve CI yeşil, `docker compose up` çalışıyor) bir Pull Request ile `main` dalına alınır.
 - `main` dalına birleştirme kararını ekip verir (en az bir kişi PR'ı inceler). **Claude kendi başına `main` dalına merge veya push yapmaz**, kullanıcı açıkça istese bile önce onay sorar.
 
@@ -66,3 +66,19 @@ Ekipte yazılımı yeni öğrenenler var. Claude her değişikliğin (kod, dokü
 ## 5. Teknoloji
 
 Next.js (React, TypeScript) · FastAPI (Python 3.12) · PostgreSQL 16 · SQLAlchemy 2 + Alembic · Docker Compose · LanguageTool · Whisper (Groq ücretsiz kotası veya yerel faster-whisper) · Piper TTS. Ayrıntılar: [docs/03-mimari.md](docs/03-mimari.md).
+
+## 6. Oturumu bırakırken: devir (paslama) mesajı (zorunlu)
+
+Kullanıcı limitinin bittiğini, işi bıraktığını veya işi başka birine devrettiğini söylerse ("limitim bitiyor", "X'e paslayalım", "bugünlük bu kadar") Claude şunları yapar:
+
+1. **Temiz bırak:** Testleri ve kontrolleri çalıştır. Yarım iş varsa çalışan bir noktaya getir veya yarım olduğunu açıkça yazarak commit'le. Kişinin **kendi dalına** push et. `main` bozulmaz.
+2. **Dokümanları güncelle:** STATUS.md ("Şu an üzerinde çalışılan" ve "Son tamamlananlar") ve ilgili faz dosyasının **Devir notları** bölümü. Kalıcı bilgi (ne yapıldı, neye dikkat edilmeli) buraya yazılır.
+3. **Devir mesajını sohbette yaz:** Kullanıcının arkadaşına WhatsApp vb. ile olduğu gibi gönderebileceği kısa bir mesaj. Bu mesaj proje dosyalarına **eklenmez**. İçinde şunlar olur:
+   - Şu ana kadar ne yapıldı (kısa, maddeli)
+   - Kodun durumu: hangi dal, hangi PR, `main`'de ne var
+   - Yarım kalanlar ve bilinen sorunlar
+   - Sıradaki iş: hangi faz ve görev, neden o
+   - Sonraki kişinin dal adı (§1) ve kurulumda dikkat edilecekler
+   - **Hazır prompt:** sonraki kişinin Claude'a olduğu gibi yapıştıracağı metin, kopyalanabilir bir kod bloğunda. Prompt, Claude'a CLAUDE.md → docs/README.md → STATUS.md → ilgili faz dosyası ve devir notlarını okumasını ve hangi görevle başlayacağını söyler.
+
+Devri **alan** kişinin Claude'u oturumun başında §1 ve §2'deki adımları uygular.

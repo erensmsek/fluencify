@@ -88,6 +88,7 @@ Bir görev ancak şu koşulların hepsi sağlanınca bitmiş sayılır:
 5. **Bitir:** DoD'yi kontrol et, görevi `[x]` yap, STATUS.md'den kaydını kaldır ve "Son tamamlananlar" kısmına ekle. Devir notlarına 1–3 satır yaz: ne yapıldı, nerede, neye dikkat edilmeli.
 6. **Karar alındıysa:** STATUS.md'deki "Kararlar" tablosuna tarih ve gerekçeyle ekle. Etkilediği dokümanı da güncelle.
 7. **Takıldıysan:** görevi `[!]` yap ve Devir notlarına engeli yaz.
+8. **Bırakırken / devrederken:** Claude, sonraki kişiye gönderilecek bir devir mesajını hazır prompt'la birlikte sohbette yazar ([CLAUDE.md §6](../CLAUDE.md#6-oturumu-bırakırken-devir-paslama-mesajı-zorunlu)).
 
 Durum işaretleri: `[ ]` açık · `[~]` üzerinde çalışılıyor · `[x]` bitti · `[!]` engellendi · `[-]` iptal / kapsam dışı bırakıldı.
 
