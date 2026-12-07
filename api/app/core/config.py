@@ -24,6 +24,8 @@ class Settings(BaseSettings):
 
     content_dir: str = "/content"
     content_include_drafts: bool = False
+    # Geliştirme: content/_examples görevleri de yüklensin mi (P02-T09)
+    content_include_examples: bool = False
 
     worker_poll_seconds: float = 2.0
 

@@ -15,7 +15,7 @@
 |---|---|---|---|
 | P00 Planlama | Tamamlandı | 6/6 | Ekip incelemesi bekleniyor |
 | P01 Temel altyapı | Tamamlandı | 8/8 | `eren` dalında; PR → main bekliyor. Dal koruması atlandı (ekip kararı) |
-| P02 İçerik modeli ve alıştırma motoru | Bekliyor | 0/9 | |
+| P02 İçerik modeli ve alıştırma motoru | Devam ediyor | 0/9 | `eren` |
 | P03 Lesen ve Hören | Bekliyor | 0/9 | |
 | P04 KI-Gateway ve Schreiben | Bekliyor | 0/9 | |
 | P05 Sprechen | Bekliyor | 0/8 | |
@@ -35,6 +35,7 @@
 
 | Görev | Kim (= dal adı) | Başlangıç | Not |
 |---|---|---|---|
+| P02 (T01–T09) | eren | 2026-12-07 | Claude ile; tüm faz tek seferde |
 
 ## Son tamamlananlar
 

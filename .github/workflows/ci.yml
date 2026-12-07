@@ -41,6 +41,8 @@ jobs:
           cache: pip
           cache-dependency-path: api/pyproject.toml
       - run: pip install -e ".[dev]"
+      - name: İçerik doğrulama (content/)
+        run: python -m app.content.validate ../content
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest

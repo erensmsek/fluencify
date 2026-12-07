@@ -1,0 +1,55 @@
+id: ex-gap-select
+schema_version: 1
+task_type: GEN-GAP
+exam_format: null
+skill: grammatik
+level: B1
+topics: [hochschule_alltag]
+title: "Konnektoren: Ein Semester im Ausland"
+instructions: >-
+  Ergänzen Sie die Lücken. Wählen Sie für jede Lücke das passende Wort.
+timing:
+  work_seconds: 240
+items:
+  - id: i1
+    type: gap_select
+    prompt: "Welches Wort passt in die Lücke?"
+    text: |
+      Ich möchte ein Semester in Deutschland studieren, {{g1}} ich mein Deutsch verbessern will. {{g2}} ich mich bewerben kann, brauche ich ein Sprachzertifikat. Die Bewerbung ist nicht schwierig, {{g3}} man muss viele Dokumente einreichen. {{g4}} ich eine Zusage bekomme, suche ich sofort ein Zimmer.
+    gaps:
+      - id: g1
+        options:
+          - {id: a, text: "weil"}
+          - {id: b, text: "denn"}
+          - {id: c, text: "deshalb"}
+          - {id: d, text: "trotzdem"}
+      - id: g2
+        options:
+          - {id: a, text: "Nachdem"}
+          - {id: b, text: "Bevor"}
+          - {id: c, text: "Seit"}
+          - {id: d, text: "Damit"}
+      - id: g3
+        options:
+          - {id: a, text: "aber"}
+          - {id: b, text: "oder"}
+          - {id: c, text: "sondern"}
+          - {id: d, text: "obwohl"}
+      - id: g4
+        options:
+          - {id: a, text: "Wenn"}
+          - {id: b, text: "Ob"}
+          - {id: c, text: "Als"}
+          - {id: d, text: "Wie"}
+    answer: {g1: a, g2: b, g3: a, g4: a}
+    explanation: >-
+      weil + Verb am Ende (Grund); bevor = zeitlich vorher; aber verbindet zwei Hauptsätze (Gegensatz);
+      wenn für eine Bedingung in der Zukunft („als“ nur für Vergangenheit).
+scoring:
+  mode: auto
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-07
