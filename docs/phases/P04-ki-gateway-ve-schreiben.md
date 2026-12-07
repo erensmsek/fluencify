@@ -71,9 +71,9 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
   - **Kabul:** Örnek geri bildirimlerle görsel kontrol, mobilde okunaklı. Bildirim kaydı veritabanına düşüyor.
 
 - [ ] **P04-T08 – Schreiben içeriği**
-  - **Ne:** SCH-1 için 2, SCH-2 için 2 görev (SCH-2: metin + grafik + veri; P03-T06 aracıyla). Her biri `format_reviewed`. Rubriğe göreve özgü beklentiler (ör. hangi görev noktaları) eklenir.
+  - **Ne:** SCH-1 ve SCH-2 için **3–4'er görev (B1 · B2 · C1)** (SCH-2: metin + grafik + veri; P03-T06 aracıyla). Her biri `format_reviewed`. Rubriğe göreve özgü beklentiler (ör. hangi görev noktaları) eklenir.
   - **Bağımlılık:** P03-T06, P04-T05.
-  - **Kabul:** 4 görev doğrulamadan geçer, katalogda görünür ve geri bildirim üretir.
+  - **Kabul:** 6–8 görev doğrulamadan geçer, katalogda görünür ve geri bildirim üretir.
 
 - [ ] **P04-T09 – Sağlamlık ve performans**
   - **Ne:** Sağlayıcı kesintisi ve zaman aşımı senaryolarını mock'larla ve elle test et. Kullanıcıya anlaşılır hata mesajları (`LLM_UNAVAILABLE`, `TEXT_TOO_SHORT`, `NOT_GERMAN`). Yapılandırılmış log (sağlayıcı, model, süre, önbellek). 20 gerçek istekle süre ölçümü.

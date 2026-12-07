@@ -71,9 +71,9 @@ P04-T01 (gateway), P04-T03 (LanguageTool), P04-T04 (worker ve gönderimler). T06
   - **Kabul:** Örnek verilerle görsel kontrol, mobilde okunaklı.
 
 - [ ] **P05-T08 – Sprechen içeriği**
-  - **Ne:** SPR-1, SPR-2, SPR-3 için 2'şer görev: durum metni, muhatap girdisi (TTS sesi), SPR-3 için 250–300 kelimelik okuma metni, göreve özgü rubrik beklentileri. Görevler `format_reviewed` seviyesine getirilir.
+  - **Ne:** SPR-1, SPR-2, SPR-3 için **3–4'er görev (B1 · B2 · C1)**: durum metni, muhatap girdisi (TTS sesi), SPR-3 için 250–300 kelimelik okuma metni, göreve özgü rubrik beklentileri. Görevler `format_reviewed` seviyesine getirilir.
   - **Bağımlılık:** P03-T05 (TTS).
-  - **Kabul:** 6 görev doğrulamadan geçer, katalogda görünür ve uçtan uca geri bildirim üretir.
+  - **Kabul:** 9–12 görev doğrulamadan geçer, katalogda görünür ve uçtan uca geri bildirim üretir.
 
 ## Fazın kabul kriterleri
 

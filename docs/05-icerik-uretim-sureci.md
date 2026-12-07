@@ -73,15 +73,20 @@ Bu kartlar, ekibin TestDaF deneyiminin platforma aktarıldığı yerdir. Sade Al
 
 ## 7. Demo için içerik hedefi (P03–P05)
 
-| Bölüm | Görev tipi | Adet |
-|---|---|---|
-| Lesen | LES-1…LES-4 (M) | 2'şer (1 alıştırma + 1 simülasyon) |
-| Lesen | LES-5…LES-7 (S) | 1'er (simülasyonda) |
-| Hören | HOE-1, HOE-6, HOE-7 (M) | 2'şer |
-| Hören | HOE-4 (S) | 1 |
-| Schreiben | SCH-1, SCH-2 | 2'şer |
-| Sprechen | SPR-1, SPR-2, SPR-3 | 2'şer |
-| Strateji kartları | Demodaki tüm görev tipleri | 1'er |
-| Kalibrasyon metinleri | SCH-1/SCH-2 | 12 |
+> **Karar (2026-12-08, kullanıcı):** Demoda **çok sayıda görev tipi** gösterilir, ama her tipten yalnızca **3–4 görev**, **farklı seviyelerde**. Amaç derinlik değil çeşitlilik: her tip katalogda birkaç seviyeyle görünsün ve uçtan uca çözülebilsin.
 
-**Toplam:** ~30 görev ve 1 tam Lesen simülasyonu (7 görev).
+| Bölüm | Görev tipi | Adet | Seviyeler |
+|---|---|---|---|
+| Lesen | LES-1…LES-7 | 3–4'er | B1 · B2 · C1 (TestDaF tipleri doğası gereği B2–C1; B1 sürümü daha kısa metin ve daha basit dil) |
+| Hören | HOE-1, HOE-4, HOE-6, HOE-7 | 3–4'er | B1 · B2 · C1 |
+| Schreiben | SCH-1, SCH-2 | 3–4'er | B1 · B2 · C1 |
+| Sprechen | SPR-1, SPR-2, SPR-3 | 3–4'er | B1 · B2 · C1 |
+| Alıştırma (Wortschatz, Grammatik, A1–B1) | GEN-MC, GEN-GAP, GEN-ORDER, GEN-MATCH, GEN-READ | 3–4'er | A1 · A2 · B1 |
+| Strateji kartları | Demodaki tüm görev tipleri | 1'er | – |
+| Kalibrasyon metinleri | SCH-1/SCH-2 | 12 | – |
+
+**Toplam:** ~65–85 görev. Simülasyon görevleri bu sayıya dahildir: 1 tam Lesen simülasyonu (LES-1…7'den birer B2/C1 görev).
+
+- Her tipte en az bir görev **B2 veya C1** olmalı (gerçek sınav seviyesi).
+- Aynı tipteki görevler farklı konulardan seçilir (§7 konu listesi, 02).
+- Görevlerin hepsi demoda en az `format_reviewed` olmalı. İnceleme yükü arttığı için içerik üretimi 09.12'de başlar ve her gün gözden geçirilir. Gecikme olursa önce tip başına 2 göreve inilir (bkz. 06 §6 kesme listesi); tip sayısı korunur.

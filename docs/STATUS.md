@@ -55,6 +55,7 @@
 
 | Tarih | Karar | Gerekçe |
 |---|---|---|
+| 2026-12-08 | **Demo içeriği: çok görev tipi, her tipten 3–4 görev, farklı seviyelerde** (TestDaF tipleri B1/B2/C1, GEN alıştırmaları A1/A2/B1). 05 §7, P03-T07/T08, P04 Schreiben içeriği, P05 Sprechen içeriği ve 06 kesme listesi güncellendi. | Kullanıcı kararı: demo, platformun çeşitliliğini göstermeli; derinlik sonra gelir. |
 | 2026-12-08 | **Öğretmen hesaplarına alıştırma ve sınav ekleme alanları** eklenecek (kendi görevini ve kendi sınavını/testini oluşturup sınıfa atama). P13-T01–T03 ve yeni P13-T08 (F-77) olarak not edildi. | Kullanıcı isteği; okul işbirliği hedefi. Zamanlama ekipçe netleşecek (demo sonrası; P08 erken biterse temel sürüm öne çekilebilir). |
 | 2026-12-07 | Hedef sınav **TestDaF'ın iki sürümü: dijital ve kâğıt tabanlı**. Demoda öncelik dijital sürüm; kâğıt sürüm P16'da. İçerik şeması baştan iki sürümü destekler. (İlk karar "yalnızca dijital" idi, aynı gün değiştirildi.) İngilizce/IELTS çıkarıldı. | Kâğıt sürüm hâlâ uygulanıyor, yurt dışında birçok merkez yalnızca onu sunuyor. Item tipleri büyük ölçüde ortak, fark çoğunlukla sınav modu ve içerikte. |
 | 2026-12-07 | Platform **A1'den C1'e** "sıfırdan" hazırlık hedefler. Demoda öncelik TestDaF (B2–C1) hazırlığıdır. | Kullanıcı hedefi; demo süresi 11 gün. |
