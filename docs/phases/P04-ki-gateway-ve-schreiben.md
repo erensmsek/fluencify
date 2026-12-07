@@ -35,7 +35,7 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
   - **Ne:** `api/app/ai/languagetool.py`: `/v2/check` (lang=de-DE) çağrısı. Kural kategorilerini platform kategorilerine eşler (`grammatik`, `rechtschreibung`, `zeichensetzung`). Stil ve öneri kurallarını filtreler (liste yapılandırılabilir). Sonuç: `[{start, end, category, original, suggestion, message}]`.
   - **Kabul:** İçinde bilinen 10 hata olan bir test metninde beklenen hatalar dönüyor (entegrasyon testi, CI'da LanguageTool konteyneriyle veya kayıtlı yanıtla).
 
-- [ ] **P04-T04 – Gönderim tabloları ve worker**
+- [~] **P04-T04 – Gönderim tabloları ve worker**
   - **Ne:** `submissions`, `feedback`, `error_annotations`, `ai_cache` tabloları + migrasyon. Durum makinesi ([03 §4](../03-mimari.md#submissionsstatus-durum-makinesi)). `worker.py`: `status='queued'` kayıtları `FOR UPDATE SKIP LOCKED` ile alır ve `kind` alanına göre işleyiciye (writing/speaking) yönlendirir. Takılı kalan işleri (`locked_at` > 5 dk) kurtarır. API uç noktaları: `POST /api/submissions/writing` (202), `GET /api/submissions/{id}`, `POST /api/submissions/{id}/retry` (en fazla 3 deneme).
   - **Kabul:** İki worker aynı işi almıyor (eşzamanlılık testi). Başarısız iş metni kaybetmiyor, retry çalışıyor.
 
