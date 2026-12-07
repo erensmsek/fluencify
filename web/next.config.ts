@@ -6,6 +6,9 @@ import createNextIntlPlugin from "next-intl/plugin";
 const API_URL = process.env.API_URL ?? "http://localhost:8000";
 
 const nextConfig: NextConfig = {
+  // Docker'da ayrı klasör (.next-docker) kullanılır; yerelde çalışan `npm run build`
+  // veya silinen `.next` klasörü konteynerdeki dev sunucusunu bozmasın diye.
+  distDir: process.env.NEXT_DIST_DIR ?? ".next",
   cacheComponents: true,
   partialPrefetching: true,
   experimental: {
