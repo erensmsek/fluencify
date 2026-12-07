@@ -185,9 +185,7 @@
       "ueber": "Über Position {n}.",
       "abgelegt": "Abschnitt an Position {n} abgelegt.",
       "abgebrochen": "Verschieben abgebrochen."
-    },
-    "uebergangRichtig": "Übergang {a} → {b}: richtig",
-    "uebergangFalsch": "Übergang {a} → {b}: falsch"
+    }
   },
   "dev": {
     "items": {
