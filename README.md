@@ -22,7 +22,7 @@ Planlama tamamlandı, kodlama başlıyor. Güncel durum: [docs/STATUS.md](docs/S
 docs/
 ├── README.md, STATUS.md         # harita ve canlı durum
 ├── 00–06-*.md                   # vizyon, kapsam, içerik modeli, mimari, KI, içerik süreci, demo planı
-├── phases/P00…P14-*.md          # faz dosyaları (görevler, kabul kriterleri, devir notları)
+├── phases/P00…P15-*.md          # faz dosyaları (görevler, kabul kriterleri, devir notları)
 ├── research/                    # TestDaF sınav analizi
 └── ders/                        # ders teslim dokümanları (MS2)
 ```

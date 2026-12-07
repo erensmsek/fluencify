@@ -15,7 +15,7 @@ Bir öğrencinin Fluencify ile TestDaF'ın **dört bölümünü gerçekçi forma
   - P06 Lesen simülasyonu + tahmini puan + ilerleme paneli
   - P07 demo güvencesi
 - **Olmalı (S):** LES-5…7, HOE-4, strateji kartları, profil (hedef TDN).
-- **Zaman kalırsa (C):** P08 öğretmen modülü, SPR-5, Hören simülasyonu, basit kelime kartları.
+- **Zaman kalırsa (C):** P15 tasarım ve UI iyileştirme, P08 öğretmen modülü, SPR-5, Hören simülasyonu, basit kelime kartları. P15 ile P08 arasında seçim gerekirse demo izlenimi için P15 öne alınabilir. Karar 15.12 karar noktasında verilir (§5).
 
 Ayrıntı: [01-urun-kapsami.md](01-urun-kapsami.md).
 

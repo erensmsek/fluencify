@@ -28,6 +28,7 @@
 | P12 Canlı quiz ve oyunlaştırma | Demodan sonra | – | |
 | P13 Öğretmen modülü (genişletilmiş) | Demodan sonra | – | |
 | P14 Okul pilotu ve işletme | Demodan sonra | – | |
+| P15 Tasarım ve UI iyileştirme | Bekliyor (opsiyonel) | 0/6 | Zaman kalırsa 17.12 12:00'den önce, yoksa demodan sonra |
 
 ## Şu an üzerinde çalışılan
 
