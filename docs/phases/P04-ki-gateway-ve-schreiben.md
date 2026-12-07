@@ -31,7 +31,7 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
   - **Bağımlılık:** P04-T01. Tam çalıştırma için P04-T05.
   - **Kabul:** En az 3 aday model karşılaştırılmış, sonuç tablosu Devir notlarında. Seçilen model zincirin başında, karar STATUS.md'de.
 
-- [~] **P04-T03 – LanguageTool istemcisi**
+- [x] **P04-T03 – LanguageTool istemcisi**
   - **Ne:** `api/app/ai/languagetool.py`: `/v2/check` (lang=de-DE) çağrısı. Kural kategorilerini platform kategorilerine eşler (`grammatik`, `rechtschreibung`, `zeichensetzung`). Stil ve öneri kurallarını filtreler (liste yapılandırılabilir). Sonuç: `[{start, end, category, original, suggestion, message}]`.
   - **Kabul:** İçinde bilinen 10 hata olan bir test metninde beklenen hatalar dönüyor (entegrasyon testi, CI'da LanguageTool konteyneriyle veya kayıtlı yanıtla).
 
@@ -87,6 +87,14 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
 ## Devir notları
 
 <!-- En yeni en üstte. P04-T01: sağlayıcı limitleri ve seçilen modeller buraya. -->
+
+**2026-12-08 · erenbag (Claude ile) · P04-T03 bitti**
+
+- **Kod:** `api/app/ai/languagetool.py` → `check_text(text)` / `LanguageToolClient.check(text)` → `list[LTIssue]` (`start, end, category, original, suggestion, message, rule_id`; `as_dict()`). Hata durumunda `LanguageToolError` (`LANGUAGETOOL_UNAVAILABLE`); T05'te hattın bu durumda LLM ile devam edip etmeyeceğine karar verilmeli.
+- **Kategori eşlemesi:** GRAMMAR, MISC → `grammatik`; TYPOS, CASING, COMPOUNDING, CONFUSED_WORDS (das/dass), OLD_SPELLING → `rechtschreibung`; PUNCTUATION, HILFESTELLUNG_KOMMASETZUNG, TYPOGRAPHY → `zeichensetzung`. Stil/öneri kategorileri ve `issueType` style/locale-violation atılır; listede olmayan yeni bir kategori de atılır ve loglanır. Ek filtre: `.env` → `LANGUAGETOOL_IGNORE_CATEGORIES`, `LANGUAGETOOL_IGNORE_RULES`. 03 §4'teki `error_annotations.category` listesine `zeichensetzung` eklendi.
+- **Konumlar** Python indeksidir (`text[start:end] == original`); LanguageTool UTF-16 saydığı için emoji vb. karakterlerde dönüştürülür.
+- **Test:** `api/tests/test_languagetool.py`. Kabul testi, LanguageTool 6.8'in 10 bilinen hatalı metne (`tests/fixtures/languagetool/zehn_fehler.txt`) verdiği **kayıtlı yanıtla** çalışır; CI LanguageTool'a çıkmaz. Canlı sürüm: `LANGUAGETOOL_INTEGRATION=1` (Docker'da 10/10 geçti). `.gitattributes` fixture dosyalarını satır sonu dönüşümünden korur.
+- **Bilinen sınır:** LanguageTool varsayılan seviyede "habe … gefahren" (sein/haben) ve "schön aber" (eksik virgül) hatalarını yakalamadı; `level=picky` yalnızca yan cümle sırası hatasını ekledi. Bu tür hatalar LLM'e (T05) kalıyor.
 
 **2026-12-08 · erenbag (Claude ile) · P04-T01 bitti**
 

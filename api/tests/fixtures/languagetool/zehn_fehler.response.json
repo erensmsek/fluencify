@@ -1,0 +1,645 @@
+{
+ "software": {
+  "name": "LanguageTool",
+  "version": "6.8",
+  "buildDate": "2026-11-25 20:43:37 +0000",
+  "apiVersion": 1,
+  "premium": false,
+  "premiumHint": "You might be missing errors only the Premium version can find. Contact us at support<at>languagetoolplus.com.",
+  "status": ""
+ },
+ "warnings": {
+  "incompleteResults": false
+ },
+ "language": {
+  "name": "German (Germany)",
+  "code": "de-DE",
+  "detectedLanguage": {
+   "name": "German (Germany)",
+   "code": "de-DE",
+   "confidence": 0.99,
+   "source": "fasttext"
+  }
+ },
+ "matches": [
+  {
+   "message": "Möglicherweise fehlende grammatische Übereinstimmung von Artikel und Nomen.",
+   "shortMessage": "Evtl. keine Übereinstimmung von Kasus, Genus oder Numerus",
+   "replacements": [
+    {
+     "value": "Mein Freund"
+    }
+   ],
+   "offset": 0,
+   "length": 12,
+   "context": {
+    "text": "Meine Freund hat mich am Bahnhof abgeholt. Wir sind ...",
+    "offset": 0,
+    "length": 12
+   },
+   "sentence": "Meine Freund hat mich am Bahnhof abgeholt.",
+   "type": {
+    "typeName": "Other"
+   },
+   "rule": {
+    "id": "SIMPLE_AGREEMENT_MAS",
+    "subId": "3",
+    "sourceFile": "grammar.xml",
+    "description": "Die (Der) Tisch ist",
+    "issueType": "uncategorized",
+    "category": {
+     "id": "GRAMMAR",
+     "name": "Grammatik"
+    }
+   },
+   "ignoreForIncompleteSentence": true,
+   "contextForSureMatch": 5
+  },
+  {
+   "message": "Nur hinter einem Komma steht ein Leerzeichen, aber nicht davor.",
+   "shortMessage": "",
+   "replacements": [
+    {
+     "value": ","
+    }
+   ],
+   "offset": 78,
+   "length": 2,
+   "context": {
+    "text": "...olt. Wir sind in ein Restaurant gegangen , und haben Pizza gegessen. Die Studenten...",
+    "offset": 43,
+    "length": 2
+   },
+   "sentence": "Wir sind in ein Restaurant gegangen , und haben Pizza gegessen.",
+   "type": {
+    "typeName": "Other"
+   },
+   "rule": {
+    "id": "COMMA_PARENTHESIS_WHITESPACE",
+    "description": "Leerzeichen vor/hinter Kommas und Klammern",
+    "issueType": "whitespace",
+    "urls": [
+     {
+      "value": "https://languagetool.org/insights/de/beitrag/grammatik-leerzeichen/#fehler-1-leerzeichen-vor-und-nach-satzzeichen"
+     }
+    ],
+    "category": {
+     "id": "TYPOGRAPHY",
+     "name": "Typografie"
+    }
+   },
+   "ignoreForIncompleteSentence": false,
+   "contextForSureMatch": 0
+  },
+  {
+   "message": "Prüfen Sie die grammatikalische Übereinstimmung von Verb und Nomen.",
+   "shortMessage": "",
+   "replacements": [],
+   "offset": 111,
+   "length": 14,
+   "context": {
+    "text": "...egangen , und haben Pizza gegessen. Die Studenten muss heute viel lernen. Am Abend gingen wir ...",
+    "offset": 43,
+    "length": 14
+   },
+   "sentence": "Die Studenten muss heute viel lernen.",
+   "type": {
+    "typeName": "Other"
+   },
+   "rule": {
+    "id": "SUBJECT_VERB_AGREEMENT",
+    "subId": "1",
+    "sourceFile": "grammar.xml",
+    "description": "fehlende Übereinstimmung zwischen Subjekt und Prädikat",
+    "issueType": "uncategorized",
+    "category": {
+     "id": "GRAMMAR",
+     "name": "Grammatik"
+    }
+   },
+   "ignoreForIncompleteSentence": true,
+   "contextForSureMatch": -1
+  },
+  {
+   "message": "Sollte hier nur ein Satzzeichen stehen?",
+   "shortMessage": "",
+   "replacements": [
+    {
+     "value": ","
+    },
+    {
+     "value": "."
+    }
+   ],
+   "offset": 199,
+   "length": 2,
+   "context": {
+    "text": "...n wir ins Kino und der Film war sehr gut,. Ich wohne seit drei Jahre in Deutschlan...",
+    "offset": 43,
+    "length": 2
+   },
+   "sentence": "Am Abend gingen wir ins Kino und der Film war sehr gut,.",
+   "type": {
+    "typeName": "Other"
+   },
+   "rule": {
+    "id": "DOPPELTE_SATZZEICHEN",
+    "subId": "2",
+    "sourceFile": "grammar.xml",
+    "description": "Doppelte Satzzeichen",
+    "issueType": "typographical",
+    "category": {
+     "id": "PUNCTUATION",
+     "name": "Zeichensetzung"
+    }
+   },
+   "ignoreForIncompleteSentence": true,
+   "contextForSureMatch": 5
+  },
+  {
+   "message": "Hier scheint ein Buchstabe zu fehlen.",
+   "shortMessage": "",
+   "replacements": [
+    {
+     "value": "Jahren"
+    }
+   ],
+   "offset": 222,
+   "length": 5,
+   "context": {
+    "text": "...Film war sehr gut,. Ich wohne seit drei Jahre in Deutschland. Morgen fahre ich nach h...",
+    "offset": 43,
+    "length": 5
+   },
+   "sentence": "Ich wohne seit drei Jahre in Deutschland.",
+   "type": {
+    "typeName": "Other"
+   },
+   "rule": {
+    "id": "NACH_7_TAGE",
+    "subId": "1",
+    "sourceFile": "grammar.xml",
+    "description": "nach 7 Tage (Tagen)",
+    "issueType": "uncategorized",
+    "category": {
+     "id": "GRAMMAR",
+     "name": "Grammatik"
+    }
+   },
+   "ignoreForIncompleteSentence": true,
+   "contextForSureMatch": 9
+  },
+  {
+   "message": "In der Wendung ‚nach Hause‘ wird „Hause“ großgeschrieben.",
+   "shortMessage": "Bitte überprüfen Sie die Groß-/Kleinschreibung.",
+   "replacements": [
+    {
+     "value": "Hause"
+    }
+   ],
+   "offset": 266,
+   "length": 5,
+   "context": {
+    "text": "...e in Deutschland. Morgen fahre ich nach hause. Es war ein schöner tag. Ich glaube, da...",
+    "offset": 43,
+    "length": 5
+   },
+   "sentence": "Morgen fahre ich nach hause.",
+   "type": {
+    "typeName": "Other"
+   },
+   "rule": {
+    "id": "ZU_HAUSE",
+    "subId": "1",
+    "sourceFile": "grammar.xml",
+    "description": "'zu hause (Hause)'",
+    "issueType": "uncategorized",
+    "urls": [
+     {
+      "value": "https://languagetool.org/insights/de/beitrag/rechtschreibung-zuhause/"
+     }
+    ],
+    "category": {
+     "id": "CASING",
+     "name": "Groß-/Kleinschreibung"
+    }
+   },
+   "ignoreForIncompleteSentence": false,
+   "contextForSureMatch": 3
+  },
+  {
+   "message": "Möglicher Tippfehler gefunden.",
+   "shortMessage": "Rechtschreibfehler",
+   "replacements": [
+    {
+     "value": "Tag"
+    },
+    {
+     "value": "das"
+    },
+    {
+     "value": "tagt"
+    },
+    {
+     "value": "nach"
+    },
+    {
+     "value": "tags"
+    },
+    {
+     "value": "da"
+    },
+    {
+     "value": "dach-"
+    },
+    {
+     "value": "doch",
+     "shortDescription": "trotzdem, dennoch"
+    },
+    {
+     "value": "tage"
+    },
+    {
+     "value": "dar"
+    },
+    {
+     "value": "tägl"
+    },
+    {
+     "value": "lag"
+    },
+    {
+     "value": "Bach"
+    },
+    {
+     "value": "dass"
+    },
+    {
+     "value": "mag"
+    },
+    {
+     "value": "Dach"
+    },
+    {
+     "value": "Fach"
+    },
+    {
+     "value": "dann"
+    },
+    {
+     "value": "dato"
+    },
+    {
+     "value": "dazu"
+    },
+    {
+     "value": "dich",
+     "shortDescription": "Akkusativ zu 'du'"
+    },
+    {
+     "value": "tat"
+    },
+    {
+     "value": "Lage"
+    },
+    {
+     "value": "wach"
+    },
+    {
+     "value": "macht"
+    },
+    {
+     "value": "mach"
+    },
+    {
+     "value": "Yak"
+    },
+    {
+     "value": "Tage"
+    },
+    {
+     "value": "lach"
+    },
+    {
+     "value": "darf"
+    }
+   ],
+   "offset": 292,
+   "length": 3,
+   "context": {
+    "text": "...ahre ich nach hause. Es war ein schöner tag. Ich glaube, das er morgen kommt. Sie w...",
+    "offset": 43,
+    "length": 3
+   },
+   "sentence": "Es war ein schöner tag.",
+   "type": {
+    "typeName": "UnknownWord"
+   },
+   "rule": {
+    "id": "GERMAN_SPELLER_RULE",
+    "description": "Möglicher Rechtschreibfehler",
+    "issueType": "misspelling",
+    "category": {
+     "id": "TYPOS",
+     "name": "Mögliche Tippfehler"
+    }
+   },
+   "ignoreForIncompleteSentence": false,
+   "contextForSureMatch": 0
+  },
+  {
+   "message": "Meinten Sie „dass“ (Konjunktion)?",
+   "shortMessage": "",
+   "replacements": [
+    {
+     "value": "dass"
+    }
+   ],
+   "offset": 309,
+   "length": 3,
+   "context": {
+    "text": "...se. Es war ein schöner tag. Ich glaube, das er morgen kommt. Sie wohnt seid zwei Ja...",
+    "offset": 43,
+    "length": 3
+   },
+   "sentence": "Ich glaube, das er morgen kommt.",
+   "type": {
+    "typeName": "Other"
+   },
+   "rule": {
+    "id": "RELATIVPRONOMEN_STATT_DASS",
+    "subId": "1",
+    "sourceFile": "grammar.xml",
+    "description": "'das' anstatt 'dass'",
+    "issueType": "uncategorized",
+    "urls": [
+     {
+      "value": "https://languagetool.org/insights/de/beitrag/das-versus-dass/"
+     }
+    ],
+    "category": {
+     "id": "CONFUSED_WORDS",
+     "name": "Leicht zu verwechselnde Wörter"
+    }
+   },
+   "ignoreForIncompleteSentence": true,
+   "contextForSureMatch": -1
+  },
+  {
+   "message": "Meinten Sie „seit“ (Präposition: ‚seit gestern‘) statt ‚seid‘ (Verbform: ‚seid ihr angekommen?‘)?",
+   "shortMessage": "",
+   "replacements": [
+    {
+     "value": "seit",
+     "shortDescription": "Präposition: 'seit wann?'"
+    }
+   ],
+   "offset": 340,
+   "length": 4,
+   "context": {
+    "text": "... glaube, das er morgen kommt. Sie wohnt seid zwei Jahren hier. Das ist nähmlich wich...",
+    "offset": 43,
+    "length": 4
+   },
+   "sentence": "Sie wohnt seid zwei Jahren hier.",
+   "type": {
+    "typeName": "Other"
+   },
+   "rule": {
+    "id": "SEIT_VS_SEID",
+    "subId": "25",
+    "sourceFile": "grammar.xml",
+    "description": "'seid (seit)'",
+    "issueType": "uncategorized",
+    "urls": [
+     {
+      "value": "https://languagetool.org/insights/de/beitrag/seit-seid-seitdem-unterschied/"
+     }
+    ],
+    "category": {
+     "id": "TYPOS",
+     "name": "Mögliche Tippfehler"
+    }
+   },
+   "ignoreForIncompleteSentence": false,
+   "contextForSureMatch": 2
+  },
+  {
+   "message": "Möglicher Tippfehler gefunden.",
+   "shortMessage": "Rechtschreibfehler",
+   "replacements": [
+    {
+     "value": "nämlich"
+    },
+    {
+     "value": "jährlich"
+    },
+    {
+     "value": "heimlich"
+    },
+    {
+     "value": "räumlich"
+    },
+    {
+     "value": "unähnlich"
+    },
+    {
+     "value": "nächtlich"
+    },
+    {
+     "value": "dämlich"
+    },
+    {
+     "value": "nervlich"
+    },
+    {
+     "value": "neulich"
+    },
+    {
+     "value": "nämliche"
+    },
+    {
+     "value": "rühmlich"
+    },
+    {
+     "value": "nebelig"
+    },
+    {
+     "value": "sehnlich"
+    },
+    {
+     "value": "ähnlich"
+    },
+    {
+     "value": "ärmlich"
+    }
+   ],
+   "offset": 371,
+   "length": 8,
+   "context": {
+    "text": "...ie wohnt seid zwei Jahren hier. Das ist nähmlich wichtig.",
+    "offset": 43,
+    "length": 8
+   },
+   "sentence": "Das ist nähmlich wichtig.",
+   "type": {
+    "typeName": "UnknownWord"
+   },
+   "rule": {
+    "id": "GERMAN_SPELLER_RULE",
+    "description": "Möglicher Rechtschreibfehler",
+    "issueType": "misspelling",
+    "category": {
+     "id": "TYPOS",
+     "name": "Mögliche Tippfehler"
+    }
+   },
+   "ignoreForIncompleteSentence": false,
+   "contextForSureMatch": 0
+  }
+ ],
+ "sentenceRanges": [
+  [
+   0,
+   42
+  ],
+  [
+   43,
+   106
+  ],
+  [
+   107,
+   144
+  ],
+  [
+   145,
+   201
+  ],
+  [
+   202,
+   243
+  ],
+  [
+   244,
+   272
+  ],
+  [
+   273,
+   296
+  ],
+  [
+   297,
+   329
+  ],
+  [
+   330,
+   362
+  ],
+  [
+   363,
+   388
+  ]
+ ],
+ "extendedSentenceRanges": [
+  {
+   "from": 0,
+   "to": 42,
+   "detectedLanguages": [
+    {
+     "language": "de",
+     "rate": 1.0
+    }
+   ]
+  },
+  {
+   "from": 43,
+   "to": 106,
+   "detectedLanguages": [
+    {
+     "language": "de",
+     "rate": 1.0
+    }
+   ]
+  },
+  {
+   "from": 107,
+   "to": 144,
+   "detectedLanguages": [
+    {
+     "language": "de",
+     "rate": 1.0
+    }
+   ]
+  },
+  {
+   "from": 145,
+   "to": 201,
+   "detectedLanguages": [
+    {
+     "language": "de",
+     "rate": 1.0
+    }
+   ]
+  },
+  {
+   "from": 202,
+   "to": 243,
+   "detectedLanguages": [
+    {
+     "language": "de",
+     "rate": 1.0
+    }
+   ]
+  },
+  {
+   "from": 244,
+   "to": 272,
+   "detectedLanguages": [
+    {
+     "language": "de",
+     "rate": 1.0
+    }
+   ]
+  },
+  {
+   "from": 273,
+   "to": 296,
+   "detectedLanguages": [
+    {
+     "language": "de",
+     "rate": 1.0
+    }
+   ]
+  },
+  {
+   "from": 297,
+   "to": 329,
+   "detectedLanguages": [
+    {
+     "language": "de",
+     "rate": 1.0
+    }
+   ]
+  },
+  {
+   "from": 330,
+   "to": 362,
+   "detectedLanguages": [
+    {
+     "language": "de",
+     "rate": 1.0
+    }
+   ]
+  },
+  {
+   "from": 363,
+   "to": 388,
+   "detectedLanguages": [
+    {
+     "language": "de",
+     "rate": 1.0
+    }
+   ]
+  }
+ ]
+}

@@ -48,6 +48,13 @@ class Settings(BaseSettings):
     # true: önbellekte bu girdiye ait herhangi bir yanıt varsa API çağrılmaz (demo güvencesi)
     demo_mode: bool = False
 
+    # --- LanguageTool (P04-T03, 04 §1) ---
+    languagetool_url: str = "http://languagetool:8010"
+    languagetool_timeout_seconds: float = 20.0
+    # Virgülle ayrılmış ek filtreler (varsayılan liste: app/ai/languagetool.py)
+    languagetool_ignore_categories: str = ""
+    languagetool_ignore_rules: str = ""
+
 
 @lru_cache
 def get_settings() -> Settings:
