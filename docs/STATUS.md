@@ -17,7 +17,7 @@
 | P01 Temel altyapı | Tamamlandı | 8/8 | `main`'de (PR #1). Dal koruması atlandı (ekip kararı) |
 | P02 İçerik modeli ve alıştırma motoru | Tamamlandı | 9/9 | `main`'de (PR #1) |
 | P03 Lesen ve Hören | Bekliyor | 0/9 | |
-| P04 KI-Gateway ve Schreiben | Bekliyor | 0/9 | |
+| P04 KI-Gateway ve Schreiben | Devam ediyor | 0/9 | T01: erenbag |
 | P05 Sprechen | Bekliyor | 0/8 | |
 | P06 Sınav simülasyonu ve ilerleme | Bekliyor | 0/7 | |
 | P07 Demo hazırlığı | Bekliyor | 0/8 | |
@@ -35,7 +35,7 @@
 
 | Görev | Kim (= dal adı) | Başlangıç | Not |
 |---|---|---|---|
-| – | – | – | – |
+| P04-T01 | erenbag | 2026-12-08 | LLM gateway + sağlayıcı hesapları (Eren Şimşek'ten devralındı) |
 
 ## Son tamamlananlar
 

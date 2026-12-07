@@ -1,6 +1,6 @@
 # P04 – KI-Gateway ve Schreiben
 
-**Durum:** Bekliyor · **Hedef:** Demo · **Önerilen pencere:** 09–16.12
+**Durum:** Devam ediyor · **Hedef:** Demo · **Önerilen pencere:** 09–16.12
 
 ## Amaç
 
@@ -17,7 +17,7 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
 
 ## Görevler
 
-- [ ] **P04-T01 – LLM gateway ve sağlayıcı hesapları**
+- [~] **P04-T01 – LLM gateway ve sağlayıcı hesapları**
   - **Ne:**
     - Groq, OpenRouter ve Cloudflare (veya Gemini-Gemma) ücretsiz hesaplarını aç. Anahtarlar yalnızca `.env` dosyasına yazılır.
     - Her sağlayıcının **güncel** ücretsiz limitlerini ve açık ağırlıklı modellerini kendi sayfasından kontrol et, sonucu `api/app/ai/models.yaml` dosyasına ve bu dosyanın Devir notlarına yaz.
