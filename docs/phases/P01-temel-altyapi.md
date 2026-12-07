@@ -61,6 +61,11 @@ P00. GitHub reposu açılmış olmalı.
 
 <!-- Her görev sonunda 1–3 satır: ne yapıldı, nerede, neye dikkat edilmeli. En yeni en üstte. -->
 
+**2026-12-07 · eren (Claude ile) · ek düzeltmeler**
+
+- Web konteyneri artık kendi build klasörünü (`.next-docker`) kullanıyor. Yerelde `npm run build` çalıştırmak veya `web/.next` klasörünü silmek konteyneri bozuyordu.
+- Mac'te (Colima) Docker içindeki Next.js dosya değişikliklerini **fark etmiyor**. Colima'nın `mountInotify` ayarı da işe yaramadı. Arayüzde çalışırken web'i bilgisayarda `npm run dev` ile çalıştırın (README → "Arayüz üzerinde kod yazarken"). Claude masaüstü uygulaması için `.claude/launch.json` → `web`.
+
 **2026-12-07 · eren (Claude ile) · P01 tamamı**
 
 - **T08 CI:** `.github/workflows/ci.yml` iki iş çalıştırır: `api` (ruff + pytest, postgres servis konteyneriyle) ve `web` (lint + tsc + build). `main` dışındaki her push'ta ve `main`'e açılan PR'larda çalışır. **Dal koruması açılmadı**: ekip kararıyla atlandı (ücretsiz private repoda zaten yok). Kural [CLAUDE.md](../../CLAUDE.md) ile korunuyor.

@@ -1,6 +1,6 @@
 # Fluencify
 
-**Dijital TestDaF hazırlık platformu**: Almanca öğrenenleri A1'den TestDaF'ta TDN 4–5 seviyesine taşımayı hedefleyen, Almanca arayüzlü bir web platformu. Okuma, Dinleme, Yazma ve Konuşma'yı gerçek sınav formatında çalıştırır. Yazma ve Konuşma için ücretsiz açık kaynak yapay zekâ modelleriyle geri bildirim verir. Öğretmen modülü, canlı quiz ve kelime kartları yol haritasındadır.
+**TestDaF hazırlık platformu (dijital ve kâğıt tabanlı sürüm)**: Almanca öğrenenleri A1'den TestDaF'ta TDN 4–5 seviyesine taşımayı hedefleyen, Almanca arayüzlü bir web platformu. Okuma, Dinleme, Yazma ve Konuşma'yı gerçek sınav formatında çalıştırır. Yazma ve Konuşma için ücretsiz açık kaynak yapay zekâ modelleriyle geri bildirim verir. Öğretmen modülü, canlı quiz ve kelime kartları yol haritasındadır.
 
 > Türk-Alman Üniversitesi · INF303 Software Engineering Projekt · WiSe 2026/27
 
@@ -22,7 +22,7 @@ P01 (temel altyapı) tamamlandı: kayıt/giriş, Almanca arayüz iskeleti, Docke
 docs/
 ├── README.md, STATUS.md         # harita ve canlı durum
 ├── 00–06-*.md                   # vizyon, kapsam, içerik modeli, mimari, KI, içerik süreci, demo planı
-├── phases/P00…P15-*.md          # faz dosyaları (görevler, kabul kriterleri, devir notları)
+├── phases/P00…P16-*.md          # faz dosyaları (görevler, kabul kriterleri, devir notları)
 ├── research/                    # TestDaF sınav analizi
 └── ders/                        # ders teslim dokümanları (MS2)
 ```
@@ -51,6 +51,17 @@ docker compose up --build
 | http://localhost:8000/api/health | Sağlık kontrolü → `{"status":"ok","db":"ok"}` |
 | http://localhost:8010 | LanguageTool |
 
+### Arayüz (web) üzerinde kod yazarken
+
+Docker içindeki web sunucusu Mac'te dosya değişikliklerini fark etmiyor; her değişiklikten sonra yeniden başlatmak gerekiyor. Arayüzde çalışırken web'i bilgisayarda doğrudan çalıştırın, diğer servisler Docker'da kalsın:
+
+```bash
+docker compose up -d db api worker languagetool   # web hariç her şey
+cd web && npm install && npm run dev               # http://localhost:3000, değişiklikler anında görünür
+```
+
+Gerekenler: Node.js 24 veya üstü. Docker'daki web açıksa önce `docker compose stop web` (ikisi aynı portu kullanır).
+
 Sık kullanılan komutlar:
 
 ```bash
@@ -61,7 +72,8 @@ cd web && npm install && npm run lint && npx tsc --noEmit   # frontend kontrolle
 ```
 
 - Biri `api/pyproject.toml` dosyasına paket eklediyse: `docker compose up --build`.
-- Biri `web/package.json` dosyasına paket eklediyse web konteyneri açılışta paketleri kendisi kurar.
+- Biri `web/package.json` dosyasına paket eklediyse web konteyneri açılışta paketleri kendisi kurar. Web'i bilgisayarda çalıştırıyorsanız `cd web && npm install`.
+- Docker'daki web'de bir değişiklik görünmüyorsa: `docker compose restart web`.
 - Proje harici bir diskteyse (`/Volumes/...`) ve Colima kullanıyorsanız, o diski Colima'ya bağlamanız gerekir (`~/.colima/default/colima.yaml` → `mounts`). Yoksa konteynerler klasörü boş görür.
 
 ## Teknoloji
