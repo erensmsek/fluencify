@@ -37,7 +37,6 @@ Sonra GitHub'da "Compare & pull request" ile `eren → main` PR'ı açılır. Bi
 
 ## 2. Bir işe başlamadan önce
 
-0. Sana bırakılmış bir devir mesajı varsa önce onu oku: [docs/devir/](docs/devir/) klasöründeki en yeni dosya (bkz. §6).
 1. [docs/README.md](docs/README.md) dosyasını oku: faz haritası, bağımlılıklar, kurallar.
 2. [docs/STATUS.md](docs/STATUS.md) dosyasını oku: hangi fazın ve görevin sırada olduğunu, kimin neyle meşgul olduğunu gösterir.
 3. İlgili faz dosyasını aç (`docs/phases/Pxx-*.md`). Bağımlılıkları tamamlanmış ilk açık görevle başla.
@@ -73,15 +72,13 @@ Next.js (React, TypeScript) · FastAPI (Python 3.12) · PostgreSQL 16 · SQLAlch
 Kullanıcı limitinin bittiğini, işi bıraktığını veya işi başka birine devrettiğini söylerse ("limitim bitiyor", "X'e paslayalım", "bugünlük bu kadar") Claude şunları yapar:
 
 1. **Temiz bırak:** Testleri ve kontrolleri çalıştır. Yarım iş varsa çalışan bir noktaya getir veya yarım olduğunu açıkça yazarak commit'le. Kişinin **kendi dalına** push et. `main` bozulmaz.
-2. **Dokümanları güncelle:** STATUS.md ("Şu an üzerinde çalışılan" ve "Son tamamlananlar") ve ilgili faz dosyasının **Devir notları** bölümü.
-3. **Devir dosyası yaz:** `docs/devir/YYYY-MM-DD-<veren>-<alan>.md` (örnek: `2026-12-08-eren-erenbag.md`). Şablon: [docs/devir/README.md](docs/devir/README.md). İçinde mutlaka şunlar olur:
+2. **Dokümanları güncelle:** STATUS.md ("Şu an üzerinde çalışılan" ve "Son tamamlananlar") ve ilgili faz dosyasının **Devir notları** bölümü. Kalıcı bilgi (ne yapıldı, neye dikkat edilmeli) buraya yazılır.
+3. **Devir mesajını sohbette yaz:** Kullanıcının arkadaşına WhatsApp vb. ile olduğu gibi gönderebileceği kısa bir mesaj. Bu mesaj proje dosyalarına **eklenmez**. İçinde şunlar olur:
    - Şu ana kadar ne yapıldı (kısa, maddeli)
    - Kodun durumu: hangi dal, hangi PR, `main`'de ne var
    - Yarım kalanlar ve bilinen sorunlar
    - Sıradaki iş: hangi faz ve görev, neden o
-   - Dikkat edilecekler (kurulum, tuzaklar)
-   - **Hazır prompt:** sonraki kişinin Claude'a olduğu gibi yapıştıracağı metin
-4. **Mesajı sohbette göster:** Devir dosyasının içeriğini, kullanıcının arkadaşına (WhatsApp vb.) kopyalayıp gönderebileceği biçimde cevaba da yaz.
-5. **`main`'e ulaştır:** Devir dosyası ve doküman güncellemeleri sonraki kişinin görebilmesi için bir PR ile `main`'e alınmalı. Claude PR'ı açmayı önerir; birleştirme için §1'deki onay kuralı geçerlidir. PR henüz birleşmediyse hazır prompt, dosyanın veren kişinin dalından nasıl okunacağını da söyler (`git fetch && git show origin/<veren>:docs/devir/<dosya>`).
+   - Sonraki kişinin dal adı (§1) ve kurulumda dikkat edilecekler
+   - **Hazır prompt:** sonraki kişinin Claude'a olduğu gibi yapıştıracağı metin, kopyalanabilir bir kod bloğunda. Prompt, Claude'a CLAUDE.md → docs/README.md → STATUS.md → ilgili faz dosyası ve devir notlarını okumasını ve hangi görevle başlayacağını söyler.
 
-Devri **alan** kişinin Claude'u oturumun başında §1 ve §2'deki adımları uygular ve önce devir dosyasını okur.
+Devri **alan** kişinin Claude'u oturumun başında §1 ve §2'deki adımları uygular.
