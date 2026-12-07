@@ -31,7 +31,7 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
   - **Bağımlılık:** P04-T01. Tam çalıştırma için P04-T05.
   - **Kabul:** En az 3 aday model karşılaştırılmış, sonuç tablosu Devir notlarında. Seçilen model zincirin başında, karar STATUS.md'de.
 
-- [ ] **P04-T03 – LanguageTool istemcisi**
+- [~] **P04-T03 – LanguageTool istemcisi**
   - **Ne:** `api/app/ai/languagetool.py`: `/v2/check` (lang=de-DE) çağrısı. Kural kategorilerini platform kategorilerine eşler (`grammatik`, `rechtschreibung`, `zeichensetzung`). Stil ve öneri kurallarını filtreler (liste yapılandırılabilir). Sonuç: `[{start, end, category, original, suggestion, message}]`.
   - **Kabul:** İçinde bilinen 10 hata olan bir test metninde beklenen hatalar dönüyor (entegrasyon testi, CI'da LanguageTool konteyneriyle veya kayıtlı yanıtla).
 
