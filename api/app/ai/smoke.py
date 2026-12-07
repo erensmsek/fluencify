@@ -43,11 +43,16 @@ def _list_models(providers) -> None:
         for p in providers:
             headers = {"Authorization": f"Bearer {p.api_key}"} if p.api_key else {}
             try:
-                resp = client.get(f"{p.base_url}/models", headers=headers)
+                url = f"{p.base_url}/models"
+                if p.name == "cloudflare":  # Cloudflare'in OpenAI uyumlu /models ucu yok
+                    root = p.base_url.removesuffix("/v1")
+                    url = f"{root}/models/search?task=Text%20Generation&per_page=200"
+                resp = client.get(url, headers=headers)
                 resp.raise_for_status()
                 data = resp.json()
                 items = data.get("data") or data.get("result") or data.get("models") or []
-                ids = sorted(str(m.get("id") or m.get("name")) for m in items)
+                key = "name" if p.name == "cloudflare" else "id"
+                ids = sorted(str(m.get(key) or m.get("name")) for m in items)
                 if p.name == "openrouter":
                     ids = [i for i in ids if i.endswith(":free")]
                 print(f"\n== {p.name} ({len(ids)} Modelle) ==")

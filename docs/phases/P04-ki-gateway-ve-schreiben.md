@@ -94,11 +94,13 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
 - **`ai_cache` tablosu T01'de eklendi** (faz dosyasında T04'te listeleniyordu; gateway önbelleği için şimdi gerekli). T04 yalnızca `submissions`, `feedback`, `error_annotations` tablolarını ekler.
 - **Önbellek anahtarı:** girdi (mesajlar + şema + `task_kind`) + sağlayıcı + model. `DEMO_MODE=true` iken modelden bağımsız olarak aynı girdiye ait herhangi bir yanıt kullanılır. Öğrenci metni tabloya ve loga yazılmaz, yalnızca hash'i anahtara girer.
 - **Yeniden deneme:** 429/5xx/zaman aşımında aynı sağlayıcıda `LLM_MAX_RETRIES` (varsayılan 1) kez üstel bekleme (1 sn, 2 sn …; `Retry-After` en fazla 10 sn), sonra sıradaki sağlayıcı. 401/400 gibi hatalarda beklemeden geçilir.
-- **Sağlayıcı limitleri (2026-12-08, ikincil kaynaklar; hesaplar açılınca konsoldan doğrulanmalı):**
-  | Sağlayıcı | Ücretsiz limit | Varsayılan model | Alternatifler (T02'de denenecek) |
-  |---|---|---|---|
-  | Groq | model başına ~30 istek/dk, ~1.000 istek/gün, ~200K token/gün | `openai/gpt-oss-120b` | `llama-3.3-70b-versatile`, `qwen/qwen3-32b` |
-  | OpenRouter | `:free` modellerde 20 istek/dk, 50 istek/gün (kredi alınmazsa) | `openai/gpt-oss-120b:free` | `meta-llama/llama-3.3-70b-instruct:free`, `qwen/qwen3-235b-a22b:free` |
-  | Cloudflare Workers AI | günde 10.000 Neuron (Free plan) | `@cf/meta/llama-3.3-70b-instruct-fp8-fast` | `@cf/openai/gpt-oss-120b`, `@cf/qwen/qwen3-30b-a3b-fp8` |
-  | Ollama (yerel) | kota yok, CPU'da yavaş | `qwen2.5:3b` | – |
-- **Açık:** gerçek anahtarlarla `python tools/llm_smoke.py` ve `--list-models` çalıştırılıp model adları ve süreler buraya yazılacak; ardından T01 `[x]` yapılacak.
+- **Sağlayıcılar ve modeller (2026-12-08; model adları her sağlayıcının API'sinden doğrulandı, limitler ikincil kaynak):**
+  | Sağlayıcı | Ücretsiz limit | Varsayılan model | Smoke süresi | Alternatifler (T02'de denenecek) |
+  |---|---|---|---|---|
+  | Groq | model başına ~30 istek/dk, ~1.000 istek/gün, ~200K token/gün | `openai/gpt-oss-120b` | 0,5–1,2 sn | `openai/gpt-oss-20b`, `qwen/qwen3.8-27b` |
+  | OpenRouter | `:free` modellerde 20 istek/dk, 50 istek/gün (kredi alınmazsa) | `nvidia/nemotron-3-ultra-550b-a55b:free` | ~3,5 sn | `google/gemma-4-31b-it:free`, `google/gemma-4-26b-a4b-it:free` (ikisi de testte sık 429 verdi) |
+  | Cloudflare Workers AI | günde 10.000 Neuron (Free plan) | `@cf/meta/llama-3.3-70b-instruct-fp8-fast` | 0,6–0,8 sn | `@cf/openai/gpt-oss-120b`, `@cf/qwen/qwen3.8-27b`, `@cf/mistralai/mistral-small-3.1-24b-instruct`, `@cf/google/gemma-4-26b-a4b-it` |
+  | Ollama (yerel) | kota yok, CPU'da yavaş | `qwen2.5:3b` | denenmedi | – |
+- **Dikkat:** Groq'ta `llama-3.3-70b-versatile` ve `qwen/qwen3-32b` artık yok; OpenRouter'daki `:free` listesi de çok değişken. Model adını değiştirmeden önce `python tools/llm_smoke.py --list-models` çalıştırın.
+- **Smoke:** `python tools/llm_smoke.py` (her sağlayıcıyı ayrı dener) ve `--chain` (zinciri bir kez çağırır). Repo kökündeki `.env` dosyasını okur. 2026-12-08'de üç sağlayıcı da geçerli JSON döndürdü.
+- **Açık:** `docker compose up` ile uçtan uca kontrol (Eren Bağ'ın bilgisayarında Docker yeni kuruldu). Ardından T01 `[x]`.
