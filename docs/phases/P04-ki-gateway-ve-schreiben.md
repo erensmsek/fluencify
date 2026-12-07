@@ -31,11 +31,11 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
   - **Bağımlılık:** P04-T01. Tam çalıştırma için P04-T05.
   - **Kabul:** En az 3 aday model karşılaştırılmış, sonuç tablosu Devir notlarında. Seçilen model zincirin başında, karar STATUS.md'de.
 
-- [ ] **P04-T03 – LanguageTool istemcisi**
+- [x] **P04-T03 – LanguageTool istemcisi**
   - **Ne:** `api/app/ai/languagetool.py`: `/v2/check` (lang=de-DE) çağrısı. Kural kategorilerini platform kategorilerine eşler (`grammatik`, `rechtschreibung`, `zeichensetzung`). Stil ve öneri kurallarını filtreler (liste yapılandırılabilir). Sonuç: `[{start, end, category, original, suggestion, message}]`.
   - **Kabul:** İçinde bilinen 10 hata olan bir test metninde beklenen hatalar dönüyor (entegrasyon testi, CI'da LanguageTool konteyneriyle veya kayıtlı yanıtla).
 
-- [ ] **P04-T04 – Gönderim tabloları ve worker**
+- [x] **P04-T04 – Gönderim tabloları ve worker**
   - **Ne:** `submissions`, `feedback`, `error_annotations`, `ai_cache` tabloları + migrasyon. Durum makinesi ([03 §4](../03-mimari.md#submissionsstatus-durum-makinesi)). `worker.py`: `status='queued'` kayıtları `FOR UPDATE SKIP LOCKED` ile alır ve `kind` alanına göre işleyiciye (writing/speaking) yönlendirir. Takılı kalan işleri (`locked_at` > 5 dk) kurtarır. API uç noktaları: `POST /api/submissions/writing` (202), `GET /api/submissions/{id}`, `POST /api/submissions/{id}/retry` (en fazla 3 deneme).
   - **Kabul:** İki worker aynı işi almıyor (eşzamanlılık testi). Başarısız iş metni kaybetmiyor, retry çalışıyor.
 
@@ -87,6 +87,23 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
 ## Devir notları
 
 <!-- En yeni en üstte. P04-T01: sağlayıcı limitleri ve seçilen modeller buraya. -->
+
+**2026-12-08 · erenbag (Claude ile) · P04-T04 bitti**
+
+- **Kod:** `api/app/submissions/` (`models.py`, `queue.py`, `router.py`, `schemas.py`), migrasyon `0004_submissions`, `api/app/worker.py`. Testler: `api/tests/test_submissions.py`.
+- **Akış:** `POST /api/submissions/writing {attempt_id, text}` → 202 `{id, status: "queued"}`. Deneme kullanıcıya ait olmalı, görevde `open_text` item'ı olmalı, metin boş olmamalı (≤ 10.000 karakter); aynı denemenin işlenmekte olan gönderimi varsa 409 `SUBMISSION_IN_PROGRESS`. `GET /api/submissions/{id}` durum + `done` ise geri bildirim (puan, kriterler, işaretlemeler). `POST /api/submissions/{id}/retry` yalnızca `failed` ve `attempts_count < 3` iken.
+- **Worker:** `queue.claim_next_job` en eski `queued` işi `FOR UPDATE SKIP LOCKED` ile alır, `analyzing` (konuşmada `transcribing`) yapar, `attempts_count`'u artırır. `run_job` işi `HANDLERS[kind]`'e verir. İşleyici sözleşmesi: `handler(db, submission) -> Feedback` (commit etmez); `JobError(code)` → `failed` + `error_code`, beklenmeyen hata → `INTERNAL_ERROR`. Metin hiçbir durumda değişmez. Her 60 sn'de `recover_stale_jobs`: 5 dk'dan eski kilitli işler yeniden kuyruğa, deneme hakkı bittiyse `failed (WORKER_TIMEOUT)`.
+- **T05 için:** `HANDLERS["writing"]` şu an bilerek `PIPELINE_NOT_READY` hatası veriyor. `writing_pipeline.py` yazılınca `queue.HANDLERS["writing"]` ona bağlanmalı. `LLMUnavailableError`/`LanguageToolError` işleyici içinde `JobError("LLM_UNAVAILABLE")` vb. olarak fırlatılmalı.
+- **Dikkat:** Worker ayrı süreçte çalıştığı için `app/worker.py` başında `import app.models` şart (yoksa `attempts` tablosu bilinmez, `NoReferencedTableError`). Testi: `test_worker_module_registers_all_tables`.
+- **Test:** iki worker aynı işi almıyor (kilitli satır atlanıyor + 4 iş parçacığı 12 işi paylaşıyor, tekrar yok); başarısız işte metin korunuyor, retry çalışıyor, 3 deneme sınırı; takılı iş kurtarma. Docker'da gerçek worker ile uçtan uca denendi (gönderim ~1 sn'de alındı).
+
+**2026-12-08 · erenbag (Claude ile) · P04-T03 bitti**
+
+- **Kod:** `api/app/ai/languagetool.py` → `check_text(text)` / `LanguageToolClient.check(text)` → `list[LTIssue]` (`start, end, category, original, suggestion, message, rule_id`; `as_dict()`). Hata durumunda `LanguageToolError` (`LANGUAGETOOL_UNAVAILABLE`); T05'te hattın bu durumda LLM ile devam edip etmeyeceğine karar verilmeli.
+- **Kategori eşlemesi:** GRAMMAR, MISC → `grammatik`; TYPOS, CASING, COMPOUNDING, CONFUSED_WORDS (das/dass), OLD_SPELLING → `rechtschreibung`; PUNCTUATION, HILFESTELLUNG_KOMMASETZUNG, TYPOGRAPHY → `zeichensetzung`. Stil/öneri kategorileri ve `issueType` style/locale-violation atılır; listede olmayan yeni bir kategori de atılır ve loglanır. Ek filtre: `.env` → `LANGUAGETOOL_IGNORE_CATEGORIES`, `LANGUAGETOOL_IGNORE_RULES`. 03 §4'teki `error_annotations.category` listesine `zeichensetzung` eklendi.
+- **Konumlar** Python indeksidir (`text[start:end] == original`); LanguageTool UTF-16 saydığı için emoji vb. karakterlerde dönüştürülür.
+- **Test:** `api/tests/test_languagetool.py`. Kabul testi, LanguageTool 6.8'in 10 bilinen hatalı metne (`tests/fixtures/languagetool/zehn_fehler.txt`) verdiği **kayıtlı yanıtla** çalışır; CI LanguageTool'a çıkmaz. Canlı sürüm: `LANGUAGETOOL_INTEGRATION=1` (Docker'da 10/10 geçti). `.gitattributes` fixture dosyalarını satır sonu dönüşümünden korur.
+- **Bilinen sınır:** LanguageTool varsayılan seviyede "habe … gefahren" (sein/haben) ve "schön aber" (eksik virgül) hatalarını yakalamadı; `level=picky` yalnızca yan cümle sırası hatasını ekledi. Bu tür hatalar LLM'e (T05) kalıyor.
 
 **2026-12-08 · erenbag (Claude ile) · P04-T01 bitti**
 

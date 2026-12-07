@@ -6,7 +6,7 @@
 ## Genel durum
 
 - **Aktif hedef:** 18.12.2026 demosu (P01–P07; P08 zaman kalırsa).
-- **Kod durumu:** P01 ve P02 bitti: altyapı, kayıt/giriş, içerik şeması + doğrulayıcı + seed, görev kataloğu, 9 item tipiyle alıştırma ve otomatik puanlama. PR #1 ile `main` dalına alındı (2026-12-08).
+- **Kod durumu:** P01 ve P02 bitti: altyapı, kayıt/giriş, içerik şeması + doğrulayıcı + seed, görev kataloğu, 9 item tipiyle alıştırma ve otomatik puanlama. PR #1 ile `main` dalına alındı (2026-12-08). P04-T01 (LLM gateway, `ai_cache`) PR #3 ile `main`'e alındı (2026-12-08).
 - **Sıradaki adım:** P03 (Lesen ve Hören içeriği ve ekranları) ve P04 (KI-Gateway ve Schreiben). İkisi paralel yürüyebilir.
 
 ## Faz durumu
@@ -17,7 +17,7 @@
 | P01 Temel altyapı | Tamamlandı | 8/8 | `main`'de (PR #1). Dal koruması atlandı (ekip kararı) |
 | P02 İçerik modeli ve alıştırma motoru | Tamamlandı | 9/9 | `main`'de (PR #1) |
 | P03 Lesen ve Hören | Bekliyor | 0/9 | |
-| P04 KI-Gateway ve Schreiben | Devam ediyor | 1/9 | T01 bitti (erenbag). Sırada T02/T03/T04 |
+| P04 KI-Gateway ve Schreiben | Devam ediyor | 3/9 | T01 `main`'de (PR #3); T03 ve T04 bitti (erenbag). Sırada T05 (T02 ile birlikte) |
 | P05 Sprechen | Bekliyor | 0/8 | |
 | P06 Sınav simülasyonu ve ilerleme | Bekliyor | 0/7 | |
 | P07 Demo hazırlığı | Bekliyor | 0/8 | |
@@ -41,6 +41,8 @@
 
 | Tarih | Görev | Kim | Not |
 |---|---|---|---|
+| 2026-12-08 | P04-T04 | erenbag | `submissions`/`feedback`/`error_annotations`, worker kuyruğu (SKIP LOCKED), gönderim API'si. Ayrıntı: P04 devir notları |
+| 2026-12-08 | P04-T03 | erenbag | LanguageTool istemcisi, kategori eşlemesi ve stil filtresi. Ayrıntı: P04 devir notları |
 | 2026-12-08 | P04-T01 | erenbag | LLM gateway (Groq → OpenRouter → Cloudflare → Ollama), `ai_cache`, smoke aracı. Ayrıntı: P04 devir notları |
 | 2026-12-08 | P02 (T01–T09) | eren | İçerik modeli, katalog, alıştırma motoru. Ayrıntı: P02 devir notları |
 | 2026-12-07 | P01 (T01–T08) | eren | Altyapı, auth, web iskeleti, CI. Ayrıntı: P01 devir notları |

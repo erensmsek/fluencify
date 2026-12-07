@@ -1,3 +1,5 @@
 # Docker içindeki Linux, Windows satır sonlarını (CRLF) okuyamaz.
 # Kabuk betikleri her işletim sisteminde LF ile çıkarılır.
 *.sh text eol=lf
+# Test kayıtları birebir korunur (konumlar karakter karakter karşılaştırılır).
+api/tests/fixtures/** -text

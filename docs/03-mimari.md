@@ -109,9 +109,9 @@ fluencify_code/
 | `strategy_cards` | id (görev tipi kodu, ör. LES-3), content (jsonb), active, content_hash |
 | `attempts` | id, user_id, task_id, mode (`practice`/`exam`/`assignment`), exam_session_id?, assignment_id?, started_at, submitted_at, raw_score, max_score, status |
 | `item_responses` | id, attempt_id, item_id, response (jsonb), is_correct, points, max_points, needs_review |
-| `submissions` | id, attempt_id, kind (`writing`/`speaking`), text, audio_path?, transcript?, duration_sec?, status, attempts_count, error_code?, locked_at?, created_at |
+| `submissions` | id, attempt_id, kind (`writing`/`speaking`), text, audio_path?, transcript?, duration_sec?, status, attempts_count, error_code?, locked_at?, created_at, finished_at? |
 | `feedback` | id, submission_id, score (0–5), criteria (jsonb: kritere göre puan ve yorum), summary, improved_version, provider, model, latency_ms, from_cache, created_at |
-| `error_annotations` | id, feedback_id, start, end, category (`grammatik`/`rechtschreibung`/`wortschatz`/`kohaerenz`/`aufgabe`), source (`languagetool`/`llm`), original, suggestion, explanation |
+| `error_annotations` | id, feedback_id, start, end, category (`grammatik`/`rechtschreibung`/`zeichensetzung`/`wortschatz`/`kohaerenz`/`aufgabe`), source (`languagetool`/`llm`), original, suggestion, explanation |
 | `speech_metrics` | submission_id, words_per_minute, pause_count, long_pause_count, filler_count, mean_word_confidence, speaking_time_ratio |
 | `exam_sessions` | id, user_id, exam_set_id, current_index, current_deadline, started_at, finished_at, raw_score, scaled_score, tdn |
 | `ai_cache` | key (prompt + model + girdi hash'i), response (jsonb), created_at |
