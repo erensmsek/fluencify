@@ -1,0 +1,59 @@
+# KI-Bewertungsrubrik für SCH-1 (Argumentativen Text schreiben) – P04-T05, 04 §4
+# Eigene Formulierungen, abgeleitet aus den öffentlich beschriebenen Kriterien (research/01 §4).
+# Keine offiziellen TestDaF-Texte. Wird dem LLM als Teil des System-Prompts übergeben.
+id: SCH-1
+title: "Argumentativen Text schreiben"
+task_summary: >-
+  Ein argumentativer Text für eine Lernplattform der Hochschule, mindestens 200 Wörter.
+  Vor- und Nachteile abwägen, Gründe und Beispiele nennen, die vorgegebenen Aussagen
+  einbeziehen und am Ende eine eigene, begründete Meinung formulieren.
+word_limits: {min: 200, max: null}
+bands:
+  5: "Alle Aufgabenpunkte vollständig und überzeugend bearbeitet; klare, logische Gliederung; differenzierter, präziser Wortschatz; komplexe Strukturen weitgehend fehlerfrei."
+  4: "Alle Aufgabenpunkte bearbeitet, Argumentation meist überzeugend; gut gegliedert; angemessener, variierter Wortschatz; einzelne Fehler stören das Verständnis nicht."
+  3: "Die meisten Aufgabenpunkte bearbeitet, Argumente teils nur behauptet; erkennbare Gliederung mit Lücken; Wortschatz ausreichend, aber wenig variiert; Fehler fallen auf, Text bleibt verständlich."
+  2: "Aufgabe nur teilweise erfüllt; Argumentation lückenhaft oder widersprüchlich; Verknüpfung schwach; einfacher Wortschatz; häufige Fehler erschweren das Lesen."
+  1: "Aufgabe kaum erfüllt oder weitgehend am Thema vorbei; kaum Struktur; sehr begrenzter Wortschatz; Fehler beeinträchtigen das Verständnis stark."
+  0: "Kein bewertbarer Text (leer, nicht Deutsch, völlig themenfremd oder abgeschrieben)."
+criteria:
+  inhalt:
+    name: "Inhalt"
+    indicators:
+      - "Bezug zum Thema und zur Fragestellung"
+      - "Argumente werden begründet und mit Beispielen gestützt"
+  aufgabenerfuellung:
+    name: "Aufgabenerfüllung"
+    indicators:
+      - "Pro und Contra werden abgewogen"
+      - "Vorgegebene Aussagen werden berücksichtigt"
+      - "Eigene Meinung wird am Ende begründet"
+  kohaerenz:
+    name: "Kohärenz und Aufbau"
+    indicators:
+      - "Einleitung, Hauptteil, Schluss erkennbar"
+      - "Konnektoren und Verweise verbinden Sätze und Absätze"
+  wortschatz:
+    name: "Wortschatz"
+    indicators:
+      - "Präzise, abwechslungsreiche, wissenschaftssprachliche Ausdrücke"
+      - "Redemittel der Argumentation (einerseits … andererseits, daraus folgt …)"
+  grammatik:
+    name: "Grammatik und Korrektheit"
+    indicators:
+      - "Satzbau, Kongruenz, Kasus, Verbstellung"
+      - "Fehler beeinträchtigen das Verständnis nicht"
+examples:
+  - text: >-
+      Heute studieren viele Studierende online. Einerseits spart man dadurch Zeit, weil der Weg
+      zur Universität entfällt. Andererseits fehlt der direkte Kontakt zu Kommilitonen, der für
+      Diskussionen wichtig ist. … Zusammenfassend bin ich der Meinung, dass eine Mischung aus
+      Präsenz- und Onlinelehre am sinnvollsten ist, da sie Flexibilität und Austausch verbindet.
+    note: "Auszug aus einem ca. 240 Wörter langen Text"
+    score: 4
+    rationale: "Pro und Contra klar abgewogen, Meinung begründet, gute Konnektoren; Wortschatz angemessen, aber teils wiederholt; wenige Fehler."
+  - text: >-
+      Online studieren ist gut. Man kann zu hause bleiben und schlafen. Es ist billig. Aber
+      manche Leute sagen es ist schlecht. Ich finde online ist gut weil ich mag das.
+    note: "Gesamter Text, ca. 45 Wörter"
+    score: 1
+    rationale: "Viel zu kurz, keine echte Abwägung, Begründung fehlt, einfacher Wortschatz, Verbstellungsfehler."

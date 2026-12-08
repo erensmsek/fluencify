@@ -154,11 +154,17 @@ def test_worker_processes_job_and_feedback_is_returned(user_client, db):
     ]
 
 
-def test_default_writing_handler_fails_cleanly_until_t05(user_client, db):
+def test_default_writing_handler_is_the_pipeline(user_client, db, monkeypatch):
+    from app.submissions import writing_pipeline
+
+    def fake(db_, sub):
+        raise queue.JobError("FAKE_PIPELINE")
+
+    monkeypatch.setattr(writing_pipeline, "handle_writing", fake)
     sub_id = _submit(user_client)
     queue.process_next_job(db)
     body = _get(user_client, sub_id)
-    assert (body["status"], body["error_code"]) == ("failed", "PIPELINE_NOT_READY")
+    assert (body["status"], body["error_code"]) == ("failed", "FAKE_PIPELINE")
 
 
 # --- Kabul: başarısız iş metni kaybetmiyor, retry çalışıyor ---------------------------

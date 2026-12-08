@@ -1,0 +1,59 @@
+# KI-Bewertungsrubrik für SCH-2 (Informationen aus Lesetext und Grafik zusammenfassen) – P04-T05
+# Eigene Formulierungen, abgeleitet aus den öffentlich beschriebenen Kriterien (research/01 §4).
+id: SCH-2
+title: "Informationen aus Lesetext und Grafik zusammenfassen"
+task_summary: >-
+  Ein Abschnitt für eine Seminararbeit, etwa 100–150 Wörter. Die Informationen aus einem
+  Lesetext und einer Grafik werden im Hinblick auf eine vorgegebene Frage zusammengefasst.
+  Die Quellen können sich ergänzen, wiederholen oder widersprechen. Eigene Worte, keine
+  erfundenen Informationen, Zahlen korrekt aus der Grafik übernehmen.
+word_limits: {min: 100, max: 150}
+bands:
+  5: "Beide Quellen vollständig, korrekt und gezielt auf die Frage bezogen; Zusammenhänge und Widersprüche benannt; eigene Worte; präzise Sprache, kaum Fehler."
+  4: "Beide Quellen korrekt und überwiegend auf die Frage bezogen; kleinere Lücken; überwiegend eigene Worte; einzelne Fehler."
+  3: "Beide Quellen berücksichtigt, aber mit Lücken oder kleinen Ungenauigkeiten; Bezug zur Frage teils unklar; teils wörtlich übernommen; auffällige Fehler."
+  2: "Eine Quelle fehlt weitgehend oder Informationen sind mehrfach falsch; wenig Bezug zur Frage; viel abgeschrieben; häufige Fehler."
+  1: "Kaum relevante Informationen aus den Quellen; überwiegend falsch oder themenfremd; Fehler erschweren das Verständnis stark."
+  0: "Kein bewertbarer Text (leer, nicht Deutsch, völlig themenfremd oder komplett abgeschrieben)."
+criteria:
+  inhalt:
+    name: "Inhalt"
+    indicators:
+      - "Wichtigste Informationen aus Text UND Grafik, bezogen auf die Frage"
+      - "Keine Informationen, die nicht in den Quellen stehen"
+  aufgabenerfuellung:
+    name: "Aufgabenerfüllung"
+    indicators:
+      - "Zahlen und Tendenzen der Grafik korrekt wiedergegeben"
+      - "Beziehung der Quellen (Ergänzung, Bestätigung, Widerspruch) erkannt"
+      - "Eigene Worte statt wörtlicher Übernahme"
+  kohaerenz:
+    name: "Kohärenz und Aufbau"
+    indicators:
+      - "Klarer Aufbau, sinnvolle Reihenfolge"
+      - "Quellenverweise (Laut dem Text …, Die Grafik zeigt …)"
+  wortschatz:
+    name: "Wortschatz"
+    indicators:
+      - "Redemittel zur Grafikbeschreibung (steigen, sinken, im Vergleich zu …)"
+      - "Präzise, sachliche Ausdrücke"
+  grammatik:
+    name: "Grammatik und Korrektheit"
+    indicators:
+      - "Satzbau, Kongruenz, indirekte Rede/Quellenangaben korrekt"
+      - "Fehler beeinträchtigen das Verständnis nicht"
+examples:
+  - text: >-
+      Laut dem Text nutzen immer mehr Studierende das Fahrrad, um zur Universität zu kommen.
+      Die Grafik bestätigt diese Entwicklung: Der Anteil stieg von 18 % im Jahr 2015 auf 31 %
+      im Jahr 2023. Im Gegensatz zum Text, der vor allem Umweltgründe nennt, zeigt die Grafik
+      jedoch, dass …
+    note: "Auszug aus einem ca. 130 Wörter langen Text"
+    score: 4
+    rationale: "Beide Quellen mit korrekten Zahlen, Widerspruch erkannt, gute Quellenverweise; kleine Lücke bei der Frage."
+  - text: >-
+      Das Fahrrad ist sehr gut für die Umwelt und alle Studenten sollen Fahrrad fahren. In
+      meiner Stadt gibt es viele Fahrräder. Die Grafik zeigt 50 % Fahrrad.
+    note: "Gesamter Text, ca. 35 Wörter"
+    score: 1
+    rationale: "Eigene Meinung statt Zusammenfassung, falsche Zahl aus der Grafik, Text kaum berücksichtigt, viel zu kurz."
