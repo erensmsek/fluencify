@@ -50,12 +50,14 @@ class JobError(Exception):
 Handler = Callable[[Session, Submission], Feedback]
 
 
-def _writing_not_ready(_db: Session, _submission: Submission) -> Feedback:
-    # P04-T05 writing_pipeline.py ile değiştirilecek.
-    raise JobError("PIPELINE_NOT_READY", "Die Schreiben-Auswertung ist noch nicht verfügbar.")
+def _writing(db: Session, submission: Submission) -> Feedback:
+    # Tembel içe aktarma: writing_pipeline bu modülden JobError alır (döngüsel import olmasın).
+    from app.submissions.writing_pipeline import handle_writing
+
+    return handle_writing(db, submission)
 
 
-HANDLERS: dict[str, Handler] = {"writing": _writing_not_ready}
+HANDLERS: dict[str, Handler] = {"writing": _writing}
 
 
 def _now() -> datetime:

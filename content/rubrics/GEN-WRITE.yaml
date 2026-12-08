@@ -1,0 +1,45 @@
+# KI-Bewertungsrubrik für GEN-WRITE (freies Schreiben, z. B. E-Mail, Nachricht; A1–B1)
+# Bewertung relativ zum Niveau der Aufgabe (level). P04-T05, 04 §4.
+id: GEN-WRITE
+title: "Freies Schreiben (E-Mail, Nachricht)"
+task_summary: >-
+  Ein kurzer Gebrauchstext (z. B. E-Mail oder Nachricht) nach den Vorgaben der Aufgabe.
+  Bewerte im Verhältnis zum Niveau der Aufgabe: Ein einfacher, aber korrekter Text kann auf
+  A2 eine 5 erhalten.
+word_limits: {min: null, max: null}  # kommen aus der Aufgabe (min_words / max_words)
+bands:
+  5: "Alle Inhaltspunkte erfüllt; Textsorte (Anrede, Gruß, Register) passt; für das Niveau sehr sicherer Wortschatz und Satzbau."
+  4: "Alle Inhaltspunkte erfüllt; Textsorte meist passend; einzelne Fehler, die nicht stören."
+  3: "Die meisten Inhaltspunkte erfüllt; Textsorte erkennbar; mehrere Fehler, Text bleibt verständlich."
+  2: "Wichtige Inhaltspunkte fehlen; Register oder Textsorte unpassend; viele Fehler."
+  1: "Aufgabe kaum erfüllt; Text schwer verständlich."
+  0: "Kein bewertbarer Text (leer, nicht Deutsch oder themenfremd)."
+criteria:
+  inhalt:
+    name: "Inhalt"
+    indicators: ["Alle in der Aufgabe genannten Punkte werden angesprochen"]
+  aufgabenerfuellung:
+    name: "Aufgabenerfüllung"
+    indicators: ["Textsorte, Anrede, Grußformel und Register (du/Sie) passen zur Situation"]
+  kohaerenz:
+    name: "Kohärenz und Aufbau"
+    indicators: ["Sätze sind sinnvoll verbunden (und, aber, weil, deshalb …)"]
+  wortschatz:
+    name: "Wortschatz"
+    indicators: ["Passender Wortschatz für das Niveau der Aufgabe"]
+  grammatik:
+    name: "Grammatik und Korrektheit"
+    indicators: ["Verbstellung, Konjugation, Kasus auf dem Niveau der Aufgabe"]
+examples:
+  - text: >-
+      Sehr geehrte Frau Dr. Krüger, leider bin ich seit gestern krank und kann am Freitag
+      nicht an der Prüfung teilnehmen. Ich habe Fieber und muss im Bett bleiben. Könnte ich
+      die Prüfung an einem anderen Termin schreiben? … Mit freundlichen Grüßen, Lena Weber
+    note: "Auszug, Niveau B1, ca. 90 Wörter"
+    score: 5
+    rationale: "Alle Punkte (Entschuldigung, Grund, Ersatztermin), formelles Register korrekt, kaum Fehler."
+  - text: >-
+      Hallo Krüger, ich bin krank. Ich nicht kommen Freitag. Tschüss
+    note: "Gesamter Text, Niveau B1"
+    score: 1
+    rationale: "Viel zu kurz, Frage nach Ersatztermin fehlt, Anrede und Gruß unpassend, Verb fehlt."

@@ -17,7 +17,7 @@
 | P01 Temel altyapı | Tamamlandı | 8/8 | `main`'de (PR #1). Dal koruması atlandı (ekip kararı) |
 | P02 İçerik modeli ve alıştırma motoru | Tamamlandı | 9/9 | `main`'de (PR #1) |
 | P03 Lesen ve Hören | Bekliyor | 0/9 | |
-| P04 KI-Gateway ve Schreiben | Devam ediyor | 3/9 | T01 `main`'de (PR #3); T03 ve T04 bitti (erenbag). Sırada T05 (T02 ile birlikte) |
+| P04 KI-Gateway ve Schreiben | Devam ediyor | 3/9 | T01 `main`'de (PR #3); T03 ve T04 `main`'de (PR #4); T05 kodu bitti (erenbag), kalibrasyon T02 setini bekliyor |
 | P05 Sprechen | Bekliyor | 0/8 | |
 | P06 Sınav simülasyonu ve ilerleme | Bekliyor | 0/7 | |
 | P07 Demo hazırlığı | Bekliyor | 0/8 | |
@@ -35,7 +35,7 @@
 
 | Görev | Kim (= dal adı) | Başlangıç | Not |
 |---|---|---|---|
-| – | – | – | – |
+| P04-T05 | erenbag | 2026-12-08 | Kod ve testler bitti; kalan: kalibrasyon (≥ %70 bant uyumu), T02'nin kalibrasyon setine bağlı |
 
 ## Son tamamlananlar
 
