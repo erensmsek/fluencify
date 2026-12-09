@@ -39,11 +39,11 @@ export function SubmissionStatus({
   if (phase === "failed") {
     return (
       <section role="alert" className="flex flex-col gap-3 rounded-2xl border border-error/40 bg-error-subtle p-5">
-        <p className="inline-flex items-start gap-2 font-medium text-error">
+        <p className="inline-flex items-start gap-2 font-medium [&>svg]:text-error">
           <CircleAlert className="mt-0.5 size-4 shrink-0" />
           {tf(errorKey(errorCode))}
         </p>
-        <p className="text-sm text-muted-foreground">{t("textBleibt")}</p>
+        <p className="text-sm text-foreground/80">{t("textBleibt")}</p>
         <Button className="self-start" onClick={onResend} disabled={resending}>
           <RotateCcw />
           {resending ? t("wirdGesendet") : t("erneutSenden")}

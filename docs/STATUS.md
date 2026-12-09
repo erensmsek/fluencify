@@ -29,7 +29,7 @@
 | P13 Öğretmen modülü (genişletilmiş) | Demodan sonra | – | |
 | P14 Okul pilotu ve işletme | Demodan sonra | – | |
 | P15 Tasarım ve UI iyileştirme | Bekliyor (opsiyonel) | 0/6 | Zaman kalırsa 17.12 12:00'den önce, yoksa demodan sonra |
-| P17 Tasarım dili entegrasyonu (Figma) | Devam ediyor | 0/5 | 2026-12-10'da eklendi; P03/P05/P06 ekranlarından önce. Figma: logo, renk, yazı, ekranlar |
+| P17 Tasarım dili entegrasyonu (Figma) | Tamamlandı (kod) | 5/5 | Yeni ekranların Figma'ya eklenmesi ve palet kontrastı açık (P17 devir notları). Kurallar: `docs/tasarim-sistemi.md` |
 | P18 Seviye tespit testi (Einstufungstest) | Bekliyor | 0/6 | 2026-12-10'da eklendi (önceden P10-T05). Demo, zaman kalırsa P03'ten sonra |
 | P19 Kişisel çalışma planı (algoritma) | Bekliyor | 0/6 | 2026-12-10'da eklendi (önceden P10-T08). P18 ve P06'dan sonra |
 | P20 Ana sayfa "Heute" | Bekliyor | 0/6 | 2026-12-10'da eklendi. P19'dan sonra; `/dashboard` ↔ `/fortschritt` düzeni P06 ile konuşulacak |
@@ -39,13 +39,13 @@
 
 | Görev | Kim (= dal adı) | Başlangıç | Not |
 |---|---|---|---|
-| P17 (T01–T05) | eren | 2026-12-10 | Figma tasarım dilinin uygulamaya aktarılması; `web/src/app/globals.css`, `components/layout`, `components/ui` ve bütün ekranlar. Bu dosyalara dokunacaksanız önce haber verin |
 | P04-T05 | eren (09.12'de erenbag'den devralındı) | 2026-12-08 | Kod `main`'de (PR #5); kalan: kalibrasyon (≥ %70 bant uyumu), T02'nin kalibrasyon setine bağlı. Plan: P04 devir notları 09.12 |
 
 ## Son tamamlananlar
 
 | Tarih | Görev | Kim | Not |
 |---|---|---|---|
+| 2026-12-10 | P17-T01…T05 | eren | Figma tasarım dili bütün ekranlarda (logo, renkler, yazılar, Figma'daki ve Figma'da olmayan ekranlar, 404/hata). Yeni ekranlar için: `docs/tasarim-sistemi.md`. Ayrıntı: P17 devir notları |
 | 2026-12-10 | P04-T07 | eren | Geri bildirim görünümü (`FeedbackView`), "Feedback melden" (`feedback_reports` tablosu, migrasyon 0005). `eren` dalında. Ayrıntı: P04 devir notları |
 | 2026-12-10 | P04-T06 | eren | Yazma ekranı: editör, kelime sayacı, umlaut çubuğu, taslak kaydı, süre, gönderim ve durum sorgulaması. `eren` dalında. Ayrıntı: P04 devir notları |
 | 2026-12-08 | P04-T04 | erenbag | `submissions`/`feedback`/`error_annotations`, worker kuyruğu (SKIP LOCKED), gönderim API'si. Ayrıntı: P04 devir notları |

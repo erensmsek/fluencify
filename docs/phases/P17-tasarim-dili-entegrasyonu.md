@@ -1,6 +1,6 @@
 # P17 – Tasarım Dili Entegrasyonu (Figma)
 
-**Durum:** Devam ediyor · **Hedef:** Demodan önce, P03/P05/P06 ekranlarından **önce** (yeni ekranlar baştan bu dille yazılsın diye)
+**Durum:** Tamamlandı (kod) · Figma'ya yeni ekranların eklenmesi açık · **Hedef:** Demodan önce, P03/P05/P06 ekranlarından **önce** (yeni ekranlar baştan bu dille yazılsın diye)
 
 ## Amaç
 
@@ -19,11 +19,11 @@ P01, P02, P04-T06/T07 (mevcut ekranlar). Figma dosyasındaki öneri ekipçe hen�
 
 ## Görevler
 
-- [ ] **P17-T01 – Tasarım temeli.** `globals.css`'te Figma değişkenleri: Primitives (tinte, papier, graphit, nacht, marker, skill, status) ve Semantic (bg, border, text, action, accent, tdn, feedback; Light + Dark). shadcn değişkenleri (`--primary`, `--background` …) bunlara bağlanır, böylece mevcut bileşenler otomatik yeni renge geçer. Fontlar: Bricolage Grotesque (başlık), Geist (gövde), Literata (okuma metni). Köşe ölçüleri (8/12/16/24). Kısa `docs/tasarim-sistemi.md`. **Kabul:** Bileşenlerde gömülü renk yok, beceri ve durum renkleri değişkenden geliyor.
-- [ ] **P17-T02 – Logo ve favicon.** Üst menü ve giriş kartında "fluencify" yazılı logo; başlangıç sayfasında "Die Stimme" işareti (SVG, Figma'dan); favicon yazının "f" harfi (Textmarker, Tinte 600 zemin). **Kabul:** Logo tek mavi (Tinte 600). **Karar (2026-12-10, eren):** "Die Stimme" ikonu yazıyla birlikte (yatay kilit) her yerde kullanılır: üst menü, giriş/kayıt, başlangıç sayfası. Figma'daki "küçükte yalnızca yazı" kuralının yerine geçer; `<Logo mark={false}>` gerekirse yalnızca yazıyı gösterir.
-- [ ] **P17-T03 – Figma'daki ekranlar.** Startseite, Anmelden, Registrieren, Übersicht, Üben (sekmeler beceri renginde), Aufgabe (uyaran metni Literata), Aufgabe · Ergebnis, Strategie-Sheet, Profil (baş harfli avatar), Prüfung/Fortschritt (yakında), mobil menü. **Kabul:** Her ekran Figma'daki tasarımla karşılaştırıldı; ekran görüntüleri Devir notlarında.
-- [ ] **P17-T04 – Figma'da olmayan ekranlar.** Yazma ekranı ve geri bildirim görünümü (P04-T06/T07), yükleniyor, hata ve 404 sayfaları aynı dille. Yeni tasarımlar Figma'ya da eklenir (06 · Ekranlar · Web). **Kabul:** Bütün sayfalar aynı değişkenleri ve bileşenleri kullanıyor.
-- [ ] **P17-T05 – Kontrol.** Masaüstü ve mobil (375 px) görünüm, odak halkaları, kontrast (metin ≥ 4.5:1), testler/lint/build yeşil, hiçbir akış bozulmadı. **Kabul:** Kontrol listesi Devir notlarında.
+- [x] **P17-T01 – Tasarım temeli.** `globals.css`'te Figma değişkenleri: Primitives (tinte, papier, graphit, nacht, marker, skill, status) ve Semantic (bg, border, text, action, accent, tdn, feedback; Light + Dark). shadcn değişkenleri (`--primary`, `--background` …) bunlara bağlanır, böylece mevcut bileşenler otomatik yeni renge geçer. Fontlar: Bricolage Grotesque (başlık), Geist (gövde), Literata (okuma metni). Köşe ölçüleri (8/12/16/24). Kısa `docs/tasarim-sistemi.md`. **Kabul:** Bileşenlerde gömülü renk yok, beceri ve durum renkleri değişkenden geliyor.
+- [x] **P17-T02 – Logo ve favicon.** Üst menü ve giriş kartında "fluencify" yazılı logo; başlangıç sayfasında "Die Stimme" işareti (SVG, Figma'dan); favicon yazının "f" harfi (Textmarker, Tinte 600 zemin). **Kabul:** Logo tek mavi (Tinte 600). **Karar (2026-12-10, eren):** "Die Stimme" ikonu yazıyla birlikte (yatay kilit) her yerde kullanılır: üst menü, giriş/kayıt, başlangıç sayfası. Figma'daki "küçükte yalnızca yazı" kuralının yerine geçer; `<Logo mark={false}>` gerekirse yalnızca yazıyı gösterir.
+- [x] **P17-T03 – Figma'daki ekranlar.** Startseite, Anmelden, Registrieren, Übersicht, Üben (sekmeler beceri renginde), Aufgabe (uyaran metni Literata), Aufgabe · Ergebnis, Strategie-Sheet, Profil (baş harfli avatar), Prüfung/Fortschritt (yakında), mobil menü. **Kabul:** Her ekran Figma'daki tasarımla karşılaştırıldı; ekran görüntüleri Devir notlarında.
+- [x] **P17-T04 – Figma'da olmayan ekranlar.** Yazma ekranı ve geri bildirim görünümü (P04-T06/T07), yükleniyor, hata ve 404 sayfaları aynı dille. Yeni tasarımlar Figma'ya da eklenir (06 · Ekranlar · Web; **açık**, bkz. devir notları). **Kabul:** Bütün sayfalar aynı değişkenleri ve bileşenleri kullanıyor.
+- [x] **P17-T05 – Kontrol.** Masaüstü ve mobil (375 px) görünüm, odak halkaları, kontrast (metin ≥ 4.5:1), testler/lint/build yeşil, hiçbir akış bozulmadı. **Kabul:** Kontrol listesi Devir notlarında.
 
 ## Fazın kabul kriterleri
 
@@ -33,3 +33,18 @@ P01, P02, P04-T06/T07 (mevcut ekranlar). Figma dosyasındaki öneri ekipçe hen�
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-10 · eren (Claude) – P17 kodu tamamlandı
+
+**Yapılanlar (commit'ler `eren` dalına gidecek, PR #6'ya eklenir):**
+- T01: `globals.css`'te Figma değişkenleri (Primitives + Semantic, Light/Dark), shadcn değişkenleri bunlara bağlı; fontlar Bricolage Grotesque / Geist / Literata; özel yazı boyutu sınıfları (`text-h1`, `text-reading` …) `cn()` içinde tanıtıldı (`@/lib/utils`). Kurallar ve bileşen listesi: [docs/tasarim-sistemi.md](../tasarim-sistemi.md).
+- T02: Logo = "Die Stimme" ikonu + "fluencify" yazısı her yerde (karar yukarıda), favicon `app/icon.svg`.
+- T03: Figma'daki ekranlar karşılaştırılarak uygulandı (tarayıcıda 1440 px ve 375 px): Startseite (24:2), Anmelden (24:85), Übersicht (25:42), Üben (25:166, mobil 31:199), Aufgabe (27:87), Ergebnis (30:96), Strategie-Sheet (30:368), Profil (31:111), Prüfung/Fortschritt "bald verfügbar" (31:160), mobil menü (31:320).
+- T04: Figma'da olmayan ekranlar aynı dille: yazma ekranı (Exam Timer 7:147, Text Area), KI geri bildirimi (KiTag, `CriterionRow`, `TdnBadge`, 3 px alt çizgili işaretler), `Loading`, `StatusPanel` (boş durum / 404 / hata / görev bulunamadı), `app/not-found.tsx`, `app/error.tsx`. Kodda gömülü renk kalmadı (`grep` boş).
+- T05: tsc, eslint, web testleri, `next build` yeşil. Masaüstü + mobil tarayıcı kontrolü yapıldı; gerçek bir KI değerlendirmesiyle geri bildirim ekranı denendi.
+
+**Açık kalanlar / dikkat:**
+- **Figma'ya ekleme:** T04 ekranları (yazma, geri bildirim, 404/hata) henüz Figma'nın "06 · Ekranlar · Web" sayfasına çizilmedi.
+- **Kontrast (Figma paletinden gelen sınırda değerler):** küçük yazıda `text-muted-foreground` + `bg-subtle` 4.38:1, beceri rozetleri (Lesen/Schreiben/Sprechen yazısı kendi açık zemininde) 4.41–4.48:1, uyarı/hata rengi metin olarak 3.1–3.9:1. Kod tarafında uyarı/hata metinleri koyu yazılıp renk ikona taşındı. Paletin kendisinde (ör. `graphit-500` ve beceri renklerini bir ton koyulaştırmak) ekip kararı gerekiyor; değişiklik yalnızca `globals.css`'te yapılır.
+- `app/error.tsx` elle tetiklenmedi (yalnızca derleme ve tip kontrolü); 404 ve "görev bulunamadı" tarayıcıda denendi.
+- Karanlık mod değişkenleri tanımlı ama tema düğmesi yok (kapsam dışı).

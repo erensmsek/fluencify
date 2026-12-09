@@ -7,9 +7,10 @@ import { wordState, type WordTarget } from "@/lib/writing-core";
 
 const COLORS = {
   empty: "text-muted-foreground",
-  under: "text-warning",
+  // Uyarı/hata tonları küçük yazıda 4.5:1'e ulaşmıyor: durum rengi noktada, metin koyu kalır.
+  under: "text-foreground",
   ok: "text-success",
-  over: "text-error",
+  over: "text-foreground",
 } as const;
 
 const DOTS = {
@@ -19,7 +20,7 @@ const DOTS = {
   over: "bg-error",
 } as const;
 
-/** Kelime sayısı + hedef aralığı. Renk: altında sarı, aralıkta yeşil, üstünde kırmızı. */
+/** Kelime sayısı + hedef aralığı. Nokta rengi: altında sarı, aralıkta yeşil, üstünde kırmızı. */
 export function WordCounter({ words, target, id }: { words: number; target: WordTarget; id?: string }) {
   const t = useTranslations("schreiben.woerter");
   const state = wordState(words, target);

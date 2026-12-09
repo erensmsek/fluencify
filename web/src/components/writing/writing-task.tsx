@@ -228,7 +228,7 @@ export function WritingTask({ task, mode = "practice" }: Props) {
       />
       <div className="flex flex-wrap items-center justify-between gap-2">
         <WordCounter id={counterId} words={words} target={target} />
-        <p className={cn("text-xs text-muted-foreground", !saveOk && "text-warning")}>
+        <p className={cn("text-xs text-muted-foreground", !saveOk && "font-medium text-foreground")}>
           {saveOk ? t("entwurfGespeichert") : t("entwurfNichtGespeichert")}
         </p>
       </div>
