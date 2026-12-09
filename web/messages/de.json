@@ -51,6 +51,7 @@
     }
   },
   "dashboard": {
+    "ueberschrift": "Übersicht",
     "begruessung": "Hallo, {name}!",
     "leer": {
       "titel": "Willkommen! Starten Sie Ihre erste Übung.",
@@ -65,7 +66,8 @@
     }
   },
   "platzhalter": {
-    "baldVerfuegbar": "Dieser Bereich wird gerade gebaut und ist bald verfügbar."
+    "baldVerfuegbar": "Dieser Bereich wird gerade gebaut und ist bald verfügbar.",
+    "badge": "bald verfügbar"
   },
   "profil": {
     "titel": "Mein Profil",

@@ -32,7 +32,7 @@ function NavLinks({ pathname, onNavigate }: { pathname: string; onNavigate: () =
         className={cn(
           "rounded-sm px-3 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
           active
-            ? "bg-primary-subtle text-primary"
+            ? "bg-primary-subtle font-semibold text-primary"
             : "text-muted-foreground hover:bg-subtle hover:text-foreground",
         )}
       >

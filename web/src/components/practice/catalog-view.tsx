@@ -9,7 +9,7 @@ import { Loading } from "@/components/common/loading";
 import { PageTitle } from "@/components/layout/page-title";
 import { Button } from "@/components/ui/button";
 import { LevelBadge } from "@/components/ui/level-badge";
-import { SKILL_STYLE, skillStyle, TaskTypeBadge } from "@/components/ui/skill";
+import { ScoreBar, SKILL_STYLE, TaskTypeBadge } from "@/components/ui/skill";
 import { cn } from "@/lib/utils";
 import { LEVELS, SKILLS, useTasks, type TaskSummary } from "@/lib/tasks";
 
@@ -154,7 +154,6 @@ export function CatalogView() {
 function TaskCard({ task }: { task: TaskSummary }) {
   const t = useTranslations("ueben.karte");
   const last = task.last_attempt;
-  const style = skillStyle(task.skill);
   const ratio = last && last.max_score > 0 ? Math.min(1, (last.raw_score ?? 0) / last.max_score) : 0;
   return (
     <Link
@@ -189,9 +188,7 @@ function TaskCard({ task }: { task: TaskSummary }) {
         {task.max_score > 0 && <span>{t("punkte", { n: task.max_score })}</span>}
         {last ? (
           <span className="ml-auto inline-flex items-center gap-2 font-semibold text-foreground">
-            <span aria-hidden className="h-[5px] w-14 overflow-hidden rounded-[3px] bg-subtle">
-              <span className={cn("block h-full rounded-[3px]", style.bar)} style={{ width: `${ratio * 100}%` }} />
-            </span>
+            <ScoreBar skill={task.skill} ratio={ratio} className="w-14" />
             {t("zuletzt", { raw: last.raw_score ?? 0, max: last.max_score })}
           </span>
         ) : (
