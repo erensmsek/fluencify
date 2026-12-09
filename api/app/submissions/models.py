@@ -28,6 +28,10 @@ STATUS_FAILED = "failed"
 IN_PROGRESS = (STATUS_TRANSCRIBING, STATUS_ANALYZING)
 MAX_PROCESSING_ATTEMPTS = 3
 
+# "Feedback melden" gerekçeleri (P04-T07); arayüz metinleri de.json → schreiben.feedback.melden
+REPORT_REASONS = ("bewertung", "fehlermarkierung", "unverstaendlich", "sonstiges")
+MAX_REPORT_COMMENT_CHARS = 1000
+
 
 class Submission(Base):
     __tablename__ = "submissions"
@@ -96,3 +100,23 @@ class ErrorAnnotation(Base):
     explanation: Mapped[str | None] = mapped_column(Text)
 
     feedback: Mapped[Feedback] = relationship(back_populates="annotations")
+
+
+class FeedbackReport(Base):
+    """Öğrencinin KI-Einschätzung'u hatalı bulduğunu bildirmesi (P04-T07, "Feedback melden").
+
+    Kalibrasyon ve istem iyileştirmesi (P04-T02) için okunur; öğrenciye geri gösterilmez.
+    """
+
+    __tablename__ = "feedback_reports"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    submission_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("submissions.id", ondelete="CASCADE"), index=True
+    )
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    reason: Mapped[str] = mapped_column(String(32))  # REPORT_REASONS
+    comment: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

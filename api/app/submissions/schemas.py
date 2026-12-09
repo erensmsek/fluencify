@@ -2,9 +2,11 @@
 
 import uuid
 from datetime import datetime
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
+
+from app.submissions.models import MAX_REPORT_COMMENT_CHARS
 
 MAX_TEXT_CHARS = 10_000
 
@@ -53,3 +55,15 @@ class SubmissionOut(BaseModel):
     created_at: datetime
     finished_at: datetime | None
     feedback: FeedbackOut | None = None
+    # Bu kullanıcı geri bildirimi daha önce "Feedback melden" ile bildirdi mi? (P04-T07)
+    reported: bool = False
+
+
+class FeedbackReportCreate(BaseModel):
+    # models.REPORT_REASONS ile aynı tutulmalı
+    reason: Literal["bewertung", "fehlermarkierung", "unverstaendlich", "sonstiges"]
+    comment: str | None = Field(default=None, max_length=MAX_REPORT_COMMENT_CHARS)
+
+
+class FeedbackReportCreated(BaseModel):
+    id: uuid.UUID

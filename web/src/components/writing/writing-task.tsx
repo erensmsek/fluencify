@@ -1,13 +1,12 @@
 "use client";
 
 import { cn } from "cn";
-import { PenLine, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { use, useCallback, useEffect, useId, useRef, useState } from "react";
 import { browser } from "react-dom";
 
 import { StimulusView, TaskHeader } from "@/components/practice/task-parts";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api";
 import type { OpenTextItem, TaskPublic } from "@/lib/tasks";
@@ -23,6 +22,7 @@ import {
 } from "@/lib/writing-core";
 
 import { Editor, insertIntoTextarea } from "./editor";
+import { FeedbackView } from "./feedback-view";
 import { SubmissionStatus, type Phase } from "./submission-status";
 import { UmlautBar } from "./umlaut-bar";
 import { WordCounter } from "./word-counter";
@@ -238,7 +238,7 @@ export function WritingTask({ task, mode = "practice" }: Props) {
           <Send />
           {t("abgeben")}
         </Button>
-      ) : phase === "done" ? null : (
+      ) : (
         <SubmissionStatus
           phase={phase}
           errorCode={errorCode}
@@ -247,12 +247,16 @@ export function WritingTask({ task, mode = "practice" }: Props) {
           resending={send.isPending || retry.isPending}
         />
       )}
-
-      {phase === "done" && submission.data && (
-        <ResultPreview submission={submission.data} onStartOver={startOver} />
-      )}
     </div>
   );
+
+  // Geri bildirim hazırsa editörün yerine işaretli metin ve değerlendirme gösterilir (P04-T07).
+  const main =
+    phase === "done" && submission.data?.feedback ? (
+      <FeedbackView submission={submission.data} taskType={task.task_type} onStartOver={startOver} />
+    ) : (
+      editor
+    );
 
   return (
     <div className="flex flex-col gap-6">
@@ -264,31 +268,11 @@ export function WritingTask({ task, mode = "practice" }: Props) {
               <StimulusView key={s.id} stimulus={s} />
             ))}
           </div>
-          {editor}
+          {main}
         </div>
       ) : (
-        <div className="max-w-3xl">{editor}</div>
+        <div className="max-w-3xl">{main}</div>
       )}
     </div>
-  );
-}
-
-/** Geçici sonuç kartı; ayrıntılı geri bildirim görünümü P04-T07'de (FeedbackView). */
-function ResultPreview({ submission, onStartOver }: { submission: Submission; onStartOver: () => void }) {
-  const t = useTranslations("schreiben");
-  const fb = submission.feedback;
-  return (
-    <section className="flex flex-col gap-3 rounded-xl border bg-card p-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-lg font-semibold">{t("ergebnis.titel")}</h2>
-        <Badge variant="secondary">{t("kiEinschaetzung")}</Badge>
-      </div>
-      {fb?.score != null && <p className="text-2xl font-semibold">{t("ergebnis.punkte", { score: fb.score })}</p>}
-      {fb?.summary && <p className="whitespace-pre-line">{fb.summary}</p>}
-      <Button variant="outline" className="self-start" onClick={onStartOver}>
-        <PenLine />
-        {t("neuSchreiben")}
-      </Button>
-    </section>
   );
 }

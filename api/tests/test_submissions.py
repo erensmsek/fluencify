@@ -11,7 +11,7 @@ from sqlalchemy import select
 
 from app.core.db import SessionLocal
 from app.submissions import queue
-from app.submissions.models import ErrorAnnotation, Feedback, Submission
+from app.submissions.models import ErrorAnnotation, Feedback, FeedbackReport, Submission
 from tests.conftest import login_as
 
 TEXT = "Sehr geehrte Frau Dr. Krüger,\nleider bin ich krank und kann am Freitag nicht kommen."
@@ -317,3 +317,69 @@ def test_worker_module_registers_all_tables():
     )
     result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
+
+
+# --- Feedback melden (P04-T07) -------------------------------------------------------
+
+
+def _done_submission(client, db) -> str:
+    sub_id = _submit(client)
+    assert queue.process_next_job(db, {"writing": _ok_handler}) is True
+    return sub_id
+
+
+def test_report_is_saved_with_reason(user_client, db):
+    sub_id = _done_submission(user_client, db)
+    assert _get(user_client, sub_id)["reported"] is False
+
+    res = user_client.post(
+        f"/api/submissions/{sub_id}/report",
+        json={"reason": "bewertung", "comment": "  Die Punktzahl ist zu niedrig.  "},
+    )
+    assert res.status_code == 201, res.text
+
+    db.expire_all()
+    rows = db.scalars(select(FeedbackReport)).all()
+    assert len(rows) == 1
+    row = rows[0]
+    assert (str(row.submission_id), row.reason, row.comment) == (
+        sub_id,
+        "bewertung",
+        "Die Punktzahl ist zu niedrig.",
+    )
+    assert str(row.id) == res.json()["id"]
+    assert _get(user_client, sub_id)["reported"] is True
+
+
+def test_report_without_comment(user_client, db):
+    sub_id = _done_submission(user_client, db)
+    res = user_client.post(
+        f"/api/submissions/{sub_id}/report", json={"reason": "fehlermarkierung", "comment": "  "}
+    )
+    assert res.status_code == 201
+    db.expire_all()
+    assert db.scalars(select(FeedbackReport.comment)).one() is None
+
+
+def test_report_requires_finished_feedback(user_client):
+    sub_id = _submit(user_client)
+    res = user_client.post(f"/api/submissions/{sub_id}/report", json={"reason": "sonstiges"})
+    assert res.status_code == 409
+    assert res.json()["error"]["code"] == "FEEDBACK_NOT_READY"
+
+
+def test_report_validates_reason_and_comment_length(user_client, db):
+    sub_id = _done_submission(user_client, db)
+    url = f"/api/submissions/{sub_id}/report"
+    assert user_client.post(url, json={"reason": "egal"}).status_code == 422
+    too_long = {"reason": "sonstiges", "comment": "x" * 1001}
+    assert user_client.post(url, json=too_long).status_code == 422
+
+
+def test_other_users_cannot_report(client, seeded, db):
+    login_as(client, email="a@example.de", name="A")
+    sub_id = _done_submission(client, db)
+    client.post("/api/auth/logout")
+    login_as(client, email="b@example.de", name="B")
+    res = client.post(f"/api/submissions/{sub_id}/report", json={"reason": "bewertung"})
+    assert res.status_code == 404

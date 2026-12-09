@@ -3,6 +3,7 @@
 - `POST /api/submissions/writing` `{attempt_id, text}` → 202 + gönderim kimliği (kuyruğa alınır)
 - `GET /api/submissions/{id}` → durum + (hazırsa) geri bildirim
 - `POST /api/submissions/{id}/retry` → başarısız gönderimi yeniden kuyruğa alır (en fazla 3 deneme)
+- `POST /api/submissions/{id}/report` → "Feedback melden": gerekçeyle kaydedilir (P04-T07)
 """
 
 import uuid
@@ -24,12 +25,15 @@ from app.submissions.models import (
     STATUS_FAILED,
     STATUS_QUEUED,
     Feedback,
+    FeedbackReport,
     Submission,
 )
 from app.submissions.queue import requeue_failed
 from app.submissions.schemas import (
     AnnotationOut,
     FeedbackOut,
+    FeedbackReportCreate,
+    FeedbackReportCreated,
     SubmissionCreated,
     SubmissionOut,
     WritingSubmissionCreate,
@@ -55,7 +59,18 @@ def _get_own_submission(db: Session, submission_id: uuid.UUID, user: User) -> Su
     return row
 
 
-def _out(sub: Submission) -> SubmissionOut:
+def _reported(db: Session, sub: Submission, user: User) -> bool:
+    return (
+        db.scalar(
+            select(FeedbackReport.id)
+            .where(FeedbackReport.submission_id == sub.id, FeedbackReport.user_id == user.id)
+            .limit(1)
+        )
+        is not None
+    )
+
+
+def _out(sub: Submission, reported: bool = False) -> SubmissionOut:
     fb = sub.feedback if sub.status == STATUS_DONE else None
     return SubmissionOut(
         id=sub.id,
@@ -68,6 +83,7 @@ def _out(sub: Submission) -> SubmissionOut:
         can_retry=_can_retry(sub),
         created_at=sub.created_at,
         finished_at=sub.finished_at,
+        reported=reported,
         feedback=None
         if fb is None
         else FeedbackOut(
@@ -132,7 +148,8 @@ def get_submission(
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> SubmissionOut:
-    return _out(_get_own_submission(db, submission_id, user))
+    sub = _get_own_submission(db, submission_id, user)
+    return _out(sub, reported=_reported(db, sub, user))
 
 
 @router.post("/{submission_id}/retry", response_model=SubmissionOut)
@@ -154,3 +171,29 @@ def retry_submission(
         )
     requeue_failed(db, sub)
     return _out(sub)
+
+
+@router.post(
+    "/{submission_id}/report",
+    response_model=FeedbackReportCreated,
+    status_code=status.HTTP_201_CREATED,
+)
+def report_feedback(
+    submission_id: uuid.UUID,
+    body: FeedbackReportCreate,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> FeedbackReportCreated:
+    """Öğrenci KI-Einschätzung'u hatalı bulursa gerekçesiyle bildirir (P04-T07)."""
+    sub = _get_own_submission(db, submission_id, user)
+    if sub.status != STATUS_DONE:
+        raise AppError(
+            409, "FEEDBACK_NOT_READY", "Zu dieser Abgabe gibt es noch keine Rückmeldung."
+        )
+    comment = (body.comment or "").strip() or None
+    report = FeedbackReport(
+        submission_id=sub.id, user_id=user.id, reason=body.reason, comment=comment
+    )
+    db.add(report)
+    db.commit()
+    return FeedbackReportCreated(id=report.id)

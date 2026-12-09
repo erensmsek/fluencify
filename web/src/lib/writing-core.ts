@@ -214,3 +214,74 @@ export type KnownErrorCode = (typeof KNOWN_ERROR_CODES)[number];
 export function errorKey(code: string | null | undefined): KnownErrorCode | "allgemein" {
   return (KNOWN_ERROR_CODES as readonly string[]).includes(code ?? "") ? (code as KnownErrorCode) : "allgemein";
 }
+
+// ------------------------------------------------------------------ geri bildirim (P04-T07)
+
+export const ERROR_CATEGORIES = [
+  "grammatik",
+  "rechtschreibung",
+  "zeichensetzung",
+  "wortschatz",
+  "kohaerenz",
+  "aufgabe",
+] as const;
+export type ErrorCategory = (typeof ERROR_CATEGORIES)[number];
+
+export function isErrorCategory(c: string): c is ErrorCategory {
+  return (ERROR_CATEGORIES as readonly string[]).includes(c);
+}
+
+export type Segment = { text: string; start: number; annotation: number | null };
+
+/**
+ * Metni işaretli ve işaretsiz parçalara böler. `annotation`, verilen listedeki sıradır.
+ * Konumlar Python indeksidir (kod noktası); JS dizesi UTF-16 olduğu için emoji vb. karakterlerde
+ * dönüştürülür. Geçersiz veya öncekiyle çakışan işaretlemeler atlanır.
+ */
+export function segmentText(text: string, annotations: { start: number; end: number }[]): Segment[] {
+  const chars = Array.from(text); // kod noktaları
+  const toUnit = (cp: number) => chars.slice(0, cp).join("").length;
+  const order = annotations
+    .map((a, i) => ({ start: a.start, end: a.end, i }))
+    .filter((a) => Number.isInteger(a.start) && Number.isInteger(a.end) && a.start >= 0 && a.end > a.start && a.end <= chars.length)
+    .sort((a, b) => a.start - b.start || a.end - b.end);
+
+  const segments: Segment[] = [];
+  let pos = 0; // kod noktası
+  for (const a of order) {
+    if (a.start < pos) continue; // çakışma
+    if (a.start > pos) segments.push({ text: chars.slice(pos, a.start).join(""), start: toUnit(pos), annotation: null });
+    segments.push({ text: chars.slice(a.start, a.end).join(""), start: toUnit(a.start), annotation: a.i });
+    pos = a.end;
+  }
+  if (pos < chars.length) segments.push({ text: chars.slice(pos).join(""), start: toUnit(pos), annotation: null });
+  return segments;
+}
+
+export type Tdn = "unter3" | "3" | "4" | "5";
+
+/**
+ * Tek bir Schreiben görevinin 0–5 puanı için TDN tahmini. 02 §9: 2 görev × 0–5 → ×2 = 0–20;
+ * tek görev için puan × 4. Bantlar: 0–4 TDN 3 altı, 5–9 TDN 3, 10–15 TDN 4, 16–20 TDN 5.
+ */
+export function tdnForWritingScore(score: number): Tdn {
+  const scaled = Math.max(0, Math.min(5, score)) * 4;
+  if (scaled >= 16) return "5";
+  if (scaled >= 10) return "4";
+  if (scaled >= 5) return "3";
+  return "unter3";
+}
+
+/** Sert kural adlarını (api/app/ai/rubric.py) arayüz açıklamasına çevirir. */
+export function ruleNotes(applied: unknown): ("zuKurz" | "zuLang" | "themaVerfehlt" | "quelle")[] {
+  if (!Array.isArray(applied)) return [];
+  const out = new Set<"zuKurz" | "zuLang" | "themaVerfehlt" | "quelle">();
+  for (const r of applied) {
+    if (typeof r !== "string") continue;
+    if (/UNDER/.test(r)) out.add("zuKurz");
+    else if (/OVER/.test(r)) out.add("zuLang");
+    else if (r === "OFF_TOPIC") out.add("themaVerfehlt");
+    else if (r === "SOURCE_ERRORS") out.add("quelle");
+  }
+  return [...out];
+}

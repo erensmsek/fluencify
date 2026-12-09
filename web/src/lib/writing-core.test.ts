@@ -14,8 +14,11 @@ import {
   loadDraft,
   parseDraft,
   remainingSeconds,
+  ruleNotes,
   saveDraft,
+  segmentText,
   serializeDraft,
+  tdnForWritingScore,
   umlautForKey,
   wordState,
   wordTarget,
@@ -149,5 +152,49 @@ describe("süre ve durum", () => {
     assert.equal(errorKey("LLM_UNAVAILABLE"), "LLM_UNAVAILABLE");
     assert.equal(errorKey("SOMETHING_NEW"), "allgemein");
     assert.equal(errorKey(null), "allgemein");
+  });
+});
+
+describe("geri bildirim", () => {
+  it("metni işaretli parçalara böler", () => {
+    const text = "Ich habe gestern gegeht.";
+    const segs = segmentText(text, [{ start: 17, end: 23 }]);
+    assert.deepEqual(segs, [
+      { text: "Ich habe gestern ", start: 0, annotation: null },
+      { text: "gegeht", start: 17, annotation: 0 },
+      { text: ".", start: 23, annotation: null },
+    ]);
+    assert.equal(segs.map((s) => s.text).join(""), text);
+  });
+
+  it("çakışan ve geçersiz işaretlemeleri atlar, sırayı korur", () => {
+    const segs = segmentText("abcdefgh", [
+      { start: 4, end: 6 },
+      { start: 0, end: 3 },
+      { start: 2, end: 5 }, // 0–3 ile çakışır
+      { start: 7, end: 99 }, // metin dışı
+      { start: 5, end: 5 }, // boş
+    ]);
+    assert.deepEqual(
+      segs.map((s) => [s.text, s.annotation]),
+      [["abc", 1], ["d", null], ["ef", 0], ["gh", null]],
+    );
+  });
+
+  it("Python konumlarını (kod noktası) emoji sonrası doğru çevirir", () => {
+    const text = "Hi 😀 Fehler";
+    const segs = segmentText(text, [{ start: 5, end: 11 }]);
+    assert.equal(segs[1].text, "Fehler");
+    assert.equal(text.slice(segs[1].start, segs[1].start + 6), "Fehler");
+  });
+
+  it("puan → TDN (02 §9, ×4)", () => {
+    assert.deepEqual([0, 1, 2, 3, 4, 5].map(tdnForWritingScore), ["unter3", "unter3", "3", "4", "5", "5"]);
+  });
+
+  it("sert kural notları", () => {
+    assert.deepEqual(ruleNotes(["SCH1_UNDER_200", "OFF_TOPIC"]), ["zuKurz", "themaVerfehlt"]);
+    assert.deepEqual(ruleNotes(["SCH2_OVER_200", "SOURCE_ERRORS", 5]), ["zuLang", "quelle"]);
+    assert.deepEqual(ruleNotes(null), []);
   });
 });

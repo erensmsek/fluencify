@@ -242,9 +242,67 @@
       "NETWORK_ERROR": "Der Server ist nicht erreichbar. Bitte prüfen Sie Ihre Verbindung.",
       "allgemein": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
     },
-    "ergebnis": {
-      "titel": "Ihre Einschätzung",
-      "punkte": "{score} von 5 Punkten"
+    "feedback": {
+      "titel": "Ihre KI-Einschätzung",
+      "punkteLabel": "{score} von 5 Punkten",
+      "tdn": {
+        "unter3": "Entspricht etwa: unter TDN 3",
+        "3": "Entspricht etwa: TDN 3",
+        "4": "Entspricht etwa: TDN 4",
+        "5": "Entspricht etwa: TDN 5",
+        "hinweis": "Grobe Schätzung für eine einzelne Aufgabe – kein offizielles TestDaF-Ergebnis."
+      },
+      "regeln": {
+        "zuKurz": "Die Punktzahl wurde begrenzt, weil der Text zu kurz ist.",
+        "zuLang": "Die Punktzahl wurde begrenzt, weil der Text zu lang ist.",
+        "themaVerfehlt": "Die Punktzahl wurde begrenzt, weil der Text das Thema verfehlt.",
+        "quelle": "Punktabzug: Einige Angaben stimmen nicht mit dem Lesetext oder der Grafik überein."
+      },
+      "ihrText": "Ihr Text mit Markierungen",
+      "markierungHinweis": "Klicken Sie auf eine Markierung, um die Erklärung und einen Vorschlag zu sehen.",
+      "keineFehler": "In Ihrem Text wurden keine Fehler markiert.",
+      "legende": "Fehlerarten",
+      "kategorien": {
+        "grammatik": "Grammatik",
+        "rechtschreibung": "Rechtschreibung",
+        "zeichensetzung": "Zeichensetzung",
+        "wortschatz": "Wortschatz",
+        "kohaerenz": "Zusammenhang",
+        "aufgabe": "Aufgabe"
+      },
+      "quelleLT": "Regelprüfung",
+      "quelleKI": "KI",
+      "vorschlag": "Vorschlag",
+      "schliessen": "Erklärung schließen",
+      "kriterien": {
+        "titel": "Bewertung nach Kriterien",
+        "inhalt": "Inhalt",
+        "aufgabenerfuellung": "Aufgabenerfüllung",
+        "kohaerenz": "Kohärenz und Aufbau",
+        "wortschatz": "Wortschatz",
+        "grammatik": "Grammatik"
+      },
+      "staerken": "Stärken",
+      "verbesserungen": "Verbesserungen",
+      "redemittel": "Nützliche Redemittel",
+      "verbesserterAbsatz": "Verbesserter Absatz",
+      "verbesserterHinweis": "Ein Vorschlag der KI – vergleichen Sie ihn mit Ihrem Text.",
+      "modell": "Erstellt mit dem offenen Modell {model}",
+      "melden": {
+        "knopf": "Feedback melden",
+        "titel": "Was stimmt an dieser Einschätzung nicht?",
+        "bewertung": "Die Punktzahl passt nicht",
+        "fehlermarkierung": "Eine Fehlermarkierung ist falsch",
+        "unverstaendlich": "Die Rückmeldung ist unverständlich",
+        "sonstiges": "Etwas anderes",
+        "kommentar": "Kommentar (optional)",
+        "senden": "Meldung senden",
+        "wirdGesendet": "Wird gesendet …",
+        "abbrechen": "Abbrechen",
+        "danke": "Danke! Ihre Meldung wurde gespeichert. Sie hilft uns, die KI-Einschätzung zu verbessern.",
+        "schonGemeldet": "Sie haben diese Einschätzung bereits gemeldet. Danke!",
+        "fehler": "Die Meldung konnte nicht gesendet werden. Bitte versuchen Sie es erneut."
+      }
     }
   }
 }

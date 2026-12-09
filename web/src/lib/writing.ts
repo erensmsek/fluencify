@@ -42,6 +42,8 @@ export type Submission = {
   created_at: string;
   finished_at: string | null;
   feedback: WritingFeedback | null;
+  /** Bu kullanıcı geri bildirimi "Feedback melden" ile bildirdi mi? */
+  reported: boolean;
 };
 
 const POLL_MS = 2000;
@@ -117,5 +119,22 @@ export function useRetrySubmission() {
     mutationFn: (id: string) =>
       apiFetch<Submission>(`/api/submissions/${encodeURIComponent(id)}/retry`, { method: "POST" }),
     onSuccess: (sub) => qc.setQueryData(["submission", sub.id], sub),
+  });
+}
+
+export const REPORT_REASONS = ["bewertung", "fehlermarkierung", "unverstaendlich", "sonstiges"] as const;
+export type ReportReason = (typeof REPORT_REASONS)[number];
+
+/** "Feedback melden": gerekçe ve isteğe bağlı yorumla kaydedilir (P04-T07). */
+export function useReportFeedback(submissionId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { reason: ReportReason; comment?: string }) =>
+      apiFetch<{ id: string }>(`/api/submissions/${encodeURIComponent(submissionId)}/report`, {
+        method: "POST",
+        body: JSON.stringify(body),
+      }),
+    onSuccess: () =>
+      qc.setQueryData<Submission>(["submission", submissionId], (s) => (s ? { ...s, reported: true } : s)),
   });
 }

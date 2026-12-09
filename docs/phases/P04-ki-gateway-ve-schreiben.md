@@ -59,7 +59,7 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
     SCH-2 için solda metin + grafik, sağda editör. "Abgeben" → durum göstergesi ("Text wird geprüft … / Feedback wird erstellt …").
   - **Kabul:** Sayfa yenilenince taslak kaybolmuyor. Gönderimden sonra durum sorgulaması çalışıyor. Hata durumunda metin editörde kalıyor ve "Erneut senden" düğmesi çıkıyor.
 
-- [~] **P04-T07 – Geri bildirim görünümü**
+- [x] **P04-T07 – Geri bildirim görünümü**
   - **Ne:** `FeedbackView`:
     - Metin üzerinde kategori renkleriyle işaretli hatalar. Tıklanınca açıklama + öneri gösterilir.
     - Genel puan (0–5) ve TDN yorumu.
@@ -88,6 +88,14 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
 
 <!-- En yeni en üstte. P04-T01: sağlayıcı limitleri ve seçilen modeller buraya. -->
 
+**2026-12-10 · eren (Claude ile) · P04-T07 bitti**
+
+- **Kod:** `web/src/components/writing/feedback-view.tsx` (`FeedbackView`). Yazma ekranı gönderim `done` olunca editörün yerine bunu gösterir (SCH-2'de kaynak solda kalır). Yardımcılar `writing-core.ts`'te: `segmentText` (işaretli metin parçaları; Python kod noktası konumlarını JS UTF-16'ya çevirir, çakışanları atar), `tdnForWritingScore`, `ruleNotes`. Testler `writing-core.test.ts`'te (toplam 19).
+- **Görünüm:** KI rozeti + 0–5 puan; yalnızca `SCH-*` görevlerinde TDN tahmini (02 §9'a göre puan × 4: 0–1 → TDN 3 altı, 2 → TDN 3, 3 → TDN 4, 4–5 → TDN 5; **kalibrasyonla (T02) gözden geçirilmeli**). Sert kurallar (`meta.applied_rules`) uygulandıysa açıklama satırı. İşaretli metin: 6 kategori renkli (grammatik kırmızı, rechtschreibung turuncu, zeichensetzung mavi, wortschatz mor, kohaerenz turkuaz, aufgabe pembe), tıklanınca kategori + kaynak (Regelprüfung/KI) + orijinal → öneri + açıklama. Kriter kartları (5 kriter, puan çubuğu + yorum), Stärken/Verbesserungen, Redemittel, açılır "Verbesserter Absatz", model adı.
+- **Feedback melden:** `POST /api/submissions/{id}/report {reason, comment?}` → `feedback_reports` (migrasyon `0005_feedback_reports`). Gerekçeler: `bewertung`, `fehlermarkierung`, `unverstaendlich`, `sonstiges`; yorum ≤ 1000 karakter. Yalnızca `done` gönderimde (yoksa 409 `FEEDBACK_NOT_READY`), başkasının gönderiminde 404. `GET /api/submissions/{id}` artık `reported` alanı döner (yenilemeden sonra "bereits gemeldet"). Testler `api/tests/test_submissions.py` (5 yeni; Docker'da toplam 243 geçti). Bildirimler T02 kalibrasyonunda ve istem iyileştirmesinde okunmalı: `select reason, comment, submission_id from feedback_reports;`.
+- **Kontrol:** Tarayıcıda örnek geri bildirimle (DB'ye elle yazıldı) masaüstü ve 375 px mobilde bakıldı; markaya tıklama, açılır paragraf, bildirim formu → DB kaydı, yenilemede "bereits gemeldet" denendi. Gerçek LLM çıktısıyla henüz denenmedi (anahtar yok).
+- **Bilinen sınır:** Uygulamada karanlık mod henüz sınıf tabanlı açılmıyor; renk sınıflarının `dark:` varyantları hazır ama görsel olarak denenmedi (P15).
+
 **2026-12-10 · eren (Claude ile) · P04-T06 bitti**
 
 - **Kod:** `web/src/components/writing/` (`writing-task.tsx` ana ekran, `editor.tsx`, `word-counter.tsx`, `umlaut-bar.tsx`, `writing-timer.tsx`, `submission-status.tsx`), `web/src/lib/writing.ts` (gönderim kancaları), `web/src/lib/writing-core.ts` (saf yardımcılar). Ortak görev parçaları (`TaskHeader`, `StimulusView`, `BackLink`) `components/practice/task-parts.tsx`'e taşındı. Metinler `de.json` → `schreiben`.
@@ -98,7 +106,7 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
 - **Umlaut:** düğmeler + `Alt`/`⌥` + a/o/u/s (Shift ile büyük harf; `KeyboardEvent.code` kullanıldığı için klavye düzeninden bağımsız). Ekleme `execCommand("insertText")` ile yapılır, Strg+Z çalışır. Tarayıcı yazım denetimi kapalı.
 - **Süre:** alıştırmada "Mit Zeitlimit üben" ile isteğe bağlı; `<WritingTask mode="exam">` ile zorunlu ve süre bitince metin otomatik gönderilir (P06 kullanacak). API şimdilik yalnızca `mode: "practice"` kabul ediyor; P06'da `attempts` şemasına `exam` eklenince `lib/writing.ts`'teki sabit değiştirilmeli.
 - **SCH-2 düzeni:** `stimulus` varsa solda metin + grafik (masaüstünde yapışkan), sağda editör; mobilde alt alta. `chart` stimulus'unda `src` (PNG, P03-T06) yoksa `data` tablo olarak gösterilir (JSONB anahtar sırasını korumadığı için metin sütunları önce).
-- **Geçici sonuç kartı:** `done` olunca puan + özet + "KI-Einschätzung – kein offizielles Ergebnis" rozeti. Ayrıntılı görünüm T07'de (`FeedbackView`) bunun yerine gelir.
+- **Sonuç:** `done` olunca T07'deki `FeedbackView` gösterilir (ilk sürümdeki geçici sonuç kartı kaldırıldı).
 - **Test:** `web/src/lib/writing-core.test.ts` (14 test, Node'un yerleşik test aracı, ek paket yok): `cd web && npm test`. CI'a `npm test` adımı eklendi; bunun için `tsconfig.json`'a `allowImportingTsExtensions` eklendi. Tarayıcıda elle denendi (ayrı lokal stack, anahtarsız): yazma, umlaut düğmesi ve kısayolu, yenilemede taslak + süre, gönderim → `LLM_UNAVAILABLE` → metin duruyor → "Erneut senden" (retry ve metin değişince yeni gönderim), `done` görünümü (DB'ye elle yazılmış örnek geri bildirimle), SCH-2 düzeni, mobil 375 px.
 - **Bilinen sınır:** Groq/OpenRouter anahtarları olmadan gerçek geri bildirim gelmez (`LLM_UNAVAILABLE`), bu beklenen davranış. Docker Desktop harici diske (`/Volumes/...`) erişimi kaybederse `docker compose up` bind mount hatası verir ("mkdir /Volumes/...: file exists"); Docker Desktop'ı yeniden başlatın veya Settings → Resources → File sharing'i kontrol edin.
 
