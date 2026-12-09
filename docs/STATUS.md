@@ -29,7 +29,7 @@
 | P13 Öğretmen modülü (genişletilmiş) | Demodan sonra | – | |
 | P14 Okul pilotu ve işletme | Demodan sonra | – | |
 | P15 Tasarım ve UI iyileştirme | Bekliyor (opsiyonel) | 0/6 | Zaman kalırsa 17.12 12:00'den önce, yoksa demodan sonra |
-| P17 Tasarım dili entegrasyonu (Figma) | Devam ediyor | 5/6 | T01–T05 bitti (PR #6). Açık: T06 favicon düzeltmesi, yeni ekranların Figma'ya eklenmesi, palet kontrastı kararı (P17 devir notları). Kurallar: `docs/tasarim-sistemi.md` |
+| P17 Tasarım dili entegrasyonu (Figma) | Tamamlandı (kod) | 6/6 | T01–T06 bitti (PR #6; T06 = Figma'dan favicon). Açık: yeni ekranların Figma'ya eklenmesi, palet kontrastı kararı (P17 devir notları). Kurallar: `docs/tasarim-sistemi.md` |
 | P18 Seviye tespit testi (Einstufungstest) | Bekliyor | 0/6 | 2026-12-10'da eklendi (önceden P10-T05). Demo, zaman kalırsa P03'ten sonra |
 | P19 Kişisel çalışma planı (algoritma) | Bekliyor | 0/6 | 2026-12-10'da eklendi (önceden P10-T08). P18 ve P06'dan sonra |
 | P20 Ana sayfa "Heute" | Bekliyor | 0/6 | 2026-12-10'da eklendi. P19'dan sonra; `/dashboard` ↔ `/fortschritt` düzeni P06 ile konuşulacak |
@@ -45,7 +45,7 @@
 
 | Tarih | Görev | Kim | Not |
 |---|---|---|---|
-| 2026-12-10 | P17-T01…T05 | eren | Figma tasarım dili bütün ekranlarda (logo, renkler, yazılar, Figma'daki ve Figma'da olmayan ekranlar, 404/hata). Yeni ekranlar için: `docs/tasarim-sistemi.md`. Ayrıntı: P17 devir notları |
+| 2026-12-10 | P17-T01…T06 | eren | Figma tasarım dili bütün ekranlarda (logo, renkler, yazılar, Figma'daki ve Figma'da olmayan ekranlar, 404/hata). Yeni ekranlar için: `docs/tasarim-sistemi.md`. Ayrıntı: P17 devir notları |
 | 2026-12-10 | P04-T07 | eren | Geri bildirim görünümü (`FeedbackView`), "Feedback melden" (`feedback_reports` tablosu, migrasyon 0005). `eren` dalında. Ayrıntı: P04 devir notları |
 | 2026-12-10 | P04-T06 | eren | Yazma ekranı: editör, kelime sayacı, umlaut çubuğu, taslak kaydı, süre, gönderim ve durum sorgulaması. `eren` dalında. Ayrıntı: P04 devir notları |
 | 2026-12-08 | P04-T04 | erenbag | `submissions`/`feedback`/`error_annotations`, worker kuyruğu (SKIP LOCKED), gönderim API'si. Ayrıntı: P04 devir notları |

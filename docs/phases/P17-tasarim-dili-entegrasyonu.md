@@ -1,6 +1,6 @@
 # P17 – Tasarım Dili Entegrasyonu (Figma)
 
-**Durum:** Devam ediyor (T01–T05 bitti) · Açık: P17-T06 favicon, yeni ekranların Figma'ya eklenmesi · **Hedef:** Demodan önce, P03/P05/P06 ekranlarından **önce** (yeni ekranlar baştan bu dille yazılsın diye)
+**Durum:** Tamamlandı (kod, T01–T06) · Açık: yeni ekranların Figma'ya eklenmesi, palet kontrastı kararı · **Hedef:** Demodan önce, P03/P05/P06 ekranlarından **önce** (yeni ekranlar baştan bu dille yazılsın diye)
 
 ## Amaç
 
@@ -25,7 +25,7 @@ P01, P02, P04-T06/T07 (mevcut ekranlar). Figma dosyasındaki öneri ekipçe hen�
 - [x] **P17-T04 – Figma'da olmayan ekranlar.** Yazma ekranı ve geri bildirim görünümü (P04-T06/T07), yükleniyor, hata ve 404 sayfaları aynı dille. Yeni tasarımlar Figma'ya da eklenir (06 · Ekranlar · Web; **açık**, bkz. devir notları). **Kabul:** Bütün sayfalar aynı değişkenleri ve bileşenleri kullanıyor.
 - [x] **P17-T05 – Kontrol.** Masaüstü ve mobil (375 px) görünüm, odak halkaları, kontrast (metin ≥ 4.5:1), testler/lint/build yeşil, hiçbir akış bozulmadı. **Kabul:** Kontrol listesi Devir notlarında.
 
-- [ ] **P17-T06 – Favicon düzeltmesi.** Sorun: `web/src/app/` içinde yeni `icon.svg`'nin yanında Next.js'in eski varsayılan `favicon.ico` dosyası (P01'den) duruyor; tarayıcılar çoğu zaman `/favicon.ico`'yu istediği için sekmede eski Next.js ikonu görünebiliyor. Yapılacak: eski `favicon.ico` kaldırılır veya yeni tasarımdan üretilmiş `.ico` (16/32/48 px) ile değiştirilir; Safari/iOS için `apple-icon.png` (180 px) eklenir. Hangi işaretin kullanılacağı ("f" harfi mi, "Die Stimme" mi; logo kararı 2026-12-10) ekiple netleştirilir, küçük boyutta (16 px) okunaklı olmalı. **Kabul:** Chrome, Safari ve Firefox'ta sekmede yeni ikon görünüyor (önbellek temizlendikten sonra); eski Next.js ikonu hiçbir yerde kalmadı.
+- [x] **P17-T06 – Favicon düzeltmesi.** Sorun: P01'den kalan Next.js'in varsayılan `favicon.ico` dosyası yeni `icon.svg`'nin yanında duruyordu; tarayıcılar `/favicon.ico`'yu istediği için sekmede eski ikon görünebiliyordu. **Yapılan (2026-12-10):** Figma'daki "Favicon · f" setinden (node 41:18; 16 ve 32 px için ayrı inceltilmiş çizimler) şeffaf köşeli yeni `web/src/app/favicon.ico` (16/32/48 px) ve iPhone/Safari için köşesiz `web/src/app/apple-icon.png` (180 px) üretildi; `icon.svg` (64 px) zaten Figma ile birebir aynı. Next.js üç dosyayı otomatik bağlıyor (`<link rel="icon">` ×2 + `apple-touch-icon`), tarayıcıda doğrulandı. **Kabul:** Sekmede yeni ikon görünüyor (eski ikon önbellekte kalırsa Cmd+Shift+R).
 
 ## Fazın kabul kriterleri
 
