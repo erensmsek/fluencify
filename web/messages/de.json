@@ -79,7 +79,8 @@
     }
   },
   "allgemein": {
-    "laden": "Wird geladen …"
+    "laden": "Wird geladen …",
+    "schliessen": "Schließen"
   },
   "footer": {
     "text": "Fluencify · Projekt an der Türkisch-Deutschen Universität",
@@ -188,7 +189,9 @@
       "ueber": "Über Position {n}.",
       "abgelegt": "Abschnitt an Position {n} abgelegt.",
       "abgebrochen": "Verschieben abgebrochen."
-    }
+    },
+    "richtig": "richtig",
+    "falsch": "falsch"
   },
   "dev": {
     "items": {

@@ -10,11 +10,11 @@ export type ItemProps<I extends Item, V> = {
   result?: ItemResult;
 };
 
-/** Doğru / yanlış / eksik (doğru ama seçilmemiş) durumları için ortak sınıflar. */
+/** Doğru / yanlış / eksik (doğru ama seçilmemiş) durumları için ortak sınıflar (Figma 30:170, 30:208, 30:213). */
 export const mark = {
-  correct: "border-emerald-600 bg-emerald-50 text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-100",
-  wrong: "border-red-600 bg-red-50 text-red-950 dark:bg-red-950/40 dark:text-red-100",
-  missed: "border-dashed border-emerald-600",
+  correct: "border-success bg-success-subtle text-foreground",
+  wrong: "border-error bg-error-subtle text-foreground",
+  missed: "border-dashed border-success text-success",
 } as const;
 
 export function asRecord(v: unknown): Record<string, string> {

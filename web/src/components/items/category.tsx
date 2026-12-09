@@ -69,7 +69,7 @@ export function Category({
                           onChange={() => onChange({ ...answers, [s.id]: c.id })}
                           className={cn(
                             "size-4 accent-primary",
-                            isSolution && "outline-2 outline-offset-2 outline-emerald-600",
+                            isSolution && "outline-2 outline-offset-2 outline-success",
                           )}
                         />
                       </td>

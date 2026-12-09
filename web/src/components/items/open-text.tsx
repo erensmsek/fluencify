@@ -36,12 +36,12 @@ export function OpenText({ item, value, onChange, disabled, result }: ItemProps<
         onChange={(e) => onChange(e.target.value)}
         className="min-h-60"
       />
-      <p className={cn("text-xs text-muted-foreground", outside && "text-amber-700 dark:text-amber-400")}>
+      <p className={cn("text-xs text-muted-foreground", outside && "text-warning")}>
         {t("woerter", { n: words })}
         {item.min_words != null && item.max_words != null &&
           ` · ${t("empfohlen", { min: item.min_words, max: item.max_words })}`}
       </p>
-      {result && <p className="rounded-lg bg-muted p-3 text-sm">{t("kiFolgt")}</p>}
+      {result && <p className="rounded-xl bg-subtle p-3 text-sm">{t("kiFolgt")}</p>}
     </div>
   );
 }
