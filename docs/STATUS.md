@@ -29,12 +29,14 @@
 | P13 Öğretmen modülü (genişletilmiş) | Demodan sonra | – | |
 | P14 Okul pilotu ve işletme | Demodan sonra | – | |
 | P15 Tasarım ve UI iyileştirme | Bekliyor (opsiyonel) | 0/6 | Zaman kalırsa 17.12 12:00'den önce, yoksa demodan sonra |
+| P17 Tasarım dili entegrasyonu (Figma) | Devam ediyor | 0/5 | 2026-12-10'da eklendi; P03/P05/P06 ekranlarından önce. Figma: logo, renk, yazı, ekranlar |
 | P16 Kâğıt tabanlı TestDaF | Bekliyor | 0/7 | Demodan sonra; şema alanları (`exam_format`, `listen_count`) P02-T01'de baştan eklenir |
 
 ## Şu an üzerinde çalışılan
 
 | Görev | Kim (= dal adı) | Başlangıç | Not |
 |---|---|---|---|
+| P17 (T01–T05) | eren | 2026-12-10 | Figma tasarım dilinin uygulamaya aktarılması; `web/src/app/globals.css`, `components/layout`, `components/ui` ve bütün ekranlar. Bu dosyalara dokunacaksanız önce haber verin |
 | P04-T05 | eren (09.12'de erenbag'den devralındı) | 2026-12-08 | Kod `main`'de (PR #5); kalan: kalibrasyon (≥ %70 bant uyumu), T02'nin kalibrasyon setine bağlı. Plan: P04 devir notları 09.12 |
 
 ## Son tamamlananlar
@@ -60,6 +62,7 @@
 
 | Tarih | Karar | Gerekçe |
 |---|---|---|
+| 2026-12-10 | **Yeni faz P17: Figma tasarım dilinin uygulanması, P03/P05/P06'dan önce.** Figma'daki öneri ("Die Stimme" logosu, Tinte + Papier + Textmarker, Bricolage Grotesque / Geist / Literata) uygulamaya aktarılır; Figma'da olmayan sayfalar aynı dille tasarlanır. P15 demodan önceki son cila olarak kalır. | Kullanıcı kararı (eren). Yeni ekranlar baştan bu dille yazılırsa sonradan tek tek elden geçirmek gerekmez. Öneri ekipçe henüz resmen onaylanmadı; renkler tek dosyadan (`globals.css`) değiştirilebilir. |
 | 2026-12-08 | **Sıralama (`order`) görevleri parça başına puanlanır** (5 parça = 5 puan). Parça doğru yerdeyse veya bir komşusuyla doğru ikili oluşturuyorsa puan alır; ekrandaki yeşil satır sayısı = puan. | Kullanıcı kararı: "5 cümle var ama 4/4" öğrenciye anlaşılmaz geliyordu. Gerçek sınav 4 geçişi puanlar; tahmini puan hesabında (P06) bu fark dikkate alınmalı. |
 | 2026-12-08 | **Demo içeriği: çok görev tipi, her tipten 3–4 görev, farklı seviyelerde** (TestDaF tipleri B1/B2/C1, GEN alıştırmaları A1/A2/B1). 05 §7, P03-T07/T08, P04 Schreiben içeriği, P05 Sprechen içeriği ve 06 kesme listesi güncellendi. | Kullanıcı kararı: demo, platformun çeşitliliğini göstermeli; derinlik sonra gelir. |
 | 2026-12-08 | **Öğretmen hesaplarına alıştırma ve sınav ekleme alanları** eklenecek (kendi görevini ve kendi sınavını/testini oluşturup sınıfa atama). P13-T01–T03 ve yeni P13-T08 (F-77) olarak not edildi. | Kullanıcı isteği; okul işbirliği hedefi. Zamanlama ekipçe netleşecek (demo sonrası; P08 erken biterse temel sürüm öne çekilebilir). |
