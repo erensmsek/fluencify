@@ -94,7 +94,8 @@
     "dashboard": "Übersicht",
     "login": "Anmelden",
     "register": "Registrieren",
-    "aufgabe": "Aufgabe"
+    "aufgabe": "Aufgabe",
+    "nichtGefunden": "Seite nicht gefunden"
   },
   "fertigkeiten": {
     "lesen": "Lesen",
@@ -256,7 +257,8 @@
         "3": "Entspricht etwa: TDN 3",
         "4": "Entspricht etwa: TDN 4",
         "5": "Entspricht etwa: TDN 5",
-        "hinweis": "Grobe Schätzung für eine einzelne Aufgabe – kein offizielles TestDaF-Ergebnis."
+        "hinweis": "Grobe Schätzung für eine einzelne Aufgabe – kein offizielles TestDaF-Ergebnis.",
+        "entspricht": "Entspricht etwa"
       },
       "regeln": {
         "zuKurz": "Die Punktzahl wurde begrenzt, weil der Text zu kurz ist.",
@@ -309,6 +311,28 @@
         "schonGemeldet": "Sie haben diese Einschätzung bereits gemeldet. Danke!",
         "fehler": "Die Meldung konnte nicht gesendet werden. Bitte versuchen Sie es erneut."
       }
+    }
+  },
+  "tdn": {
+    "unter3": "unter TDN 3",
+    "3": "TDN 3",
+    "4": "TDN 4",
+    "5": "TDN 5"
+  },
+  "fehlerseite": {
+    "nichtGefunden": {
+      "badge": "Fehler 404",
+      "titel": "Seite nicht gefunden",
+      "text": "Diese Seite gibt es nicht oder sie wurde verschoben. Prüfen Sie die Adresse oder beginnen Sie von vorn.",
+      "start": "Zur Startseite",
+      "ueben": "Zu den Übungen"
+    },
+    "fehler": {
+      "badge": "Fehler",
+      "titel": "Etwas ist schiefgelaufen",
+      "text": "Die Seite konnte nicht angezeigt werden. Bitte versuchen Sie es noch einmal.",
+      "nochmal": "Erneut versuchen",
+      "start": "Zur Startseite"
     }
   }
 }

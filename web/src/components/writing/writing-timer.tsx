@@ -83,12 +83,11 @@ export function WritingTimer({ workSeconds, startedAt, mode, onStart, onStop, on
         role="timer"
         aria-label={t("verbleibend")}
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-sm tabular-nums",
-          warn && "border-amber-500 text-amber-700 dark:text-amber-400",
-          expired && "border-red-600 text-red-700 dark:text-red-400",
+          "inline-flex items-center gap-2 rounded-[10px] bg-subtle py-2 pr-3.5 pl-3 text-lg leading-[1.35] font-semibold tracking-[-0.2px] tabular-nums",
+          (warn || expired) && "bg-error-subtle text-error",
         )}
       >
-        <Timer className="size-4" />
+        <Timer className="size-[18px]" />
         {expired ? t("abgelaufen") : formatClock(left)}
       </p>
       {mode === "practice" && (

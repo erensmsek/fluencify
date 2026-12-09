@@ -38,8 +38,8 @@ export function SubmissionStatus({
 
   if (phase === "failed") {
     return (
-      <section role="alert" className="flex flex-col gap-3 rounded-xl border border-destructive/40 bg-destructive/5 p-4">
-        <p className="inline-flex items-start gap-2 font-medium text-destructive">
+      <section role="alert" className="flex flex-col gap-3 rounded-2xl border border-error/40 bg-error-subtle p-5">
+        <p className="inline-flex items-start gap-2 font-medium text-error">
           <CircleAlert className="mt-0.5 size-4 shrink-0" />
           {tf(errorKey(errorCode))}
         </p>
@@ -54,7 +54,7 @@ export function SubmissionStatus({
 
   const current = phase === "done" ? STEPS.length : STEPS.indexOf(phase);
   return (
-    <section aria-live="polite" className="flex flex-col gap-3 rounded-xl border bg-card p-4">
+    <section aria-live="polite" className="flex flex-col gap-3 rounded-2xl border bg-surface p-5">
       <ol className="flex flex-col gap-2">
         {STEPS.map((step, i) => {
           const state = i < current ? "done" : i === current ? "active" : "todo";
@@ -68,11 +68,11 @@ export function SubmissionStatus({
               )}
             >
               {state === "done" ? (
-                <CheckCircle2 className="size-4 text-emerald-600" />
+                <CheckCircle2 className="size-4 text-success" />
               ) : state === "active" ? (
-                <Loader2 className="size-4 animate-spin" />
+                <Loader2 className="size-4 animate-spin text-primary" />
               ) : (
-                <span aria-hidden className="mx-1 size-2 rounded-full bg-muted-foreground/40" />
+                <span aria-hidden className="mx-1 size-2 rounded-full bg-border-strong" />
               )}
               {t(step)}
             </li>

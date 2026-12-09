@@ -7,16 +7,16 @@ import { wordState, type WordTarget } from "@/lib/writing-core";
 
 const COLORS = {
   empty: "text-muted-foreground",
-  under: "text-amber-700 dark:text-amber-400",
-  ok: "text-emerald-700 dark:text-emerald-400",
-  over: "text-red-700 dark:text-red-400",
+  under: "text-warning",
+  ok: "text-success",
+  over: "text-error",
 } as const;
 
 const DOTS = {
   empty: "bg-muted-foreground/40",
-  under: "bg-amber-500",
-  ok: "bg-emerald-500",
-  over: "bg-red-500",
+  under: "bg-warning",
+  ok: "bg-success",
+  over: "bg-error",
 } as const;
 
 /** Kelime sayısı + hedef aralığı. Renk: altında sarı, aralıkta yeşil, üstünde kırmızı. */

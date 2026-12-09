@@ -5,9 +5,12 @@ import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
+import Link from "next/link";
+
 import { Loading } from "@/components/common/loading";
+import { StatusPanel } from "@/components/common/status-panel";
 import { initialValue, isAnswered, ItemView } from "@/components/items/item-view";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { isWritingTask, WritingTask } from "@/components/writing/writing-task";
 import { cn } from "@/lib/utils";
 import { ApiError } from "@/lib/api";
@@ -23,6 +26,7 @@ import { BackLink, StimulusView, TaskHeader } from "./task-parts";
 
 export function TaskView() {
   const t = useTranslations("aufgabe");
+  const tn = useTranslations("nav");
   const { id } = useParams<{ id: string }>();
   const { data: task, error, isPending } = useTask(id);
 
@@ -30,9 +34,13 @@ export function TaskView() {
   if (error) {
     const notFound = error instanceof ApiError && error.status === 404;
     return (
-      <div className="flex flex-col items-start gap-3">
-        <p>{notFound ? t("nichtGefunden") : t("ladefehler")}</p>
+      <div className="flex flex-col gap-6">
         <BackLink />
+        <StatusPanel title={notFound ? t("nichtGefunden") : t("ladefehler")}>
+          <Link href="/ueben" className={buttonVariants({ variant: "outline" })}>
+            {tn("ueben")}
+          </Link>
+        </StatusPanel>
       </div>
     );
   }

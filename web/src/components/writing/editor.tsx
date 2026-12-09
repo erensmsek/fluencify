@@ -43,7 +43,7 @@ export function Editor({ id, value, onChange, disabled, textareaRef, describedBy
       aria-describedby={describedBy}
       onChange={(e) => onChange(e.target.value)}
       onKeyDown={onKeyDown}
-      className="min-h-[24rem] resize-y p-4 font-serif text-base leading-relaxed md:text-base"
+      className="min-h-[24rem] resize-y rounded-xl px-4 py-3.5 font-reading text-base leading-[1.65]"
     />
   );
 }

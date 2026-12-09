@@ -201,7 +201,7 @@ export function WritingTask({ task, mode = "practice" }: Props) {
   const editor = (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <label htmlFor={editorId} className="font-medium">
+        <label htmlFor={editorId} className="text-[15px] font-medium">
           {item.prompt ?? t("ihrText")}
         </label>
         {task.timing.work_seconds != null && editable && (
@@ -228,7 +228,7 @@ export function WritingTask({ task, mode = "practice" }: Props) {
       />
       <div className="flex flex-wrap items-center justify-between gap-2">
         <WordCounter id={counterId} words={words} target={target} />
-        <p className={cn("text-xs text-muted-foreground", !saveOk && "text-amber-700 dark:text-amber-400")}>
+        <p className={cn("text-xs text-muted-foreground", !saveOk && "text-warning")}>
           {saveOk ? t("entwurfGespeichert") : t("entwurfNichtGespeichert")}
         </p>
       </div>
@@ -263,7 +263,7 @@ export function WritingTask({ task, mode = "practice" }: Props) {
       <TaskHeader task={task} />
       {hasStimulus ? (
         <div className="grid gap-6 lg:grid-cols-2">
-          <div className="flex flex-col gap-4 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:self-start lg:overflow-y-auto">
+          <div className="flex flex-col gap-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-2rem)] lg:self-start lg:overflow-y-auto">
             {task.stimulus.map((s) => (
               <StimulusView key={s.id} stimulus={s} />
             ))}

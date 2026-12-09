@@ -18,7 +18,7 @@ export function UmlautBar({ onInsert, disabled }: { onInsert: (char: string) => 
             variant="outline"
             size="sm"
             disabled={disabled}
-            className="min-w-9 font-serif text-base"
+            className="min-w-9 font-reading text-base"
             aria-label={t("einfuegen", { zeichen: c })}
             // mousedown'u engellemek, textarea'nın odağını (ve seçimini) kaybetmesini önler.
             onMouseDown={(e) => e.preventDefault()}
