@@ -88,6 +88,19 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
 
 <!-- En yeni en üstte. P04-T01: sağlayıcı limitleri ve seçilen modeller buraya. -->
 
+**2026-12-09 · erenbag (Claude ile) · Devir: Eren Bağ → Eren Şimşek (`eren`)**
+
+- **Durum:** T01, T03, T04 bitti; T05'in kodu bitti (`[~]`). Hepsi `main`'de (PR #3, #4, #5). `erenbag` dalında `main`'den fazla olarak yalnızca STATUS/devir notu commit'leri var. Sırada **T06 (yazma ekranı)**, ardından T07 (geri bildirim görünümü); ikisi kalibrasyon setine bağlı değil.
+- **Kalibrasyon (T02 + T05'in son kabul maddesi) için plan, henüz karar değil:** Eren Bağ, okulundaki TestDaF hazırlık öğrencilerinin hocalarca notlandırılmış **SA (kâğıt sınav, Schriftlicher Ausdruck)** metinlerini getirmeyi öneriyor. Dikkat:
+  - Öğrenci ve hoca izni alınmalı; ad, okul, imza silinmeli.
+  - Görev soruları resmi Modellsatz'dan geliyorsa projeye kopyalanmaz; görev kendi cümlelerimizle özetlenir.
+  - SA, dijital SCH-1/SCH-2'den farklı (grafik + argümantasyon, 60 dk; F-35, P16). Bu metinler için küçük bir `content/rubrics/SA-1.yaml` gerekir (`rubric.py` diğer rubrikler gibi yükler; sert kural eklenmezse genel kelime sınırları kullanılır).
+  - Metinler harfi harfine (yazım hataları dahil) aktarılmalı.
+  - **Açık soru:** Hocaların notu TDN 3/4/5 (unter TDN 3) mü, puan mı? Karşılaştırma ona göre (bant ↔ TDN eşlemesi) yazılacak.
+  - Metinler gelmezse 04 §3'teki gibi ekip 12 metin yazar. Son tarih: model seçimi T08/T09'dan önce, en geç 15–16.12.
+- **Kurulum:** Her geliştirici kendi ücretsiz anahtarlarını `.env`'e yazar (`GROQ_API_KEY`, `OPENROUTER_API_KEY`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`; adlar `.env.example`'da). Anahtar yoksa LLM çağrıları `LLM_UNAVAILABLE` verir; testler anahtarsız da geçer (mock'lu). Kontrol: `python tools/llm_smoke.py`. Windows'ta `.gitattributes` `*.sh` satır sonlarını korur; web konteyneri "set: illegal option" verirse dosyaları yeniden checkout et.
+- **Testlerin tamamı (Docker):** `docker compose exec -T api sh -c "TEST_DATABASE_URL=postgresql+psycopg://fluencify:fluencify@db:5432/fluencify_test LANGUAGETOOL_INTEGRATION=1 LANGUAGETOOL_URL=http://languagetool:8010 python -m pytest -q"` (son durum: 238 test geçti).
+
 **2026-12-08 · erenbag (Claude ile) · P04-T05 kodu bitti, kalibrasyon bekliyor**
 
 - **Durum `[~]`:** Kod, testler ve canlı deneme tamam. Kalan tek kabul maddesi "kalibrasyon setinde banda uyum ≥ %70"; bunun için T02'nin kalibrasyon seti (puanlanmış öğrenci metinleri) gerekiyor. Set yazılınca `evaluate_writing` her metne çalıştırılıp bantlar karşılaştırılmalı.
