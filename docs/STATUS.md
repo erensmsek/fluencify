@@ -17,7 +17,7 @@
 | P01 Temel altyapı | Tamamlandı | 8/8 | `main`'de (PR #1). Dal koruması atlandı (ekip kararı) |
 | P02 İçerik modeli ve alıştırma motoru | Tamamlandı | 9/9 | `main`'de (PR #1) |
 | P03 Lesen ve Hören | Bekliyor | 0/9 | |
-| P04 KI-Gateway ve Schreiben | Devam ediyor | 3/9 | T01 `main`'de (PR #3); T03 ve T04 `main`'de (PR #4); T05 kodu `main`'de (PR #5), kalibrasyon T02 setini bekliyor. T06 (yazma ekranı) üzerinde çalışılıyor (eren); T02 seti ekipten bekleniyor |
+| P04 KI-Gateway ve Schreiben | Devam ediyor | 4/9 | T01 `main`'de (PR #3); T03 ve T04 `main`'de (PR #4); T05 kodu `main`'de (PR #5), kalibrasyon T02 setini bekliyor. T06 (yazma ekranı) bitti, `eren` dalında. Sırada T07 (eren); T02 seti ekipten bekleniyor |
 | P05 Sprechen | Bekliyor | 0/8 | |
 | P06 Sınav simülasyonu ve ilerleme | Bekliyor | 0/7 | |
 | P07 Demo hazırlığı | Bekliyor | 0/8 | |
@@ -36,12 +36,13 @@
 | Görev | Kim (= dal adı) | Başlangıç | Not |
 |---|---|---|---|
 | P04-T05 | eren (09.12'de erenbag'den devralındı) | 2026-12-08 | Kod `main`'de (PR #5); kalan: kalibrasyon (≥ %70 bant uyumu), T02'nin kalibrasyon setine bağlı. Plan: P04 devir notları 09.12 |
-| P04-T06 | eren | 2026-12-10 | Yazma ekranı (`components/writing/`). Ardından T07 |
+| P04-T07 | eren | 2026-12-10 | Geri bildirim görünümü (`FeedbackView`) |
 
 ## Son tamamlananlar
 
 | Tarih | Görev | Kim | Not |
 |---|---|---|---|
+| 2026-12-10 | P04-T06 | eren | Yazma ekranı: editör, kelime sayacı, umlaut çubuğu, taslak kaydı, süre, gönderim ve durum sorgulaması. `eren` dalında. Ayrıntı: P04 devir notları |
 | 2026-12-08 | P04-T04 | erenbag | `submissions`/`feedback`/`error_annotations`, worker kuyruğu (SKIP LOCKED), gönderim API'si. Ayrıntı: P04 devir notları |
 | 2026-12-08 | P04-T03 | erenbag | LanguageTool istemcisi, kategori eşlemesi ve stil filtresi. Ayrıntı: P04 devir notları |
 | 2026-12-08 | P04-T01 | erenbag | LLM gateway (Groq → OpenRouter → Cloudflare → Ollama), `ai_cache`, smoke aracı. Ayrıntı: P04 devir notları |

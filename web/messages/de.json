@@ -194,5 +194,57 @@
       "ergebnisAus": "Ergebnis ausblenden",
       "wert": "Aktueller Wert"
     }
+  },
+  "schreiben": {
+    "ihrText": "Ihr Text",
+    "platzhalter": "Schreiben Sie hier Ihren Text … Trennen Sie Absätze mit einer Leerzeile.",
+    "umlaute": "Sonderzeichen einfügen",
+    "einfuegen": "{zeichen} einfügen",
+    "kurzbefehl": "Tastenkürzel: Alt (Mac: ⌥) + a, o, u oder s – mit Umschalttaste für Großbuchstaben.",
+    "entwurfGespeichert": "Ihr Entwurf wird automatisch in diesem Browser gespeichert.",
+    "entwurfNichtGespeichert": "Ihr Entwurf kann in diesem Browser nicht gespeichert werden (z. B. im privaten Modus).",
+    "abgeben": "Abgeben",
+    "kiEinschaetzung": "KI-Einschätzung – kein offizielles Ergebnis",
+    "neuSchreiben": "Neuen Text schreiben",
+    "woerter": {
+      "anzahl": "{n, plural, one {# Wort} other {# Wörter}}",
+      "bereich": "Ziel: {min}–{max} Wörter",
+      "mindestens": "Ziel: mindestens {min} Wörter",
+      "hoechstens": "Ziel: höchstens {max} Wörter",
+      "zuKurz": "noch zu kurz",
+      "zuLang": "zu lang"
+    },
+    "zeit": {
+      "starten": "Mit Zeitlimit üben ({n} Min.)",
+      "verbleibend": "Verbleibende Zeit",
+      "abgelaufen": "Die Zeit ist um",
+      "stoppen": "Zeit ausblenden"
+    },
+    "status": {
+      "sending": "Text wird abgegeben …",
+      "queued": "Text wird geprüft …",
+      "analyzing": "Feedback wird erstellt …",
+      "dauertLaenger": "Das dauert gerade etwas länger als sonst. Sie können die Seite offen lassen oder später wiederkommen – Ihr Text ist gespeichert.",
+      "textBleibt": "Ihr Text ist nicht verloren. Sie können ihn bearbeiten und erneut senden.",
+      "erneutSenden": "Erneut senden",
+      "wirdGesendet": "Wird gesendet …"
+    },
+    "fehler": {
+      "TEXT_EMPTY": "Bitte schreiben Sie zuerst einen Text.",
+      "TEXT_TOO_SHORT": "Ihr Text ist zu kurz für eine Einschätzung. Bitte schreiben Sie mehr.",
+      "NOT_GERMAN": "Ihr Text scheint nicht auf Deutsch zu sein. Bitte schreiben Sie auf Deutsch.",
+      "LLM_UNAVAILABLE": "Die KI-Einschätzung ist gerade nicht erreichbar. Bitte versuchen Sie es in ein paar Minuten erneut.",
+      "WORKER_TIMEOUT": "Die Prüfung hat zu lange gedauert. Bitte senden Sie Ihren Text erneut.",
+      "RUBRIC_MISSING": "Für diese Aufgabe gibt es noch keine Bewertungskriterien.",
+      "TASK_NOT_FOUND": "Diese Aufgabe gibt es nicht mehr.",
+      "RETRY_LIMIT_REACHED": "Die Abgabe wurde bereits dreimal versucht. Bitte ändern Sie Ihren Text oder versuchen Sie es später erneut.",
+      "SUBMISSION_IN_PROGRESS": "Ihr Text wird bereits geprüft. Bitte warten Sie.",
+      "NETWORK_ERROR": "Der Server ist nicht erreichbar. Bitte prüfen Sie Ihre Verbindung.",
+      "allgemein": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+    },
+    "ergebnis": {
+      "titel": "Ihre Einschätzung",
+      "punkte": "{score} von 5 Punkten"
+    }
   }
 }

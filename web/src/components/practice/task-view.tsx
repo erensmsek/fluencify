@@ -1,27 +1,25 @@
 "use client";
 
 import { cn } from "cn";
-import { ArrowLeft, CheckCircle2, CircleAlert, Clock, RotateCcw, XCircle } from "lucide-react";
-import Link from "next/link";
+import { CheckCircle2, CircleAlert, RotateCcw, XCircle } from "lucide-react";
 import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { Loading } from "@/components/common/loading";
 import { initialValue, isAnswered, ItemView } from "@/components/items/item-view";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { isWritingTask, WritingTask } from "@/components/writing/writing-task";
 import { ApiError } from "@/lib/api";
 import {
   useSubmitTask,
   useTask,
   type AttemptResult,
   type ItemResult,
-  type Stimulus,
   type TaskPublic,
 } from "@/lib/tasks";
 
-import { StrategySheet } from "./strategy-sheet";
+import { BackLink, StimulusView, TaskHeader } from "./task-parts";
 
 export function TaskView() {
   const t = useTranslations("aufgabe");
@@ -39,17 +37,9 @@ export function TaskView() {
     );
   }
   // key: başka bir göreve geçildiğinde cevaplar sıfırlansın.
+  // Yazma görevleri (tek open_text item'ı, ör. SCH-1/SCH-2) kendi ekranını kullanır (P04-T06).
+  if (isWritingTask(task)) return <WritingTask key={task.id} task={task} />;
   return <TaskSolver key={task.id} task={task} />;
-}
-
-function BackLink() {
-  const t = useTranslations("aufgabe");
-  return (
-    <Link href="/ueben" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-      <ArrowLeft className="size-4" />
-      {t("zurueck")}
-    </Link>
-  );
 }
 
 function freshAnswers(task: TaskPublic): Record<string, unknown> {
@@ -58,7 +48,6 @@ function freshAnswers(task: TaskPublic): Record<string, unknown> {
 
 function TaskSolver({ task }: { task: TaskPublic }) {
   const t = useTranslations("aufgabe");
-  const tf = useTranslations("fertigkeiten");
   const [answers, setAnswers] = useState(() => freshAnswers(task));
   const [result, setResult] = useState<AttemptResult | null>(null);
   const submit = useSubmitTask(task.id);
@@ -85,25 +74,7 @@ function TaskSolver({ task }: { task: TaskPublic }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex flex-col gap-3">
-        <BackLink />
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="flex flex-col gap-1.5">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <Badge variant="secondary">{task.task_type}</Badge>
-              <Badge variant="outline">{tf(task.skill)}</Badge>
-              <Badge variant="outline">{task.level}</Badge>
-            </div>
-            <h1 className="text-2xl font-semibold tracking-tight">{task.title}</h1>
-            {task.task_type_name && <p className="text-sm text-muted-foreground">{task.task_type_name}</p>}
-          </div>
-          {task.strategy_id && <StrategySheet strategyId={task.strategy_id} />}
-        </div>
-        <div className="rounded-xl bg-muted/60 p-4">
-          <p className="whitespace-pre-line">{task.instructions}</p>
-          <TimingLine task={task} />
-        </div>
-      </header>
+      <TaskHeader task={task} />
 
       {result && <ResultSummary result={result} onRestart={restart} />}
 
@@ -155,35 +126,6 @@ function TaskSolver({ task }: { task: TaskPublic }) {
         </div>
       </div>
     </div>
-  );
-}
-
-function TimingLine({ task }: { task: TaskPublic }) {
-  const t = useTranslations("aufgabe");
-  const { work_seconds, prep_seconds, answer_seconds } = task.timing;
-  if (work_seconds == null && prep_seconds == null) return null;
-  return (
-    <p className="mt-2 inline-flex items-center gap-1 text-sm text-muted-foreground">
-      <Clock className="size-3.5" />
-      {work_seconds != null
-        ? t("zeit", { n: Math.round(work_seconds / 60) })
-        : t("vorbereitung", { prep: prep_seconds ?? 0, answer: answer_seconds ?? 0 })}
-    </p>
-  );
-}
-
-function StimulusView({ stimulus }: { stimulus: Stimulus }) {
-  return (
-    <article className="flex flex-col gap-2 rounded-xl border bg-card p-4">
-      {stimulus.title && <h2 className="font-semibold">{stimulus.title}</h2>}
-      {stimulus.kind === "image" && stimulus.src && (
-        // Görseller content/media'dan gelir (P03); boyutları bilinmediği için next/image kullanılmıyor.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={stimulus.src} alt={stimulus.alt ?? ""} className="max-w-full rounded-lg" />
-      )}
-      {stimulus.kind === "audio" && stimulus.src && <audio controls src={stimulus.src} className="w-full" />}
-      {stimulus.body && <div className="leading-relaxed whitespace-pre-line">{stimulus.body}</div>}
-    </article>
   );
 }
 

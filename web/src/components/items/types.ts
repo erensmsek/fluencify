@@ -25,6 +25,5 @@ export function asList(v: unknown): string[] {
   return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
 }
 
-export function countWords(text: string): number {
-  return text.trim() ? text.trim().split(/\s+/).length : 0;
-}
+// Kelime sayımı yazma ekranıyla (P04-T06) ortak.
+export { countWords } from "@/lib/writing-core";

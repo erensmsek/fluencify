@@ -48,7 +48,7 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
     - Birim testleri: sert kurallar (kısa metin puan tavanı, konu dışı), alıntının metinde bulunup konuma çevrilmesi, bulunamayan alıntının atılması, LT ve LLM çakışmasında LT önceliği.
     - Kalibrasyon setinde banda uyum ≥ %70.
 
-- [~] **P04-T06 – Yazma ekranı**
+- [x] **P04-T06 – Yazma ekranı**
   - **Ne:** `components/writing/`:
     - `Editor`: düz metin, paragraflar.
     - `WordCounter`: hedef aralığı renkle gösterir (SCH-1 ≥ 200, SCH-2 100–150).
@@ -59,7 +59,7 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
     SCH-2 için solda metin + grafik, sağda editör. "Abgeben" → durum göstergesi ("Text wird geprüft … / Feedback wird erstellt …").
   - **Kabul:** Sayfa yenilenince taslak kaybolmuyor. Gönderimden sonra durum sorgulaması çalışıyor. Hata durumunda metin editörde kalıyor ve "Erneut senden" düğmesi çıkıyor.
 
-- [ ] **P04-T07 – Geri bildirim görünümü**
+- [~] **P04-T07 – Geri bildirim görünümü**
   - **Ne:** `FeedbackView`:
     - Metin üzerinde kategori renkleriyle işaretli hatalar. Tıklanınca açıklama + öneri gösterilir.
     - Genel puan (0–5) ve TDN yorumu.
@@ -87,6 +87,20 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
 ## Devir notları
 
 <!-- En yeni en üstte. P04-T01: sağlayıcı limitleri ve seçilen modeller buraya. -->
+
+**2026-12-10 · eren (Claude ile) · P04-T06 bitti**
+
+- **Kod:** `web/src/components/writing/` (`writing-task.tsx` ana ekran, `editor.tsx`, `word-counter.tsx`, `umlaut-bar.tsx`, `writing-timer.tsx`, `submission-status.tsx`), `web/src/lib/writing.ts` (gönderim kancaları), `web/src/lib/writing-core.ts` (saf yardımcılar). Ortak görev parçaları (`TaskHeader`, `StimulusView`, `BackLink`) `components/practice/task-parts.tsx`'e taşındı. Metinler `de.json` → `schreiben`.
+- **Yönlendirme:** Tek bir `open_text` item'ı olan her görev (`isWritingTask`: SCH-1, SCH-2, GEN-WRITE …) `/aufgabe/[id]`'de yazma ekranıyla açılır; diğer görevler eskisi gibi.
+- **Gönderim akışı:** "Abgeben" → `POST /api/attempts` → `POST /api/attempts/{id}/submit` (cevap kaydı, geçmişte görünsün) → `POST /api/submissions/writing` → 2 sn'de bir `GET /api/submissions/{id}` (`done`/`failed`'a kadar). Tamamlanan adımlar taslakta saklanır, hata sonrası tekrarlanmaz. **"Erneut senden":** metin değişmediyse ve hak varsa `/retry`, metin değiştiyse aynı denemeye yeni gönderim. Bu yüzden yazma görevlerinde asıl metin `submissions.text`'tir (`attempt_responses`'taki ilk gönderilen metindir).
+- **Taslak:** `localStorage` → `fluencify:schreiben:<taskId>` (metin, deneme/gönderim kimliği, süre başlangıcı). Sayfa yenilenince metin, süre ve gönderim durumu geri gelir. "Neuen Text schreiben" taslağı siler. Gizli pencerede kaydedilemiyorsa uyarı çıkar.
+- **Kelime hedefi:** item'daki `min_words`/`max_words`, yoksa SCH-1 ≥ 200, SCH-2 100–150. Renk: altında sarı, aralıkta yeşil, üstünde kırmızı. Not: `task_type_rules.py`'deki SCH-2 `words=(250, 300)` **kaynak metnin** uzunluğudur, öğrenci metninin değil.
+- **Umlaut:** düğmeler + `Alt`/`⌥` + a/o/u/s (Shift ile büyük harf; `KeyboardEvent.code` kullanıldığı için klavye düzeninden bağımsız). Ekleme `execCommand("insertText")` ile yapılır, Strg+Z çalışır. Tarayıcı yazım denetimi kapalı.
+- **Süre:** alıştırmada "Mit Zeitlimit üben" ile isteğe bağlı; `<WritingTask mode="exam">` ile zorunlu ve süre bitince metin otomatik gönderilir (P06 kullanacak). API şimdilik yalnızca `mode: "practice"` kabul ediyor; P06'da `attempts` şemasına `exam` eklenince `lib/writing.ts`'teki sabit değiştirilmeli.
+- **SCH-2 düzeni:** `stimulus` varsa solda metin + grafik (masaüstünde yapışkan), sağda editör; mobilde alt alta. `chart` stimulus'unda `src` (PNG, P03-T06) yoksa `data` tablo olarak gösterilir (JSONB anahtar sırasını korumadığı için metin sütunları önce).
+- **Geçici sonuç kartı:** `done` olunca puan + özet + "KI-Einschätzung – kein offizielles Ergebnis" rozeti. Ayrıntılı görünüm T07'de (`FeedbackView`) bunun yerine gelir.
+- **Test:** `web/src/lib/writing-core.test.ts` (14 test, Node'un yerleşik test aracı, ek paket yok): `cd web && npm test`. CI'a `npm test` adımı eklendi; bunun için `tsconfig.json`'a `allowImportingTsExtensions` eklendi. Tarayıcıda elle denendi (ayrı lokal stack, anahtarsız): yazma, umlaut düğmesi ve kısayolu, yenilemede taslak + süre, gönderim → `LLM_UNAVAILABLE` → metin duruyor → "Erneut senden" (retry ve metin değişince yeni gönderim), `done` görünümü (DB'ye elle yazılmış örnek geri bildirimle), SCH-2 düzeni, mobil 375 px.
+- **Bilinen sınır:** Groq/OpenRouter anahtarları olmadan gerçek geri bildirim gelmez (`LLM_UNAVAILABLE`), bu beklenen davranış. Docker Desktop harici diske (`/Volumes/...`) erişimi kaybederse `docker compose up` bind mount hatası verir ("mkdir /Volumes/...: file exists"); Docker Desktop'ı yeniden başlatın veya Settings → Resources → File sharing'i kontrol edin.
 
 **2026-12-09 · erenbag (Claude ile) · Devir: Eren Bağ → Eren Şimşek (`eren`)**
 
