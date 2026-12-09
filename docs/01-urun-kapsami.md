@@ -63,7 +63,8 @@ Format: [research/02-papierbasierter-testdaf-analizi.md](research/02-papierbasie
 | F-42 | Sonuç ekranı: ham puan → tahmini 0–20 → TDN bandı ("KI-/Schätzung" etiketiyle) | M | P06 |
 | F-43 | İlerleme paneli: beceri bazında puan geçmişi, en zayıf görev tipleri, en sık hata kategorileri | M | P06 |
 | F-44 | Hören ve 4 bölümlük tam deneme sınavı | C (Hören) | P09 |
-| F-45 | Kişisel çalışma planı (sınav tarihi ve hedef TDN'ye göre) | – | P10 |
+| F-45 | Kişisel çalışma planı (sınav tarihi ve hedef TDN'ye göre) | – | P19 |
+| F-46 | Ana sayfa "Heute": plandan gelen günlük yapılacaklar listesi, haftalık şerit, sınava kalan gün | – | P20 |
 
 ## E. Öğrenme yolu A1–C1
 

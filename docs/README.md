@@ -16,7 +16,7 @@
 | [06-demo-plani.md](06-demo-plani.md) | 18.12.2026 demosu: kapsam, takvim, demo senaryosu, kesme listesi |
 | [research/01-testdaf-sinav-analizi.md](research/01-testdaf-sinav-analizi.md) | Dijital TestDaF'ın görev görev ayrıntılı analizi (kaynaklı) |
 | [research/02-papierbasierter-testdaf-analizi.md](research/02-papierbasierter-testdaf-analizi.md) | Kâğıt tabanlı TestDaF'ın analizi ve dijital sürümle farkları (kaynaklı) |
-| [phases/](phases/) | Faz dosyaları (P00–P18) |
+| [phases/](phases/) | Faz dosyaları (P00–P20) |
 | [ders/](ders/) | Ders teslim dokümanları (MS2 PDF'i; teorik ödev) |
 
 ## 2. Faz haritası
@@ -42,6 +42,8 @@
 | [P16](phases/P16-papierbasierter-testdaf.md) | Kâğıt tabanlı TestDaF (LV, HV, SA, MA, kâğıt sınav modu) | P02–P06 | Demodan sonra (T01–T03 zaman kalırsa önce) |
 | [P17](phases/P17-tasarim-dili-entegrasyonu.md) | Tasarım dili entegrasyonu (Figma: logo, renk, yazı, ekranlar) | P01, P02, P04-T06/T07 | **Demo**, P03/P05/P06 ekranlarından önce |
 | [P18](phases/P18-einstufungstest.md) | Seviye tespit testi (Einstufungstest) | P02, P17 (Hören için P03) | **Demo**, zaman kalırsa (P03'ten sonra); yoksa demodan sonraki ilk iş |
+| [P19](phases/P19-lernplan-algoritmasi.md) | Kişisel çalışma planı (plan algoritması) | P18, P06 | Demodan sonra |
+| [P20](phases/P20-heute-startseite.md) | Ana sayfa "Heute": yapılacaklar listesi | P19, P18, P06-T06, P17 | Demodan sonra (sade sürüm zaman kalırsa demoya) |
 
 ### Bağımlılık grafiği (demo bölümü)
 
@@ -52,7 +54,7 @@ P00 ─► P01 ─┬─► P02 ─┬─► P03 ─────────┐
                      └─────────────────┘        └────────────────────┴─► P07 ─► DEMO 18.12
 ```
 
-P17 (tasarım dili) P03, P05 ve P06'nın ekranlarından önce yapılır; böylece yeni ekranlar baştan Figma'daki dille yazılır. P15 demodan önceki son cila olarak kalır. P18 (seviye tespit testi) önceden P10-T05 idi; öğrenme yolunu beklemeden değer ürettiği için ayrı faza alındı.
+P17 (tasarım dili) P03, P05 ve P06'nın ekranlarından önce yapılır; böylece yeni ekranlar baştan Figma'daki dille yazılır. P15 demodan önceki son cila olarak kalır. P18 (seviye tespit testi) önceden P10-T05 idi; öğrenme yolunu beklemeden değer ürettiği için ayrı faza alındı. P19 (çalışma planı algoritması, önceden P10-T08) P20'deki ana sayfanın yapılacaklar listesini besler: P18 → P19 → P20.
 
 P02 ile P04 aynı anda yürütülebilir. P04 yalnızca P02'nin ilk görevi olan **içerik şemasını** bekler. P03'ün içerik yazımı (JSON ve ses dosyaları), şema sabitlenir sabitlenmez kodla paralel başlayabilir.
 
