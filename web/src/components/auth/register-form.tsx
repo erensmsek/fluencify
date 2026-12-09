@@ -75,7 +75,7 @@ export function RegisterForm() {
       </Button>
       <p className="text-center text-sm text-muted-foreground">
         {t("register.hatKonto")}{" "}
-        <Link href="/login" className="font-medium text-foreground underline">
+        <Link href="/login" className="rounded-sm font-medium text-primary underline underline-offset-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
           {t("register.zumLogin")}
         </Link>
       </p>

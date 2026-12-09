@@ -10,9 +10,9 @@ export const generateMetadata = titleMetadata("login");
 export default function LoginPage() {
   const t = useTranslations("auth.login");
   return (
-    <Card>
+    <Card className="gap-6 [--card-spacing:--spacing(7)]">
       <CardHeader>
-        <CardTitle className="text-xl">{t("titel")}</CardTitle>
+        <CardTitle className="text-h2">{t("titel")}</CardTitle>
         <CardDescription>{t("beschreibung")}</CardDescription>
       </CardHeader>
       <CardContent>
