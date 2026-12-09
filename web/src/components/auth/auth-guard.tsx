@@ -19,7 +19,11 @@ export function AuthGuard() {
     if (!isPending && user === null) {
       // usePathname yerine window.location: dinamik rotalarda Suspense gerektirmez.
       const here = window.location.pathname + window.location.search;
-      router.replace(`/login?next=${encodeURIComponent(here)}`);
+      // Önce çerezi sil: geçersiz bir çerez (ör. veritabanı sıfırlandıktan sonra) kalırsa
+      // proxy /login'i tekrar /dashboard'a yönlendirir ve sayfa "Wird geladen …"da takılır.
+      fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" })
+        .catch(() => undefined)
+        .finally(() => router.replace(`/login?next=${encodeURIComponent(here)}`));
     }
   }, [isPending, user, router]);
 
