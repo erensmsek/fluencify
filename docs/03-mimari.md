@@ -129,7 +129,8 @@ queued ─► transcribing (yalnızca speaking) ─► analyzing ─► done
 ### Sonraki fazların tabloları
 
 - **P08:** `classes`, `class_members`, `assignments`, `assignment_targets`
-- **P10:** `units`, `lessons`, `lesson_progress`, `placement_results`
+- **P10:** `units`, `lessons`, `lesson_progress`
+- **P18:** `placement_attempts`, `placement_answers`; `users.level`, `users.level_source`
 - **P11:** `decks`, `cards`, `card_reviews` (SRS durumu)
 - **P12:** `live_quizzes`, `live_quiz_players`, `live_quiz_answers`, `xp_events`, `badges`
 - **P13:** `task_drafts`, `feedback_overrides`

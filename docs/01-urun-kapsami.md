@@ -71,7 +71,7 @@ Format: [research/02-papierbasierter-testdaf-analizi.md](research/02-papierbasie
 |---|---|---|---|
 | F-50 | Müfredat yapısı: Niveau → Einheit → Lektion (dilbilgisi, kelime, beceri alıştırması) | – | P10 |
 | F-51 | Dilbilgisi dersleri (açıklama + örnek + alıştırma) | – | P10 |
-| F-52 | Seviye tespit testi (Einstufungstest) | – | P10 |
+| F-52 | Seviye tespit testi (Einstufungstest) | – | P18 |
 | F-53 | Akademik Almanca modülü (Redemittel, nominal üslup, grafik betimleme) | C (Redemittel kartları) | P10 |
 
 ## F. Kelime kartları (Quizlet benzeri)
