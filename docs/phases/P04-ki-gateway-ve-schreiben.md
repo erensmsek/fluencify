@@ -48,7 +48,7 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
     - Birim testleri: sert kurallar (kısa metin puan tavanı, konu dışı), alıntının metinde bulunup konuma çevrilmesi, bulunamayan alıntının atılması, LT ve LLM çakışmasında LT önceliği.
     - Kalibrasyon setinde banda uyum ≥ %70.
 
-- [ ] **P04-T06 – Yazma ekranı**
+- [~] **P04-T06 – Yazma ekranı**
   - **Ne:** `components/writing/`:
     - `Editor`: düz metin, paragraflar.
     - `WordCounter`: hedef aralığı renkle gösterir (SCH-1 ≥ 200, SCH-2 100–150).

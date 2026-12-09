@@ -1,7 +1,7 @@
 # Durum Takibi (STATUS)
 
 > Bu dosya projenin canlı durumunu gösterir. Her görev başlangıcında ve bitişinde güncellenir (bkz. [README §5](README.md#5-devam-etme-protokolü)).
-> Son güncelleme: 2026-12-08
+> Son güncelleme: 2026-12-10
 
 ## Genel durum
 
@@ -17,7 +17,7 @@
 | P01 Temel altyapı | Tamamlandı | 8/8 | `main`'de (PR #1). Dal koruması atlandı (ekip kararı) |
 | P02 İçerik modeli ve alıştırma motoru | Tamamlandı | 9/9 | `main`'de (PR #1) |
 | P03 Lesen ve Hören | Bekliyor | 0/9 | |
-| P04 KI-Gateway ve Schreiben | Devam ediyor | 3/9 | T01 `main`'de (PR #3); T03 ve T04 `main`'de (PR #4); T05 kodu `main`'de (PR #5), kalibrasyon T02 setini bekliyor. Sırada T06 (yazma ekranı); T02 seti ekipten bekleniyor |
+| P04 KI-Gateway ve Schreiben | Devam ediyor | 3/9 | T01 `main`'de (PR #3); T03 ve T04 `main`'de (PR #4); T05 kodu `main`'de (PR #5), kalibrasyon T02 setini bekliyor. T06 (yazma ekranı) üzerinde çalışılıyor (eren); T02 seti ekipten bekleniyor |
 | P05 Sprechen | Bekliyor | 0/8 | |
 | P06 Sınav simülasyonu ve ilerleme | Bekliyor | 0/7 | |
 | P07 Demo hazırlığı | Bekliyor | 0/8 | |
@@ -36,6 +36,7 @@
 | Görev | Kim (= dal adı) | Başlangıç | Not |
 |---|---|---|---|
 | P04-T05 | eren (09.12'de erenbag'den devralındı) | 2026-12-08 | Kod `main`'de (PR #5); kalan: kalibrasyon (≥ %70 bant uyumu), T02'nin kalibrasyon setine bağlı. Plan: P04 devir notları 09.12 |
+| P04-T06 | eren | 2026-12-10 | Yazma ekranı (`components/writing/`). Ardından T07 |
 
 ## Son tamamlananlar
 
