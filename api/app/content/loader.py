@@ -16,7 +16,7 @@ from pydantic import ValidationError
 from app.content.schema import ExamSet, StrategyCard, Task
 from app.content.task_type_rules import check_task_rules
 
-SKIP_DIRS = {"media", "rubrics", "lernpfad", "decks"}  # başka fazların dosyaları
+SKIP_DIRS = {"media", "rubrics", "lernpfad", "decks", "einstufung"}  # başka fazların dosyaları (einstufung: P18)
 
 
 @dataclass
