@@ -89,16 +89,25 @@ export function AppHeader() {
         </Button>
       </div>
 
+      {/* Mobil menü (Figma 31:320): etkin öğe Tinte zeminde, diğerleri koyu metin, en altta Abmelden.
+          Header backdrop-blur kullandığı için "fixed" burada header'a göre konumlanır; perde absolute + dvh. */}
+      {open && (
+        <div
+          aria-hidden
+          className="absolute inset-x-0 top-full -z-10 h-[calc(100dvh-3.5rem)] bg-canvas/70 md:hidden"
+          onClick={() => setOpen(false)}
+        />
+      )}
       {open && (
         <nav
           aria-label={t("hauptnavigation")}
-          className="flex flex-col gap-1 border-t bg-surface px-4 py-3 shadow-sm md:hidden [&>a]:px-4 [&>a]:py-3 [&>a]:text-base"
+          className="flex flex-col gap-1 border-t bg-surface px-4 py-3 shadow-sm md:hidden [&>a]:rounded-[10px] [&>a]:px-3.5 [&>a]:py-3 [&>a]:text-base [&>a:not([aria-current])]:text-foreground"
         >
           {links}
           <hr className="my-1.5 border-border" />
           <button
             type="button"
-            className="rounded-sm px-4 py-3 text-left text-base font-medium text-muted-foreground outline-none hover:bg-subtle focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="rounded-[10px] px-3.5 py-3 text-left text-base font-medium text-muted-foreground outline-none hover:bg-subtle focus-visible:ring-3 focus-visible:ring-ring/50"
             onClick={() => logout.mutate()}
           >
             {t("abmelden")}
