@@ -88,6 +88,13 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
 
 <!-- En yeni en üstte. P04-T01: sağlayıcı limitleri ve seçilen modeller buraya. -->
 
+**2026-12-10 · eren (Claude ile) · Devir: Eren Şimşek → Eren Bağ (`erenbag`)**
+
+- **Durum:** T06 (yazma ekranı) ve T07 (geri bildirim görünümü) bitti. Ayrıca P17 (Figma tasarım dili) T01–T05 bitti ve P18/P19/P20 faz dokümanları eklendi. Hepsi `eren` dalında, **PR #6** (CI yeşil, birleştirilebilir, inceleme bekliyor). `main`'de henüz yok: PR #6 alınmadan `git merge origin/main` bu dokümanları ve ekranları getirmez.
+- **Sırada:** (1) PR #6 incelemesi; (2) **T02 + T05 kalibrasyonu** erenbag'de: SA metinleri → `content/calibration/`, `content/rubrics/SA-1.yaml`, `tools/eval_feedback.py`, en az 3 model karşılaştırması, ≥ %70 bant uyumu (09.12 notundaki dikkat maddeleri geçerli; açık soru: hoca notu TDN mi puan mı). Son tarih 15–16.12. (3) Metinler gecikirse P03-T01 (Lesen düzenleri), P03 şu an boşta.
+- **Yeni ekran yazarken:** `docs/tasarim-sistemi.md` kurallarına uy (gömülü renk yok, `PageTitle`, `KiTag`, `StatusPanel` …).
+- **Bilinen açıklar:** P17-T06 favicon (eski Next.js `favicon.ico` hâlâ duruyor); yeni ekranlar Figma'ya çizilmedi; Figma paletinde küçük yazı kontrastı 4.38–4.48:1 olan çiftler var (ekip kararı).
+
 **2026-12-10 · eren (Claude ile) · P04-T07 bitti**
 
 - **Kod:** `web/src/components/writing/feedback-view.tsx` (`FeedbackView`). Yazma ekranı gönderim `done` olunca editörün yerine bunu gösterir (SCH-2'de kaynak solda kalır). Yardımcılar `writing-core.ts`'te: `segmentText` (işaretli metin parçaları; Python kod noktası konumlarını JS UTF-16'ya çevirir, çakışanları atar), `tdnForWritingScore`, `ruleNotes`. Testler `writing-core.test.ts`'te (toplam 19).
