@@ -16,7 +16,8 @@ export default function HomePage() {
     <main className="flex flex-1 flex-col">
       <header className="border-b bg-surface">
         <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-4 md:h-16">
-          <Logo className="max-md:text-[19px]" />
+          <Logo className="md:hidden" size="sm" />
+          <Logo className="max-md:hidden" />
           <Link href="/login" className={buttonVariants({ variant: "tertiary" })}>
             {t("anmelden")}
           </Link>

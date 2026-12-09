@@ -62,7 +62,8 @@ export function AppHeader() {
   return (
     <header className="sticky top-0 z-40 border-b bg-surface/95 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4 md:h-16">
-        <Logo href="/dashboard" className="max-md:text-[19px]" />
+        <Logo href="/dashboard" className="md:hidden" size="sm" />
+        <Logo href="/dashboard" className="max-md:hidden" />
 
         <nav aria-label={t("hauptnavigation")} className="hidden items-center gap-1 md:flex">
           {links}
