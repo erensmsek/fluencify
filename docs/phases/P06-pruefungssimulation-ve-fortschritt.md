@@ -58,7 +58,8 @@ P03 (Lesen görevleri ve içerik, ses oynatıcının exam modu), P04 (yazma ekra
     - Toplam çalışma süresi
   - **Kabul:** Sabit test verisiyle doğru toplamlar. Yeni kullanıcıda boş ama geçerli yanıt.
 
-- [ ] **P06-T06 – İlerleme paneli (`/dashboard`)**
+- [ ] **P06-T06 – İlerleme paneli (`/fortschritt`)**
+  - **Karar (2026-12-10, Eren):** Grafikler ve ilerleme paneli `/fortschritt` sayfasına konur. `/dashboard` (Übersicht) sade kalır: karşılama, "Weiter, wo Sie aufgehört haben", hızlı bağlantılar ve en fazla 4 beceri özeti (her biri `/fortschritt`'e bağlantı). P20 daha sonra `/dashboard`'ı "Heute" ana sayfasına çevirir; böylece grafikleri tekrar taşımak gerekmez.
   - **Ne:**
     - Beceri kartları (Lesen/Hören/Schreiben/Sprechen: son tahmini 0–20 veya ortalama, eğilim oku).
     - Zaman çizgisi grafiği (Recharts).
@@ -66,7 +67,7 @@ P03 (Lesen görevleri ve içerik, ses oynatıcının exam modu), P04 (yazma ekra
     - Sık hata kategorileri.
     - Simülasyon geçmişi.
     - Boş durum: "Starten Sie mit einer Lesen-Übung" + kısa tur.
-  - **Kabul:** 10+ denemesi olan demo hesabıyla anlamlı bir panel. Boş hesapta yönlendirici boş durum.
+  - **Kabul:** 10+ denemesi olan demo hesabıyla `/fortschritt`'te anlamlı bir panel. Boş hesapta yönlendirici boş durum. `/dashboard`'daki beceri özetleri `/fortschritt`'e götürüyor.
 
 - [ ] **P06-T07 – Profil ve hedef**
   - **Ne:** `/profil`: görünen ad, hedef TDN (3/4/5, bölüm bazında opsiyonel), sınav tarihi, öz değerlendirme seviyesi. Panelde hedefe göre durum ("Ziel TDN 4 – Schreiben liegt noch darunter") ve sınava kalan gün sayısı.

@@ -1,0 +1,113 @@
+# P22 – Konu Anlatımları (Grammatik- und Themenerklärungen)
+
+**Durum:** Bekliyor · **Hedef:** Demodan sonra, P21'den sonraki ilk içerik fazı. P10'dan (öğrenme yolu) önce yapılır: P10'un dersleri bu anlatımları kullanır.
+
+## Amaç
+
+Öğrencinin bir konuyu alıştırma yapmadan önce veya hata yaptıktan sonra **okuyup öğrenebileceği** bir konu anlatımı kütüphanesi kurmak. Örnek konular:
+
+- dilbilgisi: Perfekt, Dativ, Konnektoren, Passiv, Nominalstil
+- akademik dil: grafik betimleme, Redemittel
+- sınav bilgisi: "TestDaF'ta Lesen nasıl puanlanır?"
+
+Her anlatım kısa ve görseldir: kural, tablo, vurgulu örnekler, "Merke" kutusu, sık hatalar ve sonunda 3–5 soruluk mini kontrol. Alıştırmalardan, sonuç ekranından ve strateji panelinden ilgili anlatıma tek tıkla gidilir.
+
+## Ön koşullar
+
+- P02 (içerik şeması, doğrulayıcı, seed, item motoru: mini kontrol buradan gelir).
+- P17 (tasarım dili).
+- P06-T04 (sonuç ekranı) ve P03 strateji paneli: bağlantılar için. Hazır değilse T05'in o kısmı sonraya kalır.
+- P21: içerik ekibinin teslim–aktarım akışı burada da kullanılır.
+
+## Kapsam / Kapsam dışı
+
+- **Kapsam:**
+  - konu listesi
+  - anlatım içerik modeli ve doğrulama
+  - API
+  - liste ve detay ekranı (`/erklaerungen`, menüde "Grammatik")
+  - alıştırmalardan bağlantılar
+  - mini kontrol
+  - ilk içerik paketi
+- **Kapsam dışı:**
+  - sıralı ders akışı ve kilit açma (P10)
+  - video anlatımlar
+  - öğretmenin kendi anlatımını yazması (P13)
+
+## Görevler
+
+- [ ] **P22-T01 – Konu listesi.** `content/erklaerungen/_index.yaml`: anlatımların listesi.
+  - Her anlatımın alanları:
+    - `id`
+    - başlık
+    - seviye (A1–C1)
+    - kategori: `grammatik`, `wortschatz`, `akademisch` (Nominalstil, Konnektoren, Grafikbeschreibung) veya `pruefung` (TestDaF bölümleri, puanlama, TDN)
+    - ilgili `topics`
+  - P10-T01 müfredatıyla uyumlu olur. Bir dilbilgisi konusu tek yerde anlatılır.
+  - **Kabul:** A1–B1 için en az 25, B2–C1 için en az 12 konu. Ekip listeyi onaylamış.
+- [ ] **P22-T02 – İçerik modeli.** `content/erklaerungen/<id>.yaml`.
+  - Başlık alanları: `id`, `title`, `level`, `category`, `summary` (1–2 cümle).
+  - `blocks` listesi (Markdown destekli), türleri:
+    - `text`
+    - `table` (ör. çekim tabloları)
+    - `example` (cümle + vurgulanacak kısım + isteğe bağlı ses)
+    - `merke` (akılda tutulacak kural)
+    - `fehler` (yanlış → doğru)
+  - Diğer alanlar:
+    - `check`: mini kontrol, mevcut 9 item tipiyle
+    - `related`: ilgili görev tipleri ve anlatımlar
+    - `meta`: görev şemasındaki gibi (yazar, inceleme durumu, kaynak)
+  - Yazım kuralları:
+    - Anlatım dili sade Almancadır. A1–A2'de isteğe bağlı kısa Türkçe ipucu (`hinweis_tr`) eklenebilir; gösterilip gösterilmeyeceği profil ayarıdır.
+    - Arayüzün sabit metinleri `de.json`'dan gelir.
+  - Pydantic şeması, `validate_content` kontrolü ve seed yazılır.
+  - Görev şemasına isteğe bağlı `erklaerung_ids` alanı eklenir.
+  - **Kabul:** Örnek iki anlatım (`_examples`) doğrulamadan geçiyor ve seed ediliyor. Hatalı blok satır numarasıyla raporlanıyor.
+- [ ] **P22-T03 – API.**
+  - `GET /api/erklaerungen`: seviye, kategori ve arama filtresiyle.
+  - `GET /api/erklaerungen/{id}`
+  - Okundu bilgisi (`erklaerung_views`) P19/P20'nin önerileri için tutulur.
+  - **Kabul:** Filtre ve arama testli. Okundu bilgisi kullanıcıya özel.
+- [ ] **P22-T04 – Ekranlar.**
+  - `/erklaerungen`: seviye ve kategori sekmeleri, arama, kart listesi.
+  - `/erklaerungen/[id]`: bloklar, ilgili alıştırmalar ve mini kontrol.
+  - Tasarım ilkeleri:
+    - Tablolar mobilde kaydırılabilir.
+    - Örnek cümlelerde vurgulanan kısım `docs/tasarim-sistemi.md`'deki vurgu kurallarına göre gösterilir.
+    - "Merke" kutusu ayrı bir bileşendir.
+  - Menüye "Grammatik" (veya ekip kararıyla "Wissen") eklenir.
+  - **Kabul:** 1280 px ve 375 px'te okunaklı. Klavye ve ekran okuyucuyla gezilebilir. Figma'ya ekran eklendi.
+- [ ] **P22-T05 – Bağlantılar.**
+  - Alıştırmada yanlış cevaptan sonra açıklamanın altında "Zum Thema: Perfekt →" bağlantısı (`erklaerung_ids` veya `topics` eşleşmesi).
+  - Strateji panelinde ilgili akademik dil anlatımları.
+  - Sonuç ekranında (P06-T04) zayıf görev tipine uygun anlatım önerisi.
+  - Anlatımın altında "Jetzt üben": aynı konudaki alıştırmalar.
+  - **Kabul:** Bağlantılar örnek içerikle uçtan uca çalışıyor. Bağlantısı olmayan görevde hiçbir şey gösterilmiyor.
+- [ ] **P22-T06 – Mini kontrol.** Anlatım sonundaki 3–5 soru mevcut alıştırma motoruyla çözülür, sonuç kaydedilir. Yanlışta ilgili bloğa geri dönme bağlantısı çıkar.
+  - **Kabul:** Mini kontrol sonucu ilerleme API'sinde (P06-T05) ayrı bir kalem olarak görünüyor.
+- [ ] **P22-T07 – İçerik üretimi.** İlk paket:
+  - A1–B1'den 25 dilbilgisi konusu
+  - B2–C1'den 12 akademik dil ve sınav konusu
+  - İş akışı:
+    1. İçerik ekibi anlatımları [rehber](../icerik-ekibi-rehberi.md) mantığıyla belge olarak hazırlar (rehbere "Konu anlatımı" bölümü eklenir).
+    2. Kod ekibi P21'deki gibi YAML'a dönüştürür.
+    3. Eren format ve doğruluk incelemesi yapar.
+  - Resmi kaynaklardan kopyalama yok. Örnek cümleler özgün olur.
+  - **Kabul:** 37 anlatım `format_reviewed`. Her birinin mini kontrolü var.
+- [ ] **P22-T08 – Kontrol.** Uçtan uca akış: alıştırmada hata → anlatım → mini kontrol → "Jetzt üben". Mobil, erişilebilirlik ve boş durumlar (aramada sonuç yok) kontrol edilir.
+  - **Kabul:** E2E testi yeşil, ekran görüntüleri Devir notlarında.
+
+## Fazın kabul kriterleri
+
+- Öğrenci bir dilbilgisi konusunu seviye ve kategoriye göre bulup okuyabiliyor ve mini kontrolle kendini sınayabiliyor.
+- Alıştırmalardan ve sonuç ekranından ilgili anlatıma tek tıkla gidiliyor.
+- P10'un dersleri bu anlatımları yeniden yazmadan kullanabiliyor.
+
+## Devir notları
+
+<!-- En yeni en üstte -->
+
+### 2026-12-10 · eren · Faz açıldı
+
+- İstek: Uygulamaya konu anlatımları eklenmesi. P10'daki ders akışından bağımsız, her yerden erişilen bir kütüphane olarak planlandı. P10-T02/T04, açıklama bloklarını bu fazın içerik modelinden alır.
+- Anlatımların dili sade Almanca. A1–A2 için Türkçe ipucu isteğe bağlı; bu karar T02'de ekiple netleştirilir.

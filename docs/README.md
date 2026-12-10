@@ -16,7 +16,7 @@
 | [06-demo-plani.md](06-demo-plani.md) | 18.12.2026 demosu: kapsam, takvim, demo senaryosu, kesme listesi |
 | [research/01-testdaf-sinav-analizi.md](research/01-testdaf-sinav-analizi.md) | Dijital TestDaF'ın görev görev ayrıntılı analizi (kaynaklı) |
 | [research/02-papierbasierter-testdaf-analizi.md](research/02-papierbasierter-testdaf-analizi.md) | Kâğıt tabanlı TestDaF'ın analizi ve dijital sürümle farkları (kaynaklı) |
-| [phases/](phases/) | Faz dosyaları (P00–P21) |
+| [phases/](phases/) | Faz dosyaları (P00–P22) |
 | [ders/](ders/) | Ders teslim dokümanları (MS2 PDF'i; teorik ödev) |
 
 ## 2. Faz haritası
@@ -29,11 +29,11 @@
 | [P03](phases/P03-lesen-hoeren.md) | Lesen ve Hören (TestDaF görevleri) | P02 | **Demo** |
 | [P04](phases/P04-ki-gateway-ve-schreiben.md) | KI-Gateway ve Schreiben | P01 (+ P02-T01) | **Demo** |
 | [P05](phases/P05-sprechen.md) | Sprechen (kayıt, STT, geri bildirim) | P04-T01..T03 | **Demo** |
-| [P06](phases/P06-pruefungssimulation-ve-fortschritt.md) | Sınav simülasyonu ve ilerleme paneli | P03, P04 | **Demo** |
+| [P06](phases/P06-pruefungssimulation-ve-fortschritt.md) | Sınav simülasyonu (`/pruefung`) ve ilerleme paneli (`/fortschritt`) | P03, P04 | **Demo** |
 | [P07](phases/P07-demo-hazirligi.md) | Demo hazırlığı ve sağlamlaştırma | P03–P06 | **Demo (18.12)** |
 | [P08](phases/P08-lehrkraefte-basis.md) | Öğretmen modülü (temel) | P02 | Demo, zaman kalırsa |
 | [P09](phases/P09-testdaf-komplett.md) | TestDaF'ın tamamı (23 görev, tam sınav setleri) | P07 | Demodan sonra |
-| [P10](phases/P10-lernpfad-a1-c1.md) | Öğrenme yolu A1–C1 (seviye tespit testi P18'e taşındı) | P07 | Demodan sonra |
+| [P10](phases/P10-lernpfad-a1-c1.md) | Öğrenme yolu A1–C1 (seviye tespit testi P18'e taşındı) | P07, P22 | Demodan sonra |
 | [P11](phases/P11-karteikarten.md) | Kelime kartları (Quizlet benzeri) | P02 | Demodan sonra |
 | [P12](phases/P12-live-quiz-ve-gamification.md) | Canlı quiz (Kahoot benzeri) ve oyunlaştırma | P02, P08 | Demodan sonra |
 | [P13](phases/P13-lehrkraefte-erweiterung.md) | Öğretmen modülü (genişletilmiş): materyal editörü, sunum modu | P08 | Demodan sonra |
@@ -45,6 +45,7 @@
 | [P19](phases/P19-lernplan-algoritmasi.md) | Kişisel çalışma planı (plan algoritması) | P18, P06 | Demodan sonra |
 | [P20](phases/P20-heute-startseite.md) | Ana sayfa "Heute": yapılacaklar listesi | P19, P18, P06-T06, P17 | Demodan sonra (sade sürüm zaman kalırsa demoya) |
 | [P21](phases/P21-icerik-ekibi-aktarimi.md) | İçerik ekibinin hazırladığı soru/materyallerin platforma aktarılması | P02, P03-T05/T06 (kart: P11, seviye testi: P18) | P03–P06'dan sonra (en erken 17.12); demoya yetişmeyen kısmı demodan sonra |
+| [P22](phases/P22-konu-anlatimlari.md) | Konu anlatımları (dilbilgisi, akademik dil, sınav bilgisi) + mini kontrol | P02, P17, P21 (bağlantılar: P03, P06-T04) | Demodan sonra, P21'den sonra ve P10'dan önce |
 
 ### Bağımlılık grafiği (demo bölümü)
 
@@ -55,7 +56,7 @@ P00 ─► P01 ─┬─► P02 ─┬─► P03 ─────────┐
                      └─────────────────┘        └────────────────────┴─► P07 ─► DEMO 18.12
 ```
 
-P17 (tasarım dili) P03, P05 ve P06'nın ekranlarından önce yapılır; böylece yeni ekranlar baştan Figma'daki dille yazılır. P15 demodan önceki son cila olarak kalır. P18 (seviye tespit testi) önceden P10-T05 idi; öğrenme yolunu beklemeden değer ürettiği için ayrı faza alındı. P19 (çalışma planı algoritması, önceden P10-T08) P20'deki ana sayfanın yapılacaklar listesini besler: P18 → P19 → P20.
+P17 (tasarım dili) P03, P05 ve P06'nın ekranlarından önce yapılır; böylece yeni ekranlar baştan Figma'daki dille yazılır. P15 demodan önceki son cila olarak kalır. P18 (seviye tespit testi) önceden P10-T05 idi; öğrenme yolunu beklemeden değer ürettiği için ayrı faza alındı. P19 (çalışma planı algoritması, önceden P10-T08) P20'deki ana sayfanın yapılacaklar listesini besler: P18 → P19 → P20. İlerleme grafikleri P06'da baştan `/fortschritt`'e konur, `/dashboard` sade kalır ve P20'de ana sayfa olur (karar 2026-12-10). P22 (konu anlatımları) P10'dan önce yapılır; P10'un dersleri bu anlatımları kullanır.
 
 P02 ile P04 aynı anda yürütülebilir. P04 yalnızca P02'nin ilk görevi olan **içerik şemasını** bekler. P03'ün içerik yazımı (JSON ve ses dosyaları), şema sabitlenir sabitlenmez kodla paralel başlayabilir.
 
