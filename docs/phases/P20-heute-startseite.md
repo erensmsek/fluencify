@@ -10,7 +10,7 @@ Giriş yapan öğrencinin ilk gördüğü sayfayı (`/dashboard`, "Übersicht") 
 
 - P19 (çalışma planı ve API).
 - P18 (seviye testi; yapılmadıysa ana sayfa önce onu önerir).
-- P06-T06 (ilerleme paneli). **Koordinasyon:** P06-T06 bugün paneli `/dashboard`'a koyuyor. Bu faz grafikleri `/fortschritt`'e taşımayı ve `/dashboard`'ı ana sayfa yapmayı öneriyor. P06'yı üstlenen kişiyle konuşulmadan uygulanmaz.
+- P06-T06 (ilerleme paneli). Karar (2026-12-10): ilerleme grafikleri P06'da baştan `/fortschritt`'e konuyor; `/dashboard` sade kalıyor. Bu faz `/dashboard`'ı ana sayfaya çevirir, grafik taşıma gerekmez.
 - P17 (tasarım dili).
 
 ## Kapsam / Kapsam dışı
@@ -24,7 +24,7 @@ Giriş yapan öğrencinin ilk gördüğü sayfayı (`/dashboard`, "Übersicht") 
 - [ ] **P20-T02 – "Heute für Sie" listesi.** `GET /api/plan/today`'den gelen öğeler sıralı liste olarak gösterilir. Her öğede beceri ikonu, görev tipi ve başlık, dakika, gerekçe cümlesi (gerekçe kodu → `de.json`), "Starten" ve "Überspringen" var. Gönderimden sonra öğe otomatik işaretlenir (P19-T04). Plan yoksa yedek: kural tabanlı 3 öneri (seviyeye uygun, en az çalışılan beceri, hiç denenmemiş tip). **Kabul:** Görevi bitirip ana sayfaya dönen öğrenci öğeyi "erledigt" görüyor.
 - [ ] **P20-T03 – Hafta ve hedef.** 7 günlük şerit (her gün: tamamlanan/planlanan, bugün vurgulu), sınava kalan gün sayısı, hedef TDN ve "Ziel TDN 4 – Schreiben liegt noch darunter" türünden tek cümlelik durum (P06-T07). **Kabul:** Sabit test verisiyle doğru sayılar.
 - [ ] **P20-T04 – İlk kullanım ve boş durumlar.** Seviye testi yapılmadıysa "Einstufungstest machen" kartı (P18-T05). Plan ayarları yoksa "Lernplan erstellen" kartı (P19-T05). Bugünkü öğeler bittiyse "Alles erledigt für heute" mesajı ve isteğe bağlı ek alıştırma önerisi (Marker butonu yalnızca burada, motivasyon anı). **Kabul:** Dört durum da elle ve testle kontrol edildi.
-- [ ] **P20-T05 – Sayfa düzeni ve yönlendirme.** `/dashboard` ana sayfa olur, ilerleme grafikleri `/fortschritt`'e taşınır (P06 ile koordinasyon). Menüde "Übersicht" adı gerekirse "Heute" olur (ekip kararı). Girişten sonra yönlendirme ana sayfaya. **Kabul:** Eski bağlantılar bozulmuyor, menü doğru sayfayı işaretliyor.
+- [ ] **P20-T05 – Sayfa düzeni ve yönlendirme.** `/dashboard` ana sayfa olur (grafikler P06'dan beri `/fortschritt`'te). Menüde "Übersicht" adı gerekirse "Heute" olur (ekip kararı). Girişten sonra yönlendirme ana sayfaya. **Kabul:** Eski bağlantılar bozulmuyor, menü doğru sayfayı işaretliyor.
 - [ ] **P20-T06 – Kontrol.** Uçtan uca: kayıt → seviye testi → plan ayarı → ana sayfa → görev → ana sayfada işaretli öğe. Mobil (375 px), klavye, ekran okuyucu etiketleri. **Kabul:** E2E testi yeşil. Ekran görüntüleri Devir notlarında.
 
 ## Fazın kabul kriterleri
