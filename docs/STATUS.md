@@ -7,8 +7,8 @@
 
 - **Aktif hedef:** 18.12.2026 demosu (P01–P07; P08 zaman kalırsa).
 - **Kod durumu:** P01 ve P02 bitti: altyapı, kayıt/giriş, içerik şeması + doğrulayıcı + seed, görev kataloğu, 9 item tipiyle alıştırma ve otomatik puanlama. PR #1 ile `main` dalına alındı (2026-12-08). P04-T01 (LLM gateway, `ai_cache`) PR #3 ile `main`'e alındı (2026-12-08).
-- **Sıradaki adım (2026-12-10, eren → yigithan ve erenbag devri):** (1) PR #6'nın incelenip `main`'e alınması; (2) P04-T02 + P04-T05 kalibrasyonu (erenbag, son tarih 15–16.12); (3) içerik ekibinin teslim dosyalarını `tools/import_content_batch.py` ile içe aktarmak (yigithan, ilk teslim 13.12, son 15.12 akşamı); (4) P03-T05 TTS ve P03-T01 → T04 ekranları, yigithan. Demo için en büyük açık iş P03.
-- **İçerik ekibi (kod dışı, 10.12'de başladı):** Mert (Wortschatz), Emir (Grammatik + seviye testi), Ali Eren (Lesen + Schreiben), Kayra (Hören + Sprechen). Soruları Word/Markdown'da yazıp yapay zekâ ile YAML'a çeviriyor, Drive'daki "Fluencify İçerik → Teslim" klasörüne yüklüyorlar. Rehber: [icerik-ekibi-rehberi.md](icerik-ekibi-rehberi.md). Teslim 15.12.
+- **Sıradaki adım (2026-12-10, eren → yigithan ve erenbag devri):** (1) PR #6'nın incelenip `main`'e alınması; (2) P04-T02 + P04-T05 kalibrasyonu (erenbag, son tarih 15–16.12); (3) P03 kod görevleri (yigithan): T03 ses oynatıcı → T05 Piper TTS → T01/T02/T04 düzenleri → T06 grafik. Demo için en büyük açık iş P03. (4) İçerik ekibi teslimlerinin aktarımı ayrı fazda: P21, P03–P06'dan sonra.
+- **İçerik ekibi (kod dışı, 10.12'de başladı):** Mert (Wortschatz), Emir (Grammatik + seviye testi), Ali Eren (Lesen + Schreiben), Kayra (Hören + Sprechen). Soru ve materyallerini Google Dokümanlar/Word/Markdown olarak Drive'daki "Fluencify İçerik → Teslim" klasörüne yüklüyorlar; biçim ve çapraz kontrol yok, herkes kendi bölümünü kontrol ediyor. Rehber: [icerik-ekibi-rehberi.md](icerik-ekibi-rehberi.md). Son teslim 16.12. Platforma aktarım: P21.
 
 ## Faz durumu
 
@@ -17,7 +17,7 @@
 | P00 Planlama | Tamamlandı | 6/6 | Ekip incelemesi bekleniyor |
 | P01 Temel altyapı | Tamamlandı | 8/8 | `main`'de (PR #1). Dal koruması atlandı (ekip kararı) |
 | P02 İçerik modeli ve alıştırma motoru | Tamamlandı | 9/9 | `main`'de (PR #1) |
-| P03 Lesen ve Hören | Devam ediyor | 0/9 | T07'nin içerik ekibi kısmı başladı: teslim aracı `tools/import_content_batch.py` ve rehber hazır (PR #6). İçerik 15.12'de ekipten gelecek. Ekranlar (T01–T04) ve TTS (T05) yigithan'da |
+| P03 Lesen ve Hören | Devam ediyor | 0/9 | Kod görevleri yigithan'da (10.12). Ekip içeriğinin aktarımı P21'de |
 | P04 KI-Gateway ve Schreiben | Devam ediyor | 5/9 | T01 `main`'de (PR #3); T03 ve T04 `main`'de (PR #4); T05 kodu `main`'de (PR #5), kalibrasyon T02 setini bekliyor. T06 ve T07 bitti, `eren` dalında (PR #6, CI yeşil, inceleme bekliyor). Sırada T08 (Schreiben içeriği, P03-T06'ya bağlı) ve T09; T02 seti ekipten bekleniyor |
 | P05 Sprechen | Bekliyor | 0/8 | |
 | P06 Sınav simülasyonu ve ilerleme | Bekliyor | 0/7 | |
@@ -34,20 +34,21 @@
 | P18 Seviye tespit testi (Einstufungstest) | Bekliyor | 0/6 | 2026-12-10'da eklendi (önceden P10-T05). Demo, zaman kalırsa P03'ten sonra |
 | P19 Kişisel çalışma planı (algoritma) | Bekliyor | 0/6 | 2026-12-10'da eklendi (önceden P10-T08). P18 ve P06'dan sonra |
 | P20 Ana sayfa "Heute" | Bekliyor | 0/6 | 2026-12-10'da eklendi. P19'dan sonra; `/dashboard` ↔ `/fortschritt` düzeni P06 ile konuşulacak |
+| P21 İçerik ekibi aktarımı | Bekliyor | 0/8 | 2026-12-10'da eklendi. Ekip 16.12'ye kadar belge yüklüyor; aktarım P03–P06'dan sonra (en erken 17.12) |
 | P16 Kâğıt tabanlı TestDaF | Bekliyor | 0/7 | Demodan sonra; şema alanları (`exam_format`, `listen_count`) P02-T01'de baştan eklenir |
 
 ## Şu an üzerinde çalışılan
 
 | Görev | Kim (= dal adı) | Başlangıç | Not |
 |---|---|---|---|
-| P03-T07 (içerik ekibi teslimlerini içe aktarma) + P03-T01…T05 | yigithan (10.12'de eren'den devralındı) | 2026-12-10 | Teslim aracı ve rehber hazır. Kalan: teslimleri içe aktarmak, hataları ekibe bildirmek, TTS, P03 ekranları. Plan: P03 devir notları 10.12 |
+| P03-T03, T05, T01, T02, T04, T06 (P03 kod görevleri) | yigithan (10.12'de eren'den devralındı) | 2026-12-11 | Sıra ve notlar: P03 devir notları 10.12 |
 | P04-T02 + P04-T05 (kalibrasyon) | erenbag (10.12'de eren'den geri devredildi) | 2026-12-08 | Kod `main`'de (PR #5); kalan: kalibrasyon seti (SA metinleri) ve ≥ %70 bant uyumu. Plan: P04 devir notları 09.12 ve 10.12 |
 
 ## Son tamamlananlar
 
 | Tarih | Görev | Kim | Not |
 |---|---|---|---|
-| 2026-12-10 | P03-T07 (kısmen) | eren | İçerik ekibi akışı (Word/Markdown → yapay zekâ → YAML teslim): `tools/import_content_batch.py`, rehber `docs/icerik-ekibi-rehberi.md` (alıştırma özellikleri, promptlar, şablonlar). Ayrıntı: P03 devir notları |
+| 2026-12-10 | İçerik ekibi düzeni | eren | Rehber `docs/icerik-ekibi-rehberi.md` (kodsuz, türlere göre örnekler, materyal kuralları), aktarım fazı P21 açıldı |
 | 2026-12-10 | P17-T01…T06 | eren | Figma tasarım dili bütün ekranlarda (logo, renkler, yazılar, Figma'daki ve Figma'da olmayan ekranlar, 404/hata). Yeni ekranlar için: `docs/tasarim-sistemi.md`. Ayrıntı: P17 devir notları |
 | 2026-12-10 | P04-T07 | eren | Geri bildirim görünümü (`FeedbackView`), "Feedback melden" (`feedback_reports` tablosu, migrasyon 0005). `eren` dalında. Ayrıntı: P04 devir notları |
 | 2026-12-10 | P04-T06 | eren | Yazma ekranı: editör, kelime sayacı, umlaut çubuğu, taslak kaydı, süre, gönderim ve durum sorgulaması. `eren` dalında. Ayrıntı: P04 devir notları |

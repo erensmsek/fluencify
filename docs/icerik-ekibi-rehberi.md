@@ -1,554 +1,302 @@
 # Fluencify İçerik Ekibi Rehberi
 
-Bu rehber, kod yazmadan Fluencify'a alıştırma hazırlayan arkadaşlar için yazıldı. Bir kez baştan sona oku. Sonrasında çoğunlukla 6. bölüme (yapay zekâ promptları) ve 9. bölüme (şablonlar) bakman yeterli.
+Bu rehber, Fluencify'a soru ve materyal hazırlayan arkadaşlar için yazıldı. Kod ya da özel bir program gerekmiyor: soruları normal bir belgeye yazıp Drive'a yükleyeceksin. Siteye ekleme işini kod ekibi daha sonra yapacak.
 
 ## 1. Ne yapıyoruz?
 
-Fluencify, TestDaF'a hazırlanan öğrenciler için bir web sitesi. Site çalışıyor ama içinde alıştırma az. Senin hazırlayacağın alıştırmalar doğrudan öğrencinin önüne çıkacak.
+Fluencify, TestDaF'a hazırlanan öğrenciler için bir web sitesi. Site çalışıyor ama içinde alıştırma az. Senin hazırlayacağın sorular ve materyaller sitede öğrencilerin önüne çıkacak.
 
-İş üç adımdan oluşuyor:
+Senin işin üç adım:
 
-1. **Yaz:** Sorularını rahatça bir Word, Google Dokümanlar ya da Markdown dosyasına yazarsın. Burada format derdi yok.
-2. **Dönüştür:** Kontrol edilmiş soruları yapay zekâ ile sitenin okuduğu dosya biçimine (YAML) çevirirsin. Hazır prompt ve şablonlar bu rehberde.
-3. **Teslim et:** Çıkan metni bir .txt dosyasına kaydedip Drive'daki kendi klasörüne yüklersin. Kod ekibi dosyayı tek komutla siteye ekler.
+1. Kendi alanındaki soruları ve materyalleri hazırla.
+2. Kendin kontrol et.
+3. Google Dokümanlar (veya Word ya da Markdown) dosyası olarak Drive'daki kendi klasörüne yükle.
 
-**Teslim: 15 Aralık akşamı.** Demo 18 Aralık'ta. **13 Aralık'a kadar ilk küçük teslimi** (2–3 alıştırma) yap ki biçimde bir sorun varsa erkenden görelim.
+## 2. Kim ne hazırlıyor?
 
-## 2. Kim ne yapıyor?
-
-| Kişi | Alan | Hedef (15.12'ye kadar) |
+| Kişi | Alan | Hedef |
 |---|---|---|
-| Mert | Kelime (Wortschatz): kelime kartları, eşleştirme ve tablo alıştırmaları, Redemittel | ~150 kart (5–6 deste), 8–10 alıştırma, 40+ Redemittel |
-| Emir | Dilbilgisi (Grammatik) A1–B1 ve seviye testi soruları | 10–12 alıştırma, 50–60 seviye testi sorusu (A1–C1) |
+| Mert | Kelime (Wortschatz): kelime kartları, kelime alıştırmaları, Redemittel (kalıp ifadeler) | ~150 kelime kartı, 8–10 alıştırma, 40+ Redemittel |
+| Emir | Dilbilgisi (Grammatik) A1–B1 ve seviye testi soruları | 10–12 alıştırma, 50–60 seviye testi sorusu (A1'den C1'e) |
 | Ali Eren | Okuma (Lesen) ve yazma (Schreiben) | 8 okuma alıştırması, 4–6 yazma görevi |
-| Kayra | Dinleme (Hören) ve konuşma (Sprechen) | 8 dinleme alıştırması (diyalog + sorular), 4–6 konuşma görevi |
+| Kayra | Dinleme (Hören) ve konuşma (Sprechen) | 8 dinleme alıştırması, 4–6 konuşma görevi |
 
-- **Strateji kartı:** Herkes kendi alanı için 1–2 tane yazar. Strateji kartı, öğrenciye o tür soruyu nasıl çözeceğini anlatır.
-- **Çapraz kontrol eşleri:** Mert ↔ Emir, Ali Eren ↔ Kayra. Arkadaşının Word dosyasını sen kontrol edersin, o da seninkini.
-- **TestDaF formatı:** Uygunluğa Eren bakar.
+Herkes kendi alanı için 1–2 **strateji kartı** da yazar. Strateji kartı, öğrenciye o tür soruyu nasıl çözeceğini anlatan kısa bir rehberdir (bkz. 5.12).
 
-**Görev ID'leri:** Her alıştırmanın bir kimliği olur. Kimlik baş harflerin ve 3 haneli bir numaradan oluşur, küçük harfle yazılır. Numaralar kişi başına artar: 001, 002, 003 … Aynı ID iki kez kullanılmaz.
+**Son teslim: 16 Aralık akşamı.** Bitirdikçe yükleyebilirsin, hepsini sona bırakma.
 
-| Kişi | ID |
-|---|---|
-| Mert Mirzaoğlu | `mm-001` |
-| Emir Tuna | `et-001` |
-| Ali Eren Yaşa | `ay-001` |
-| Kayra Görgeç | `kg-001` |
+## 3. Dosyalar nasıl hazırlanır ve yüklenir?
 
-> Bilgi: Kelime kartları ve seviye testi ekranları demodan sonra gelecek. Yine de şimdi hazırla, ekran hazır olunca doğrudan yüklenecek.
+- **Dosya türü:** Google Dokümanlar (tercih), Word (.docx) veya Markdown (.md).
+- **Bir dosyada bir tür:** Örneğin bütün kelime kartların bir dosyada, okuma alıştırmaların başka bir dosyada olsun. Dosya çok uzarsa ikiye böl.
+- **Dosya adı:** `Ad – Tür – Seviye/Konu`
+  - Örnek: `Mert – Kelime kartları – A1 Wohnen`
+  - Örnek: `Kayra – Dinleme – A2-B1`
+- **Nereye:** Drive'da **Fluencify İçerik → Teslim → kendi adın** klasörü.
+- **Görsel veya ses dosyası** bulduysan (bkz. 6. bölüm): Aynı klasöre yükle. Dosyada hangi alıştırmaya ait olduğunu yaz.
+- **Numaralandırma:** Her alıştırmaya bir numara ver (Alıştırma 1, Alıştırma 2 …). Böylece sorun olursa "Okuma 3'teki 2. soru" diye konuşabiliriz.
 
-## 3. Platformdaki bir alıştırmada neler olmalı?
+## 4. İyi bir alıştırmada neler olur?
 
-### 3.1 Her alıştırmada olması gerekenler
+### 4.1 Her alıştırmanın başına yaz
 
-| Özellik | Ne demek? | Örnek |
-|---|---|---|
-| Başlık | Kısa, Almanca, konuyu söyler | „Perfekt mit haben oder sein" |
-| Seviye | A1, A2, B1, B2 veya C1. Kelimeler ve cümle yapısı bu seviyeye uygun olur | A2 |
-| Konu | Aşağıdaki listeden 1–2 konu | alltag |
-| Beceri | Kelime, dilbilgisi, okuma, dinleme, yazma veya konuşma | grammatik |
-| Talimat | Öğrenciye ne yapacağını söyleyen 1–2 Almanca cümle, "Sie" hitabıyla | „Wählen Sie die richtige Antwort." |
-| Önerilen süre | Öğrencinin yaklaşık ne kadar sürede bitireceği | 5 dakika |
-| Sorular | Kısa alıştırmada 5–8 soru. Okuma ve dinlemede bir metne 4–6 soru | |
-| Tek doğru cevap | Her sorunun yalnızca bir doğru cevabı olur | |
-| Mantıklı çeldiriciler | Yanlış seçenekler akla yatkın görünür ama kesin yanlıştır. "Saçma" seçenek konmaz | |
-| Açıklama | Doğru cevabın neden doğru olduğunu anlatan 1 cümle. Öğrenci cevabı kontrol edince görür | „gehen → Perfekt mit sein." |
-| Özgünlük | Metin, soru ve diyalog tamamen yeni olur | |
+- **Başlık:** Kısa ve Almanca. Örnek: Im Supermarkt
+- **Seviye:** A1, A2, B1, B2 veya C1
+- **Konu:** Örnek: günlük hayat, ev, yemek, seyahat, iş, boş zaman, sağlık, alışveriş, üniversite, çevre, teknoloji, ekonomi, toplum, eğitim
+- **Talimat:** Öğrenciye ne yapacağını söyleyen 1 Almanca cümle. Örnek: Wählen Sie die richtige Antwort.
+- **Önerilen süre:** Örnek: 5 dakika
 
-### 3.2 Seviyeye göre metin uzunluğu (okuma ve dinleme)
+### 4.2 Her soruda
 
-| Seviye | Okuma metni | Dinleme diyaloğu |
-|---|---|---|
-| A1 | 40–80 kelime | 6–8 replik |
-| A2 | 80–150 kelime | 8–12 replik |
-| B1 | 150–250 kelime | 10–14 replik |
-| B2 | 250–400 kelime | 12–18 replik |
-| C1 | 400–600 kelime | 15–20 replik |
+- **Tek doğru cevap.** Yanlış seçenekler akla yatkın görünmeli ama kesin yanlış olmalı. "Saçma" seçenek koyma.
+- **Doğru cevap belirtilmiş olmalı.** Örnek: Doğru: b
+- **Kısa bir açıklama.** Doğru cevabın neden doğru olduğunu anlatan 1 cümle. Almanca veya basit Türkçe olabilir. Öğrenci cevabını kontrol edince bu açıklamayı görecek, yani hatasından öğrendiği tek yer burası. Lütfen atlama.
 
-### 3.3 Öğrenci sitede ne görecek?
+### 4.3 Seviyeye göre uzunluk
 
-İçeriği hazırlarken bunu bilmek işine yarar:
+| Seviye | Okuma metni | Dinleme diyaloğu | Bir alıştırmadaki soru sayısı |
+|---|---|---|---|
+| A1 | 40–80 kelime | 6–8 replik | 5–6 |
+| A2 | 80–150 kelime | 8–12 replik | 5–8 |
+| B1 | 150–250 kelime | 10–14 replik | 5–8 |
+| B2 | 250–400 kelime | 12–18 replik | 6–8 |
+| C1 | 400–600 kelime | 15–20 replik | 6–10 |
 
-- **Alıştırma modu:** Öğrenci soruları cevaplar ve "Kontrol et"e basar. Doğrular yeşil, yanlışlar kırmızı görünür. Her sorunun altında senin yazdığın açıklama çıkar ve puan gösterilir. Öğrenci isterse tekrar dener. **Bu yüzden açıklama çok önemli:** öğrencinin hatasından öğrendiği tek yer orası.
-- **Strateji paneli:** Görev ekranında "Strategie" düğmesi var. Senin yazdığın strateji kartı orada açılır.
-- **Okuma:** Metin solda, sorular sağda durur. Okuma metni tek parça, paragraflı olmalı.
-- **Dinleme:** Öğrenci sesi dinler. Alıştırmada tekrar dinleyebilir, sınav modunda yalnızca bir kez. Cevapladıktan sonra diyaloğun yazılı hali (transkript) gösterilir. Sesi yapay ses üretir. Bu yüzden diyalogda her replik **kimin konuştuğu ve cinsiyeti** ile yazılır.
-- **Yazma:** Öğrenci metnini editöre yazar. Kelime sayacı ve umlaut düğmeleri (ä, ö, ü, ß) var. Gönderince yapay zekâ metni değerlendirir ve hataları işaretler. Bu puan sitede "KI-Einschätzung" (yapay zekâ tahmini) olarak gösterilir. Görev metni öğrenciye **neyi, kime, hangi noktalara değinerek** yazacağını açıkça söylemeli.
-- **Konuşma:** Önce hazırlık süresi, sonra konuşma süresi başlar. Öğrenci mikrofonla kaydeder, yapay zekâ geri bildirim verir. Görevde neyi anlatacağı ve iyi bir cevapta olması gerekenler ("beklenen içerik") yazılmalı.
-- **Kelime kartları (sonra gelecek):** Kartın ön yüzünde kelime, arka yüzünde artikel, çoğul, Almanca tanım, örnek cümle ve Türkçe karşılık olur.
+### 4.4 Öğrenci sitede ne görecek?
 
-### 3.4 Alıştırma türleri
+- Soruları cevaplar ve "Kontrol et"e basar. Doğrular yeşil, yanlışlar kırmızı görünür. Altında senin açıklaman çıkar.
+- **Okuma:** Metin bir yanda, sorular öbür yanda durur.
+- **Dinleme:** Sesi dinler, sonra diyaloğun yazılı halini görür. Sesi bilgisayar sesi okuyacak. Bu yüzden her replikte kimin konuştuğu yazmalı.
+- **Yazma ve konuşma:** Öğrencinin metnini veya konuşmasını yapay zekâ değerlendirir. Görevin açık olması çok önemli.
+- **Strateji:** Görev ekranında "Strategie" düğmesine basınca senin strateji kartın açılır.
 
-| Tür | Öğrenci ne yapar? | Senin hazırlaman gereken |
-|---|---|---|
-| Çoktan seçmeli | 3–4 seçenekten birini seçer | Soru, 4 seçenek (A1–A2'de 3 de olur), doğru cevap, açıklama |
-| Boşluk doldurma | Metindeki her boşluk için açılır listeden seçer | Kısa metin, her boşluk için 4 seçenek, doğru cevaplar |
-| Sıralama | Cümle parçalarını sürükleyip doğru sıraya koyar | Parçalar (doğru sırayla yazılır, site karıştırır) |
-| Eşleştirme | Soldaki ifadeleri sağdakilerle eşler | 4–8 çift ve 1–2 fazla (yanlış) seçenek |
-| Tablo / kategori | İfadeleri gruplara ayırır (ör. der/die/das) | 2–4 kategori, 6–10 ifade |
-| Kısa cevap | 1–5 kelimelik cevap yazar | Soru ve doğru sayılacak bütün yazımlar (um 9 Uhr / 9 Uhr) |
-| Metinde işaretleme | Metinde doğru yeri tıklar (ör. hatalı kısım) | Parçalara bölünmüş metin, işaretlenecek parçalar |
-| Okuma | Metni okur, sorulara cevap verir | Metin ve yukarıdaki türlerden sorular |
-| Dinleme | Sesi dinler, sorulara cevap verir | Diyalog (konuşmacı + cinsiyet) ve sorular |
-| Yazma | Metin yazar | Görev metni, en az/en çok kelime, süre |
-| Konuşma | Konuşur, kaydeder | Görev metni, hazırlık/konuşma süresi, beklenen içerik |
+## 5. Türlere göre örnekler
 
-### 3.5 Konular
+Aşağıdaki örnekleri olduğu gibi kopyalayıp kendi dosyanda kullanabilirsin. Biçim çok katı değil, yeter ki anlaşılır olsun.
 
-- **A1–B1:** alltag, familie, wohnen, essen, reisen, arbeit, freizeit, gesundheit, einkaufen
-- **B2–C1 (TestDaF):** hochschule_alltag, bildung, gesellschaft, umwelt, technik, digitalisierung, wirtschaft, medizin, naturwiss, geistes_sozialwiss, forschung, kultur
-
-## 4. Altın kurallar
-
-1. **Kopyalama yok.** Resmi TestDaF, Goethe veya telc sınavlarından ya da ders kitaplarından metin, soru veya ses alınmaz, çevrilmez, değiştirilip kullanılmaz. Yapay zekâya da bunu söyle (promptlarda yazıyor).
-2. **Tek doğru cevap.** Şüpheli soruyu at ya da değiştir.
-3. **Seviyeye uygun dil.** Emin değilsen daha basit yaz.
-4. **Öğrencinin gördüğü her şey Almanca.** Talimat, soru, seçenek ve metin Almanca olur. Açıklama Almanca ya da çok basit Türkçe olabilir.
-5. **Yapay zekâya körü körüne güvenme.** Her soruyu kendin oku. Almancadan emin değilsen [languagetool.org](https://languagetool.org) ile kontrol et (ücretsiz).
-6. **Dosyadaki biçimi bozma.** Yapay zekânın verdiği dosya metnini elle düzenleme. Bir şey değişecekse yapay zekâdan tekrar iste. Girintiler (boşluklar) önemli.
-
-## 5. Adım adım iş akışı
-
-1. **Soru dosyanı aç.** Word, Google Dokümanlar veya bir Markdown dosyası olabilir. Adı: `mert-sorular.docx` gibi.
-2. **Soruları yaz.** İstersen yapay zekâya taslak ürettir (6.1'deki "taslak promptu"), istersen kendin yaz. Her alıştırma için başlık, seviye, konu ve talimatı yaz. Sonra soruları, seçenekleri, doğru cevabı ve açıklamayı ekle. Düzen için 7. bölümdeki örneğe bak.
-3. **Kendi kontrolünü yap.** 8. bölümdeki kontrol listesinden geç.
-4. **Çapraz kontrol.** Dosyanı eşine gönder. O düzeltmeleri dosyada yorum olarak yazar, sen düzeltirsin. Alıştırmanın başına "✔ kontrol edildi – (eşinin adı)" yazılır. TestDaF tarzı (B2–C1) alıştırmalara ayrıca Eren bakar.
-5. **Dönüştür.** Kontrol edilen alıştırmaları yapay zekâya ver, 6.2'deki "dönüştürme promptu" ile dosya biçimine çevirt. Promptun sonuna 9. bölümdeki ilgili şablonu da yapıştır.
-6. **Yapay zekâya kontrol ettir.** 6.3'teki "kontrol promptu"nu kullan.
-7. **Teslim dosyasını kaydet.**
-   - Windows'ta Not Defteri'ni aç. Mac'te TextEdit'i aç, sonra Biçim → Düz Metin Yap.
-   - Yapay zekânın verdiği kod kutularını (```yaml … ```) **olduğu gibi** alt alta yapıştır.
-   - `isim-teslim-1.txt` adıyla kaydet (ör. `mert-teslim-1.txt`). Word'e ya da Google Dokümanlar'a yapıştırma: tırnak işaretlerini değiştirip dosyayı bozuyorlar.
-8. **Yükle.** Drive'da **Fluencify İçerik → Teslim → kendi adın** klasörüne `.txt` dosyasını ve soru dosyanı (Word) yükle. Grupta "mert-teslim-1 yüklendi" diye haber ver.
-9. **Geri bildirim.** Kod ekibi (Yiğithan) dosyayı siteye ekler. Hata çıkarsa hangi alıştırmada olduğunu sana yazar: sen yapay zekâ ile düzeltip `isim-teslim-2.txt` olarak yüklersin.
-
-## 6. Hazır yapay zekâ promptları
-
-ChatGPT, Gemini, Claude veya Le Chat gibi ücretsiz bir sohbet asistanı kullanabilirsin. Köşeli parantezli yerleri (`[ … ]`) kendine göre doldur.
-
-### 6.1 Taslak promptu (soru üretmek için, isteğe bağlı)
+### 5.1 Çoktan seçmeli (Emir, Ali Eren, Kayra)
 
 ```text
-Sen deneyimli bir Almanca öğretmenisin. TestDaF'a hazırlanan Türk üniversite öğrencileri için [SEVİYE] seviyesinde, "[KONU]" konusunda [SAYI] adet [ALIŞTIRMA TÜRÜ, ör. çoktan seçmeli dilbilgisi alıştırması / okuma alıştırması / dinleme diyaloğu ve soruları] hazırla.
-Odak: [ör. Perfekt mit haben/sein / Wohnungssuche / Präpositionen mit Dativ].
-Kurallar:
-- Her alıştırma: Almanca başlık, Almanca talimat ("Sie" hitabı), [5–8] soru.
-- Her sorunun tek doğru cevabı olsun; yanlış seçenekler mantıklı ama kesin yanlış olsun. Doğru cevaplar A/B/C/D arasında karışık dağılsın.
-- Her soruya doğru cevabın nedenini anlatan 1 cümlelik açıklama ekle.
-- Kelimeler ve cümleler [SEVİYE] seviyesine uygun olsun.
-- Okuma metni / diyalog uzunluğu: [rehberdeki tabloya göre, ör. 150–250 kelime].
-- Dinleme diyaloğunda her repliği "İsim (K/E): metin" biçiminde yaz.
-- Bütün metinler özgün olsun: TestDaF, Goethe, telc veya ders kitaplarından alıntı, çeviri ya da uyarlama yapma.
-Sade, okunaklı bir biçimde yaz (numaralı sorular, seçenekler a) b) c) d), altında "Doğru: …" ve "Açıklama: …").
-```
-
-### 6.2 Dönüştürme promptu (Word'deki soruları dosya biçimine çevirmek için)
-
-Bu promptu kopyala. `[ŞABLON]` yerine 9. bölümden alıştırma türüne uyan şablonu (kod kutusunun içini), `[SORULAR]` yerine Word dosyandan kontrol edilmiş alıştırmaları yapıştır.
-
-```text
-Aşağıdaki Almanca alıştırmaları Fluencify platformunun YAML biçimine çevir.
-
-KURALLAR:
-- Biçim, aşağıdaki ŞABLON ile birebir aynı olsun: aynı alan adları, aynı girinti (2 boşluk), aynı yapı. Alan ekleme, alan adını değiştirme.
-- Her alıştırma ayrı bir ```yaml kod kutusunda olsun. Kod kutuları dışında hiçbir şey yazma.
-- id: [ID ÖN EKİN, ör. mm]-[NUMARA, ör. 004]'ten başlayarak sırayla artsın (küçük harf).
-- authors: ["[ADIN]"], review_status: draft, origin: ai_draft, license: internal, created_at: [BUGÜNÜN TARİHİ, YYYY-AA-GG].
-- level: A1/A2/B1/B2/C1. topics: şu listeden: alltag, familie, wohnen, essen, reisen, arbeit, freizeit, gesundheit, einkaufen, hochschule_alltag, bildung, gesellschaft, umwelt, technik, digitalisierung, wirtschaft, medizin, naturwiss, geistes_sozialwiss, forschung, kultur.
-- Seçenek id'leri a, b, c, d; boşluk id'leri g1, g2…; parça id'leri p1, p2…; eşleştirmede hedefler t1…, seçenekler o1…; kategoriler k1…, ifadeler s1…; işaretleme parçaları z1…; soru id'leri i1, i2…
-- Metindeki boşluklar {{g1}}, {{g2}} biçiminde yazılır.
-- Sıralamada parçalar doğru sırayla yazılır, answer da o sıradır.
-- Metin içinde çift tırnak gerekiyorsa Almanca tırnak („…") kullan; değerleri yine "…" içine al.
-- İçeriği (soru, seçenek, doğru cevap, açıklama) DEĞİŞTİRME, yalnızca biçimi çevir. Bir sorun görürsen kod kutularından sonra tek satırda "NOT:" diye yaz.
-
-ŞABLON:
-[ŞABLON]
-
-SORULAR:
-[SORULAR]
-```
-
-### 6.3 Kontrol promptu (dönüştürmeden hemen sonra, aynı sohbette)
-
-```text
-Şimdi ürettiğin YAML'ları şablona göre kontrol et:
-1) Her alanın adı ve girintisi şablondakiyle aynı mı?
-2) Her "answer" gerçekten var olan bir seçenek id'sini mi gösteriyor? Doğru cevap Word'deki ile aynı mı?
-3) Her sorunun tek doğru cevabı var mı? Almanca hatası var mı?
-4) id'ler sırayla ve tekrarsız mı?
-Hata varsa düzeltilmiş halini aynı biçimde (yalnızca ```yaml kod kutuları) tekrar ver. Hata yoksa sadece "Kontrol tamam" yaz.
-```
-
-### 6.4 Kişiye özel ipuçları
-
-- **Mert:** Kelime kartlarında bir deste = bir dosya (`wohnen-a1` gibi), destede 20–30 kart olur. İsimlerde artikel ve çoğul zorunludur. Tanım basit Almanca olur, Türkçe yalnızca `tr` alanına yazılır. Redemittel'i strateji kartlarının `redemittel` alanına ya da yazma/konuşma alıştırmalarının açıklamasına koy. Tamamen ayrı bir liste istersen Word'de "Redemittel" başlığı altında topla, Yiğithan ekler.
-- **Emir:** Dilbilgisi alıştırmalarını tek bir konuya odakla (ör. sadece Dativ-Präpositionen). Seviye testinde A1'den C1'e her seviyeden 10–12 soru olsun. Kolaydan zora sırala. Her sorunun `level` alanı doğru olsun.
-- **Ali Eren:** Okuma metinleri gerçek hayattan görünsün: duyuru, e-posta, blog, kısa haber. Sorular metnin farklı yerlerinden gelsin, cevap kelimesi kelimesine metinde olmasın. Yazma görevlerinde öğrencinin değineceği 3 nokta açıkça yazılsın.
-- **Kayra:** Dinleme diyaloğunu yüksek sesle okuyunca doğal duyulmalı. 2 konuşmacı (biri K, biri E) en iyisi. Sorular diyalogdaki sırayla gitsin. Ses dosyasını kod ekibi üretecek, sen yalnızca `transcript` alanını eksiksiz yaz. Konuşma görevlerinde süreleri seviyeye göre ver (A2: 30 sn hazırlık / 60 sn konuşma, B2: 60 / 90).
-
-## 7. Word dosyası için örnek düzen
-
-Format serbest, ama böyle yazarsan hem eşin hem yapay zekâ kolay anlar:
-
-```text
-mm-004 · Eşleştirme · A1 · wohnen
-Başlık: In der Wohnung
-Talimat: Ordnen Sie zu. Nicht alle Sätze passen.
-1. die Küche → Hier kocht man.
-2. das Bad → Hier duscht man.
-3. das Schlafzimmer → Hier schläft man.
-Fazla seçenek: Hier parkt man das Auto.
-✔ kontrol edildi – Emir
-```
-
-```text
-et-002 · Çoktan seçmeli · A2 · alltag
+Alıştırma 1 · Çoktan seçmeli · A2 · günlük hayat
 Başlık: Perfekt mit haben oder sein
 Talimat: Wählen Sie die richtige Antwort.
+Süre: 5 dakika
+
 1. Gestern ___ ich ins Kino gegangen.
-   a) habe  b) bin  c) hat  d) ist
-   Doğru: b · Açıklama: gehen = Bewegung → sein
+   a) habe   b) bin   c) hat   d) ist
+   Doğru: b
+   Açıklama: gehen bir hareket fiili → Perfekt "sein" ile kurulur.
 ```
 
-## 8. Teslimden önce kontrol listesi
+### 5.2 Boşluk doldurma (Emir)
 
-- [ ] Her alıştırmanın ID'si, başlığı, seviyesi, konusu ve talimatı var.
-- [ ] Her sorunun tek doğru cevabı ve kısa bir açıklaması var.
-- [ ] Almanca LanguageTool'dan geçti.
-- [ ] Hiçbir metin bir sınavdan veya kitaptan alınmadı.
-- [ ] Eşin kontrol etti ("✔ kontrol edildi").
-- [ ] Teslim dosyası `.txt` biçiminde ve kod kutuları olduğu gibi duruyor.
-- [ ] ID'ler tekrar etmiyor (son kullandığın numarayı not al).
+Boşlukları metinde [1], [2] diye işaretle, sonra her boşluğun seçeneklerini yaz.
 
-## 9. Şablonlar
-
-Dönüştürme promptuna, alıştırma türüne uyan şablonu yapıştır. Şablonlardaki içerik yalnızca örnektir.
-
-### Çoktan seçmeli (GEN-MC)
-```yaml
-id: et-001
-schema_version: 1
-task_type: GEN-MC
-exam_format: null
-skill: grammatik
-level: A2
-topics: [alltag]
-title: "Perfekt mit haben oder sein"
-instructions: "Wählen Sie die richtige Antwort."
-timing: {work_seconds: 300}
-items:
-  - id: i1
-    type: single_choice
-    prompt: "Gestern ___ ich ins Kino gegangen."
-    options:
-      - {id: a, text: "habe"}
-      - {id: b, text: "bin"}
-      - {id: c, text: "hat"}
-      - {id: d, text: "ist"}
-    answer: b
-    explanation: "gehen = Bewegung → Perfekt mit sein: ich bin gegangen."
-scoring: {mode: auto}
-meta:
-  origin: ai_draft
-  authors: ["Emir"]
-  review_status: draft
-  license: internal
-  created_at: 2026-12-11
+```text
+Alıştırma 2 · Boşluk doldurma · A2 · seyahat
+Başlık: Mit dem Zug
+Talimat: Wählen Sie für jede Lücke das passende Wort.
+Metin: Am Samstag fahre ich [1] dem Zug [2] Hamburg.
+[1] a) mit  b) bei  c) von  d) zu    → Doğru: a
+[2] a) zu   b) nach c) in   d) an    → Doğru: b
+Açıklama: mit + ulaşım aracı; şehirlerle "nach".
 ```
 
-### Boşluk doldurma (GEN-GAP)
-```yaml
-id: et-002
-schema_version: 1
-task_type: GEN-GAP
-exam_format: null
-skill: grammatik
-level: A2
-topics: [reisen]
-title: "Präpositionen: Mit dem Zug"
-instructions: "Wählen Sie für jede Lücke das passende Wort."
-items:
-  - id: i1
-    type: gap_select
-    text: "Am Samstag fahre ich {{g1}} dem Zug {{g2}} Hamburg."
-    gaps:
-      - id: g1
-        options: [{id: a, text: "mit"}, {id: b, text: "bei"}, {id: c, text: "von"}, {id: d, text: "zu"}]
-      - id: g2
-        options: [{id: a, text: "zu"}, {id: b, text: "nach"}, {id: c, text: "in"}, {id: d, text: "an"}]
-    answer: {g1: a, g2: b}
-    explanation: "mit + Verkehrsmittel; Städte: nach."
-scoring: {mode: auto}
-meta: {origin: ai_draft, authors: ["Emir"], review_status: draft, license: internal, created_at: 2026-12-11}
+### 5.3 Sıralama (Emir)
+
+Parçaları **doğru sırayla** yaz. Sitede karışık gösterilecek.
+
+```text
+Alıştırma 3 · Sıralama · A2 · boş zaman
+Talimat: Bringen Sie die Teile in die richtige Reihenfolge.
+1. Am Wochenende / spiele / ich / Fußball.
+2. Morgen / fahre / ich / nach Berlin.
+Açıklama: Fiil her zaman 2. sırada.
 ```
 
-### Sıralama (GEN-ORDER)
-```yaml
-id: et-003
-schema_version: 1
-task_type: GEN-ORDER
-exam_format: null
-skill: grammatik
-level: A2
-topics: [freizeit]
-title: "Satzbau: Verb an Position 2"
-instructions: "Bringen Sie die Teile in die richtige Reihenfolge."
-items:
-  - id: i1
-    type: order
-    parts:
-      - {id: p1, text: "Am Wochenende"}
-      - {id: p2, text: "spiele"}
-      - {id: p3, text: "ich"}
-      - {id: p4, text: "Fußball."}
-    answer: [p1, p2, p3, p4]
-    explanation: "Das Verb steht immer an Position 2."
-scoring: {mode: auto}
-meta: {origin: ai_draft, authors: ["Emir"], review_status: draft, license: internal, created_at: 2026-12-11}
+### 5.4 Eşleştirme (Mert)
+
+4–8 çift yaz. 1–2 tane fazladan, hiçbir şeyle eşleşmeyen yanlış seçenek ekle.
+
+```text
+Alıştırma 4 · Eşleştirme · A1 · ev
+Talimat: Ordnen Sie zu. Nicht alle Sätze passen.
+die Küche → Hier kocht man.
+das Bad → Hier duscht man.
+das Schlafzimmer → Hier schläft man.
+Fazla seçenek: Hier parkt man das Auto.
 ```
 
-### Eşleştirme (GEN-MATCH, match)
-```yaml
-id: mm-001
-schema_version: 1
-task_type: GEN-MATCH
-exam_format: null
-skill: wortschatz
-level: A1
-topics: [wohnen]
-title: "In der Wohnung"
-instructions: "Ordnen Sie zu. Nicht alle Sätze passen."
-items:
-  - id: i1
-    type: match
-    targets:
-      - {id: t1, text: "die Küche"}
-      - {id: t2, text: "das Bad"}
-      - {id: t3, text: "das Schlafzimmer"}
-    options:
-      - {id: o1, text: "Hier kocht man."}
-      - {id: o2, text: "Hier duscht man."}
-      - {id: o3, text: "Hier schläft man."}
-      - {id: o4, text: "Hier parkt man das Auto."}
-    answer: {t1: o1, t2: o2, t3: o3}
-scoring: {mode: auto}
-meta: {origin: ai_draft, authors: ["Mert"], review_status: draft, license: internal, created_at: 2026-12-11}
+### 5.5 Gruplara ayırma / tablo (Mert, Emir)
+
+```text
+Alıştırma 5 · Gruplara ayırma · A1 · ev
+Talimat: Ordnen Sie jedes Wort dem richtigen Artikel zu.
+Gruplar: der / die / das
+Tisch → der · Lampe → die · Sofa → das · Stuhl → der · Bett → das · Tür → die
 ```
 
-### Tablo / kategori (GEN-MATCH, category)
-```yaml
-id: mm-002
-schema_version: 1
-task_type: GEN-MATCH
-exam_format: null
-skill: wortschatz
-level: A1
-topics: [wohnen]
-title: "der, die oder das?"
-instructions: "Ordnen Sie jedes Wort dem richtigen Artikel zu."
-items:
-  - id: i1
-    type: category
-    categories:
-      - {id: k1, text: "der"}
-      - {id: k2, text: "die"}
-      - {id: k3, text: "das"}
-    statements:
-      - {id: s1, text: "Tisch"}
-      - {id: s2, text: "Lampe"}
-      - {id: s3, text: "Sofa"}
-    answer: {s1: k1, s2: k2, s3: k3}
-scoring: {mode: auto}
-meta: {origin: ai_draft, authors: ["Mert"], review_status: draft, license: internal, created_at: 2026-12-11}
+### 5.6 Okuma (Ali Eren)
+
+Metin özgün olsun: duyuru, e-posta, blog yazısı, kısa haber gibi gerçek hayattan görünen metinler. Sorular metnin farklı yerlerinden gelsin. Cevap metinde kelimesi kelimesine aynı yazmasın.
+
+```text
+Alıştırma 6 · Okuma · B1 · üniversite
+Başlık: Neue Regeln in der Bibliothek
+Talimat: Lesen Sie den Text und beantworten Sie die Fragen.
+Metin:
+(150–250 kelimelik metin)
+
+1. Wann ist die Bibliothek am Samstag geöffnet?
+   a) … b) … c) … d) …   Doğru: b   Açıklama: 1. paragraf, "am Samstag von 10 bis 18 Uhr".
+2. (Kısa cevaplı soru) Wie lange darf man einen Gruppenraum reservieren?
+   Kabul edilen cevaplar: drei Stunden / 3 Stunden / maximal drei Stunden
 ```
 
-### Okuma + kısa cevap (GEN-READ)
-```yaml
-id: ay-001
-schema_version: 1
-task_type: GEN-READ
-exam_format: null
-skill: lesen
-level: A2
-topics: [hochschule_alltag]
-title: "Die Bibliothek"
-instructions: "Lesen Sie den Text und beantworten Sie die Fragen mit wenigen Wörtern."
-stimulus:
-  - id: s1
-    kind: text
-    body: |
-      Die Bibliothek ist von Montag bis Freitag von 9 bis 20 Uhr geöffnet.
-      Am Wochenende bleibt sie geschlossen.
-items:
-  - id: i1
-    type: short_answer
-    prompt: "Wann schließt die Bibliothek?"
-    accepted: ["um 20 Uhr", "20 Uhr", "um acht Uhr abends"]
-    max_words: 5
-  - id: i2
-    type: single_choice
-    prompt: "Ist die Bibliothek am Samstag geöffnet?"
-    options: [{id: a, text: "Ja"}, {id: b, text: "Nein"}]
-    answer: b
-scoring: {mode: short_answer}
-meta: {origin: ai_draft, authors: ["Ali Eren"], review_status: draft, license: internal, created_at: 2026-12-11}
+Kısa cevaplı sorularda doğru sayılacak bütün yazımları alt alta ya da / ile ayırarak yaz.
+
+### 5.7 Metinde hata bulma (Ali Eren, Emir)
+
+```text
+Alıştırma 7 · Hata bulma · A2
+Talimat: Klicken Sie auf den Satzteil mit dem Fehler.
+Gestern bin ich / nach Hause / [gegeht].
+Doğru: "gegeht" yanlış → gegangen
 ```
 
-### Metinde işaretleme (text_select)
-```yaml
-id: ay-002
-schema_version: 1
-task_type: GEN-READ
-exam_format: null
-skill: lesen
-level: A2
-topics: [alltag]
-title: "Finden Sie den Fehler"
-instructions: "Klicken Sie auf den Satzteil mit dem Fehler."
-items:
-  - id: i1
-    type: text_select
-    segments:
-      - {id: z1, text: "Gestern bin ich"}
-      - {id: z2, text: "nach Hause"}
-      - {id: z3, text: "gegeht."}
-    answer: [z3]
-    explanation: "Partizip von gehen: gegangen."
-scoring: {mode: auto}
-meta: {origin: ai_draft, authors: ["Ali Eren"], review_status: draft, license: internal, created_at: 2026-12-11}
+Öğrencinin bulması gereken parçayı köşeli parantez içine al.
+
+### 5.8 Yazma görevi (Ali Eren)
+
+```text
+Yazma 1 · B1 · üniversite
+Başlık: E-Mail an die Dozentin
+Görev: Sie sind krank und können nicht zum Seminar kommen. Schreiben Sie Ihrer Dozentin eine E-Mail.
+Değinilecek noktalar: Entschuldigung · Grund · Frage nach den Unterlagen
+Kelime sayısı: 80–120 · Süre: 20 dakika
+İyi bir cevapta olması gerekenler: selamlama ve kapanış, üç noktanın hepsi, resmî dil (Sie)
 ```
 
-### Yazma (GEN-WRITE)
-```yaml
-id: ay-003
-schema_version: 1
-task_type: GEN-WRITE
-exam_format: null
-skill: schreiben
-level: B1
-topics: [hochschule_alltag]
-title: "E-Mail an die Dozentin"
-instructions: >-
-  Sie sind krank und können nicht zum Seminar kommen. Schreiben Sie Ihrer Dozentin eine E-Mail:
-  Entschuldigung, Grund, Frage nach den Unterlagen.
-timing: {work_seconds: 1200}
-items:
-  - id: i1
-    type: open_text
-    prompt: "Ihr Text:"
-    min_words: 80
-    max_words: 120
-scoring: {mode: rubric_ai, rubric_id: GEN-WRITE}
-meta: {origin: ai_draft, authors: ["Ali Eren"], review_status: draft, license: internal, created_at: 2026-12-11}
+B2–C1'de görüş bildirme (Argumentation) ve grafik yorumlama görevleri de olsun. Grafik varsa sayıları tablo olarak yaz ve kaynağını belirt (bkz. 6. bölüm).
+
+### 5.9 Dinleme (Kayra)
+
+Diyaloğu yüksek sesle okuyunca doğal duyulmalı. En iyisi 2 kişi olması: biri kadın, biri erkek. Her replikte konuşanın adını ve (K) ya da (E) yaz. Sorular diyalogdaki sırayla gitsin.
+
+```text
+Dinleme 1 · A2 · günlük hayat
+Başlık: Keine Zeit
+Talimat: Hören Sie das Gespräch. Wählen Sie die richtige Antwort.
+Diyalog:
+Lena (K): Hallo Tom, hast du heute Abend Zeit?
+Tom (E): Leider nicht, ich muss für die Prüfung lernen.
+…
+
+1. Warum hat Tom keine Zeit?
+   a) Er arbeitet.  b) Er lernt.  c) Er ist krank.   Doğru: b
+   Açıklama: "ich muss für die Prüfung lernen"
 ```
 
-### Dinleme (GEN-LISTEN)
-```yaml
-id: kg-001
-schema_version: 1
-task_type: GEN-LISTEN
-exam_format: null
-skill: hoeren
-level: A2
-topics: [alltag]
-title: "Keine Zeit"
-instructions: "Hören Sie das Gespräch. Wählen Sie die richtige Antwort."
-stimulus:
-  - id: s1
-    kind: audio
-    src: audio/kg-001.mp3
-    transcript: |
-      Lena (K): Hallo Tom, hast du heute Abend Zeit?
-      Tom (E): Leider nicht, ich muss für die Prüfung lernen.
-items:
-  - id: i1
-    type: single_choice
-    prompt: "Warum hat Tom keine Zeit?"
-    options:
-      - {id: a, text: "Er arbeitet."}
-      - {id: b, text: "Er lernt."}
-      - {id: c, text: "Er ist krank."}
-    answer: b
-scoring: {mode: auto}
-meta: {origin: ai_draft, authors: ["Kayra"], review_status: draft, license: internal, created_at: 2026-12-11}
+Ses kaydı yapman gerekmiyor, sesi bilgisayar üretecek. Yine de kendi sesinle okuyup kaydetmek istersen kaydı aynı klasöre yükleyebilirsin.
+
+### 5.10 Konuşma görevi (Kayra)
+
+```text
+Konuşma 1 · A2 · boş zaman
+Başlık: Mein Wochenende
+Görev: Erzählen Sie: Was machen Sie am Wochenende gern? Warum?
+Hazırlık süresi: 30 saniye · Konuşma süresi: 60 saniye
+İyi bir cevapta olması gerekenler: en az iki etkinlik, "weil" ile bir gerekçe
 ```
 
-### Konuşma (GEN-SPEAK)
-```yaml
-id: kg-002
-schema_version: 1
-task_type: GEN-SPEAK
-exam_format: null
-skill: sprechen
-level: A2
-topics: [freizeit]
-title: "Mein Wochenende"
-instructions: "Erzählen Sie: Was machen Sie am Wochenende gern? Warum?"
-timing: {prep_seconds: 30, answer_seconds: 60}
-items:
-  - id: i1
-    type: speech
-    prompt: "Sprechen Sie jetzt."
-    explanation: "Gute Antwort: zwei Aktivitäten, Begründung mit weil."
-scoring: {mode: rubric_ai, rubric_id: GEN-SPEAK}
-meta: {origin: ai_draft, authors: ["Kayra"], review_status: draft, license: internal, created_at: 2026-12-11}
+Süre önerisi: A2 için 30 sn hazırlık / 60 sn konuşma, B2–C1 için 60 / 90 sn.
+
+### 5.11 Kelime kartı (Mert)
+
+Bir deste = bir konu ve bir seviye. Bir destede 20–30 kart olsun.
+
+```text
+Deste: Wohnen · A1
+Tisch | der | die Tische | Nomen | ein Möbelstück, an dem man isst oder arbeitet | Der Tisch steht in der Küche. | masa
+wohnen | – | – | Verb | in einer Wohnung oder einem Haus leben | Ich wohne in Berlin. | oturmak, yaşamak
 ```
 
-### Strateji kartı
-```yaml
-id: GEN-MC
-title: "So lösen Sie Multiple-Choice-Aufgaben"
-ziel: "Sie wählen die grammatisch richtige Form."
-schritte:
-  - "Lesen Sie den ganzen Satz."
-  - "Suchen Sie das Subjekt."
-  - "Prüfen Sie jede Option."
-typische_fehler:
-  - "Nur die Lücke lesen, nicht den ganzen Satz."
-zeitmanagement: "Etwa 30 Sekunden pro Frage."
-redemittel: []
+Sıra şöyle: kelime | artikel | çoğul | kelime türü | basit Almanca tanım | örnek cümle | Türkçesi.
+
+### 5.12 Strateji kartı (herkes)
+
+```text
+Strateji · Çoktan seçmeli dilbilgisi
+Başlık: So lösen Sie Multiple-Choice-Aufgaben
+Amaç: Sie wählen die grammatisch richtige Form.
+Adımlar:
+- Lesen Sie den ganzen Satz.
+- Suchen Sie das Subjekt.
+- Prüfen Sie jede Option.
+Sık yapılan hatalar:
+- Nur die Lücke lesen, nicht den ganzen Satz.
+Zaman: Etwa 30 Sekunden pro Frage.
 ```
 
-### Kelime destesi
-```yaml
-id: wohnen-a1
-title: "Wohnen A1"
-level: A1
-topics: [wohnen]
-authors: ["Mert"]
-review_status: draft
-cards:
-  - wort: "Tisch"
-    artikel: "der"
-    plural: "die Tische"
-    wortart: Nomen
-    definition: "ein Möbelstück, an dem man isst oder arbeitet"
-    beispiel: "Der Tisch steht in der Küche."
-    tr: "masa"
+Strateji kartı sade Almanca yazılır.
+
+### 5.13 Redemittel (Mert)
+
+Gruplara ayırarak yaz:
+
+```text
+Meinung äußern (B1): Meiner Meinung nach … / Ich bin der Ansicht, dass …
+Vor- und Nachteile (B2): Ein Vorteil ist, dass … / Dagegen spricht, dass …
+Grafik beschreiben (B2): Die Grafik zeigt … / Im Vergleich zu … ist … gestiegen.
 ```
 
-### Seviye testi
-```yaml
-id: einstufung-et-1
-authors: ["Emir"]
-review_status: draft
-questions:
-  - id: a1-001
-    level: A1
-    skill: grammatik
-    prompt: "Wie ___ du?"
-    options: [{id: a, text: "heiße"}, {id: b, text: "heißt"}, {id: c, text: "heißen"}, {id: d, text: "heißt ihr"}]
-    answer: b
-    explanation: "du → heißt"
+### 5.14 Seviye testi (Emir)
+
+A1'den C1'e her seviyeden 10–12 soru. Kolaydan zora sırala. Her sorunun seviyesini yaz.
+
+```text
+S1 · A1 · Grammatik
+Wie ___ du?   a) heiße  b) heißt  c) heißen  d) heißt ihr   Doğru: b
 ```
 
-## 10. Takıldığında
+## 6. Materyal bulma kuralları (görsel, ses, metin, grafik verisi)
 
-- **Yapay zekâ biçimi bozarsa:** Ona "Şablondaki alan adlarını ve girintiyi birebir kullan, tekrar ver" de.
-- **Format veya TestDaF sorusu:** Eren'e yaz.
-- **Dosya ve yükleme sorunu:** Yiğithan'a yaz.
+Çoğu zaman metni kendin (veya yapay zekâyla) yazman en kolayı. Dışarıdan bir şey kullanacaksan:
 
----
+- **Asla kullanma:** Resmi TestDaF, Goethe, telc sınavları; ders kitapları; haber sitelerinden kopyalanmış metinler; Google Görseller'den rastgele resimler. Çevirisi ve "biraz değiştirilmiş" hali de olmaz.
+- **Kullanabilirsin:** Ücretsiz lisanslı kaynaklar.
+  - Görseller: [Pixabay](https://pixabay.com), [Unsplash](https://unsplash.com), [Pexels](https://pexels.com), [Wikimedia Commons](https://commons.wikimedia.org)
+  - Grafik verisi: [Destatis](https://www.destatis.de), [Eurostat](https://ec.europa.eu/eurostat)
+- **Kaynağı mutlaka yaz:** Bağlantı, yazar (varsa) ve lisans. Örnek: "Foto: Pixabay, kullanıcı XY, Pixabay Lisansı, bağlantı …"
+- **Grafik için:** Resmini değil sayılarını tablo olarak yaz. Grafiği biz çizeceğiz.
+- **Kişisel bilgi yok:** Gerçek kişilerin adını, telefonunu, fotoğrafını kullanma.
 
-Kod ekibi için not: Teslim dosyaları `python tools/import_content_batch.py <dosya.txt …>` ile `content/` altına dağıtılır, ardından `python tools/validate_content.py` çalıştırılır. Ses dosyası olmayan dinleme görevleri `content-inbox/hoeren/` klasörüne yazılır (P03-T05 ile ses üretilince taşınır). Bu rehberdeki şablonlar `api/tests/test_content_batch.py` ile test edilir.
+## 7. Yapay zekâ kullanabilir miyim?
+
+Evet. ChatGPT, Gemini veya Claude gibi ücretsiz bir asistanla taslak üretebilirsin. Örnek istek:
+
+```text
+TestDaF'a hazırlanan Türk öğrenciler için A2 seviyesinde, "Perfekt mit haben/sein" konusunda 8 soruluk çoktan seçmeli bir Almanca alıştırma hazırla. Her sorunun 4 seçeneği ve tek doğru cevabı olsun, doğru cevaplar a/b/c/d arasında karışık dağılsın. Her soruya doğru cevabın nedenini anlatan 1 cümlelik açıklama ekle. Metinler tamamen özgün olsun; sınavlardan veya ders kitaplarından alıntı yapma.
+```
+
+Ama **yapay zekâya körü körüne güvenme:**
+
+- Her soruyu kendin oku. Doğru cevap gerçekten doğru mu, başka bir seçenek de doğru olabilir mi, kontrol et.
+- Almancadan emin olmadığın cümleleri [languagetool.org](https://languagetool.org) sitesinde kontrol et (ücretsiz).
+
+## 8. Yüklemeden önce kendi kontrolün
+
+Kontrolü herkes kendi bölümü için kendisi yapar.
+
+- [ ] Her alıştırmada başlık, seviye, konu ve talimat var.
+- [ ] Her sorunun tek doğru cevabı var ve doğru cevap yazılmış.
+- [ ] Her soruda kısa bir açıklama var.
+- [ ] Seviye ve uzunluk 4.3'teki tabloya uyuyor.
+- [ ] Almanca kontrol edildi (LanguageTool).
+- [ ] Hiçbir şey sınavdan veya kitaptan alınmadı. Dış materyalin kaynağı ve lisansı yazılı.
+- [ ] Dosya adı doğru ve dosya kendi klasöründe.
+
+## 9. Takıldığında
+
+- İçerik, seviye veya TestDaF sorusu için Eren'e yaz.
+- Drive veya dosya sorunu için gruba yaz.

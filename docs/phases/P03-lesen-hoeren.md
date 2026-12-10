@@ -85,45 +85,12 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 
 <!-- En yeni en üstte -->
 
-### 2026-12-10 · eren → yigithan · İçerik ekibi akışı (P03-T07'nin bir kısmı)
+### 2026-12-10 · eren → yigithan · Devir
 
-**Karar (Eren, 10.12):** Google tablosu sistemi fazla karmaşık bulundu ve geri alındı. Yeni akış:
-1. Her içerik üyesi sorularını serbestçe Word, Google Dokümanlar veya Markdown'a yazar.
-2. Eşi çapraz kontrol eder.
-3. Üye, yapay zekâ ile rehberdeki şablonlara göre YAML'a çevirir.
-4. `.txt` teslim dosyasını Drive'da "Fluencify İçerik → Teslim → <isim>" klasörüne yükler.
-
-Rehber: [docs/icerik-ekibi-rehberi.md](../icerik-ekibi-rehberi.md). Google Docs sürümünü Eren paylaşıyor. Teslim 15.12, ilk küçük teslim 13.12.
-
-**Ekip:**
-
-| Kişi | Alan | ID öneki |
-|---|---|---|
-| Mert | Wortschatz, kartlar, Redemittel | `mm-` |
-| Emir | Grammatik A1–B1, seviye testi | `et-` |
-| Ali Eren | Lesen, Schreiben | `ay-` |
-| Kayra | Hören, Sprechen | `kg-` |
-
-Çapraz kontrol: Mert ↔ Emir, Ali Eren ↔ Kayra.
-
-**Kod tarafı**
-- `tools/import_content_batch.py dosya.txt …`: teslim dosyasındaki ```yaml bloklarını (veya `---` ile ayrılmış belgeleri) türüne göre dağıtır:
-  - görev → `content/uebungen/<skill>/<GEN-…>/<id>.yaml` (TestDaF tipleri `content/testdaf/...`)
-  - strateji → `content/strategies/`
-  - deste → `content/decks/`
-  - seviye testi → `content/einstufung/`
-  - sesi olmayan Hören görevi → `content-inbox/hoeren/`
-
-  Var olan dosyayı yalnızca `--overwrite` ile ezer. Sonra `python tools/validate_content.py`.
-- Loader `einstufung/` klasörünü atlıyor (P18 gelene kadar), `decks/` zaten atlanıyordu (P11).
-- Rehberdeki 9. bölümün şablonları `api/tests/test_content_batch.py` ile test ediliyor. Şablon değişirse test bozulur: bu bilerek yapıldı.
-
-**Dikkat**
-- Dinleme görevlerinde `stimulus.src: audio/<id>.mp3` ve `transcript` ("İsim (K/E): metin" satırları) var. P03-T05 (Piper) bu transkriptten mp3 üretecek, mp3 `content/media/audio/` altına gelince görevi `content-inbox`'tan tekrar içe aktar.
-- Teslimde `review_status: draft` gelir. Kod tarafında `validate_content` geçince `auto_checked`, Eren format onayı verince `format_reviewed` yapılır.
-- Kart destesi ve seviye testi YAML biçimleri rehberde tanımlandı (`cards: [...]`, `questions: [...]`). Şemaları P11 / P18'de koda alınacak, şu an doğrulanmıyorlar.
-
-**Sıradaki (yigithan)**
-1. 13.12 ilk teslimleri içe aktar ve hataları kişilere bildir. 15.12 akşamı son aktarım, `validate_content`, PR.
-2. P03-T05 Piper TTS (dinleme görevleri buna bağlı).
-3. P03-T01…T04 ekranları.
+- P03'ün kod görevleri yigithan'da. Önerilen sıra:
+  1. T03 `AudioPlayer`
+  2. T05 Piper TTS
+  3. T01 → T02 → T04 düzenleri
+  4. T06 grafik
+- Düzenler `content/_examples` ile test edilir, ekip içeriğini beklemez.
+- İçerik ekibi (Mert, Emir, Ali Eren, Kayra) kendi soru ve materyallerini belge olarak Drive'a yüklüyor (rehber: [docs/icerik-ekibi-rehberi.md](../icerik-ekibi-rehberi.md), son teslim 16.12). Bunların platforma aktarılması ayrı bir faz: [P21](P21-icerik-ekibi-aktarimi.md). P03-T07/T08'in demo içeriği P21 ile birlikte düşünülmeli: ekipten gelen GEN alıştırmaları T07'nin GEN hedefini karşılayabilir.

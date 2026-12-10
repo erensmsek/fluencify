@@ -16,7 +16,7 @@
 | [06-demo-plani.md](06-demo-plani.md) | 18.12.2026 demosu: kapsam, takvim, demo senaryosu, kesme listesi |
 | [research/01-testdaf-sinav-analizi.md](research/01-testdaf-sinav-analizi.md) | Dijital TestDaF'ın görev görev ayrıntılı analizi (kaynaklı) |
 | [research/02-papierbasierter-testdaf-analizi.md](research/02-papierbasierter-testdaf-analizi.md) | Kâğıt tabanlı TestDaF'ın analizi ve dijital sürümle farkları (kaynaklı) |
-| [phases/](phases/) | Faz dosyaları (P00–P20) |
+| [phases/](phases/) | Faz dosyaları (P00–P21) |
 | [ders/](ders/) | Ders teslim dokümanları (MS2 PDF'i; teorik ödev) |
 
 ## 2. Faz haritası
@@ -44,6 +44,7 @@
 | [P18](phases/P18-einstufungstest.md) | Seviye tespit testi (Einstufungstest) | P02, P17 (Hören için P03) | **Demo**, zaman kalırsa (P03'ten sonra); yoksa demodan sonraki ilk iş |
 | [P19](phases/P19-lernplan-algoritmasi.md) | Kişisel çalışma planı (plan algoritması) | P18, P06 | Demodan sonra |
 | [P20](phases/P20-heute-startseite.md) | Ana sayfa "Heute": yapılacaklar listesi | P19, P18, P06-T06, P17 | Demodan sonra (sade sürüm zaman kalırsa demoya) |
+| [P21](phases/P21-icerik-ekibi-aktarimi.md) | İçerik ekibinin hazırladığı soru/materyallerin platforma aktarılması | P02, P03-T05/T06 (kart: P11, seviye testi: P18) | P03–P06'dan sonra (en erken 17.12); demoya yetişmeyen kısmı demodan sonra |
 
 ### Bağımlılık grafiği (demo bölümü)
 
