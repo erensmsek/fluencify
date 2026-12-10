@@ -52,7 +52,17 @@ SKILLS = {
 }
 HOEREN_TYPES = {"GEN-LISTEN", "GEN-DICTATION", "HOE-1", "HOE-4", "HOE-6", "HOE-7"}
 
-TASK_COLS = ["Görev ID", "Görev tipi", "Beceri", "Seviye", "Konu", "Başlık", "Talimat", "Metin", "Süre (dk)"]
+TASK_COLS = [
+    "Görev ID",
+    "Görev tipi",
+    "Beceri",
+    "Seviye",
+    "Konu",
+    "Başlık",
+    "Talimat",
+    "Metin",
+    "Süre (dk)",
+]
 END_COLS = ["Açıklama", "Hazırlayan", "Durum", "Kontrol eden", "Not"]
 META_COLS = ["Hazırlayan", "Durum", "Kontrol eden", "Not"]
 
@@ -128,16 +138,39 @@ TABS: list[Tab] = [
         "open_text",
         "Yazma",
         1008,
-        ["Görev ID", "Görev tipi", "Seviye", "Konu", "Başlık", "Görev metni", "Okuma metni",
-         "Grafik verisi", "En az kelime", "En çok kelime", "Süre (dk)"] + END_COLS,
+        [
+            "Görev ID",
+            "Görev tipi",
+            "Seviye",
+            "Konu",
+            "Başlık",
+            "Görev metni",
+            "Okuma metni",
+            "Grafik verisi",
+            "En az kelime",
+            "En çok kelime",
+            "Süre (dk)",
+        ]
+        + END_COLS,
         ["GEN-WRITE", "SCH-1", "SCH-2"],
     ),
     Tab(
         "speech",
         "Konuşma",
         1009,
-        ["Görev ID", "Görev tipi", "Seviye", "Konu", "Başlık", "Görev metni", "Okuma metni",
-         "Hazırlık (sn)", "Konuşma (sn)", "Beklenen içerik"] + META_COLS,
+        [
+            "Görev ID",
+            "Görev tipi",
+            "Seviye",
+            "Konu",
+            "Başlık",
+            "Görev metni",
+            "Okuma metni",
+            "Hazırlık (sn)",
+            "Konuşma (sn)",
+            "Beklenen içerik",
+        ]
+        + META_COLS,
         ["GEN-SPEAK", "SPR-1", "SPR-2", "SPR-3"],
     ),
     Tab(
@@ -150,21 +183,41 @@ TABS: list[Tab] = [
         "cards",
         "Kelime kartları",
         1011,
-        ["Deste", "Wort", "Artikel", "Plural", "Wortart", "Definition", "Beispielsatz", "Seviye",
-         "Konu", "Türkçe"] + META_COLS,
+        [
+            "Deste",
+            "Wort",
+            "Artikel",
+            "Plural",
+            "Wortart",
+            "Definition",
+            "Beispielsatz",
+            "Seviye",
+            "Konu",
+            "Türkçe",
+        ]
+        + META_COLS,
     ),
     Tab(
         "placement",
         "Seviye testi",
         1012,
-        ["Soru ID", "Seviye", "Beceri", "Kısa metin", "Soru", "A", "B", "C", "D", "Doğru"] + END_COLS,
+        ["Soru ID", "Seviye", "Beceri", "Kısa metin", "Soru", "A", "B", "C", "D", "Doğru"]
+        + END_COLS,
     ),
     Tab(
         "strategy",
         "Strateji kartları",
         1013,
-        ["Görev tipi", "Başlık", "Ziel", "Schritte", "Typische Fehler", "Zeitmanagement",
-         "Redemittel"] + META_COLS,
+        [
+            "Görev tipi",
+            "Başlık",
+            "Ziel",
+            "Schritte",
+            "Typische Fehler",
+            "Zeitmanagement",
+            "Redemittel",
+        ]
+        + META_COLS,
     ),
     Tab(
         "redemittel",
@@ -303,7 +356,9 @@ def _options(row: Row) -> list[dict]:
 def _correct(row: Row) -> str:
     value = row.get("Doğru").upper()[:1]
     if value not in "ABCD" or not row.get(value):
-        raise RowError(f"satır {row.number}: 'Doğru' A, B, C veya D olmalı ve o seçenek dolu olmalı")
+        raise RowError(
+            f"satır {row.number}: 'Doğru' A, B, C veya D olmalı ve o seçenek dolu olmalı"
+        )
     return value.lower()
 
 
@@ -326,8 +381,16 @@ def _items(tab: Tab, rows: list[Row]) -> list[dict]:
         items: list[dict] = []
         for r in rows:
             if r.get("Metin") or not items:
-                items.append({"id": f"i{len(items) + 1}", "type": "gap_select", "text": r.get("Metin"),
-                              "gaps": [], "answer": {}, "_expl": []})
+                items.append(
+                    {
+                        "id": f"i{len(items) + 1}",
+                        "type": "gap_select",
+                        "text": r.get("Metin"),
+                        "gaps": [],
+                        "answer": {},
+                        "_expl": [],
+                    }
+                )
             item = items[-1]
             no = r.get("Boşluk no") or str(len(item["gaps"]) + 1)
             gid = f"g{_int(no)}"
@@ -355,10 +418,20 @@ def _items(tab: Tab, rows: list[Row]) -> list[dict]:
                 if not r.get("Doğru eşi"):
                     raise RowError(f"satır {r.number}: 'Doğru eşi' boş")
                 answer[tid] = opt_id[r.get("Doğru eşi")]
-        options = [{"id": i, "text": t} for t, i in sorted(opt_id.items(), key=lambda x: int(x[1][1:]))]
+        options = [
+            {"id": i, "text": t} for t, i in sorted(opt_id.items(), key=lambda x: int(x[1][1:]))
+        ]
         expl = " ".join(r.get("Açıklama") for r in rows if r.get("Açıklama")) or None
-        return [{"id": "i1", "type": "match", "targets": targets, "options": options,
-                 "answer": answer, "explanation": expl}]
+        return [
+            {
+                "id": "i1",
+                "type": "match",
+                "targets": targets,
+                "options": options,
+                "answer": answer,
+                "explanation": expl,
+            }
+        ]
 
     if tab.key == "category":
         cats = _split(first.get("Kategoriler"))
@@ -373,9 +446,16 @@ def _items(tab: Tab, rows: list[Row]) -> list[dict]:
                 raise RowError(f"satır {r.number}: 'Doğru kategori' Kategoriler listesinde yok")
             answer[sid] = cat_id[r.get("Doğru kategori")]
         expl = " ".join(r.get("Açıklama") for r in rows if r.get("Açıklama")) or None
-        return [{"id": "i1", "type": "category",
-                 "categories": [{"id": i, "text": c} for c, i in cat_id.items()],
-                 "statements": statements, "answer": answer, "explanation": expl}]
+        return [
+            {
+                "id": "i1",
+                "type": "category",
+                "categories": [{"id": i, "text": c} for c, i in cat_id.items()],
+                "statements": statements,
+                "answer": answer,
+                "explanation": expl,
+            }
+        ]
 
     if tab.key == "order":
         groups: dict[str, list[Row]] = {}
@@ -383,19 +463,39 @@ def _items(tab: Tab, rows: list[Row]) -> list[dict]:
             groups.setdefault(r.get("Soru no") or "1", []).append(r)
         items = []
         for n, (_, rs) in enumerate(groups.items(), start=1):
-            parts = [{"id": f"p{k}", "text": r.get("Parça (doğru sırayla)")} for k, r in enumerate(rs, start=1)]
+            parts = [
+                {"id": f"p{k}", "text": r.get("Parça (doğru sırayla)")}
+                for k, r in enumerate(rs, start=1)
+            ]
             expl = " ".join(r.get("Açıklama") for r in rs if r.get("Açıklama")) or None
-            items.append({"id": f"i{n}", "type": "order", "parts": parts,
-                          "answer": [p["id"] for p in parts], "explanation": expl})
+            items.append(
+                {
+                    "id": f"i{n}",
+                    "type": "order",
+                    "parts": parts,
+                    "answer": [p["id"] for p in parts],
+                    "explanation": expl,
+                }
+            )
         return items
 
     if tab.key == "text_select":
         segments = [{"id": f"z{n}", "text": r.get("Parça")} for n, r in enumerate(rows, start=1)]
-        answer = [f"z{n}" for n, r in enumerate(rows, start=1)
-                  if r.get("İşaretlenmeli mi?").lower() in ("evet", "e", "ja", "x", "✓")]
+        answer = [
+            f"z{n}"
+            for n, r in enumerate(rows, start=1)
+            if r.get("İşaretlenmeli mi?").lower() in ("evet", "e", "ja", "x", "✓")
+        ]
         expl = " ".join(r.get("Açıklama") for r in rows if r.get("Açıklama")) or None
-        return [{"id": "i1", "type": "text_select", "segments": segments, "answer": answer,
-                 "explanation": expl}]
+        return [
+            {
+                "id": "i1",
+                "type": "text_select",
+                "segments": segments,
+                "answer": answer,
+                "explanation": expl,
+            }
+        ]
 
     if tab.key == "short_answer":
         items = []
@@ -404,9 +504,16 @@ def _items(tab: Tab, rows: list[Row]) -> list[dict]:
             if not accepted:
                 raise RowError(f"satır {r.number}: 'Kabul edilen cevaplar' boş")
             longest = max(len(a.split()) for a in accepted)
-            items.append({"id": f"i{n}", "type": "short_answer", "prompt": r.get("Soru") or None,
-                          "accepted": accepted, "max_words": max(5, longest + 2),
-                          "explanation": r.get("Açıklama") or None})
+            items.append(
+                {
+                    "id": f"i{n}",
+                    "type": "short_answer",
+                    "prompt": r.get("Soru") or None,
+                    "accepted": accepted,
+                    "max_words": max(5, longest + 2),
+                    "explanation": r.get("Açıklama") or None,
+                }
+            )
         return items
 
     raise AssertionError(tab.key)
@@ -446,19 +553,29 @@ def _base(tab: Tab, rows: list[Row], task_id: str, task_type: str, status: str) 
     }
 
 
-def _task_from_group(tab: Tab, task_id: str, rows: list[Row], scripts: dict[str, list[Row]],
-                     content_dir: Path, report: Report) -> dict | None:
+def _task_from_group(
+    tab: Tab,
+    task_id: str,
+    rows: list[Row],
+    scripts: dict[str, list[Row]],
+    content_dir: Path,
+    report: Report,
+) -> dict | None:
     first = rows[0]
     status_raw = first.get("Durum").lower()
     if status_raw not in STATUS:
-        raise RowError(f"satır {first.number}: 'Durum' taslak / kontrol edildi / format onaylı / onaylandı olmalı")
+        raise RowError(
+            f"satır {first.number}: 'Durum' taslak / kontrol edildi / format onaylı / onaylandı olmalı"
+        )
     status = STATUS[status_raw]
     if status is None:
         report.skipped.append(f"[{tab.title}] {task_id}: taslak")
         return None
     task_type = first.get("Görev tipi").upper()
     if task_type not in tab.task_types:
-        raise RowError(f"satır {first.number}: bu sekmede 'Görev tipi' şunlardan biri olmalı: {', '.join(tab.task_types)}")
+        raise RowError(
+            f"satır {first.number}: bu sekmede 'Görev tipi' şunlardan biri olmalı: {', '.join(tab.task_types)}"
+        )
     task = _base(tab, rows, task_id, task_type, status)
 
     if tab.key in ("open_text", "speech"):
@@ -471,18 +588,34 @@ def _task_from_group(tab: Tab, task_id: str, rows: list[Row], scripts: dict[str,
                 data = {}
                 for pair in _split(first.get("Grafik verisi")):
                     label, _, value = pair.rpartition(":")
-                    data[label.strip()] = float(value.strip().replace(",", ".")) if value.strip() else None
+                    data[label.strip()] = (
+                        float(value.strip().replace(",", ".")) if value.strip() else None
+                    )
                 stimulus.append({"id": f"s{len(stimulus) + 1}", "kind": "chart", "data": data})
             minutes = _int(first.get("Süre (dk)"))
             task["timing"] = {"work_seconds": minutes * 60} if minutes else {}
-            task["items"] = [{"id": "i1", "type": "open_text", "prompt": "Ihr Text:",
-                              "min_words": _int(first.get("En az kelime")),
-                              "max_words": _int(first.get("En çok kelime"))}]
+            task["items"] = [
+                {
+                    "id": "i1",
+                    "type": "open_text",
+                    "prompt": "Ihr Text:",
+                    "min_words": _int(first.get("En az kelime")),
+                    "max_words": _int(first.get("En çok kelime")),
+                }
+            ]
         else:
-            task["timing"] = {"prep_seconds": _int(first.get("Hazırlık (sn)")),
-                              "answer_seconds": _int(first.get("Konuşma (sn)"))}
-            task["items"] = [{"id": "i1", "type": "speech", "prompt": "Sprechen Sie jetzt.",
-                              "explanation": first.get("Beklenen içerik") or None}]
+            task["timing"] = {
+                "prep_seconds": _int(first.get("Hazırlık (sn)")),
+                "answer_seconds": _int(first.get("Konuşma (sn)")),
+            }
+            task["items"] = [
+                {
+                    "id": "i1",
+                    "type": "speech",
+                    "prompt": "Sprechen Sie jetzt.",
+                    "explanation": first.get("Beklenen içerik") or None,
+                }
+            ]
         task["stimulus"] = stimulus
         task["scoring"] = {"mode": "rubric_ai", "rubric_id": task_type}
         return task
@@ -496,21 +629,40 @@ def _task_from_group(tab: Tab, task_id: str, rows: list[Row], scripts: dict[str,
     if task_type in HOEREN_TYPES:
         lines = sorted(scripts.get(task_id, []), key=lambda r: _int(r.get("Satır no")) or 0)
         if not lines:
-            raise RowError(f"satır {first.number}: Hören görevi için 'Hören senaryo' sekmesinde satır yok")
+            raise RowError(
+                f"satır {first.number}: Hören görevi için 'Hören senaryo' sekmesinde satır yok"
+            )
         transcript = "\n".join(f"{r.get('Konuşmacı')}: {r.get('Metin')}" for r in lines)
-        _write_yaml(content_dir / "media" / "_sources" / "hoeren" / f"{task_id}.yaml", {
-            "id": task_id,
-            "lines": [{"speaker": r.get("Konuşmacı"), "gender": r.get("Cinsiyet"), "text": r.get("Metin")}
-                      for r in lines],
-        })
+        _write_yaml(
+            content_dir / "media" / "_sources" / "hoeren" / f"{task_id}.yaml",
+            {
+                "id": task_id,
+                "lines": [
+                    {
+                        "speaker": r.get("Konuşmacı"),
+                        "gender": r.get("Cinsiyet"),
+                        "text": r.get("Metin"),
+                    }
+                    for r in lines
+                ],
+            },
+        )
         audio = f"audio/{task_id}.mp3"
         if not (content_dir / "media" / audio).is_file():
-            report.skipped.append(f"[{tab.title}] {task_id}: ses dosyası yok (media/{audio}); senaryo kaydedildi")
+            report.skipped.append(
+                f"[{tab.title}] {task_id}: ses dosyası yok (media/{audio}); senaryo kaydedildi"
+            )
             return None
         task["stimulus"] = [{"id": "s1", "kind": "audio", "src": audio, "transcript": transcript}]
     elif first.get("Metin") and tab.key != "gap_select":
-        task["stimulus"] = [{"id": "s1", "kind": "text", "title": first.get("Başlık") or None,
-                             "body": first.get("Metin")}]
+        task["stimulus"] = [
+            {
+                "id": "s1",
+                "kind": "text",
+                "title": first.get("Başlık") or None,
+                "body": first.get("Metin"),
+            }
+        ]
     if (content_dir / "strategies" / f"{task_type}.yaml").is_file():
         task["strategy_id"] = task_type
     return task
@@ -524,7 +676,9 @@ def _path_for(content_dir: Path, task: dict) -> Path:
 
 def _clean(obj: Any) -> Any:
     if isinstance(obj, dict):
-        return {k: _clean(v) for k, v in obj.items() if v not in (None, [], {}, "") or k in ("topics",)}
+        return {
+            k: _clean(v) for k, v in obj.items() if v not in (None, [], {}, "") or k in ("topics",)
+        }
     if isinstance(obj, list):
         return [_clean(v) for v in obj]
     return obj
@@ -617,19 +771,21 @@ def _export_cards(rows: list[Row], content_dir: Path, report: Report) -> None:
         if not (r.get("Deste") and r.get("Wort") and r.get("Definition")):
             report.err("Kelime kartları", str(r.number), "Deste, Wort ve Definition dolu olmalı")
             continue
-        decks.setdefault(r.get("Deste"), []).append({
-            "wort": r.get("Wort"),
-            "artikel": r.get("Artikel") or None,
-            "plural": r.get("Plural") or None,
-            "wortart": r.get("Wortart") or None,
-            "definition": r.get("Definition"),
-            "beispiel": r.get("Beispielsatz") or None,
-            "niveau": r.get("Seviye").upper() or None,
-            "thema": r.get("Konu") or None,
-            "tr": r.get("Türkçe") or None,
-            "authors": [r.get("Hazırlayan")] if r.get("Hazırlayan") else [],
-            "review_status": status,
-        })
+        decks.setdefault(r.get("Deste"), []).append(
+            {
+                "wort": r.get("Wort"),
+                "artikel": r.get("Artikel") or None,
+                "plural": r.get("Plural") or None,
+                "wortart": r.get("Wortart") or None,
+                "definition": r.get("Definition"),
+                "beispiel": r.get("Beispielsatz") or None,
+                "niveau": r.get("Seviye").upper() or None,
+                "thema": r.get("Konu") or None,
+                "tr": r.get("Türkçe") or None,
+                "authors": [r.get("Hazırlayan")] if r.get("Hazırlayan") else [],
+                "review_status": status,
+            }
+        )
     for name, cards in decks.items():
         path = content_dir / "decks" / f"{slug(name)}.yaml"
         _write_yaml(path, {"id": slug(name), "title": name, "kind": "wortschatz", "cards": cards})
@@ -647,18 +803,20 @@ def _export_placement(rows: list[Row], content_dir: Path, report: Report) -> Non
         except RowError as exc:
             report.err("Seviye testi", str(r.number), str(exc))
             continue
-        questions.append({
-            "id": slug(r.get("Soru ID")) or f"q{r.number}",
-            "level": r.get("Seviye").upper(),
-            "skill": SKILLS.get(r.get("Beceri"), r.get("Beceri").lower()),
-            "text": r.get("Kısa metin") or None,
-            "prompt": r.get("Soru"),
-            "options": _options(r),
-            "answer": answer,
-            "explanation": r.get("Açıklama") or None,
-            "authors": [r.get("Hazırlayan")] if r.get("Hazırlayan") else [],
-            "review_status": status,
-        })
+        questions.append(
+            {
+                "id": slug(r.get("Soru ID")) or f"q{r.number}",
+                "level": r.get("Seviye").upper(),
+                "skill": SKILLS.get(r.get("Beceri"), r.get("Beceri").lower()),
+                "text": r.get("Kısa metin") or None,
+                "prompt": r.get("Soru"),
+                "options": _options(r),
+                "answer": answer,
+                "explanation": r.get("Açıklama") or None,
+                "authors": [r.get("Hazırlayan")] if r.get("Hazırlayan") else [],
+                "review_status": status,
+            }
+        )
     if questions:
         path = content_dir / "einstufung" / "fragen.yaml"
         _write_yaml(path, {"questions": questions})
@@ -671,14 +829,23 @@ def _export_redemittel(rows: list[Row], content_dir: Path, report: Report) -> No
         status = _status_ok(r, "Redemittel", r.get("Redemittel"), report)
         if not status or not r.get("Redemittel"):
             continue
-        groups.setdefault(r.get("Kategori") or "Allgemein", []).append({
-            "text": r.get("Redemittel"),
-            "niveau": r.get("Seviye").upper() or None,
-            "task_type": r.get("Görev tipi").upper() or None,
-            "review_status": status,
-        })
+        groups.setdefault(r.get("Kategori") or "Allgemein", []).append(
+            {
+                "text": r.get("Redemittel"),
+                "niveau": r.get("Seviye").upper() or None,
+                "task_type": r.get("Görev tipi").upper() or None,
+                "review_status": status,
+            }
+        )
     if groups:
         path = content_dir / "decks" / "redemittel.yaml"
-        _write_yaml(path, {"id": "redemittel", "title": "Redemittel", "kind": "redemittel",
-                           "groups": [{"kategorie": k, "items": v} for k, v in groups.items()]})
+        _write_yaml(
+            path,
+            {
+                "id": "redemittel",
+                "title": "Redemittel",
+                "kind": "redemittel",
+                "groups": [{"kategorie": k, "items": v} for k, v in groups.items()],
+            },
+        )
         report.written.append(str(path.relative_to(content_dir)))
