@@ -8,7 +8,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
     <>
       <AuthGuard />
       <AppHeader />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:py-8">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-12 md:pt-10 md:pb-[72px]">
         {children}
       </main>
       <AppFooter />

@@ -1,30 +1,32 @@
 "use client";
 
-import { cn } from "cn";
-import { ArrowLeft, CheckCircle2, CircleAlert, Clock, RotateCcw, XCircle } from "lucide-react";
-import Link from "next/link";
+import { CheckCircle2, CircleAlert, RotateCcw, XCircle } from "lucide-react";
 import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
+import Link from "next/link";
+
 import { Loading } from "@/components/common/loading";
+import { StatusPanel } from "@/components/common/status-panel";
 import { initialValue, isAnswered, ItemView } from "@/components/items/item-view";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { isWritingTask, WritingTask } from "@/components/writing/writing-task";
+import { cn } from "@/lib/utils";
 import { ApiError } from "@/lib/api";
 import {
   useSubmitTask,
   useTask,
   type AttemptResult,
   type ItemResult,
-  type Stimulus,
   type TaskPublic,
 } from "@/lib/tasks";
 
-import { StrategySheet } from "./strategy-sheet";
+import { BackLink, StimulusView, TaskHeader } from "./task-parts";
 
 export function TaskView() {
   const t = useTranslations("aufgabe");
+  const tn = useTranslations("nav");
   const { id } = useParams<{ id: string }>();
   const { data: task, error, isPending } = useTask(id);
 
@@ -32,24 +34,20 @@ export function TaskView() {
   if (error) {
     const notFound = error instanceof ApiError && error.status === 404;
     return (
-      <div className="flex flex-col items-start gap-3">
-        <p>{notFound ? t("nichtGefunden") : t("ladefehler")}</p>
+      <div className="flex flex-col gap-6">
         <BackLink />
+        <StatusPanel title={notFound ? t("nichtGefunden") : t("ladefehler")}>
+          <Link href="/ueben" className={buttonVariants({ variant: "outline" })}>
+            {tn("ueben")}
+          </Link>
+        </StatusPanel>
       </div>
     );
   }
   // key: başka bir göreve geçildiğinde cevaplar sıfırlansın.
+  // Yazma görevleri (tek open_text item'ı, ör. SCH-1/SCH-2) kendi ekranını kullanır (P04-T06).
+  if (isWritingTask(task)) return <WritingTask key={task.id} task={task} />;
   return <TaskSolver key={task.id} task={task} />;
-}
-
-function BackLink() {
-  const t = useTranslations("aufgabe");
-  return (
-    <Link href="/ueben" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-      <ArrowLeft className="size-4" />
-      {t("zurueck")}
-    </Link>
-  );
 }
 
 function freshAnswers(task: TaskPublic): Record<string, unknown> {
@@ -58,7 +56,6 @@ function freshAnswers(task: TaskPublic): Record<string, unknown> {
 
 function TaskSolver({ task }: { task: TaskPublic }) {
   const t = useTranslations("aufgabe");
-  const tf = useTranslations("fertigkeiten");
   const [answers, setAnswers] = useState(() => freshAnswers(task));
   const [result, setResult] = useState<AttemptResult | null>(null);
   const submit = useSubmitTask(task.id);
@@ -85,25 +82,7 @@ function TaskSolver({ task }: { task: TaskPublic }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex flex-col gap-3">
-        <BackLink />
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="flex flex-col gap-1.5">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <Badge variant="secondary">{task.task_type}</Badge>
-              <Badge variant="outline">{tf(task.skill)}</Badge>
-              <Badge variant="outline">{task.level}</Badge>
-            </div>
-            <h1 className="text-2xl font-semibold tracking-tight">{task.title}</h1>
-            {task.task_type_name && <p className="text-sm text-muted-foreground">{task.task_type_name}</p>}
-          </div>
-          {task.strategy_id && <StrategySheet strategyId={task.strategy_id} />}
-        </div>
-        <div className="rounded-xl bg-muted/60 p-4">
-          <p className="whitespace-pre-line">{task.instructions}</p>
-          <TimingLine task={task} />
-        </div>
-      </header>
+      <TaskHeader task={task} />
 
       {result && <ResultSummary result={result} onRestart={restart} />}
 
@@ -115,15 +94,15 @@ function TaskSolver({ task }: { task: TaskPublic }) {
             ))}
           </div>
         )}
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-4">
           {task.items.map((item, i) => (
             <section
               key={item.id}
               aria-label={t("frage", { n: i + 1 })}
-              className="flex flex-col gap-3 rounded-xl border p-4"
+              className="flex flex-col gap-3 rounded-2xl border bg-surface px-5 pt-[18px] pb-5"
             >
               {task.items.length > 1 && (
-                <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                <p className="text-[11px] font-semibold tracking-[1px] text-muted-foreground uppercase">
                   {t("frage", { n: i + 1 })}
                 </p>
               )}
@@ -146,7 +125,7 @@ function TaskSolver({ task }: { task: TaskPublic }) {
           ) : (
             <div className="flex flex-col items-start gap-2">
               {open > 0 && <p className="text-sm text-muted-foreground">{t("offen", { n: open })}</p>}
-              {submit.isError && <p className="text-sm text-destructive">{t("fehler")}</p>}
+              {submit.isError && <p className="text-sm text-error">{t("fehler")}</p>}
               <Button size="lg" onClick={onSubmit} disabled={submit.isPending}>
                 {submit.isPending ? t("wirdAbgegeben") : t("abgeben")}
               </Button>
@@ -158,35 +137,7 @@ function TaskSolver({ task }: { task: TaskPublic }) {
   );
 }
 
-function TimingLine({ task }: { task: TaskPublic }) {
-  const t = useTranslations("aufgabe");
-  const { work_seconds, prep_seconds, answer_seconds } = task.timing;
-  if (work_seconds == null && prep_seconds == null) return null;
-  return (
-    <p className="mt-2 inline-flex items-center gap-1 text-sm text-muted-foreground">
-      <Clock className="size-3.5" />
-      {work_seconds != null
-        ? t("zeit", { n: Math.round(work_seconds / 60) })
-        : t("vorbereitung", { prep: prep_seconds ?? 0, answer: answer_seconds ?? 0 })}
-    </p>
-  );
-}
-
-function StimulusView({ stimulus }: { stimulus: Stimulus }) {
-  return (
-    <article className="flex flex-col gap-2 rounded-xl border bg-card p-4">
-      {stimulus.title && <h2 className="font-semibold">{stimulus.title}</h2>}
-      {stimulus.kind === "image" && stimulus.src && (
-        // Görseller content/media'dan gelir (P03); boyutları bilinmediği için next/image kullanılmıyor.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={stimulus.src} alt={stimulus.alt ?? ""} className="max-w-full rounded-lg" />
-      )}
-      {stimulus.kind === "audio" && stimulus.src && <audio controls src={stimulus.src} className="w-full" />}
-      {stimulus.body && <div className="leading-relaxed whitespace-pre-line">{stimulus.body}</div>}
-    </article>
-  );
-}
-
+/** Sonuç özeti (Figma 30:146): yüzde halkası, puan, "Nochmal üben". */
 function ResultSummary({ result, onRestart }: { result: AttemptResult; onRestart: () => void }) {
   const t = useTranslations("aufgabe");
   const auto = result.max_score > 0;
@@ -194,24 +145,48 @@ function ResultSummary({ result, onRestart }: { result: AttemptResult; onRestart
   return (
     <section
       aria-live="polite"
-      className="flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-card p-4"
+      className="flex flex-wrap items-center gap-x-6 gap-y-4 rounded-2xl border-[1.5px] border-tinte-200 bg-surface px-5 py-5 md:px-7 md:py-6"
     >
-      <div className="flex flex-col gap-1">
-        <h2 className="text-lg font-semibold">{t("ergebnis.titel")}</h2>
+      {auto && <ScoreRing pct={pct} />}
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <h2 className="text-[13px] font-semibold tracking-[0.4px] text-muted-foreground">{t("ergebnis.titel")}</h2>
         {auto ? (
-          <p className="text-2xl font-semibold">
+          <p className="font-heading text-2xl font-bold tracking-[-0.6px] md:text-[30px]">
             {t("ergebnis.punkte", { raw: result.raw_score ?? 0, max: result.max_score })}
-            <span className="ml-2 text-base font-normal text-muted-foreground">({pct} %)</span>
           </p>
         ) : (
           <p className="text-muted-foreground">{t("ergebnis.nichtAutomatisch")}</p>
         )}
       </div>
-      <Button variant="outline" onClick={onRestart}>
+      <Button variant="outline" onClick={onRestart} className="h-10 rounded-[10px] [&_svg]:size-4">
         <RotateCcw />
         {t("nochmal")}
       </Button>
     </section>
+  );
+}
+
+/** 72 px yüzde halkası: subtle iz + Tinte dolgu. */
+function ScoreRing({ pct }: { pct: number }) {
+  const r = 31;
+  const c = 2 * Math.PI * r;
+  return (
+    <div className="relative size-[72px] shrink-0">
+      <svg viewBox="0 0 72 72" className="size-full -rotate-90" aria-hidden>
+        <circle cx="36" cy="36" r={r} fill="none" strokeWidth="8" className="stroke-subtle" />
+        <circle
+          cx="36"
+          cy="36"
+          r={r}
+          fill="none"
+          strokeWidth="8"
+          strokeLinecap="round"
+          strokeDasharray={`${(c * Math.max(0, Math.min(100, pct))) / 100} ${c}`}
+          className="stroke-primary"
+        />
+      </svg>
+      <span className="absolute inset-0 flex items-center justify-center font-heading text-lg font-bold">{pct} %</span>
+    </div>
   );
 }
 
@@ -221,13 +196,13 @@ function ItemFeedback({ result }: { result: ItemResult }) {
   const state = result.is_correct ? "richtig" : result.points > 0 ? "teilweise" : "falsch";
   const Icon = state === "richtig" ? CheckCircle2 : state === "teilweise" ? CircleAlert : XCircle;
   return (
-    <div className="flex flex-col gap-2 border-t pt-3 text-sm">
+    <div className="mt-1 flex flex-col gap-2 border-t pt-4 text-sm">
       <p
         className={cn(
-          "inline-flex items-center gap-1.5 font-medium",
-          state === "richtig" && "text-emerald-700 dark:text-emerald-400",
-          state === "teilweise" && "text-amber-700 dark:text-amber-400",
-          state === "falsch" && "text-red-700 dark:text-red-400",
+          "inline-flex items-center gap-1.5 font-semibold",
+          state === "richtig" && "text-success",
+          state === "teilweise" && "text-warning",
+          state === "falsch" && "text-error",
         )}
       >
         <Icon className="size-4" />
@@ -238,9 +213,9 @@ function ItemFeedback({ result }: { result: ItemResult }) {
           </span>
         )}
       </p>
-      {result.needs_review && <p className="text-amber-700 dark:text-amber-400">{t("pruefen")}</p>}
+      {result.needs_review && <p className="text-warning">{t("pruefen")}</p>}
       {result.explanation && (
-        <p>
+        <p className="leading-[21px]">
           <span className="font-medium">{t("erklaerung")}:</span> {result.explanation}
         </p>
       )}

@@ -1,0 +1,40 @@
+# P18 – Seviye Tespit Testi (Einstufungstest)
+
+**Durum:** Bekliyor · **Hedef:** **Demo**, zaman kalırsa (P03'ten sonra); kalmazsa demodan sonraki ilk iş
+
+## Amaç
+
+Yeni kayıt olan öğrencinin Almanca seviyesini (A1–C1) kısa bir testle belirlemek ve uygulamayı ona göre açmak: Üben kataloğu varsayılan olarak bu seviyedeki görevleri gösterir, panel ona uygun bir başlangıç önerir. Bugün herkes aynı boş panelle başlıyor ve hangi görevle başlayacağını bilmiyor; A1'deki biri C1 göreviyle, C1'deki biri A1 göreviyle vakit kaybediyor.
+
+Bu görev önce P10-T05 olarak planlanmıştı. 2026-12-10'da ayrı faza alındı (kullanıcı kararı), çünkü öğrenme yolunun (P10) tamamını beklemeden tek başına değer üretiyor.
+
+## Ön koşullar
+
+- P02 (item motoru: `single_choice`, `gap_select`, `short_answer` bileşenleri yeniden kullanılır).
+- P17 (tasarım dili; ekranlar baştan bu dille yazılır).
+- Hören maddeleri için P03'teki ses akışı (Piper TTS) hazır olmalı. Hazır değilse ilk sürüm Hören olmadan çıkar.
+
+## Kapsam / Kapsam dışı
+
+- **Kapsam:** 15 dakikayı geçmeyen, seviye bloklarıyla ilerleyen bir test (Wortschatz, Grammatik, kısa Lesen, kısa Hören), sonuç ekranı, sonucun profile kaydedilmesi, kayıt sonrası akışa bağlanması, katalogun ve panelin seviyeye göre açılması.
+- **Kapsam dışı:** Schreiben ve Sprechen bölümü (yapay zekâ gerektirir ve süreyi uzatır; sonraki sürüm), resmi bir belge veya sertifika, öğrenme yolunda ünite açma (P10), tam uyarlamalı (IRT) test.
+- **Kurallar:** Resmi seviye testleri (ör. TestDaF-Institut'un **onSET**'i, Goethe'nin testleri) kopyalanmaz; maddeler [05](../05-icerik-uretim-sureci.md) süreciyle özgün üretilir. Puanlama kural tabanlıdır, yapay zekâ kullanılmaz; sonuç ekranında "Orientierung, kein offizielles Ergebnis" yazar.
+
+## Görevler
+
+- [ ] **P18-T01 – Test tasarımı.** Seviye blokları: her seviye (A1, A2, B1, B2, C1) için 5–6 madde. Test A2'den başlar. Bir blokta ≥ %60 doğru → bir üst blok, < %40 → bir alt blok, arası → o seviyede durulur. En fazla 4 blok (≈ 24 madde, ≤ 15 dk). Her madde için beceri (Wortschatz/Grammatik/Lesen/Hören), seviye ve can-do etiketi (GER/CEFR). Kısa tasarım notu `docs/research/` altında. **Kabul:** Ekip tasarımı onayladı. Durma kuralı kâğıt üzerinde 5 örnek profille (A1 … C1) denenmiş.
+- [ ] **P18-T02 – Madde bankası.** Seviye başına en az 10 madde (iki form için yedek), toplam ≥ 50. `content/einstufung/` altında ortak şemada ([02](../02-icerik-modeli-ve-mufredat.md)). Hören maddeleri kısa (≤ 30 sn) ve Piper ile seslendirilmiş. `tools/validate_content.py` geçiyor, maddeler insan incelemesinden geçmiş (`approved`). **Kabul:** Her seviye ve beceri için yeterli madde var. Seviye uygunluğu kelime sıklığı ve cümle uzunluğuyla kontrol edildi.
+- [ ] **P18-T03 – Veri modeli ve API.** `placement_attempts` (kullanıcı, başlangıç/bitiş, durum) ve `placement_answers` tabloları; `users.level` ve `users.level_source` (`placement` / `manual`). Uçlar: `POST /api/placement` (başlat), `GET /api/placement/{id}/next` (sıradaki blok), `POST /api/placement/{id}/answers`, `POST /api/placement/{id}/finish`. Doğru cevaplar istemciye gönderilmez. Alembic migration. **Kabul:** Durma kuralı ve seviye hesabı birim testleriyle (5 profil) doğrulandı. Yarıda bırakılan test kaldığı yerden sürüyor.
+- [ ] **P18-T04 – Test ekranları.** Giriş ekranı (süre, ne ölçüldüğü, "Später machen"), test ekranı (ilerleme çubuğu, test sırasında doğru/yanlış gösterilmez, geri dönülmez), sonuç ekranı (seviye rozeti, beceri bazında kısa döküm, "Mit diesen Aufgaben beginnen" → seviyeye göre filtrelenmiş Üben). P17 tasarım diliyle; metinler `de.json`'da. Figma'ya da eklenir. **Kabul:** Masaüstü ve mobilde (375 px) uçtan uca tamamlanabiliyor. Klavyeyle kullanılabiliyor.
+- [ ] **P18-T05 – Akışa bağlama.** Kayıttan sonra test teklif edilir (zorunlu değil). Test yapılmadıysa panelde "Einstufungstest machen" kartı. Profilde sonuç, tarih ve "Test wiederholen" (en erken 7 gün sonra) ile "Niveau selbst wählen". Üben kataloğunun varsayılan seviye filtresi `users.level`'dan gelir (URL'deki filtre her zaman önceliklidir). **Kabul:** Yeni kullanıcı kayıt → test → sonuç → kendi seviyesindeki görevler akışını kesintisiz yaşıyor. Testi atlayan kullanıcı her şeyi eskisi gibi kullanabiliyor.
+- [ ] **P18-T06 – Kalibrasyon ve kontrol.** Seviyesi bilinen en az 8 kişi (ekip, öğretmenin tanıdığı öğrenciler) testi çözer. Sonuçlar bilinen seviyeyle karşılaştırılır; eşikler ve maddeler gerekirse düzeltilir. **Kabul:** Kişilerin ≥ %80'inde sonuç bilinen seviyeden en fazla bir seviye uzakta. Ortalama süre ≤ 15 dk. Karşılaştırma tablosu Devir notlarında (isimsiz).
+
+## Fazın kabul kriterleri
+
+- Yeni bir kullanıcı 15 dakikadan kısa sürede bir seviye önerisi alıyor ve uygulama ona göre açılıyor.
+- Test atlanabiliyor ve tekrarlanabiliyor; atlayan kullanıcının deneyimi bozulmuyor.
+- Maddeler özgün; testler, lint ve build yeşil.
+
+## Devir notları
+
+<!-- En yeni en üstte -->

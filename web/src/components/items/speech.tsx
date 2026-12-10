@@ -13,7 +13,7 @@ export function Speech({ item }: ItemProps<SpeechItem, never>) {
   return (
     <div className="flex flex-col gap-2">
       {item.prompt && <p className="font-medium">{item.prompt}</p>}
-      <div className="flex items-start gap-3 rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
+      <div className="flex items-start gap-3 rounded-xl border border-dashed border-border-strong p-4 text-sm text-muted-foreground">
         <Mic className="mt-0.5 size-4 shrink-0" />
         <p>{t("aufnahmeBald")}</p>
       </div>

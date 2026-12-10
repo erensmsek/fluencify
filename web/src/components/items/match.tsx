@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 
 import type { MatchItem } from "@/lib/tasks";
@@ -26,7 +26,7 @@ export function Match({
   return (
     <div className="flex flex-col gap-4">
       {item.prompt && <p className="font-medium">{item.prompt}</p>}
-      <div className="rounded-lg bg-muted/60 p-3">
+      <div className="rounded-xl bg-subtle p-3">
         <p className="mb-2 text-sm font-medium text-muted-foreground">{t("optionen")}</p>
         <ul className="flex flex-col gap-1.5 text-sm">
           {item.options.map((o, i) => (
@@ -49,7 +49,7 @@ export function Match({
             <li
               key={target.id}
               className={cn(
-                "flex flex-col gap-2 rounded-lg border p-3 sm:flex-row sm:items-center",
+                "flex flex-col gap-2 rounded-[10px] border p-3 sm:flex-row sm:items-center",
                 state,
               )}
             >
@@ -74,7 +74,7 @@ export function Match({
                   ))}
                 </select>
                 {result && chosen !== right && right && (
-                  <span className="text-sm font-medium whitespace-nowrap text-emerald-700 dark:text-emerald-400">
+                  <span className="text-sm font-medium whitespace-nowrap text-success">
                     → {label.get(right)}
                   </span>
                 )}

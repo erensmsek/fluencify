@@ -61,6 +61,8 @@ export type Stimulus = {
   body: string | null;
   src: string | null;
   alt: string | null;
+  /** Grafik verisi (chart); görsel yoksa tablo olarak gösterilir. */
+  data?: unknown;
 };
 
 export type LastAttempt = { raw_score: number | null; max_score: number; submitted_at: string | null };

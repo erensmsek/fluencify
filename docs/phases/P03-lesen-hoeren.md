@@ -84,3 +84,13 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-10 · eren → yigithan · Devir
+
+- P03'ün kod görevleri yigithan'da. Önerilen sıra:
+  1. T03 `AudioPlayer`
+  2. T05 Piper TTS
+  3. T01 → T02 → T04 düzenleri
+  4. T06 grafik
+- Düzenler `content/_examples` ile test edilir, ekip içeriğini beklemez.
+- İçerik ekibi (Mert, Emir, Ali Eren, Kayra) kendi soru ve materyallerini belge olarak Drive'a yüklüyor (rehber: [docs/icerik-ekibi-rehberi.md](../icerik-ekibi-rehberi.md), son teslim 16.12). Bunların platforma aktarılması ayrı bir faz: [P21](P21-icerik-ekibi-aktarimi.md). P03-T07/T08'in demo içeriği P21 ile birlikte düşünülmeli: ekipten gelen GEN alıştırmaları T07'nin GEN hedefini karşılayabilir.

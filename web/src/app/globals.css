@@ -4,12 +4,222 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Fluencify tasarım dili (P17). Kaynak: Figma "Fluencify" dosyası,
+ * 04 · Renk & Tipografi (değişken koleksiyonları: Primitives, Semantic, Layout).
+ * Değişken adları Figma'dakiyle aynıdır ("tinte/600" → --tinte-600).
+ * Bileşenlerde renk kodu yazılmaz; yalnızca aşağıdaki Tailwind adları kullanılır.
+ * Ayrıntı: docs/tasarim-sistemi.md
+ */
+
+/* ---------- Primitives ---------- */
+:root {
+  --tinte-50: #eef1ff;
+  --tinte-100: #dde3ff;
+  --tinte-200: #bac6ff;
+  --tinte-300: #8e9ffb;
+  --tinte-400: #6577f2;
+  --tinte-500: #4255e6;
+  --tinte-600: #2f3fd1;
+  --tinte-700: #2532a8;
+  --tinte-800: #1e2a80;
+  --tinte-900: #161e57;
+
+  --papier-0: #ffffff;
+  --papier-50: #fbf9f4;
+  --papier-100: #f5f1e8;
+  --papier-200: #eae4d6;
+  --papier-300: #d9d1be;
+
+  --graphit-50: #f3f4f6;
+  --graphit-100: #e6e7eb;
+  --graphit-300: #a9adb8;
+  --graphit-500: #6b7080;
+  --graphit-700: #3c404c;
+  --graphit-900: #1b1d24;
+
+  --nacht-900: #0e1120;
+  --nacht-800: #161a2c;
+  --nacht-700: #20253a;
+  --nacht-600: #2c3350;
+
+  --marker-200: #f4fab8;
+  --marker-400: #e4f35a;
+  --marker-600: #b9cc1f;
+
+  --skill-lesen: #0b7c7e;
+  --skill-lesen-50: #e3f4f3;
+  --skill-hoeren: #7a4fd8;
+  --skill-hoeren-50: #efe9fb;
+  --skill-schreiben: #a35f00;
+  --skill-schreiben-50: #fcf1de;
+  --skill-sprechen: #c2306f;
+  --skill-sprechen-50: #fbe6ef;
+
+  --status-korrektur: #d93636;
+  --status-korrektur-50: #fce8e8;
+  --status-erfolg: #12804f;
+  --status-erfolg-50: #e2f4ec;
+  --status-warnung: #c77700;
+  --status-warnung-50: #fcf1de;
+}
+
+/* ---------- Semantic · Light ---------- */
+:root {
+  --bg-canvas: var(--papier-50);
+  --bg-surface: var(--papier-0);
+  --bg-subtle: var(--papier-100);
+  --border-default: var(--papier-200);
+  --border-strong: var(--papier-300);
+  --text-primary: var(--graphit-900);
+  --text-secondary: var(--graphit-500);
+  --text-on-action: var(--papier-0);
+  --action-primary: var(--tinte-600);
+  --action-primary-hover: var(--tinte-700);
+  --action-primary-subtle: var(--tinte-50);
+  --accent-marker: var(--marker-400);
+  --accent-marker-subtle: var(--marker-200);
+  --tdn-unter-3: var(--graphit-300);
+  --tdn-3: var(--tinte-300);
+  --tdn-4: var(--tinte-500);
+  --tdn-5: var(--tinte-700);
+  --feedback-error: var(--status-korrektur);
+  --feedback-error-subtle: var(--status-korrektur-50);
+  --feedback-success: var(--status-erfolg);
+  --feedback-success-subtle: var(--status-erfolg-50);
+  --feedback-warning: var(--status-warnung);
+  --feedback-warning-subtle: var(--status-warnung-50);
+  --skill-lesen-subtle: var(--skill-lesen-50);
+  --skill-hoeren-subtle: var(--skill-hoeren-50);
+  --skill-schreiben-subtle: var(--skill-schreiben-50);
+  --skill-sprechen-subtle: var(--skill-sprechen-50);
+
+  /* shadcn değişkenleri → Fluencify semantiği */
+  --background: var(--bg-canvas);
+  --foreground: var(--text-primary);
+  --card: var(--bg-surface);
+  --card-foreground: var(--text-primary);
+  --popover: var(--bg-surface);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--action-primary);
+  --primary-foreground: var(--text-on-action);
+  --secondary: var(--bg-subtle);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--bg-subtle);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--action-primary-subtle);
+  --accent-foreground: var(--action-primary);
+  --destructive: var(--feedback-error);
+  --border: var(--border-default);
+  --input: var(--border-strong);
+  --ring: var(--tinte-400);
+  --chart-1: var(--tinte-300);
+  --chart-2: var(--tinte-500);
+  --chart-3: var(--tinte-700);
+  --chart-4: var(--marker-400);
+  --chart-5: var(--graphit-300);
+  --radius: 0.75rem;
+  --sidebar: var(--bg-surface);
+  --sidebar-foreground: var(--text-primary);
+  --sidebar-primary: var(--action-primary);
+  --sidebar-primary-foreground: var(--text-on-action);
+  --sidebar-accent: var(--action-primary-subtle);
+  --sidebar-accent-foreground: var(--action-primary);
+  --sidebar-border: var(--border-default);
+  --sidebar-ring: var(--tinte-400);
+}
+
+/* ---------- Semantic · Dark (tema düğmesi henüz yok, değişkenler hazır) ---------- */
+.dark {
+  --bg-canvas: var(--nacht-900);
+  --bg-surface: var(--nacht-800);
+  --bg-subtle: var(--nacht-700);
+  --border-default: var(--nacht-600);
+  --border-strong: var(--graphit-700);
+  --text-primary: var(--papier-50);
+  --text-secondary: var(--graphit-300);
+  --text-on-action: var(--nacht-900);
+  --action-primary: var(--tinte-400);
+  --action-primary-hover: var(--tinte-300);
+  --action-primary-subtle: var(--nacht-700);
+  --accent-marker: var(--marker-400);
+  --accent-marker-subtle: var(--marker-600);
+  --tdn-unter-3: var(--graphit-500);
+  --tdn-3: var(--tinte-300);
+  --tdn-4: var(--tinte-400);
+  --tdn-5: var(--tinte-200);
+  --feedback-error-subtle: var(--nacht-700);
+  --feedback-success-subtle: var(--nacht-700);
+  --feedback-warning-subtle: var(--nacht-700);
+  --skill-lesen-subtle: var(--nacht-700);
+  --skill-hoeren-subtle: var(--nacht-700);
+  --skill-schreiben-subtle: var(--nacht-700);
+  --skill-sprechen-subtle: var(--nacht-700);
+}
+
 @theme inline {
+  /* Yazı tipleri: başlık Bricolage Grotesque, gövde Geist, okuma metni Literata */
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-bricolage);
+  --font-reading: var(--font-literata);
+
+  /* Primitives (logo, süs, TDN ölçeği) */
+  --color-tinte-50: var(--tinte-50);
+  --color-tinte-100: var(--tinte-100);
+  --color-tinte-200: var(--tinte-200);
+  --color-tinte-300: var(--tinte-300);
+  --color-tinte-400: var(--tinte-400);
+  --color-tinte-500: var(--tinte-500);
+  --color-tinte-600: var(--tinte-600);
+  --color-tinte-700: var(--tinte-700);
+  --color-tinte-800: var(--tinte-800);
+  --color-tinte-900: var(--tinte-900);
+  --color-graphit-50: var(--graphit-50);
+  --color-graphit-100: var(--graphit-100);
+  --color-graphit-300: var(--graphit-300);
+  --color-graphit-500: var(--graphit-500);
+  --color-graphit-700: var(--graphit-700);
+  --color-graphit-900: var(--graphit-900);
+  --color-nacht-700: var(--nacht-700);
+  --color-nacht-800: var(--nacht-800);
+  --color-nacht-900: var(--nacht-900);
+  --color-marker-200: var(--marker-200);
+  --color-marker-400: var(--marker-400);
+  --color-marker-600: var(--marker-600);
+
+  /* Semantic */
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-primary-hover: var(--action-primary-hover);
+  --color-primary-subtle: var(--action-primary-subtle);
+  --color-marker: var(--accent-marker);
+  --color-marker-subtle: var(--accent-marker-subtle);
+  --color-on-marker: var(--graphit-900);
+  --color-success: var(--feedback-success);
+  --color-success-subtle: var(--feedback-success-subtle);
+  --color-error: var(--feedback-error);
+  --color-error-subtle: var(--feedback-error-subtle);
+  --color-warning: var(--feedback-warning);
+  --color-warning-subtle: var(--feedback-warning-subtle);
+  --color-tdn-unter-3: var(--tdn-unter-3);
+  --color-tdn-3: var(--tdn-3);
+  --color-tdn-4: var(--tdn-4);
+  --color-tdn-5: var(--tdn-5);
+  --color-lesen: var(--skill-lesen);
+  --color-lesen-subtle: var(--skill-lesen-subtle);
+  --color-hoeren: var(--skill-hoeren);
+  --color-hoeren-subtle: var(--skill-hoeren-subtle);
+  --color-schreiben: var(--skill-schreiben);
+  --color-schreiben-subtle: var(--skill-schreiben-subtle);
+  --color-sprechen: var(--skill-sprechen);
+  --color-sprechen-subtle: var(--skill-sprechen-subtle);
+
+  /* shadcn */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -39,82 +249,15 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-}
 
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* Layout · radius (Figma: sm 8, md 12, lg 16, xl 24, pill) */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  --radius-4xl: 9999px;
 }
 
 @layer base {
@@ -127,4 +270,99 @@
   html {
     @apply font-sans;
   }
+  h1,
+  h2 {
+    @apply font-heading;
+  }
+  ::selection {
+    background-color: var(--accent-marker-subtle);
+    color: var(--graphit-900);
+  }
+}
+
+/* ---------- Yazı stilleri (Figma text styles) ---------- */
+@utility text-display-xl {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 4rem;
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+@utility text-display-l {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 2.75rem;
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+}
+@utility text-h1 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+@utility text-h2 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+}
+@utility text-h3 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  letter-spacing: -0.2px;
+}
+@utility text-body-l {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+@utility text-body-m {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+@utility text-body-s {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+@utility text-label-m {
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+@utility text-label-s {
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  letter-spacing: 0.2px;
+}
+@utility text-overline {
+  font-weight: 600;
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@utility text-reading {
+  font-family: var(--font-reading);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+@utility text-reading-title {
+  font-family: var(--font-reading);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  letter-spacing: -0.3px;
+}
+@utility text-numeric-l {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 2.5rem;
+  line-height: 1;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
 }

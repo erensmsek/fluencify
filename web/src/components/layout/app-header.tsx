@@ -30,8 +30,10 @@ function NavLinks({ pathname, onNavigate }: { pathname: string; onNavigate: () =
         onClick={onNavigate}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-muted",
-          active ? "bg-muted text-foreground" : "text-muted-foreground",
+          "rounded-sm px-3 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+          active
+            ? "bg-primary-subtle font-semibold text-primary"
+            : "text-muted-foreground hover:bg-subtle hover:text-foreground",
         )}
       >
         {t(key)}
@@ -58,15 +60,21 @@ export function AppHeader() {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4">
-        <Logo href="/dashboard" />
+    <header className="sticky top-0 z-40 border-b bg-surface/95 backdrop-blur">
+      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4 md:h-16">
+        <Logo href="/dashboard" className="md:hidden" size="sm" />
+        <Logo href="/dashboard" className="max-md:hidden" />
 
         <nav aria-label={t("hauptnavigation")} className="hidden items-center gap-1 md:flex">
           {links}
-          <Button variant="ghost" size="sm" onClick={() => logout.mutate()} className="ml-2">
+          <span aria-hidden className="mx-1 h-5 w-px bg-border" />
+          <button
+            type="button"
+            onClick={() => logout.mutate()}
+            className="rounded-sm px-3 py-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:bg-subtle hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
             {t("abmelden")}
-          </Button>
+          </button>
         </nav>
 
         <Button
@@ -81,19 +89,29 @@ export function AppHeader() {
         </Button>
       </div>
 
+      {/* Mobil menü (Figma 31:320): etkin öğe Tinte zeminde, diğerleri koyu metin, en altta Abmelden.
+          Header backdrop-blur kullandığı için "fixed" burada header'a göre konumlanır; perde absolute + dvh. */}
+      {open && (
+        <div
+          aria-hidden
+          className="absolute inset-x-0 top-full -z-10 h-[calc(100dvh-3.5rem)] bg-canvas/70 md:hidden"
+          onClick={() => setOpen(false)}
+        />
+      )}
       {open && (
         <nav
           aria-label={t("hauptnavigation")}
-          className="flex flex-col gap-1 border-t px-4 py-3 md:hidden"
+          className="flex flex-col gap-1 border-t bg-surface px-4 py-3 shadow-sm md:hidden [&>a]:rounded-[10px] [&>a]:px-3.5 [&>a]:py-3 [&>a]:text-base [&>a:not([aria-current])]:text-foreground"
         >
           {links}
-          <Button
-            variant="ghost"
-            className="justify-start px-3 text-muted-foreground"
+          <hr className="my-1.5 border-border" />
+          <button
+            type="button"
+            className="rounded-[10px] px-3.5 py-3 text-left text-base font-medium text-muted-foreground outline-none hover:bg-subtle focus-visible:ring-3 focus-visible:ring-ring/50"
             onClick={() => logout.mutate()}
           >
             {t("abmelden")}
-          </Button>
+          </button>
         </nav>
       )}
     </header>

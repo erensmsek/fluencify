@@ -1,13 +1,14 @@
 # Durum Takibi (STATUS)
 
 > Bu dosya projenin canlı durumunu gösterir. Her görev başlangıcında ve bitişinde güncellenir (bkz. [README §5](README.md#5-devam-etme-protokolü)).
-> Son güncelleme: 2026-12-08
+> Son güncelleme: 2026-12-10
 
 ## Genel durum
 
 - **Aktif hedef:** 18.12.2026 demosu (P01–P07; P08 zaman kalırsa).
 - **Kod durumu:** P01 ve P02 bitti: altyapı, kayıt/giriş, içerik şeması + doğrulayıcı + seed, görev kataloğu, 9 item tipiyle alıştırma ve otomatik puanlama. PR #1 ile `main` dalına alındı (2026-12-08). P04-T01 (LLM gateway, `ai_cache`) PR #3 ile `main`'e alındı (2026-12-08).
-- **Sıradaki adım:** P03 (Lesen ve Hören içeriği ve ekranları) ve P04 (KI-Gateway ve Schreiben). İkisi paralel yürüyebilir.
+- **Sıradaki adım (2026-12-10, eren → yigithan ve erenbag devri):** (1) PR #6'nın incelenip `main`'e alınması; (2) P04-T02 + P04-T05 kalibrasyonu (erenbag, son tarih 15–16.12); (3) P03 kod görevleri (yigithan): T03 ses oynatıcı → T05 Piper TTS → T01/T02/T04 düzenleri → T06 grafik. Demo için en büyük açık iş P03. (4) İçerik ekibi teslimlerinin aktarımı ayrı fazda: P21, P03–P06'dan sonra.
+- **İçerik ekibi (kod dışı, 10.12'de başladı):** Mert (Wortschatz), Emir (Grammatik + seviye testi), Ali Eren (Lesen + Schreiben), Kayra (Hören + Sprechen). Soru ve materyallerini Google Dokümanlar/Word/Markdown olarak Drive'daki "Fluencify İçerik → Teslim" klasörüne yüklüyorlar; biçim ve çapraz kontrol yok, herkes kendi bölümünü kontrol ediyor. Rehber: [icerik-ekibi-rehberi.md](icerik-ekibi-rehberi.md). Son teslim 16.12. Platforma aktarım: P21.
 
 ## Faz durumu
 
@@ -16,8 +17,8 @@
 | P00 Planlama | Tamamlandı | 6/6 | Ekip incelemesi bekleniyor |
 | P01 Temel altyapı | Tamamlandı | 8/8 | `main`'de (PR #1). Dal koruması atlandı (ekip kararı) |
 | P02 İçerik modeli ve alıştırma motoru | Tamamlandı | 9/9 | `main`'de (PR #1) |
-| P03 Lesen ve Hören | Bekliyor | 0/9 | |
-| P04 KI-Gateway ve Schreiben | Devam ediyor | 3/9 | T01 `main`'de (PR #3); T03 ve T04 `main`'de (PR #4); T05 kodu `main`'de (PR #5), kalibrasyon T02 setini bekliyor. Sırada T06 (yazma ekranı); T02 seti ekipten bekleniyor |
+| P03 Lesen ve Hören | Devam ediyor | 0/9 | Kod görevleri yigithan'da (10.12). Ekip içeriğinin aktarımı P21'de |
+| P04 KI-Gateway ve Schreiben | Devam ediyor | 5/9 | T01 `main`'de (PR #3); T03 ve T04 `main`'de (PR #4); T05 kodu `main`'de (PR #5), kalibrasyon T02 setini bekliyor. T06 ve T07 bitti, `eren` dalında (PR #6, CI yeşil, inceleme bekliyor). Sırada T08 (Schreiben içeriği, P03-T06'ya bağlı) ve T09; T02 seti ekipten bekleniyor |
 | P05 Sprechen | Bekliyor | 0/8 | |
 | P06 Sınav simülasyonu ve ilerleme | Bekliyor | 0/7 | |
 | P07 Demo hazırlığı | Bekliyor | 0/8 | |
@@ -29,18 +30,28 @@
 | P13 Öğretmen modülü (genişletilmiş) | Demodan sonra | – | |
 | P14 Okul pilotu ve işletme | Demodan sonra | – | |
 | P15 Tasarım ve UI iyileştirme | Bekliyor (opsiyonel) | 0/6 | Zaman kalırsa 17.12 12:00'den önce, yoksa demodan sonra |
+| P17 Tasarım dili entegrasyonu (Figma) | Tamamlandı (kod) | 6/6 | T01–T06 bitti (PR #6; T06 = Figma'dan favicon). Açık: yeni ekranların Figma'ya eklenmesi, palet kontrastı kararı (P17 devir notları). Kurallar: `docs/tasarim-sistemi.md` |
+| P18 Seviye tespit testi (Einstufungstest) | Bekliyor | 0/6 | 2026-12-10'da eklendi (önceden P10-T05). Demo, zaman kalırsa P03'ten sonra |
+| P19 Kişisel çalışma planı (algoritma) | Bekliyor | 0/6 | 2026-12-10'da eklendi (önceden P10-T08). P18 ve P06'dan sonra |
+| P20 Ana sayfa "Heute" | Bekliyor | 0/6 | 2026-12-10'da eklendi. P19'dan sonra; `/dashboard` ↔ `/fortschritt` düzeni P06 ile konuşulacak |
+| P21 İçerik ekibi aktarımı | Bekliyor | 0/8 | 2026-12-10'da eklendi. Ekip 16.12'ye kadar belge yüklüyor; aktarım P03–P06'dan sonra (en erken 17.12) |
 | P16 Kâğıt tabanlı TestDaF | Bekliyor | 0/7 | Demodan sonra; şema alanları (`exam_format`, `listen_count`) P02-T01'de baştan eklenir |
 
 ## Şu an üzerinde çalışılan
 
 | Görev | Kim (= dal adı) | Başlangıç | Not |
 |---|---|---|---|
-| P04-T05 | eren (09.12'de erenbag'den devralındı) | 2026-12-08 | Kod `main`'de (PR #5); kalan: kalibrasyon (≥ %70 bant uyumu), T02'nin kalibrasyon setine bağlı. Plan: P04 devir notları 09.12 |
+| P03-T03, T05, T01, T02, T04, T06 (P03 kod görevleri) | yigithan (10.12'de eren'den devralındı) | 2026-12-11 | Sıra ve notlar: P03 devir notları 10.12 |
+| P04-T02 + P04-T05 (kalibrasyon) | erenbag (10.12'de eren'den geri devredildi) | 2026-12-08 | Kod `main`'de (PR #5); kalan: kalibrasyon seti (SA metinleri) ve ≥ %70 bant uyumu. Plan: P04 devir notları 09.12 ve 10.12 |
 
 ## Son tamamlananlar
 
 | Tarih | Görev | Kim | Not |
 |---|---|---|---|
+| 2026-12-10 | İçerik ekibi düzeni | eren | Rehber `docs/icerik-ekibi-rehberi.md` (kodsuz, türlere göre örnekler, materyal kuralları), aktarım fazı P21 açıldı |
+| 2026-12-10 | P17-T01…T06 | eren | Figma tasarım dili bütün ekranlarda (logo, renkler, yazılar, Figma'daki ve Figma'da olmayan ekranlar, 404/hata). Yeni ekranlar için: `docs/tasarim-sistemi.md`. Ayrıntı: P17 devir notları |
+| 2026-12-10 | P04-T07 | eren | Geri bildirim görünümü (`FeedbackView`), "Feedback melden" (`feedback_reports` tablosu, migrasyon 0005). `eren` dalında. Ayrıntı: P04 devir notları |
+| 2026-12-10 | P04-T06 | eren | Yazma ekranı: editör, kelime sayacı, umlaut çubuğu, taslak kaydı, süre, gönderim ve durum sorgulaması. `eren` dalında. Ayrıntı: P04 devir notları |
 | 2026-12-08 | P04-T04 | erenbag | `submissions`/`feedback`/`error_annotations`, worker kuyruğu (SKIP LOCKED), gönderim API'si. Ayrıntı: P04 devir notları |
 | 2026-12-08 | P04-T03 | erenbag | LanguageTool istemcisi, kategori eşlemesi ve stil filtresi. Ayrıntı: P04 devir notları |
 | 2026-12-08 | P04-T01 | erenbag | LLM gateway (Groq → OpenRouter → Cloudflare → Ollama), `ai_cache`, smoke aracı. Ayrıntı: P04 devir notları |
@@ -58,6 +69,9 @@
 
 | Tarih | Karar | Gerekçe |
 |---|---|---|
+| 2026-12-10 | **Yeni fazlar P19 (çalışma planı algoritması, önceden P10-T08) ve P20 (ana sayfa "Heute": yapılacaklar listesi).** P19 seviye, sınav tarihi, hedef TDN, günlük süre ve sonuçlardan gerekçeli haftalık plan üretir; P20 bu planı girişte bugünün yapılacakları olarak gösterir. P20, ilerleme grafiklerini `/fortschritt`'e taşımayı öneriyor (P06-T06 ile koordinasyon gerekli). | Kullanıcı kararı (eren): öğrenci girişte ne yapacağını görmeli. Algoritma kural tabanlı ve deterministik, yapay zekâ yok. |
+| 2026-12-10 | **Yeni faz P18: Seviye tespit testi (Einstufungstest)**, P10-T05'ten ayrı faza alındı. Kayıttan sonra teklif edilen, ≤ 15 dk, seviye bloklarıyla ilerleyen kısa test; sonuç `users.level`'a yazılır ve Üben/panel buna göre açılır. Zaman kalırsa demoya (P03'ten sonra). | Kullanıcı kararı (eren): yeni kullanıcının nereden başlayacağını bilmesi önemli; öğrenme yolunun (P10) tamamını beklemeden değer üretiyor. Puanlama kural tabanlı, yapay zekâ yok. |
+| 2026-12-10 | **Yeni faz P17: Figma tasarım dilinin uygulanması, P03/P05/P06'dan önce.** Figma'daki öneri ("Die Stimme" logosu, Tinte + Papier + Textmarker, Bricolage Grotesque / Geist / Literata) uygulamaya aktarılır; Figma'da olmayan sayfalar aynı dille tasarlanır. P15 demodan önceki son cila olarak kalır. | Kullanıcı kararı (eren). Yeni ekranlar baştan bu dille yazılırsa sonradan tek tek elden geçirmek gerekmez. Öneri ekipçe henüz resmen onaylanmadı; renkler tek dosyadan (`globals.css`) değiştirilebilir. |
 | 2026-12-08 | **Sıralama (`order`) görevleri parça başına puanlanır** (5 parça = 5 puan). Parça doğru yerdeyse veya bir komşusuyla doğru ikili oluşturuyorsa puan alır; ekrandaki yeşil satır sayısı = puan. | Kullanıcı kararı: "5 cümle var ama 4/4" öğrenciye anlaşılmaz geliyordu. Gerçek sınav 4 geçişi puanlar; tahmini puan hesabında (P06) bu fark dikkate alınmalı. |
 | 2026-12-08 | **Demo içeriği: çok görev tipi, her tipten 3–4 görev, farklı seviyelerde** (TestDaF tipleri B1/B2/C1, GEN alıştırmaları A1/A2/B1). 05 §7, P03-T07/T08, P04 Schreiben içeriği, P05 Sprechen içeriği ve 06 kesme listesi güncellendi. | Kullanıcı kararı: demo, platformun çeşitliliğini göstermeli; derinlik sonra gelir. |
 | 2026-12-08 | **Öğretmen hesaplarına alıştırma ve sınav ekleme alanları** eklenecek (kendi görevini ve kendi sınavını/testini oluşturup sınıfa atama). P13-T01–T03 ve yeni P13-T08 (F-77) olarak not edildi. | Kullanıcı isteği; okul işbirliği hedefi. Zamanlama ekipçe netleşecek (demo sonrası; P08 erken biterse temel sürüm öne çekilebilir). |

@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 
 import type { TextSelectItem } from "@/lib/tasks";
@@ -43,7 +43,7 @@ export function TextSelect({
                 : "border-transparent"
             : on
               ? "border-primary bg-primary/10"
-              : "border-transparent hover:bg-muted";
+              : "border-transparent hover:bg-subtle";
           return (
             <span key={s.id}>
               <button

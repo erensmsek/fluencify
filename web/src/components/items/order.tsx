@@ -17,7 +17,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 import { ArrowDown, ArrowUp, GripVertical } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -98,7 +98,7 @@ export function Order({ item, value, onChange, disabled, result }: ItemProps<Ord
         </SortableContext>
       </DndContext>
       {result && !result.is_correct && solution.length > 0 && (
-        <div className="rounded-lg bg-muted p-3 text-sm">
+        <div className="rounded-xl bg-subtle p-3 text-sm">
           <p className="mb-1 font-medium">{t("richtigeReihenfolge")}</p>
           <ol className="list-decimal pl-5">
             {solution.map((id) => (
@@ -137,7 +137,7 @@ function SortableRow({
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition }}
       className={cn(
-        "flex items-center gap-2 rounded-lg border bg-background p-2",
+        "flex items-center gap-2 rounded-[10px] border bg-surface p-2",
         isDragging && "relative z-10 shadow-lg",
         className,
       )}

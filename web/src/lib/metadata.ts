@@ -9,7 +9,8 @@ type TitleKey =
   | "profil"
   | "dashboard"
   | "login"
-  | "register";
+  | "register"
+  | "nichtGefunden";
 
 /** Sayfa başlığını de.json'daki `meta.<key>` anahtarından üretir. */
 export function titleMetadata(key: TitleKey) {

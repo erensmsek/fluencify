@@ -54,7 +54,7 @@ export function LoginForm() {
       </Button>
       <p className="text-center text-sm text-muted-foreground">
         {t("login.keinKonto")}{" "}
-        <Link href="/register" className="font-medium text-foreground underline">
+        <Link href="/register" className="rounded-sm font-medium text-primary underline underline-offset-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
           {t("login.zurRegistrierung")}
         </Link>
       </p>

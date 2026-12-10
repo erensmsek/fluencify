@@ -112,6 +112,7 @@ fluencify_code/
 | `submissions` | id, attempt_id, kind (`writing`/`speaking`), text, audio_path?, transcript?, duration_sec?, status, attempts_count, error_code?, locked_at?, created_at, finished_at? |
 | `feedback` | id, submission_id, score (0–5), criteria (jsonb: kritere göre puan ve yorum), summary, improved_version, provider, model, latency_ms, from_cache, created_at |
 | `error_annotations` | id, feedback_id, start, end, category (`grammatik`/`rechtschreibung`/`zeichensetzung`/`wortschatz`/`kohaerenz`/`aufgabe`), source (`languagetool`/`llm`), original, suggestion, explanation |
+| `feedback_reports` | id, submission_id, user_id, reason (`bewertung`/`fehlermarkierung`/`unverstaendlich`/`sonstiges`), comment?, created_at ("Feedback melden", P04-T07) |
 | `speech_metrics` | submission_id, words_per_minute, pause_count, long_pause_count, filler_count, mean_word_confidence, speaking_time_ratio |
 | `exam_sessions` | id, user_id, exam_set_id, current_index, current_deadline, started_at, finished_at, raw_score, scaled_score, tdn |
 | `ai_cache` | key (prompt + model + girdi hash'i), response (jsonb), created_at |
@@ -128,7 +129,9 @@ queued ─► transcribing (yalnızca speaking) ─► analyzing ─► done
 ### Sonraki fazların tabloları
 
 - **P08:** `classes`, `class_members`, `assignments`, `assignment_targets`
-- **P10:** `units`, `lessons`, `lesson_progress`, `placement_results`
+- **P10:** `units`, `lessons`, `lesson_progress`
+- **P18:** `placement_attempts`, `placement_answers`; `users.level`, `users.level_source`
+- **P19:** `study_preferences`, `study_plans`, `plan_items`; plan algoritması `api/app/planning/`
 - **P11:** `decks`, `cards`, `card_reviews` (SRS durumu)
 - **P12:** `live_quizzes`, `live_quiz_players`, `live_quiz_answers`, `xp_events`, `badges`
 - **P13:** `task_drafts`, `feedback_overrides`
@@ -146,6 +149,7 @@ queued ─► transcribing (yalnızca speaking) ─► analyzing ─► done
 | `POST /api/submissions/speaking` (multipart: audio) | 202 + submission id (≤ 10 MB, ≤ 3 dk) |
 | `GET /api/submissions/{id}` | Durum + (hazırsa) geri bildirim |
 | `POST /api/submissions/{id}/retry` | Başarısız gönderimi yeniden kuyruğa alır |
+| `POST /api/submissions/{id}/report` `{reason, comment?}` | "Feedback melden": geri bildirimi gerekçeyle bildirir (201; yalnızca `done` iken) |
 | `GET /api/exam-sets` · `POST /api/exam-sessions` `{exam_set_id}` | Sınav başlatır |
 | `GET /api/exam-sessions/{id}/current` | Geçerli görev + sunucu tarafı son süre |
 | `POST /api/exam-sessions/{id}/answer` · `POST /api/exam-sessions/{id}/next` | Cevap kaydeder ve ilerler (geri dönüş yok) |
