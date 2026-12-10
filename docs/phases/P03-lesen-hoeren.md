@@ -84,3 +84,30 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-10 · eren → yigithan · İçerik ekibi hattı (P03-T07'nin bir kısmı)
+
+**Ne yapıldı**
+- Kod bilmeyen 4 kişi (Mert, Kayra, Ali Eren, Emir) alıştırmaları yapay zekâ ile taslak hazırlayıp ortak bir Google tablosuna yazıyor. Rehber: [docs/icerik-ekibi-rehberi.md](../icerik-ekibi-rehberi.md). Teslim 15.12.
+- `api/app/content/sheet_import.py`: tablo yapısı (`TABS`, 14 sekme) ve dönüştürme. Sekmeler **adlarıyla** okunur (sıra/gid önemsiz). "taslak" satırlar atlanır. Durum eşlemesi: kontrol edildi → `auto_checked`, format onaylı → `format_reviewed`, onaylandı → `approved`. Her görev `Task` şeması + `check_task_rules` ile denetlenir. Hatalar sekme ve satır numarasıyla raporlanır.
+- Çıktılar:
+  - Serbest alıştırmalar: `content/uebungen/<skill>/<GEN-…>/<id>.yaml`. TestDaF tipleri: `content/testdaf/...`.
+  - Strateji kartları: `content/strategies/<KOD>.yaml`.
+  - Kelime kartları: `content/decks/<deste>.yaml`, Redemittel: `content/decks/redemittel.yaml`. Loader `decks/` klasörünü atlıyor (P11).
+  - Seviye testi: `content/einstufung/fragen.yaml`. `einstufung` loader'da atlanıyor (P18).
+- Hören: diyalog "Hören senaryo" sekmesinden `content/media/_sources/hoeren/<id>.yaml` olarak yazılır. `media/audio/<id>.mp3` yoksa görev **yazılmaz**, raporda "atlandı" görünür. P03-T05 (Piper) bu senaryoları okuyup mp3 üretecek, sonra dönüştürücü tekrar çalıştırılır.
+- `tools/sheet_to_yaml.py --sheet <ID>` herkese açık (bağlantıyı bilen görüntüleyebilir) tabloyu `export?format=xlsx` ile indirir. Alternatifler: `--xlsx dosya.xlsx` veya `--csv-dir`. `openpyxl` bağımlılığı eklendi (Docker imajı yeniden derlenmeli: `docker compose build api`).
+- `tools/make_content_template.py`: boş şablonu (.xlsx; açılır listeler, sütun açıklamaları, gri örnek satırlar) üretir. Google Drive'a yüklenince Google E-Tablolar'a dönüşür.
+- Testler: `api/tests/test_sheet_import.py` (şablon → içe aktarma → loader uçtan uca dahil).
+
+**Dikkat**
+- Sekme ve sütun adları koddaki `TABS` ile birebir aynı olmalı. Tabloda bir ad değişirse o sekme sessizce okunmaz. Raporda beklenen sayıyı kontrol et.
+- Görev ID'leri slug'a çevrilir (`MM-001` → `mm-001`). Aynı ID iki sekmede kullanılırsa loader "id zaten kullanılıyor" der.
+- GEN tiplerinin sayı kuralı yok, TestDaF tiplerinin (LES-…) kesin kuralları var: içerik ekibi bunları yalnızca Eren onayıyla kullanır.
+- İçerik onaylandıktan sonra repoya YAML olarak girer. Sonraki düzeltmeler tabloda yapılıp yeniden aktarılır (dosyanın üzerine yazılır). YAML'ı elle düzeltirsen bir sonraki aktarım onu ezer.
+
+**Sıradaki**
+1. 13.12'de ilk deneme aktarımı, hataları içerik ekibine satır numarasıyla bildir. 15.12 akşamı son aktarım, `validate_content`, PR.
+2. P03-T01…T04 ekranları. GEN alıştırmaları mevcut genel görünümle zaten çalışıyor.
+3. P03-T05 Piper: `media/_sources/hoeren/*.yaml` → `media/audio/*.mp3`.
+

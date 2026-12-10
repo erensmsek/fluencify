@@ -71,7 +71,6 @@ META_COLS = ["Hazırlayan", "Durum", "Kontrol eden", "Not"]
 class Tab:
     key: str
     title: str
-    gid: int
     columns: list[str]
     task_types: list[str] = field(default_factory=list)
     instructions: str = ""  # Talimat boşsa kullanılan Almanca varsayılan
@@ -81,7 +80,6 @@ TABS: list[Tab] = [
     Tab(
         "single_choice",
         "Çoktan seçmeli",
-        1001,
         TASK_COLS + ["Soru", "A", "B", "C", "D", "Doğru"] + END_COLS,
         ["GEN-MC", "GEN-READ", "GEN-LISTEN", "LES-3", "HOE-6"],
         "Wählen Sie die richtige Antwort.",
@@ -89,7 +87,6 @@ TABS: list[Tab] = [
     Tab(
         "gap_select",
         "Boşluk doldurma",
-        1002,
         TASK_COLS + ["Boşluk no", "A", "B", "C", "D", "Doğru"] + END_COLS,
         ["GEN-GAP", "LES-1"],
         "Wählen Sie für jede Lücke das passende Wort.",
@@ -97,7 +94,6 @@ TABS: list[Tab] = [
     Tab(
         "match",
         "Eşleştirme",
-        1003,
         TASK_COLS + ["Sol taraf", "Doğru eşi"] + END_COLS,
         ["GEN-MATCH", "LES-4", "LES-6"],
         "Ordnen Sie zu. Nicht alle Antworten passen.",
@@ -105,7 +101,6 @@ TABS: list[Tab] = [
     Tab(
         "category",
         "Tablo",
-        1004,
         TASK_COLS + ["Kategoriler", "İfade", "Doğru kategori"] + END_COLS,
         ["GEN-MATCH", "GEN-READ", "GEN-LISTEN", "LES-5", "HOE-4"],
         "Ordnen Sie jede Aussage der richtigen Kategorie zu.",
@@ -113,7 +108,6 @@ TABS: list[Tab] = [
     Tab(
         "order",
         "Sıralama",
-        1005,
         TASK_COLS + ["Soru no", "Parça (doğru sırayla)"] + END_COLS,
         ["GEN-ORDER", "LES-2"],
         "Bringen Sie die Teile in die richtige Reihenfolge.",
@@ -121,7 +115,6 @@ TABS: list[Tab] = [
     Tab(
         "text_select",
         "Metinde işaretleme",
-        1006,
         TASK_COLS + ["Parça", "İşaretlenmeli mi?"] + END_COLS,
         ["GEN-READ", "GEN-LISTEN", "LES-7", "HOE-7"],
         "Klicken Sie auf die passenden Stellen.",
@@ -129,7 +122,6 @@ TABS: list[Tab] = [
     Tab(
         "short_answer",
         "Kısa cevap",
-        1007,
         TASK_COLS + ["Soru", "Kabul edilen cevaplar"] + END_COLS,
         ["GEN-READ", "GEN-LISTEN", "GEN-GAP", "GEN-DICTATION", "HOE-1"],
         "Beantworten Sie die Fragen mit wenigen Wörtern.",
@@ -137,7 +129,6 @@ TABS: list[Tab] = [
     Tab(
         "open_text",
         "Yazma",
-        1008,
         [
             "Görev ID",
             "Görev tipi",
@@ -157,7 +148,6 @@ TABS: list[Tab] = [
     Tab(
         "speech",
         "Konuşma",
-        1009,
         [
             "Görev ID",
             "Görev tipi",
@@ -176,13 +166,11 @@ TABS: list[Tab] = [
     Tab(
         "hoeren_script",
         "Hören senaryo",
-        1010,
         ["Görev ID", "Satır no", "Konuşmacı", "Cinsiyet", "Metin", "Not"],
     ),
     Tab(
         "cards",
         "Kelime kartları",
-        1011,
         [
             "Deste",
             "Wort",
@@ -200,14 +188,12 @@ TABS: list[Tab] = [
     Tab(
         "placement",
         "Seviye testi",
-        1012,
         ["Soru ID", "Seviye", "Beceri", "Kısa metin", "Soru", "A", "B", "C", "D", "Doğru"]
         + END_COLS,
     ),
     Tab(
         "strategy",
         "Strateji kartları",
-        1013,
         [
             "Görev tipi",
             "Başlık",
@@ -222,7 +208,6 @@ TABS: list[Tab] = [
     Tab(
         "redemittel",
         "Redemittel",
-        1014,
         ["Kategori", "Redemittel", "Seviye", "Görev tipi"] + META_COLS,
     ),
 ]
@@ -258,7 +243,7 @@ def _split(value: str, sep: str = ";") -> list[str]:
 
 def _lines(value: str) -> list[str]:
     out = []
-    for line in value.splitlines():
+    for line in value.replace(" | ", "\n").splitlines():
         line = re.sub(r"^\s*(?:[-•*]|\d+[.)])\s*", "", line).strip()
         if line:
             out.append(line)
@@ -304,14 +289,41 @@ def parse_csv(text: str, tab: Tab) -> list[Row]:
     return rows
 
 
-def fetch_sheet(sheet_id: str) -> dict[str, list[Row]]:
-    """Herkese açık (bağlantıyı bilen görüntüleyebilir) tabloyu sekme sekme CSV olarak indirir."""
-    out = {}
+def _xlsx_rows(data: bytes) -> dict[str, list[Row]]:
+    """Excel çalışma kitabını sekme adlarına göre okur (sekme sırası/numarası önemsiz)."""
+    from openpyxl import load_workbook  # yalnızca içe aktarmada gerekir
+
+    wb = load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+    out: dict[str, list[Row]] = {}
+    names = {ws.title.strip().casefold(): ws for ws in wb.worksheets}
     for tab in TABS:
-        url = f"https://docs.google.com/spreadsheets/d/{sheet_id}/export?format=csv&gid={tab.gid}"
-        with urllib.request.urlopen(url, timeout=30) as resp:  # noqa: S310 - sabit Google adresi
-            out[tab.key] = parse_csv(resp.read().decode("utf-8"), tab)
+        ws = names.get(tab.title.casefold())
+        if ws is None:
+            continue
+        buf = io.StringIO()
+        writer = csv.writer(buf)
+        for values in ws.iter_rows(values_only=True):
+            writer.writerow(["" if v is None else _cell(v) for v in values])
+        out[tab.key] = parse_csv(buf.getvalue(), tab)
     return out
+
+
+def _cell(value: Any) -> str:
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    return str(value)
+
+
+def fetch_sheet(sheet_id: str) -> dict[str, list[Row]]:
+    """Bağlantıyı bilen herkesin görüntüleyebildiği Google tablosunu .xlsx olarak indirip okur."""
+    url = f"https://docs.google.com/spreadsheets/d/{sheet_id}/export?format=xlsx"
+    with urllib.request.urlopen(url, timeout=60) as resp:  # noqa: S310 - sabit Google adresi
+        return _xlsx_rows(resp.read())
+
+
+def read_xlsx(path: Path) -> dict[str, list[Row]]:
+    """Elle indirilmiş tablo (Dosya → İndir → Microsoft Excel)."""
+    return _xlsx_rows(path.read_bytes())
 
 
 def read_dir(path: Path) -> dict[str, list[Row]]:

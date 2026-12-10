@@ -2,7 +2,6 @@
 
 import csv
 import io
-import shutil
 from pathlib import Path
 
 import yaml
@@ -343,6 +342,36 @@ def test_hoeren_task_waits_for_audio(tmp_path):
     assert "Anna: Hallo, hier ist Anna." in bundle.tasks["et-010"].stimulus[0].transcript
 
 
-def test_examples_dir_untouched():
-    # Dönüştürücü repo içeriğine dokunmaz; testler yalnızca tmp_path'e yazar.
-    assert not (ROOT / "content" / "uebungen").exists() or shutil.which("true")
+def test_excel_template_roundtrip(tmp_path):
+    """tools/make_content_template.py şablonu: örnekler 'taslak' → hiçbir şey aktarılmaz;
+    durumlar 'kontrol edildi' yapılınca bütün örnekler geçerli içerik olur."""
+    import importlib.util
+
+    from openpyxl import load_workbook
+
+    from app.content.sheet_import import read_xlsx
+
+    spec = importlib.util.spec_from_file_location(
+        "make_content_template", ROOT / "tools" / "make_content_template.py"
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    xlsx = tmp_path / "tablo.xlsx"
+    mod.build(xlsx)
+
+    report = export(read_xlsx(xlsx), tmp_path / "a")
+    assert report.written == [] and report.errors == []
+
+    wb = load_workbook(xlsx)
+    for ws in wb.worksheets:
+        for row in ws.iter_rows():
+            for cell in row:
+                if cell.value == "taslak":
+                    cell.value = "kontrol edildi"
+    wb.save(xlsx)
+    out = tmp_path / "b"
+    report = export(read_xlsx(xlsx), out)
+    assert report.errors == []
+    assert len(report.written) >= 12
+    bundle = load_content(out, include_examples=False)
+    assert bundle.errors == []
