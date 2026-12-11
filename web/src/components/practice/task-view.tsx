@@ -1,12 +1,13 @@
 "use client";
 
 import { CheckCircle2, CircleAlert, RotateCcw, XCircle } from "lucide-react";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 
 import Link from "next/link";
 
+import { AudioPlayer, type AudioPhase } from "@/components/audio/audio-player";
 import { Loading } from "@/components/common/loading";
 import { StatusPanel } from "@/components/common/status-panel";
 import { initialValue, isAnswered, ItemView } from "@/components/items/item-view";
@@ -15,8 +16,13 @@ import { isWritingTask, WritingTask } from "@/components/writing/writing-task";
 import { cn } from "@/lib/utils";
 import { ApiError } from "@/lib/api";
 import {
+  useExamAttempt,
+  useMarkAudioPlayed,
+  useResetExamAttempt,
   useSubmitTask,
   useTask,
+  type Attempt,
+  type AttemptMode,
   type AttemptResult,
   type ItemResult,
   type TaskPublic,
@@ -28,6 +34,8 @@ export function TaskView() {
   const t = useTranslations("aufgabe");
   const tn = useTranslations("nav");
   const { id } = useParams<{ id: string }>();
+  // ?modus=pruefung: tek görevlik sınav modu (ses bir kez, çözüm yok). Tam sınav: P06.
+  const mode: AttemptMode = useSearchParams().get("modus") === "pruefung" ? "exam" : "practice";
   const { data: task, error, isPending } = useTask(id);
 
   if (isPending) return <Loading />;
@@ -47,25 +55,52 @@ export function TaskView() {
   // key: başka bir göreve geçildiğinde cevaplar sıfırlansın.
   // Yazma görevleri (tek open_text item'ı, ör. SCH-1/SCH-2) kendi ekranını kullanır (P04-T06).
   if (isWritingTask(task)) return <WritingTask key={task.id} task={task} />;
+  if (mode === "exam") return <ExamTaskSolver key={`${task.id}-exam`} task={task} />;
   return <TaskSolver key={task.id} task={task} />;
+}
+
+function hasAudio(task: TaskPublic) {
+  return task.stimulus.some((s) => s.kind === "audio" && s.src);
+}
+
+/** Sınav modu: açık deneme (yoksa yeni) sunucudan alınır, ses oynatıcı tek dinleme kuralıyla çalışır. */
+function ExamTaskSolver({ task }: { task: TaskPublic }) {
+  const t = useTranslations("aufgabe");
+  const attempt = useExamAttempt(task.id, true);
+  const reset = useResetExamAttempt(task.id);
+  if (attempt.isPending) return <Loading />;
+  if (attempt.isError) {
+    return (
+      <div className="flex flex-col gap-6">
+        <BackLink />
+        <StatusPanel title={t("ladefehler")} />
+      </div>
+    );
+  }
+  // key: yeni deneme = sıfırdan cevaplar ve oynatıcı.
+  return <TaskSolver key={attempt.data.id} task={task} exam={{ attempt: attempt.data, reset }} />;
 }
 
 function freshAnswers(task: TaskPublic): Record<string, unknown> {
   return Object.fromEntries(task.items.map((i) => [i.id, initialValue(i)]));
 }
 
-function TaskSolver({ task }: { task: TaskPublic }) {
+function TaskSolver({ task, exam }: { task: TaskPublic; exam?: { attempt: Attempt; reset: () => void } }) {
   const t = useTranslations("aufgabe");
   const [answers, setAnswers] = useState(() => freshAnswers(task));
   const [result, setResult] = useState<AttemptResult | null>(null);
   const submit = useSubmitTask(task.id);
+  const markPlayed = useMarkAudioPlayed(task.id);
+  // Sınav motoru (P06) aşamaları buradan dinleyecek; şimdilik yalnızca durum olarak tutulur.
+  const [, setAudioPhase] = useState<AudioPhase | null>(null);
+  const onPhaseChange = useCallback((p: AudioPhase) => setAudioPhase(p), []);
 
   const resultsById = new Map(result?.items.map((r) => [r.item_id, r]));
   const open = task.items.filter((i) => !isAnswered(i, answers[i.id])).length;
   const hasStimulus = task.stimulus.length > 0;
 
   function onSubmit() {
-    submit.mutate(answers, {
+    submit.mutate({ responses: answers, attemptId: exam?.attempt.id }, {
       onSuccess: (r) => {
         setResult(r);
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -74,6 +109,12 @@ function TaskSolver({ task }: { task: TaskPublic }) {
   }
 
   function restart() {
+    if (exam) {
+      // Yeni sınav denemesi: ExamTaskSolver yeniden yükler, bileşen sıfırdan kurulur.
+      exam.reset();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     setAnswers(freshAnswers(task));
     setResult(null);
     submit.reset();
@@ -82,7 +123,7 @@ function TaskSolver({ task }: { task: TaskPublic }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <TaskHeader task={task} />
+      <TaskHeader task={task}>{hasAudio(task) && <ModeSwitch task={task} exam={!!exam} />}</TaskHeader>
 
       {result && <ResultSummary result={result} onRestart={restart} />}
 
@@ -90,7 +131,25 @@ function TaskSolver({ task }: { task: TaskPublic }) {
         {hasStimulus && (
           <div className="flex flex-col gap-4 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:self-start lg:overflow-y-auto">
             {task.stimulus.map((s) => (
-              <StimulusView key={s.id} stimulus={s} />
+              <StimulusView
+                key={s.id}
+                stimulus={s}
+                taskId={task.id}
+                audio={
+                  exam && s.kind === "audio" && s.src ? (
+                    <AudioPlayer
+                      mode="exam"
+                      src={s.src}
+                      label={s.title}
+                      previewSeconds={task.timing.preview_seconds}
+                      reviewSeconds={task.timing.review_seconds}
+                      playedAt={exam.attempt.audio_played_at[s.id] ?? null}
+                      onPlayStart={() => markPlayed.mutate({ attemptId: exam.attempt.id, stimulusId: s.id })}
+                      onPhaseChange={onPhaseChange}
+                    />
+                  ) : undefined
+                }
+              />
             ))}
           </div>
         )}
@@ -133,6 +192,21 @@ function TaskSolver({ task }: { task: TaskPublic }) {
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Hören görevlerinde alıştırma ↔ sınav modu geçişi (sınav modu: ses bir kez, çözüm yok). */
+function ModeSwitch({ task, exam }: { task: TaskPublic; exam: boolean }) {
+  const t = useTranslations("aufgabe.modus");
+  const href = `/aufgabe/${encodeURIComponent(task.id)}${exam ? "" : "?modus=pruefung"}`;
+  return (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]">
+      {exam && <span className="rounded-md bg-primary-subtle px-2 py-0.5 font-semibold text-primary">{t("pruefung")}</span>}
+      <span className="text-muted-foreground">{exam ? t("pruefungHinweis") : t("uebungHinweis")}</span>
+      <Link href={href} className="font-medium text-primary underline-offset-4 hover:underline">
+        {exam ? t("zurUebung") : t("zurPruefung")}
+      </Link>
     </div>
   );
 }

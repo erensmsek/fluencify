@@ -73,7 +73,17 @@ services:
     ports:
       - "8010:8010"
 
+  # İçerik araçları (P03-T05 TTS, P03-T06 grafik). Normal `docker compose up` ile başlamaz.
+  # Kullanım: docker compose --profile tools run --rm tools python tools/tts_generate.py content/media/_sources/<id>.yaml
+  tools:
+    build: ./tools
+    profiles: ["tools"]
+    volumes:
+      - .:/repo
+      - piper_voices:/root/.cache/fluencify   # indirilen Piper sesleri (her seferinde inmesin)
+
 volumes:
+  piper_voices:
   pg_data:
   web_node_modules:
   web_next:
