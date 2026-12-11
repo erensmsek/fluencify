@@ -192,7 +192,6 @@
     "textPlatzhalter": "Schreiben Sie hier Ihren Text …",
     "moeglicheAntworten": "Mögliche Antworten",
     "kiFolgt": "Ihr Text wurde gespeichert. Die KI-Einschätzung für Schreibaufgaben folgt in einer späteren Version.",
-    "aufnahmeBald": "Die Sprachaufnahme ist bald verfügbar. Bis dahin können Sie die Aufgabe lesen und laut üben.",
     "dnd": {
       "aufgenommen": "Abschnitt an Position {n} aufgenommen.",
       "ueber": "Über Position {n}.",
@@ -201,7 +200,9 @@
     },
     "richtig": "richtig",
     "falsch": "falsch",
-    "zuVieleMarkiert": "Sie haben mehr als {max} Stellen markiert. Für jede zusätzliche Markierung wird ein Punkt abgezogen."
+    "zuVieleMarkiert": "Sie haben mehr als {max} Stellen markiert. Für jede zusätzliche Markierung wird ein Punkt abgezogen.",
+    "mikrofonPruefen": "Mikrofon testen",
+    "aufnahmeLokal": "Ihre Aufnahme bleibt vorerst in Ihrem Browser und wird nicht gespeichert. Die automatische Auswertung (KI-Einschätzung) folgt bald."
   },
   "lesen": {
     "ansicht": "Ansicht",
@@ -226,6 +227,57 @@
     "transkriptLoesungen": "Transkript mit Lösungsstellen",
     "loesungsstellenHinweis": "Markiert sind die Stellen, an denen Sie die Lösung hören. Die Zahl nennt die Aufgabe.",
     "loesungZu": "Lösung zu Aufgabe"
+  },
+  "aufnahme": {
+    "starten": "Aufnahme starten",
+    "erlaubnis": "Mikrofon wird freigegeben …",
+    "laeuft": "Aufnahme läuft",
+    "beenden": "Aufnahme beenden",
+    "pegel": "Mikrofonpegel",
+    "restzeit": "Restzeit {zeit}",
+    "maximal": "höchstens {zeit} Min.",
+    "fertig": "Aufnahme beendet ({dauer} Min.).",
+    "anhoeren": "Eigene Aufnahme anhören",
+    "neu": "Neu aufnehmen",
+    "test": {
+      "titel": "Mikrofontest",
+      "hinweis": "Prüfen Sie vor der Aufgabe, ob Ihr Mikrofon funktioniert. Ihr Browser fragt dabei nach der Erlaubnis.",
+      "starten": "Mikrofon testen",
+      "sprechenSie": "Sagen Sie etwas, zum Beispiel Ihren Namen.",
+      "gehoert": "Wir hören Sie.",
+      "probeHinweis": "Nehmen Sie zur Probe fünf Sekunden auf und hören Sie sich die Aufnahme an.",
+      "weiter": "Weiter zur Aufgabe"
+    },
+    "fehler": {
+      "denied": {
+        "titel": "Kein Zugriff auf das Mikrofon",
+        "chrome": "Klicken Sie links in der Adressleiste auf das Symbol neben der Adresse, erlauben Sie „Mikrofon“ und laden Sie die Seite neu.",
+        "edge": "Klicken Sie links in der Adressleiste auf das Schloss-Symbol, setzen Sie „Mikrofon“ auf „Zulassen“ und laden Sie die Seite neu.",
+        "firefox": "Klicken Sie in der Adressleiste auf das durchgestrichene Mikrofon-Symbol, heben Sie die Blockierung auf und laden Sie die Seite neu.",
+        "safari": "Öffnen Sie „Safari → Einstellungen für diese Website“, setzen Sie „Mikrofon“ auf „Erlauben“ und laden Sie die Seite neu.",
+        "other": "Erlauben Sie den Zugriff auf das Mikrofon in den Einstellungen Ihres Browsers und laden Sie die Seite neu."
+      },
+      "notFound": {
+        "titel": "Kein Mikrofon gefunden",
+        "text": "Schließen Sie ein Mikrofon oder Headset an und versuchen Sie es erneut."
+      },
+      "inUse": {
+        "titel": "Mikrofon nicht verfügbar",
+        "text": "Ein anderes Programm (z. B. eine Videokonferenz) verwendet das Mikrofon. Schließen Sie es und versuchen Sie es erneut."
+      },
+      "insecure": {
+        "titel": "Unsichere Verbindung",
+        "text": "Aufnahmen sind nur über eine sichere Verbindung (https) möglich."
+      },
+      "unsupported": {
+        "titel": "Browser wird nicht unterstützt",
+        "text": "Ihr Browser kann keine Audioaufnahmen erstellen. Verwenden Sie bitte eine aktuelle Version von Chrome, Edge, Firefox oder Safari."
+      },
+      "other": {
+        "titel": "Aufnahme nicht möglich",
+        "text": "Beim Zugriff auf das Mikrofon ist ein Fehler aufgetreten. Laden Sie die Seite neu und versuchen Sie es erneut."
+      }
+    }
   },
   "dev": {
     "items": {
