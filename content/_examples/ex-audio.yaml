@@ -18,7 +18,7 @@ stimulus:
   - id: s1
     kind: audio
     title: "Im Studierendensekretariat"
-    # Erzeugt mit tools/tts_generate.py aus tools/scenarios/ex-audio.yaml (P03-T05).
+    # Erzeugt mit tools/tts_generate.py aus content/media/_sources/ex-audio.yaml (P03-T05).
     src: audio/ex-audio.mp3
     transcript: |
       Mitarbeiterin: Guten Morgen, was kann ich für Sie tun?

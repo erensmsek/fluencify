@@ -41,17 +41,31 @@
 
 ## 4. Ses üretimi (Hören)
 
-- **Senaryo dosyası** (`content/media/_sources/hoe6-0001.yaml`): konuşmacılar (ses kimliği, rol), satırlar, duraklamalar.
+- **Senaryo dosyası** (`content/media/_sources/<id>.yaml`): konuşmacılar, satırlar, duraklamalar. İki yazım var. Kısa yazım içerik ekibi rehberindeki diyalog biçimidir; `(K)` kadın, `(E)` erkek sesi alır, sesler `tools/voices.yaml`'daki rollere sırayla atanır:
 
 ```yaml
-voices: {mod: de_DE-thorsten-medium, prof: de_DE-kerstin-low}   # P03-T05'te seçilecek
+id: hoe6-0001
+task: content/hoeren/hoe6-0001.yaml   # transkript bu görevin ses uyaranına yazılır
+dialog: |
+  Lena (K): Hallo Tom, hast du heute Abend Zeit?
+  Tom (E): Leider nicht, ich muss für die Prüfung lernen.
+```
+
+  Ayrıntılı yazım (ses ve duraklama satır satır seçilir; ses = `voices.yaml`'daki rol veya Piper ses kimliği):
+
+```yaml
+voices: {mod: erkek_1, prof: de_DE-kerstin-medium}
+names: {mod: Moderator, prof: Professorin}   # transkriptte görünen ad
 lines:
   - {speaker: mod, text: "Herzlich willkommen zu unserer Vorlesungsreihe ...", pause_after_ms: 400}
   - {speaker: prof, text: "Vielen Dank. Heute geht es um ..."}
 ```
 
+- Çalıştırma: `python tools/tts_generate.py content/media/_sources/<id>.yaml` (bağımlılıklar: `tools/requirements-tools.txt` + ffmpeg) veya Docker ile `docker compose --profile tools run --rm tools python tools/tts_generate.py content/media/_sources/<id>.yaml`. Sesler ilk çalıştırmada Hugging Face'ten (`rhasspy/piper-voices`) indirilir. Ses örnekleri: `--samples`.
+- **Tekrarlanabilirlik:** Piper modelindeki gürültü üreteçlerine sabit tohum eklenir ve her satır ayrı oturumda sentezlenir; aynı senaryo her makinede aynı mp3'ü verir. Senaryo değişmediyse mp3 yeniden üretilmez (`content/media/audio/tts-manifest.json`); değişen satırlar yeniden sentezlenir.
+
 - `tools/tts_generate.py` her satırı Piper ile sentezler, satırları birleştirip normalleştirir ve `content/media/audio/<id>.mp3` dosyasını üretir. Transkript görev dosyasına otomatik yazılır.
-- Hız: Piper'ın `length_scale` ayarıyla doğal hıza yakın (sınavdaki konuşma hızına benzer) bir değer seçilir.
+- Hız: Piper'ın `length_scale` ayarıyla doğal hıza yakın (sınavdaki konuşma hızına benzer) bir değer seçilir (varsayılan `tools/voices.yaml` › `ayarlar.length_scale`; senaryoda `length_scale:` ile değiştirilebilir, ör. A1–A2 için daha yavaş).
 - Kalite sınırı: TTS sesi doğal konuşmadan daha düzdür. İleride ekip üyelerinin kendi kayıtları veya daha doğal açık TTS modelleri değerlendirilebilir (P09).
 - Video görevleri (HOE-4, HOE-5; P09): kişi görselleri veya slaytlar ile ses, ffmpeg ile MP4'e birleştirilir.
 

@@ -42,7 +42,7 @@
 
 | Görev | Kim (= dal adı) | Başlangıç | Not |
 |---|---|---|---|
-| P03-T05 (sırada T01, T02, T04, T06) | yigithan (10.12'de eren'den devralındı) | 2026-12-10 | T03 bitti. Sıra ve notlar: P03 devir notları 10.12 |
+| P03-T05 (ses seçimi), sırada T01, T02, T04, T06 | yigithan (10.12'de eren'den devralındı) | 2026-12-10 | T03 bitti; T05 kodu bitti, `tools/voices.yaml` sesleri dinlenip seçilecek. Notlar: P03 devir notları |
 | P04-T02 + P04-T05 (kalibrasyon) | erenbag (10.12'de eren'den geri devredildi) | 2026-12-08 | Kod `main`'de (PR #5); kalan: kalibrasyon seti (SA metinleri) ve ≥ %70 bant uyumu. Plan: P04 devir notları 09.12 ve 10.12 |
 
 ## Son tamamlananlar

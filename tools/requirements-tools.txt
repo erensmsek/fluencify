@@ -1,0 +1,6 @@
+# İçerik araçlarının bağımlılıkları (tools/*.py). Docker: tools/Dockerfile.
+# Yalnızca ücretsiz, açık kaynak / açık ağırlıklı bileşenler.
+pyyaml>=6.0
+ruamel.yaml>=0.18     # görev YAML'ına transkript yazarken yorumları ve biçimi korur
+piper-tts>=1.9        # P03-T05: Almanca TTS (MIT lisanslı motor, sesler rhasspy/piper-voices)
+onnx>=1.16            # Piper modeline sabit tohum eklemek için (tekrarlanabilir çıktı)

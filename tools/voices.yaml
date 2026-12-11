@@ -1,0 +1,28 @@
+# Piper TTS sesleri (P03-T05). tools/tts_generate.py bu dosyayı okur.
+#
+# Roller: senaryoda konuşmacı "(K)" ise kadın sesleri, "(E)" ise erkek sesleri sırayla atanır
+# (1. kadın konuşmacı → kadin_1, 2. kadın konuşmacı → kadin_2 …). Senaryo `voices:` ile
+# başka bir rol ya da doğrudan bir Piper ses kimliği (ör. de_DE-thorsten-medium) seçebilir.
+#
+# durum: aday = henüz bir ekip üyesi tarafından dinlenip onaylanmadı.
+#        secildi = dinlendi, ayırt edilebilir ve anlaşılır bulundu.
+# Ses örnekleri: python tools/tts_generate.py --samples (her ses için kısa bir mp3 üretir).
+# Modeller indirilir ve depoya eklenmez: varsayılan klasör ~/.cache/fluencify/piper
+# (değiştirmek için PIPER_VOICES_DIR ortam değişkeni).
+
+ayarlar:
+  sample_rate: 22050      # çıktı (mono)
+  bitrate: 64k            # mp3
+  lead_in_ms: 500         # başta sessizlik
+  tail_ms: 700            # sonda sessizlik
+  pause_ms: 450           # satırlar arası varsayılan duraklama
+  length_scale: 1.05      # 1.0 = modelin doğal hızı; büyük değer = daha yavaş
+  loudnorm: "I=-16:TP=-1.5:LRA=11"   # ffmpeg ses düzeyi normalleştirme (EBU R128)
+
+roller:
+  kadin_1: {model: de_DE-kerstin-medium, cinsiyet: K, durum: aday}
+  kadin_2: {model: de_DE-ramona-low, cinsiyet: K, durum: aday}
+  kadin_3: {model: de_DE-eva_k-x_low, cinsiyet: K, durum: aday}
+  erkek_1: {model: de_DE-thorsten-medium, cinsiyet: E, durum: aday}
+  erkek_2: {model: de_DE-karlsson-low, cinsiyet: E, durum: aday}
+  erkek_3: {model: de_DE-pavoque-low, cinsiyet: E, durum: aday}

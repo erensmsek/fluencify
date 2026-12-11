@@ -85,6 +85,14 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 
 <!-- En yeni en üstte -->
 
+### 2026-12-11 · yigithan · P03-T05 kodu bitti, ses seçimi dinlemeyi bekliyor
+
+- **Betik:** `tools/tts_generate.py` (+ `tools/voices.yaml`, `tools/requirements-tools.txt`, `tools/Dockerfile`, compose'da `tools` profili). Senaryolar `content/media/_sources/<id>.yaml`. İçerik ekibinin `İsim (K/E): metin` diyalog biçimini doğrudan okur (P21'de Kayra'nın dosyaları elle dönüştürülmeden sese çevrilebilir). Ayrıntılı `lines:` biçimi de var (05 §4).
+- **Tekrarlanabilirlik:** Piper (VITS) modelinde tohumsuz iki `RandomNormalLike` düğümü var; `onnxruntime.set_seed` bunları etkilemiyor. Çözüm: modele `seed` eklenip `<ses>.seed20261210.onnx` olarak saklanıyor ve her satır yeni oturumda sentezleniyor (satır başına ~0,4 sn yükleme). Sıfırdan iki üretim bayt bayt aynı. Gürültüyü kapatmak (noise_scale=0) da deterministik ama ses düzleşiyor, bu yüzden seçilmedi.
+- **Sesler:** `voices.yaml`'da 3 kadın + 3 erkek **aday** (`durum: aday`). Kadın/erkek perdeleri ölçüldü: kadınlar 171–198 Hz, erkekler 117–128 Hz. Ekipten biri `--samples` örneklerini dinleyip en az 2 kadın + 2 erkek sesi `durum: secildi` yapmalı; **T05 bu yüzden `[~]`**. Not: `*-low` modelleri Piper 1.9 ile "Missing phoneme from id map: ̧" uyarısı veriyor (eski fonem tablosu); medium modellerde yok.
+- **Örnek:** `content/media/audio/ex-audio.mp3` artık gerçek TTS (27,6 sn, Kerstin + Thorsten); T03'teki yer tutucu ton kalktı.
+- **Docker `tools` servisi** burada denenemedi (Docker Hub erişimi yok); ilk kullanımda `docker compose --profile tools build tools` ile kontrol edin.
+
 ### 2026-12-10 · yigithan · P03-T03 bitti (AudioPlayer)
 
 - **Bileşen:** `web/src/components/audio/audio-player.tsx` (`mode="practice" | "exam"`), saf mantık `web/src/lib/audio-phase.ts` (+ `audio-phase.test.ts`), transkript paneli `components/audio/transcript-panel.tsx`. `StimulusView` ses uyaranında varsayılan olarak alıştırma oynatıcısını gösterir; `audio` prop'u ile başka oynatıcı verilebilir.
