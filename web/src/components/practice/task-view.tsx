@@ -63,9 +63,15 @@ export function TaskView() {
   // key: başka bir göreve geçildiğinde cevaplar sıfırlansın.
   // Yazma görevleri (tek open_text item'ı, ör. SCH-1/SCH-2) kendi ekranını kullanır (P04-T06).
   if (isWritingTask(task)) return <WritingTask key={task.id} task={task} />;
-  // Konuşma görevleri (tek speech item'ı): kayıt → gönderim → transkript (P05-T03).
-  if (isSpeakingTask(task) && mode === "practice")
-    return <SpeakingTask key={task.id} task={task} />;
+  // Konuşma görevleri (tek speech item'ı): SOPI akışı, alıştırma ve sınav modu (P05-T06).
+  if (isSpeakingTask(task))
+    return (
+      <SpeakingTask
+        key={`${task.id}-${mode}`}
+        task={task}
+        exam={mode === "exam"}
+      />
+    );
   if (mode === "exam")
     return <ExamTaskSolver key={`${task.id}-exam`} task={task} />;
   return <TaskSolver key={task.id} task={task} />;

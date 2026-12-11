@@ -94,6 +94,8 @@ export type TaskPublic = Omit<TaskSummary, "last_attempt" | "work_seconds" | "is
     preview_seconds?: number | null;
     /** Hören: ses bittikten sonra cevapları tamamlama süresi */
     review_seconds?: number | null;
+    /** Sprechen (SPR-3): Lesetext bu kadar saniye görünür, sonra gizlenir */
+    stimulus_visible_seconds?: number | null;
     listen_count?: number | null;
   };
   stimulus: Stimulus[];

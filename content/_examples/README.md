@@ -21,3 +21,4 @@ Bu dosyalar yalnızca `CONTENT_INCLUDE_EXAMPLES=true` iken veritabanına yüklen
 | ex-sch2.yaml | TestDaF SCH-2 (metin + çizgi grafik, `open_text`, `rubric_ai`). Grafik `tools/chart_generate.py` ile `_sources/ex-sch2.chart.yaml` + `.csv`'den; LES-7 grafiği de aynı yolla (`ex-les7.chart.yaml`) |
 | ex-spr2.yaml | TestDaF SPR-2 (Optionen abwägen, B2): durum + `speech`, `rubric_id: SPR-2` |
 | ex-spr3.yaml | TestDaF SPR-3 (Text zusammenfassen, B2): 267 kelimelik metin, `stimulus_visible_seconds: 240`, `rubric_id: SPR-3` |
+| ex-spr1.yaml | TestDaF SPR-1 (Rat geben, B1, puansız): muhatap sesi (`audio`, Piper) + `speech`, `rubric_id: SPR-1` |

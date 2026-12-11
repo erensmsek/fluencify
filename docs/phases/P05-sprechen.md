@@ -51,7 +51,7 @@ P04-T01 (gateway), P04-T03 (LanguageTool), P04-T04 (worker ve gönderimler). T06
     Gerektiğinde transkript LanguageTool'dan da geçer, ama konuşma diline özgü kurallar (büyük harf, noktalama) filtrelenir.
   - **Kabul:** Birim testleri (sert kurallar, SPR-1 puansız akış). Ekipten 3 kişinin 6 örnek kaydı makul bantlarda puanlanıyor (Devir notlarında tablo).
 
-- [ ] **P05-T06 – SOPI arayüz akışı**
+- [x] **P05-T06 – SOPI arayüz akışı**
   - **Ne:** `components/speaking/SopiFlow`:
     1. Durum ekranı (rol, yer, muhatap görseli) ve görev metni.
     2. Muhatabın sesli girişi (TTS ile önceden üretilmiş).
@@ -83,6 +83,16 @@ P04-T01 (gateway), P04-T03 (LanguageTool), P04-T04 (worker ve gönderimler). T06
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-12 · eren · P05-T06: SOPI akışı
+
+- **Bileşen:** `web/src/components/speaking/sopi-flow.tsx` (`SopiFlow`), saf mantık `web/src/lib/sopi-core.ts` (aşamalar, süreler, uyaran görünürlüğü, mod izinleri; testli). `SpeakingTask` artık kayıt için bunu kullanıyor; tek `speech` item'lı görevler **her iki modda** buraya gelir (`?modus=pruefung` → `exam`).
+- **Aşamalar:** Situation (görev metni, süreler, mikrofon testi, "Start" = mikrofon izni) → Lesen (yalnız `stimulus_visible_seconds` ve metin uyaranı varsa; metin yalnızca burada görünür, "Start"tan önce de gizli) → Gesprächspartner (audio uyaranı varsa, bir kez, otomatik; tarayıcı engellerse "Abspielen" düğmesi) → Vorbereitung (geri sayım, not alanı; notlar kaydedilmez) → sinyal sesi (Web Audio, 880 Hz) → kayıt otomatik başlar, `answer_seconds` dolunca durur (üst sınır 180 sn).
+- **Alıştırma:** Lesen/Vorbereitung "Überspringen", partner "Weiter", "Aufnahme beenden", kayıt sonrası dinle / "Neu aufnehmen" (hazırlıktan tekrar) / "Aufnahme senden".
+- **Sınav (`exam`, P06 kullanacak):** atlama, erken bitirme, dinleme ve yeniden kayıt yok; kayıt bitince hemen gönderilir (deneme `mode: exam`); hata ekranında da "Neu aufnehmen" yok.
+- **Şemadan sapma (T01 taslağı):** SPR-3'te metin okuma aşamasından sonra (hazırlıkta) gizleniyor; "4 dk görünür + 30 sn hazırlık" böyle uygulandı. Hazırlık süreleri hâlâ T01 teyidini bekliyor.
+- **Yeni örnek:** `ex-spr1` (B1, "Laute Mitbewohnerin", Lena'nın sesli girişi `content/media/_sources/ex-spr1.yaml` → `audio/ex-spr1.mp3`, 21,5 sn).
+- **Deneme (12.12, tarayıcı, sahte mikrofon):** SPR-1 (partner sesi kendiliğinden çaldı ve bitince hazırlığa geçti → hazırlık bitince sinyal + kayıt → 45 sn'de otomatik durdu → Neu aufnehmen → Überspringen → erken bitir → gönder → puansız geri bildirim), SPR-3 (metin intro'da gizli, Lesen'de görünür 4:00, hazırlıkta gizli), SPR-2 sınav modu (düğme yok, 90 sn sonra otomatik gönderim, geri bildirim, tekrar düğmesi yok).
 
 ### 2026-12-12 · eren · P05-T07: konuşma geri bildirim görünümü
 

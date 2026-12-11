@@ -9,15 +9,25 @@ import { apiFetch, apiUpload } from "@/lib/api";
 import { extensionFor } from "@/lib/recorder-core";
 import type { SubmissionStatus } from "@/lib/writing-core";
 
-type SendInput = { taskId: string; blob: Blob; mime: string };
+type SendInput = {
+  taskId: string;
+  blob: Blob;
+  mime: string;
+  mode?: "practice" | "exam";
+};
 
 export function useSendSpeaking() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async ({ taskId, blob, mime }: SendInput) => {
+    mutationFn: async ({
+      taskId,
+      blob,
+      mime,
+      mode = "practice",
+    }: SendInput) => {
       const attempt = await apiFetch<{ id: string }>("/api/attempts", {
         method: "POST",
-        body: JSON.stringify({ task_id: taskId, mode: "practice" }),
+        body: JSON.stringify({ task_id: taskId, mode }),
       });
       // Konuşmada cevap kaydı yok: asıl içerik gönderimin transkriptidir.
       await apiFetch(`/api/attempts/${attempt.id}/submit`, {
