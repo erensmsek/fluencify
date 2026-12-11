@@ -85,6 +85,13 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 
 <!-- En yeni en üstte -->
 
+### 2026-12-11 · yigithan · PR #8 merge → PR #9 revert (inceleme bekliyor)
+
+- `yigithan → main` PR #8 incelemesiz merge edildi, aynı gün PR #9 ile geri alındı. `main` şu an PR #8 öncesiyle aynı; T03 ve T05 yalnızca `yigithan` dalında.
+- `yigithan` dalında revert geri alındı (`git merge origin/main` + `git revert eff4de0`). Bu yüzden dalda `git fetch && git merge origin/main` güvenle çalışır. Sonraki `yigithan → main` PR'ı işi `main`'e geri getirir; ayrıca "revert'ün revert'ü" gerekmez.
+- **Başka bir dalda çalışanlar için:** Dalınıza PR #9'dan sonraki `main`'i alırsanız T03/T05 dosyaları sizde de yok olur. Bu beklenen bir durum, siz bir şey yapmayın.
+- PR #8 sonrası `main`'i çekip `docker compose up` çalıştıran biri olduysa, veritabanında migrasyon 0006 vardır. Revert sonrası API "Can't locate revision 0006" diye açılmazsa: önce `yigithan` dalında `docker compose exec api alembic downgrade 0005_feedback_reports` çalıştırın, sonra `main`'e dönün. Ya da PR yeniden merge edilene kadar bekleyin.
+
 ### 2026-12-11 · yigithan · P03-T05 bitti (sesler ölçümle seçildi)
 
 - **Ses seçimi (sonradan eklendi):** Kullanıcının dinleme vakti olmadığı için sesler ölçümle seçildi: 4 test cümlesi Whisper small ile yazıya döküldü (kelime hata oranı) + perde ve ses rengi (MFCC) farkı. Seçilenler: `kadin_1` Kerstin (medium, WER %0), `kadin_2` Ramona (low, %4,4; Kerstin'den en farklı tını), `erkek_1` Thorsten (medium, %0), `erkek_2` Pavoque (low, %2,2). Yedek: Eva K (%8,9), Karlsson (%2,2). **Açık:** Hören sorumlusu (Kayra) bir kez dinleyip onaylamalı; beğenilmezse `de_DE-mls-medium` (236 konuşmacılı, orta kalite) denenebilir.
