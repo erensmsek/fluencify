@@ -38,7 +38,7 @@ P03 (Lesen görevleri ve içerik, ses oynatıcının exam modu), P04 (yazma ekra
   - **Ne:** `lesen-sim-01` setinin (P03-T07) motorla çalıştırılması. Başlangıç ekranı: bölüm tanıtımı, süre (~53 dk), kurallar, "Simulation starten". Demo için yönetici ayarı: `?speed=10` (yalnızca `DEMO_MODE` veya geliştirme ortamında süreleri 10 kat hızlandırır).
   - **Kabul:** 7 görev sırayla ve resmi sürelerle (4/5/15/6/9/7/7 dk) çözülüyor. Hızlandırma bayrağı üretimde kapalı.
 
-- [ ] **P06-T04 – Tahmini puan ve sonuç ekranı**
+- [x] **P06-T04 – Tahmini puan ve sonuç ekranı**
   - **Ne:** `exams/score_estimate.py`: `linear_v1` ([02 §9](../02-icerik-modeli-ve-mufredat.md#9-tahmini-puan-020-ve-tdn)), Schreiben ve Sprechen dönüşümleri, TDN bantları. Sonuç ekranında şunlar gösterilir:
     - Ham puan (x/34)
     - Tahmini skala puanı (0–20) ve TDN bandı (renkli)
@@ -81,6 +81,16 @@ P03 (Lesen görevleri ve içerik, ses oynatıcının exam modu), P04 (yazma ekra
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-12 · eren · P06-T04: tahmini puan ve sonuç ekranı
+
+- **`api/app/exams/score_estimate.py`:** `linear_v1` (round(20 × oran), 0,5 yukarı yuvarlanır; Python'un `round`'u banker yuvarlaması yaptığı için `Decimal` kullanıldı), `papier_linear_v1` (yalnızca TDN, %40/60/80 eşikleri), `writing_scaled` (2 × 0–5 → ×2), `speaking_scaled` (ortalama/5 × 20), `tdn_for_scaled`. Testler: `tests/test_score_estimate.py` (4/5, 9/10, 15/16 sınırları dahil). Schreiben/Sprechen dönüşümleri hazır ama oturumda henüz kullanılmıyor (P09 tam sınav).
+- **Sonuç API'si** (`GET /api/exam-sessions/{id}/result`): `estimate {method, scaled, tdn}`, `by_type` (görev tipi bazında ham/maks/oran, `weak`: en düşük oranlı 2 tip; tam puan alınanlar hariç, eşitlikte daha çok puan kaybedilen öne geçer), görevlerde `skill`.
+- **Çözümler:** `GET /api/attempts/{id}` artık bitmiş bir sınav oturumuna ait denemede çözüm ve açıklamaları gösteriyor (`show_solutions: after_finish`). Oturum sürerken kapalı kalır (testli). Tek başına sınav modu denemeleri (P03-T03) değişmedi.
+- **Sonuç ekranı** (`components/exam/exam-result.tsx`): ham puan, tahmini x/20, renkli TDN rozeti, "Schätzung – kein offizielles TestDaF-Ergebnis" notu; görev tipi çubukları (zayıflar turuncu, "… üben" bağlantısı `/ueben?fertigkeit=…&typ=…`); "Empfohlene nächste Übungen"; görev görev açılır "Lösungen ansehen" (alıştırma düzeni salt okunur, sonuçlar ve açıklamalarla).
+- **Deneme (12.12, tarayıcı):** 1/35 → 1/20, unter TDN 3; zayıf tipler LES-3 ve LES-5; LES-1 çözümü doğru/yanlış renkleriyle açıldı; "Multiple-Choice üben" → `/ueben?fertigkeit=lesen&typ=LES-3`. 375 px'te taşma yok.
+- **Açık:** "Önerilen sonraki alıştırmalar" şimdilik zayıf görev tiplerinin listesine bağlantı; kişisel öneri motoru P10/P12'de.
+
 
 ### 2026-12-12 · eren · P06-T02/T03: sınav kabuğu ve Lesen simülasyonu
 

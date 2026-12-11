@@ -64,10 +64,27 @@ class ExamTaskResult(BaseModel):
     index: int
     task_id: str
     task_type: str
+    skill: str
     title: str
     attempt_id: uuid.UUID | None
     raw_score: int
     max_score: int
+
+
+class ExamTypeStat(BaseModel):
+    task_type: str
+    task_type_name: str | None
+    skill: str
+    raw_score: int
+    max_score: int
+    ratio: float
+    weak: bool  # en zayıf 2 görev tipinden biri (tam puan alınanlar hariç)
+
+
+class ScoreEstimateOut(BaseModel):
+    method: str
+    scaled: int | None  # 0–20; kâğıt sürümde yok
+    tdn: str  # unter3 | 3 | 4 | 5
 
 
 class ExamResultOut(BaseModel):
@@ -79,4 +96,6 @@ class ExamResultOut(BaseModel):
     finished_at: datetime | None
     raw_score: int
     max_score: int
+    estimate: ScoreEstimateOut
+    by_type: list[ExamTypeStat]
     tasks: list[ExamTaskResult]

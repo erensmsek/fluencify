@@ -45,3 +45,13 @@ export function isWarning(seconds: number): boolean {
 export function minutes(seconds: number): number {
   return Math.ceil(seconds / 60);
 }
+
+/** Zayıf görev tipinin alıştırma listesine bağlantı (P06-T04). */
+export function practiceHref(skill: string, taskType: string): string {
+  return `/ueben?${new URLSearchParams({ fertigkeit: skill, typ: taskType })}`;
+}
+
+/** 0–1 oranını tam sayı yüzdeye çevirir. */
+export function percent(ratio: number): number {
+  return Math.round(Math.max(0, Math.min(1, ratio)) * 100);
+}

@@ -6,6 +6,8 @@ import {
   formatCountdown,
   isWarning,
   minutes,
+  percent,
+  practiceHref,
   secondsLeft,
 } from "./exam-core.ts";
 
@@ -27,4 +29,13 @@ test("Countdown-Format und Warnung", () => {
   assert.equal(isWarning(60), true);
   assert.equal(isWarning(61), false);
   assert.equal(minutes(3180), 53);
+});
+
+test("Übungslink und Prozent", () => {
+  assert.equal(
+    practiceHref("lesen", "LES-3"),
+    "/ueben?fertigkeit=lesen&typ=LES-3",
+  );
+  assert.equal(percent(0.666), 67);
+  assert.equal(percent(1.2), 100);
 });

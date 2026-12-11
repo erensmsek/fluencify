@@ -24,6 +24,7 @@ from app.content.models import ExamSetRow
 from app.content.public import public_task
 from app.content.router import get_task_or_404
 from app.content.schema import ExamSet
+from app.content.task_type_rules import task_type_name
 from app.core.config import get_settings
 from app.core.db import get_db
 from app.core.errors import AppError
@@ -36,8 +37,11 @@ from app.exams.schemas import (
     ExamSetOut,
     ExamSetTaskOut,
     ExamTaskResult,
+    ExamTypeStat,
+    ScoreEstimateOut,
     TaskAnswer,
 )
+from app.exams.score_estimate import estimate
 from app.exams.timing import task_seconds
 
 router = APIRouter(tags=["exams"])
@@ -314,12 +318,15 @@ def result(
                 index=i,
                 task_id=tid,
                 task_type=task.task_type,
+                skill=task.skill.value,
                 title=task.title,
                 attempt_id=a.id if a else None,
                 raw_score=(a.raw_score or 0) if a else 0,
                 max_score=task.max_score(),
             )
         )
+    raw, max_score = s.raw_score or 0, s.max_score
+    est = estimate(es.score_estimate, raw, max_score)
     return ExamResultOut(
         id=s.id,
         exam_set_id=s.exam_set_id,
@@ -327,7 +334,40 @@ def result(
         section=es.section.value if es.section else None,
         started_at=s.started_at,
         finished_at=s.finished_at,
-        raw_score=s.raw_score or 0,
-        max_score=s.max_score,
+        raw_score=raw,
+        max_score=max_score,
+        estimate=ScoreEstimateOut(method=est.method, scaled=est.scaled, tdn=est.tdn),
+        by_type=type_stats(tasks),
         tasks=tasks,
     )
+
+
+def type_stats(tasks: list[ExamTaskResult], weakest: int = 2) -> list[ExamTypeStat]:
+    """Görev tipi bazında doğru oranı; en düşük oranlı `weakest` tip (tam puan hariç) işaretlenir."""
+    order: list[str] = []
+    acc: dict[str, list] = {}
+    for t in tasks:
+        if t.task_type not in acc:
+            order.append(t.task_type)
+            acc[t.task_type] = [t.skill, 0, 0]
+        acc[t.task_type][1] += t.raw_score
+        acc[t.task_type][2] += t.max_score
+    stats = [
+        ExamTypeStat(
+            task_type=tt,
+            task_type_name=task_type_name(tt),
+            skill=acc[tt][0],
+            raw_score=acc[tt][1],
+            max_score=acc[tt][2],
+            ratio=round(acc[tt][1] / acc[tt][2], 3) if acc[tt][2] else 0.0,
+            weak=False,
+        )
+        for tt in order
+    ]
+    # Eşit oranda daha çok puan kaybedilen tip öne geçer
+    candidates = sorted(
+        (x for x in stats if x.ratio < 1),
+        key=lambda x: (x.ratio, -(x.max_score - x.raw_score)),
+    )[:weakest]
+    weak = {x.task_type for x in candidates}
+    return [x.model_copy(update={"weak": x.task_type in weak}) for x in stats]

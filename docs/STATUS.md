@@ -21,7 +21,7 @@
 | P03 Lesen ve Hören | Devam ediyor | 6/9 | T03 ve T05 `main`'de (PR #11, 11.12). T01, T02, T04, T06 bitti, `eren` dalında (PR bekliyor). Kalan: içerik görevleri T07–T09 (11.12'de yigithan'dan geri devralındı). Ekip içeriğinin aktarımı P21'de |
 | P04 KI-Gateway ve Schreiben | Devam ediyor | 5/9 | T01 `main`'de (PR #3); T03 ve T04 `main`'de (PR #4); T05 kodu `main`'de (PR #5), kalibrasyon T02 setini bekliyor. T06 ve T07 bitti, `main`'de (PR #6). Sırada T08 (Schreiben içeriği, P03-T06'ya bağlı) ve T09; T02 seti ekipten bekleniyor |
 | P05 Sprechen | Devam ediyor | 4/8 | 12.12'de eren başladı: T04, T03, T07, T06 bitti (Groq 60 sn → 2 sn, yerel yedek çalışıyor). T05 kodu bitti (gerçek kayıtlarla kalibrasyon bekliyor). T01 akış tasarımı (süre teyidi demo seslerinden bekliyor), T02 kayıt bileşeni kodu bitti (4 tarayıcıda gerçek mikrofon testi bekliyor). Sırada T08 (içerik) |
-| P06 Sınav simülasyonu ve ilerleme | Devam ediyor | 3/7 | 12.12'de eren başladı: T01 (oturum backend), T02 (ExamShell), T03 (Lesen simülasyonu, şimdilik `ex-lesen-sim`) bitti. Sırada T04 (tahmini puan + sonuç ekranı). Karar 10.12: ilerleme grafikleri `/fortschritt`'te, `/dashboard` sade kalır (P06-T06) |
+| P06 Sınav simülasyonu ve ilerleme | Devam ediyor | 4/7 | 12.12'de eren başladı: T01 (oturum backend), T02 (ExamShell), T03 (Lesen simülasyonu, şimdilik `ex-lesen-sim`), T04 (tahmini puan + sonuç ekranı) bitti. Sırada T05 (ilerleme API'si). Karar 10.12: ilerleme grafikleri `/fortschritt`'te, `/dashboard` sade kalır (P06-T06) |
 | P07 Demo hazırlığı | Bekliyor | 0/8 | |
 | P08 Öğretmen modülü (temel) | Bekliyor (opsiyonel) | 0/6 | Yalnızca P03–P06 15.12'ye kadar biterse |
 | P09 TestDaF komplett | Demodan sonra | – | |
@@ -43,13 +43,14 @@
 
 | Görev | Kim (= dal adı) | Başlangıç | Not |
 |---|---|---|---|
-| P06-T04 (tahmini puan, sonuç) → T05–T07 | eren | 2026-12-12 | 12.12 karar: insan kontrolleri (P05 T01/T02/T05) sonraya bırakıldı, kod fazlarıyla devam. P05-T08 içerik ekibiyle P21'de |
+| P06-T05 (ilerleme API'si) → T06–T07 | eren | 2026-12-12 | 12.12 karar: insan kontrolleri (P05 T01/T02/T05) sonraya bırakıldı, kod fazlarıyla devam. P05-T08 içerik ekibiyle P21'de |
 | P04-T02 + P04-T05 (kalibrasyon) | erenbag (10.12'de eren'den geri devredildi) | 2026-12-08 | Kod `main`'de (PR #5); kalan: kalibrasyon seti (SA metinleri) ve ≥ %70 bant uyumu. Plan: P04 devir notları 09.12 ve 10.12 |
 
 ## Son tamamlananlar
 
 | Tarih | Görev | Kim | Not |
 |---|---|---|---|
+| 2026-12-12 | P06-T04 | eren | `score_estimate.py` (linear_v1, kâğıt, Schreiben, Sprechen; bant sınırları testli) + sonuç ekranı: x/20, TDN, görev tipi oranları (zayıf 2 tip → tek tıkla alıştırma), bitince çözümler |
 | 2026-12-12 | P06-T02/T03 | eren | `/pruefung` başlangıç ekranı + `/pruefung/[sessionId]` sınav kabuğu (menüsüz, sunucu saatine göre geri sayım, ara kayıt, onaylı Weiter, otomatik geçiş, sürdürme). `?speed=` yalnızca DEMO_MODE |
 | 2026-12-12 | P06-T01 | eren | `exam_sessions` (migration 0008) + `/api/exam-sessions` (sıra, sunucu tarafı süre, 409 geri dönüş, sürdürme), `/api/exam-sets/{id}`, örnek set `ex-lesen-sim` |
 | 2026-12-12 | P05-T06 | eren | SOPI akışı (`sopi-flow.tsx`): Situation → Lesen (SPR-3) → Gesprächspartner → Vorbereitung → Signalton + otomatik kayıt; sınav modu (`?modus=pruefung`) atlama/tekrar kapalı, otomatik gönderim. Örnek `ex-spr1` |

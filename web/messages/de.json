@@ -610,11 +610,19 @@
     "demoTempo": "Demo: Zeiten {speed}-mal schneller",
     "ergebnis": {
       "titel": "Ergebnis: {titel}",
-      "punkte": "{raw} von {max} Punkten",
-      "aufgabe": "Aufgabe",
-      "punkteSpalte": "Punkte",
       "fehler": "Das Ergebnis konnte nicht geladen werden.",
-      "zurUebersicht": "Zur Übersicht"
+      "zurUebersicht": "Zur Übersicht",
+      "rohpunkte": "Rohpunkte",
+      "skala": "Geschätzte Punktzahl",
+      "niveau": "Entspricht etwa",
+      "schaetzung": "Schätzung – kein offizielles TestDaF-Ergebnis. Die Punktzahl wird linear aus dem Anteil richtiger Antworten berechnet.",
+      "nachTyp": "Ergebnis nach Aufgabentyp",
+      "richtig": "{raw} von {max} richtig ({p} %)",
+      "schwach": "Hier lohnt sich Üben",
+      "empfehlungen": "Empfohlene nächste Übungen",
+      "ueben": "{typ} üben",
+      "loesungen": "Lösungen ansehen",
+      "loesungFehler": "Die Lösungen konnten nicht geladen werden."
     },
     "start": {
       "titel": "Prüfungssimulation",

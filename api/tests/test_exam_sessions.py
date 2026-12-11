@@ -147,6 +147,51 @@ def test_full_run_scores_correct_answers(user_client, clock, db):
     assert r.json()["status"] == "finished"
     res = user_client.get(f"/api/exam-sessions/{sid}/result").json()
     assert res["raw_score"] == res["max_score"] > 0
+    assert res["estimate"] == {"method": "linear_v1", "scaled": 20, "tdn": "5"}
+    assert not any(x["weak"] for x in res["by_type"])
+
+
+def test_result_estimate_weak_types_and_solutions_after_finish(user_client, clock, db):
+    from app.attempts.scoring import solution_for
+
+    sid = _start(user_client).json()["id"]
+    # ilk iki görev tam doğru, kalanlar boş
+    for i, tid in enumerate(TASKS[:2]):
+        task = get_task_or_404(db, tid)
+        answers = {it.id: solution_for(it) for it in task.items}
+        user_client.post(
+            f"/api/exam-sessions/{sid}/next", json={"task_index": i, "responses": answers}
+        )
+    first = user_client.get(f"/api/exam-sessions/{sid}/current").json()
+    from sqlalchemy import select
+
+    from app.attempts.models import Attempt
+
+    attempt_id = db.scalar(
+        select(Attempt.id).where(
+            Attempt.exam_session_id == uuid.UUID(sid), Attempt.task_id == TASKS[0]
+        )
+    )
+    # oturum sürerken çözümler kapalı
+    hidden = user_client.get(f"/api/attempts/{attempt_id}").json()
+    assert all(it["solution"] is None for it in hidden["items"])
+    assert first["index"] == 2
+
+    clock.tick(3180 + 60)
+    res = user_client.get(f"/api/exam-sessions/{sid}/result").json()
+    raw, mx = res["raw_score"], res["max_score"]
+    assert raw == sum(t["max_score"] for t in res["tasks"][:2])
+    assert res["estimate"]["scaled"] == int(20 * raw / mx + 0.5)
+    by_type = {x["task_type"]: x for x in res["by_type"]}
+    assert by_type["LES-1"]["ratio"] == 1.0 and not by_type["LES-1"]["weak"]
+    assert sum(x["weak"] for x in res["by_type"]) == 2
+    # hepsi %0: en çok puan kaybedilen iki tip (LES-3 ve LES-5, 7'şer puan)
+    assert {x["task_type"] for x in res["by_type"] if x["weak"]} == {"LES-3", "LES-5"}
+    assert all(x["skill"] == "lesen" for x in res["by_type"])
+    assert by_type["LES-3"]["task_type_name"]
+    # oturum bitince çözümler ve açıklamalar açılır
+    shown = user_client.get(f"/api/attempts/{attempt_id}").json()
+    assert all(it["solution"] is not None for it in shown["items"])
 
 
 def test_other_users_session_is_hidden(user_client, client, clock):

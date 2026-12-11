@@ -5,7 +5,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { apiFetch } from "@/lib/api";
-import type { TaskPublic } from "@/lib/tasks";
+import type { AttemptResult, TaskPublic } from "@/lib/tasks";
 
 export type ExamSetTask = {
   task_id: string;
@@ -47,6 +47,7 @@ export type ExamTaskResult = {
   index: number;
   task_id: string;
   task_type: string;
+  skill: string;
   title: string;
   attempt_id: string | null;
   raw_score: number;
@@ -62,7 +63,23 @@ export type ExamResult = {
   finished_at: string | null;
   raw_score: number;
   max_score: number;
+  estimate: {
+    method: string;
+    scaled: number | null;
+    tdn: "unter3" | "3" | "4" | "5";
+  };
+  by_type: ExamTypeStat[];
   tasks: ExamTaskResult[];
+};
+
+export type ExamTypeStat = {
+  task_type: string;
+  task_type_name: string | null;
+  skill: string;
+  raw_score: number;
+  max_score: number;
+  ratio: number;
+  weak: boolean;
 };
 
 const sessionKey = (id: string) => ["exam-session", id] as const;
@@ -141,5 +158,14 @@ export function useExamResult(id: string, enabled: boolean) {
     queryKey: ["exam-result", id],
     queryFn: () => apiFetch<ExamResult>(`/api/exam-sessions/${id}/result`),
     enabled,
+  });
+}
+
+/** Biten oturumdaki bir görevin sonucu (çözümler ve açıklamalarla, P06-T04). */
+export function useExamAttemptReview(attemptId: string | null) {
+  return useQuery({
+    queryKey: ["attempt-result", attemptId],
+    queryFn: () => apiFetch<AttemptResult>(`/api/attempts/${attemptId}`),
+    enabled: !!attemptId,
   });
 }
