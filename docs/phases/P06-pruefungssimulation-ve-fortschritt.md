@@ -82,6 +82,14 @@ P03 (Lesen görevleri ve içerik, ses oynatıcının exam modu), P04 (yazma ekra
 
 <!-- En yeni en üstte -->
 
+### 2026-12-12 · eren → erenbag devri
+
+- T01–T06 PR #12 ile `main`'e alındı. Kalan tek görev **T07 (profil ve hedef)**. Hazır olanlar: `users.target_tdn` sütunu (P01) ve `/profil` sayfası (`components/profile/profile-view.tsx`); ilerleme verisi `GET /api/progress/summary` (`skills[].tdn`, `scaled`) ve `lib/progress.ts`. Panel mesajı ("Ziel TDN 4 – Schreiben liegt noch darunter") `/dashboard`'daki "Ihr Stand" bölümüne ve `/fortschritt`'e eklenebilir; sınav tarihi ve bölüm bazında hedef için yeni sütunlar + migration 0009 gerekir.
+- **Yerel kurulum:** API imajı yeniden kurulmalı (ffmpeg, python-multipart): `docker compose build api`. Web'de yeni bağımlılık `recharts`: `cd web && npm ci`. Sınav hızlandırma (`?speed=10`) ve demo verisi komutu yalnızca `.env`'de `DEMO_MODE=true` iken çalışır.
+- **Demo verisi:** `docker compose exec api python -m app.progress.demo_data <email>` kayıtlı hesaba 30 günlük geçmiş ekler. P07-T02'deki `demo.fortgeschritten` hesabı bununla doldurulabilir.
+- **Bilinen sınırlamalar:** Sınav kabuğu yalnızca otomatik puanlanan görevleri (Lesen/Hören) destekler; Schreiben/Sprechen oturumda P09'da. Gerçek simülasyon seti `lesen-sim-01` P03-T07 içeriğini bekliyor (şimdilik `ex-lesen-sim`).
+
+
 ### 2026-12-12 · eren · P06-T06: ilerleme paneli
 
 - **`/fortschritt`** (`components/progress/`): `progress-view.tsx` (sayfa), `skill-cards.tsx`, `progress-chart.tsx`. Veri: `lib/progress.ts` (`useProgress`, `hasProgress`), saf yardımcılar `lib/progress-core.ts` (testli).
