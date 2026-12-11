@@ -1,18 +1,15 @@
 """Seed (P02-T03): idempotent, güncelleme, silinen görev pasifleşir, taslak filtresi."""
 
-from pathlib import Path
-
 from sqlalchemy import select
 
-from app.content.loader import load_content
 from app.content.models import TaskRow
 from app.content.schema import ReviewStatus
 from app.content.seed import seed_bundle
-from tests.conftest import CONTENT_ROOT
+from tests.conftest import load_example_bundle
 
 
 def _bundle():
-    return load_content(Path(CONTENT_ROOT), include_examples=True)
+    return load_example_bundle()
 
 
 def test_seed_is_idempotent(db):

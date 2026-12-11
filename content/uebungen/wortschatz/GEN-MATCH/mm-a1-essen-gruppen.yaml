@@ -1,0 +1,73 @@
+id: mm-a1-essen-gruppen
+schema_version: 1
+task_type: GEN-MATCH
+exam_format: null
+skill: wortschatz
+level: A1
+topics:
+- essen
+title: Obst, Gemüse oder Getränk?
+instructions: Ordnen Sie jedes Wort der richtigen Gruppe zu.
+timing:
+  work_seconds: 240
+items:
+- id: i1
+  type: category
+  prompt: Zu welcher Gruppe gehört das Wort?
+  categories:
+  - id: k1
+    text: Obst
+  - id: k2
+    text: Gemüse
+  - id: k3
+    text: Getränke
+  statements:
+  - id: s1
+    text: der Apfel
+  - id: s2
+    text: die Kartoffel
+  - id: s3
+    text: die Milch
+  - id: s4
+    text: die Banane
+  - id: s5
+    text: die Karotte
+  - id: s6
+    text: das Wasser
+  - id: s7
+    text: die Orange
+  - id: s8
+    text: die Zwiebel
+  - id: s9
+    text: der Saft
+  - id: s10
+    text: die Erdbeere
+  - id: s11
+    text: der Salat
+  - id: s12
+    text: der Tee
+  answer:
+    s1: k1
+    s2: k2
+    s3: k3
+    s4: k1
+    s5: k2
+    s6: k3
+    s7: k1
+    s8: k2
+    s9: k3
+    s10: k1
+    s11: k2
+    s12: k3
+  explanation: Obst sind süße Früchte, Gemüse benutzt man oft zum Kochen, Getränke trinkt man.
+scoring:
+  mode: auto
+strategy_id: GEN-MATCH
+meta:
+  origin: ai_draft
+  authors:
+  - Mert Mirzaoğlu
+  - Claude (KI-Entwurf)
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-11

@@ -1,0 +1,74 @@
+id: mm-b2-studium-gruppen
+schema_version: 1
+task_type: GEN-MATCH
+exam_format: null
+skill: wortschatz
+level: B2
+topics:
+- hochschule_alltag
+title: Veranstaltung, Arbeit oder Ort?
+instructions: Ordnen Sie jedes Wort der richtigen Gruppe zu.
+timing:
+  work_seconds: 240
+items:
+- id: i1
+  type: category
+  prompt: Zu welcher Gruppe gehört das Wort?
+  categories:
+  - id: k1
+    text: Lehrveranstaltung
+  - id: k2
+    text: schriftliche Arbeit
+  - id: k3
+    text: Ort an der Uni
+  statements:
+  - id: s1
+    text: die Vorlesung
+  - id: s2
+    text: die Hausarbeit
+  - id: s3
+    text: der Hörsaal
+  - id: s4
+    text: das Seminar
+  - id: s5
+    text: die Abschlussarbeit
+  - id: s6
+    text: die Mensa
+  - id: s7
+    text: das Tutorium
+  - id: s8
+    text: das Protokoll
+  - id: s9
+    text: die Bibliothek
+  - id: s10
+    text: die Übung
+  - id: s11
+    text: der Essay
+  - id: s12
+    text: das Prüfungsamt
+  answer:
+    s1: k1
+    s2: k2
+    s3: k3
+    s4: k1
+    s5: k2
+    s6: k3
+    s7: k1
+    s8: k2
+    s9: k3
+    s10: k1
+    s11: k2
+    s12: k3
+  explanation: Eine Lehrveranstaltung besucht man, eine schriftliche Arbeit schreibt man, ein Ort ist
+    ein Gebäude oder Raum auf dem Campus.
+scoring:
+  mode: auto
+strategy_id: GEN-MATCH
+meta:
+  origin: ai_draft
+  authors:
+  - Mert Mirzaoğlu
+  - Claude (KI-Entwurf)
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-11
