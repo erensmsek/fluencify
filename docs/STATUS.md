@@ -17,7 +17,7 @@
 | P00 Planlama | Tamamlandı | 6/6 | Ekip incelemesi bekleniyor |
 | P01 Temel altyapı | Tamamlandı | 8/8 | `main`'de (PR #1). Dal koruması atlandı (ekip kararı) |
 | P02 İçerik modeli ve alıştırma motoru | Tamamlandı | 9/9 | `main`'de (PR #1) |
-| P03 Lesen ve Hören | Devam ediyor | 1/9 | Kod görevleri yigithan'da (10.12). T03 bitti (`yigithan` dalında). Ekip içeriğinin aktarımı P21'de |
+| P03 Lesen ve Hören | Devam ediyor | 2/9 | Kod görevleri yigithan'da (10.12). T03 ve T05 bitti (`yigithan` dalında). Ekip içeriğinin aktarımı P21'de |
 | P04 KI-Gateway ve Schreiben | Devam ediyor | 5/9 | T01 `main`'de (PR #3); T03 ve T04 `main`'de (PR #4); T05 kodu `main`'de (PR #5), kalibrasyon T02 setini bekliyor. T06 ve T07 bitti, `main`'de (PR #6). Sırada T08 (Schreiben içeriği, P03-T06'ya bağlı) ve T09; T02 seti ekipten bekleniyor |
 | P05 Sprechen | Bekliyor | 0/8 | |
 | P06 Sınav simülasyonu ve ilerleme | Bekliyor | 0/7 | Karar 10.12: ilerleme grafikleri `/fortschritt`'te, `/dashboard` sade kalır (P06-T06) |
@@ -42,13 +42,14 @@
 
 | Görev | Kim (= dal adı) | Başlangıç | Not |
 |---|---|---|---|
-| P03-T05 (ses seçimi), sırada T01, T02, T04, T06 | yigithan (10.12'de eren'den devralındı) | 2026-12-10 | T03 bitti; T05 kodu bitti, `tools/voices.yaml` sesleri dinlenip seçilecek. Notlar: P03 devir notları |
+| P03-T01 (sırada T02, T04, T06) | yigithan (10.12'de eren'den devralındı) | 2026-12-10 | T03 ve T05 bitti (`yigithan` dalında, henüz push edilmedi). Notlar: P03 devir notları |
 | P04-T02 + P04-T05 (kalibrasyon) | erenbag (10.12'de eren'den geri devredildi) | 2026-12-08 | Kod `main`'de (PR #5); kalan: kalibrasyon seti (SA metinleri) ve ≥ %70 bant uyumu. Plan: P04 devir notları 09.12 ve 10.12 |
 
 ## Son tamamlananlar
 
 | Tarih | Görev | Kim | Not |
 |---|---|---|---|
+| 2026-12-11 | P03-T05 | yigithan | `tools/tts_generate.py` (Piper, ekip diyalog biçimi `İsim (K/E):`, tekrarlanabilir çıktı), `tools/voices.yaml` (2K + 2E ölçümle seçildi, dinleme onayı bekliyor), Docker `tools` profili. Ayrıntı: P03 devir notları |
 | 2026-12-10 | P03-T03 | yigithan | `AudioPlayer` (practice/exam), `attempts.audio_played_at` (migrasyon 0006), `/media` servisi, transkript API'si. `yigithan` dalında. Ayrıntı: P03 devir notları |
 | 2026-12-10 | İçerik ekibi düzeni | eren | Rehber `docs/icerik-ekibi-rehberi.md` (kodsuz, türlere göre örnekler, materyal kuralları), aktarım fazı P21 açıldı |
 | 2026-12-10 | P17-T01…T06 | eren | Figma tasarım dili bütün ekranlarda (logo, renkler, yazılar, Figma'daki ve Figma'da olmayan ekranlar, 404/hata). Yeni ekranlar için: `docs/tasarim-sistemi.md`. Ayrıntı: P17 devir notları |

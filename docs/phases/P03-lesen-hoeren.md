@@ -53,7 +53,7 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
     Alıştırma modunda gönderimden sonra transkript ve doğru cevapların yeri vurgulanır.
   - **Kabul:** Her tip uçtan uca çözülür. Kısa cevap puanlaması P02-T05 kurallarıyla çalışır (umlaut ve yazım toleransı testleri).
 
-- [~] **P03-T05 – TTS hattı (Piper)**
+- [x] **P03-T05 – TTS hattı (Piper)**
   - **Ne:** `tools/tts_generate.py`: senaryo YAML'ı ([05 §4](../05-icerik-uretim-sureci.md#4-ses-üretimi-hören)) → Piper ile satır satır sentez → duraklamalarla birleştirme → ffmpeg ile ses düzeyi normalleştirme → `content/media/audio/<id>.mp3`. Transkripti görev dosyasının `stimulus.transcript` alanına yazar. Almanca Piper seslerinden en az 2 kadın + 2 erkek ses dinlenip seçilir ve `tools/voices.yaml` dosyasına kaydedilir.
   - **Kabul:** 2 konuşmacılı örnek bir senaryo tek komutla mp3'e dönüşür. Sesler ayırt edilebilir. Script aynı girdiyle aynı çıktıyı verir.
 
@@ -85,11 +85,13 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 
 <!-- En yeni en üstte -->
 
-### 2026-12-11 · yigithan · P03-T05 kodu bitti, ses seçimi dinlemeyi bekliyor
+### 2026-12-11 · yigithan · P03-T05 bitti (sesler ölçümle seçildi)
+
+- **Ses seçimi (sonradan eklendi):** Kullanıcının dinleme vakti olmadığı için sesler ölçümle seçildi: 4 test cümlesi Whisper small ile yazıya döküldü (kelime hata oranı) + perde ve ses rengi (MFCC) farkı. Seçilenler: `kadin_1` Kerstin (medium, WER %0), `kadin_2` Ramona (low, %4,4; Kerstin'den en farklı tını), `erkek_1` Thorsten (medium, %0), `erkek_2` Pavoque (low, %2,2). Yedek: Eva K (%8,9), Karlsson (%2,2). **Açık:** Hören sorumlusu (Kayra) bir kez dinleyip onaylamalı; beğenilmezse `de_DE-mls-medium` (236 konuşmacılı, orta kalite) denenebilir.
 
 - **Betik:** `tools/tts_generate.py` (+ `tools/voices.yaml`, `tools/requirements-tools.txt`, `tools/Dockerfile`, compose'da `tools` profili). Senaryolar `content/media/_sources/<id>.yaml`. İçerik ekibinin `İsim (K/E): metin` diyalog biçimini doğrudan okur (P21'de Kayra'nın dosyaları elle dönüştürülmeden sese çevrilebilir). Ayrıntılı `lines:` biçimi de var (05 §4).
 - **Tekrarlanabilirlik:** Piper (VITS) modelinde tohumsuz iki `RandomNormalLike` düğümü var; `onnxruntime.set_seed` bunları etkilemiyor. Çözüm: modele `seed` eklenip `<ses>.seed20261210.onnx` olarak saklanıyor ve her satır yeni oturumda sentezleniyor (satır başına ~0,4 sn yükleme). Sıfırdan iki üretim bayt bayt aynı. Gürültüyü kapatmak (noise_scale=0) da deterministik ama ses düzleşiyor, bu yüzden seçilmedi.
-- **Sesler:** `voices.yaml`'da 3 kadın + 3 erkek **aday** (`durum: aday`). Kadın/erkek perdeleri ölçüldü: kadınlar 171–198 Hz, erkekler 117–128 Hz. Ekipten biri `--samples` örneklerini dinleyip en az 2 kadın + 2 erkek sesi `durum: secildi` yapmalı; **T05 bu yüzden `[~]`**. Not: `*-low` modelleri Piper 1.9 ile "Missing phoneme from id map: ̧" uyarısı veriyor (eski fonem tablosu); medium modellerde yok.
+- **Sesler:** `voices.yaml`'da 3 kadın + 3 erkek; seçim yukarıda. Not: `*-low` modelleri Piper 1.9 ile "Missing phoneme from id map: ̧" uyarısı veriyor (eski fonem tablosu); medium modellerde yok.
 - **Örnek:** `content/media/audio/ex-audio.mp3` artık gerçek TTS (27,6 sn, Kerstin + Thorsten); T03'teki yer tutucu ton kalktı.
 - **Docker `tools` servisi** burada denenemedi (Docker Hub erişimi yok); ilk kullanımda `docker compose --profile tools build tools` ile kontrol edin.
 
