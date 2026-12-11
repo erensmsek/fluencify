@@ -29,11 +29,20 @@ export function BackLink() {
 }
 
 /** Geri bağlantısı, rozetler, başlık, strateji kartı ve görev yönergesi. */
-export function TaskHeader({ task, children }: { task: TaskPublic; children?: ReactNode }) {
+export function TaskHeader({
+  task,
+  children,
+  inExam = false,
+}: {
+  task: TaskPublic;
+  children?: ReactNode;
+  /** Sınav oturumu (P06): geri bağlantısı ve strateji paneli gösterilmez. */
+  inExam?: boolean;
+}) {
   const tf = useTranslations("fertigkeiten");
   return (
     <header className="flex flex-col gap-6">
-      <BackLink />
+      {!inExam && <BackLink />}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
@@ -48,7 +57,7 @@ export function TaskHeader({ task, children }: { task: TaskPublic; children?: Re
           </h1>
           {task.task_type_name && <p className="text-[15px] text-muted-foreground">{task.task_type_name}</p>}
         </div>
-        {task.strategy_id && <StrategySheet strategyId={task.strategy_id} />}
+        {task.strategy_id && !inExam && <StrategySheet strategyId={task.strategy_id} />}
       </div>
       <div className="flex flex-col gap-2.5 rounded-xl bg-subtle px-5 py-4">
         <p className="text-[15px] leading-[23px] whitespace-pre-line">{task.instructions}</p>

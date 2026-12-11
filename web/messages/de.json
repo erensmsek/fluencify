@@ -591,5 +591,47 @@
       "review": "Sie haben noch {zeit}, um Ihre Antworten zu ergänzen.",
       "done": "Die Hörzeit ist vorbei. Sie können jetzt abgeben."
     }
+  },
+  "pruefung": {
+    "nichtGefunden": "Diese Prüfungssitzung gibt es nicht.",
+    "ladefehler": "Die Prüfung konnte nicht geladen werden.",
+    "zurUebersicht": "Zur Übersicht",
+    "aufgabeVon": "Aufgabe {n} von {total}",
+    "restzeit": "Verbleibende Zeit {zeit}",
+    "weiter": "Weiter",
+    "abgeben": "Prüfung abgeben",
+    "weiterFrage": "Zur nächsten Aufgabe? Sie können nicht zurückkehren.",
+    "abgebenFrage": "Prüfung jetzt abgeben? Sie können danach nichts mehr ändern.",
+    "jaWeiter": "Ja, weiter",
+    "jaAbgeben": "Ja, abgeben",
+    "abbrechen": "Abbrechen",
+    "fehler": "Das hat nicht geklappt. Bitte versuchen Sie es noch einmal.",
+    "speichernFehler": "Zwischenspeichern fehlgeschlagen – Ihre Antworten werden beim Weitergehen gespeichert.",
+    "demoTempo": "Demo: Zeiten {speed}-mal schneller",
+    "ergebnis": {
+      "titel": "Ergebnis: {titel}",
+      "punkte": "{raw} von {max} Punkten",
+      "aufgabe": "Aufgabe",
+      "punkteSpalte": "Punkte",
+      "fehler": "Das Ergebnis konnte nicht geladen werden.",
+      "zurUebersicht": "Zur Übersicht"
+    },
+    "start": {
+      "titel": "Prüfungssimulation",
+      "beschreibung": "Üben Sie einen Prüfungsteil unter echten Bedingungen: feste Reihenfolge, Zeit pro Aufgabe, kein Zurück.",
+      "ladefehler": "Die Prüfungen konnten nicht geladen werden.",
+      "keine": "Noch keine Simulation verfügbar.",
+      "dauer": "ca. {min} Min.",
+      "aufgaben": "{n} Aufgaben",
+      "minuten": "{min} Min.",
+      "regelReihenfolge": "Die Aufgaben kommen in einer festen Reihenfolge.",
+      "regelZeit": "Jede Aufgabe hat eine eigene Zeit. Ist sie abgelaufen, geht es automatisch weiter.",
+      "regelZurueck": "Sie können nicht zu einer früheren Aufgabe zurückkehren.",
+      "regelPause": "Wenn Sie die Seite verlassen, läuft die Zeit weiter.",
+      "starten": "Simulation starten",
+      "fortsetzenHinweis": "Haben Sie eine Simulation nicht beendet, geht es dort weiter.",
+      "fehler": "Die Simulation konnte nicht gestartet werden.",
+      "tempoFehler": "Die Zeitbeschleunigung ist nur im Demo-Modus verfügbar."
+    }
   }
 }

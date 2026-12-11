@@ -30,11 +30,11 @@ P03 (Lesen görevleri ve içerik, ses oynatıcının exam modu), P04 (yazma ekra
     Kurallar sunucu tarafında uygulanır: geri gitmek yok, süresi geçen görev (5 sn tolerans) otomatik kapanır ve ilerler, oturum yarıda kalırsa kaldığı görevden devam eder. Görev süresi `timing.work_seconds` (Hören'de preview + ses süresi + review) alanından hesaplanır.
   - **Kabul:** Testler: önceki göreve cevap gönderme → 409; süre aşımı → otomatik ilerleme; yarıda bırakılan oturum geri gelince aynı görev ve kalan süre doğru.
 
-- [ ] **P06-T02 – Sınav kabuğu (frontend `ExamShell`)**
+- [x] **P06-T02 – Sınav kabuğu (frontend `ExamShell`)**
   - **Ne:** `/pruefung/[sessionId]`: tam ekran sade düzen (menü gizli), üstte bölüm adı, görev sırası (ör. "Aufgabe 3 von 7") ve kalan süre (son 60 sn'de vurgulu). "Weiter" düğmesi onay ister ("Sie können nicht zurückkehren."). Süre bitince otomatik geçiş. Görev bileşenleri P02/P03'teki düzenleri `mode="exam"` ile kullanır (çözüm yok, strateji paneli yok). Sayfadan ayrılırken uyarı verilir.
   - **Kabul:** Lesen setiyle uçtan uca çalışıyor. Sayfa yenilenince kaldığı görevden ve doğru sürede devam ediyor.
 
-- [ ] **P06-T03 – Lesen simülasyonu**
+- [x] **P06-T03 – Lesen simülasyonu** (kod; set şimdilik `ex-lesen-sim`, `lesen-sim-01` P03-T07 ile gelecek)
   - **Ne:** `lesen-sim-01` setinin (P03-T07) motorla çalıştırılması. Başlangıç ekranı: bölüm tanıtımı, süre (~53 dk), kurallar, "Simulation starten". Demo için yönetici ayarı: `?speed=10` (yalnızca `DEMO_MODE` veya geliştirme ortamında süreleri 10 kat hızlandırır).
   - **Kabul:** 7 görev sırayla ve resmi sürelerle (4/5/15/6/9/7/7 dk) çözülüyor. Hızlandırma bayrağı üretimde kapalı.
 
@@ -81,6 +81,15 @@ P03 (Lesen görevleri ve içerik, ses oynatıcının exam modu), P04 (yazma ekra
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-12 · eren · P06-T02/T03: sınav kabuğu ve Lesen simülasyonu
+
+- **Rota:** `/pruefung/[sessionId]` yeni route group `src/app/(exam)/` altında: menü ve alt bilgi yok (`(exam)/layout.tsx`). `/pruefung` (normal düzen) başlangıç ekranı: `GET /api/exam-sets` listesi, süre (~53 dk), kurallar, görev sırası ve süreleri, "Simulation starten". `?speed=10` başlatma isteğine gider; sunucu yalnızca `DEMO_MODE`'da kabul eder (aksi hâlde ekranda Almanca uyarı).
+- **ExamShell (`components/exam/exam-shell.tsx`):** yapışkan üst şerit (bölüm, "Aufgabe x von n", görev ilerleme çubuğu, kalan süre; son 60 sn kırmızı, demo hızında uyarı satırı). Görev, P02/P03 düzenleriyle `exam` olarak çizilir; `TaskHeader inExam` geri bağlantısını ve strateji panelini gizler. Kalan süre sunucunun `deadline` ve `server_time` değerlerinden hesaplanır (istemci saati yanlış olsa da doğru; `lib/exam-core.ts`, testli). Süre bitince istemci `next` çağırır (sunucu da kapatır; 409 gelirse güncel durum çekilir). Cevaplar değişince 1,5 sn sonra `answer` ile ara kaydedilir; yenilemede `draft`'tan geri gelir. "Weiter" / son görevde "Prüfung abgeben" onay ister ("Sie können nicht zurückkehren."). `beforeunload` uyarısı. Hören sesleri oturum denemesinin `audio_played_at` bilgisiyle tek dinleme kuralında çalar.
+- **Sonuç:** şimdilik sade tablo (`exam-result.tsx`: toplam ve görev başına puan). Tahmini 0–20, TDN, çözümler ve öneriler T04'te.
+- **Kısıt:** kabuk otomatik puanlanan düzenler içindir (Lesen/Hören). Schreiben/Sprechen görevleri oturum içinde henüz desteklenmiyor (P09 tam sınav).
+- **Deneme (12.12, tarayıcı, DEMO_MODE açık geçici API):** hız 20: 7 görev süre dolunca art arda geçti, sayfa yenilemede aynı görev ve kalan süre (0:05 → 0:02), sonunda sonuç ekranı otomatik. Hız 4: cevap seçildi → yenileme → cevap geri geldi; Weiter → onay → 2. görev; önceki göreve cevap isteği 409 `TASK_CLOSED`. 375 px'te taşma yok, konsol temiz.
+
 
 ### 2026-12-12 · eren · P06-T01: sınav oturumu (backend)
 

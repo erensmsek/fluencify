@@ -24,6 +24,10 @@ class ExamSetOut(BaseModel):
     tasks: list[ExamSetTaskOut]
 
 
+class ExamSetList(BaseModel):
+    items: list[ExamSetOut]
+
+
 class ExamSessionCreate(BaseModel):
     exam_set_id: str
     # Demo hızlandırması (yalnızca DEMO_MODE): süreler bu sayıya bölünür.
@@ -51,6 +55,8 @@ class ExamSessionOut(BaseModel):
     task_seconds: int | None
     server_time: datetime
     draft: dict[str, Any] | None
+    # Hören tek dinleme kuralı: geçerli denemenin stimulus_id → ilk çalınma anı
+    audio_played_at: dict[str, str] = Field(default_factory=dict)
     speed: int
 
 

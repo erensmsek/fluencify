@@ -32,6 +32,7 @@ from app.exams.schemas import (
     ExamResultOut,
     ExamSessionCreate,
     ExamSessionOut,
+    ExamSetList,
     ExamSetOut,
     ExamSetTaskOut,
     ExamTaskResult,
@@ -125,6 +126,7 @@ def _out(db: Session, s: ExamSession, es: ExamSet, now: datetime) -> ExamSession
         if active and s.current_deadline
         else None
     )
+    attempt = db.get(Attempt, s.current_attempt_id) if active and s.current_attempt_id else None
     return ExamSessionOut(
         id=s.id,
         exam_set_id=s.exam_set_id,
@@ -140,6 +142,7 @@ def _out(db: Session, s: ExamSession, es: ExamSet, now: datetime) -> ExamSession
         task_seconds=_seconds(db, s, s.current_index) if active else None,
         server_time=now,
         draft=s.draft if active else None,
+        audio_played_at=(attempt.audio_played_at or {}) if attempt else {},
         speed=s.speed,
     )
 
@@ -147,11 +150,24 @@ def _out(db: Session, s: ExamSession, es: ExamSet, now: datetime) -> ExamSession
 # ------------------------------------------------------------------------------ sınav setleri
 
 
+@router.get("/api/exam-sets", response_model=ExamSetList)
+def list_exam_sets(
+    _: User = Depends(get_current_user), db: Session = Depends(get_db)
+) -> ExamSetList:
+    rows = db.scalars(
+        select(ExamSetRow).where(ExamSetRow.active.is_(True)).order_by(ExamSetRow.id)
+    ).all()
+    return ExamSetList(items=[_set_out(db, ExamSet.model_validate(r.content)) for r in rows])
+
+
 @router.get("/api/exam-sets/{set_id}", response_model=ExamSetOut)
 def get_exam_set(
     set_id: str, _: User = Depends(get_current_user), db: Session = Depends(get_db)
 ) -> ExamSetOut:
-    es = _get_set(db, set_id)
+    return _set_out(db, _get_set(db, set_id))
+
+
+def _set_out(db: Session, es: ExamSet) -> ExamSetOut:
     tasks = []
     for tid in es.tasks:
         task = get_task_or_404(db, tid)

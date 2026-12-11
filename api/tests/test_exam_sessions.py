@@ -43,6 +43,8 @@ def test_exam_set_info(user_client):
     assert [t["seconds"] for t in body["tasks"]] == [240, 300, 900, 360, 540, 420, 420]
     assert body["total_seconds"] == 3180  # 53 dk
     assert user_client.get("/api/exam-sets/yok").status_code == 404
+    listed = user_client.get("/api/exam-sets").json()["items"]
+    assert [x["id"] for x in listed] == [SET]
 
 
 def test_start_shows_first_task_without_solutions(user_client, clock):
