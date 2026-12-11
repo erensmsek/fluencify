@@ -1,0 +1,32 @@
+# Piper TTS sesleri (P03-T05). tools/tts_generate.py bu dosyayı okur.
+#
+# Roller: senaryoda konuşmacı "(K)" ise kadın sesleri, "(E)" ise erkek sesleri sırayla atanır
+# (1. kadın konuşmacı → kadin_1, 2. kadın konuşmacı → kadin_2 …). Senaryo `voices:` ile
+# başka bir rol ya da doğrudan bir Piper ses kimliği (ör. de_DE-thorsten-medium) seçebilir.
+#
+# durum: aday   = seçilmedi, yedek.
+#        secildi = kullanılır. 2026-12-11'de ölçümle seçildi, henüz bir ekip üyesi dinlemedi:
+#        - Anlaşılırlık: 4 test cümlesi Whisper (small) ile yazıya döküldü, kelime hata oranı (WER).
+#        - Ayırt edilebilirlik: perde (kadın 171–198 Hz, erkek 117–128 Hz) ve ses rengi (MFCC) farkı;
+#          aynı cinsiyetteki ikinci ses, birinciden en farklı tınlayan aday.
+#        Ölçüm küçük bir örnekle (≈45 kelime) yapıldı; Hören sorumlusu bir kez dinleyip onaylamalı.
+# Ses örnekleri: python tools/tts_generate.py --samples (her ses için kısa bir mp3 üretir).
+# Modeller indirilir ve depoya eklenmez: varsayılan klasör ~/.cache/fluencify/piper
+# (değiştirmek için PIPER_VOICES_DIR ortam değişkeni).
+
+ayarlar:
+  sample_rate: 22050      # çıktı (mono)
+  bitrate: 64k            # mp3
+  lead_in_ms: 500         # başta sessizlik
+  tail_ms: 700            # sonda sessizlik
+  pause_ms: 450           # satırlar arası varsayılan duraklama
+  length_scale: 1.05      # 1.0 = modelin doğal hızı; büyük değer = daha yavaş
+  loudnorm: "I=-16:TP=-1.5:LRA=11"   # ffmpeg ses düzeyi normalleştirme (EBU R128)
+
+roller:
+  kadin_1: {model: de_DE-kerstin-medium, cinsiyet: K, durum: secildi}   # WER %0
+  kadin_2: {model: de_DE-ramona-low, cinsiyet: K, durum: secildi}       # WER %4,4 · kadin_1'den en farklı tını
+  kadin_3: {model: de_DE-eva_k-x_low, cinsiyet: K, durum: aday}         # WER %8,9
+  erkek_1: {model: de_DE-thorsten-medium, cinsiyet: E, durum: secildi}  # WER %0
+  erkek_2: {model: de_DE-pavoque-low, cinsiyet: E, durum: secildi}      # WER %2,2 · erkek_1'den daha farklı tını
+  erkek_3: {model: de_DE-karlsson-low, cinsiyet: E, durum: aday}        # WER %2,2

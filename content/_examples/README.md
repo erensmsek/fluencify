@@ -14,3 +14,4 @@ Bu dosyalar yalnızca `CONTENT_INCLUDE_EXAMPLES=true` iken veritabanına yüklen
 | ex-short-answer.yaml | `short_answer` |
 | ex-open-text.yaml | `open_text` (puanlama P04'te) |
 | ex-speech.yaml | `speech` (puanlama P05'te) |
+| ex-audio.yaml | `single_choice` + ses uyaranı (`AudioPlayer`, P03-T03). Ses: `content/media/audio/ex-audio.mp3` (senaryo: `content/media/_sources/ex-audio.yaml`, P03-T05); sınav modu: `/aufgabe/ex-audio?modus=pruefung` |

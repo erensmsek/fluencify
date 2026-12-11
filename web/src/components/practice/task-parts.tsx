@@ -7,6 +7,8 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
+import { AudioPlayer } from "@/components/audio/audio-player";
+import { TranscriptPanel } from "@/components/audio/transcript-panel";
 import { LevelBadge } from "@/components/ui/level-badge";
 import { TaskTypeBadge } from "@/components/ui/skill";
 import type { Stimulus, TaskPublic } from "@/lib/tasks";
@@ -71,7 +73,19 @@ function TimingLine({ task }: { task: TaskPublic }) {
   );
 }
 
-export function StimulusView({ stimulus }: { stimulus: Stimulus }) {
+/**
+ * Uyaran (metin, görsel, grafik, ses). `audio` verilirse ses için varsayılan alıştırma
+ * oynatıcısının yerine o gösterilir (ör. sınav modundaki oynatıcı).
+ */
+export function StimulusView({
+  stimulus,
+  taskId,
+  audio,
+}: {
+  stimulus: Stimulus;
+  taskId?: string;
+  audio?: ReactNode;
+}) {
   const visual = (stimulus.kind === "image" || stimulus.kind === "chart") && stimulus.src;
   return (
     <article className="flex flex-col gap-3.5 rounded-2xl border bg-surface px-5 pt-6 pb-7 md:px-7">
@@ -82,7 +96,16 @@ export function StimulusView({ stimulus }: { stimulus: Stimulus }) {
         <img src={stimulus.src!} alt={stimulus.alt ?? ""} className="max-w-full rounded-lg" />
       )}
       {stimulus.kind === "chart" && !stimulus.src && stimulus.data != null && <ChartData data={stimulus.data} />}
-      {stimulus.kind === "audio" && stimulus.src && <audio controls src={stimulus.src} className="w-full" />}
+      {stimulus.kind === "audio" &&
+        stimulus.src &&
+        (audio ?? (
+          <AudioPlayer
+            mode="practice"
+            src={stimulus.src}
+            label={stimulus.title}
+            renderTranscript={taskId ? () => <TranscriptPanel taskId={taskId} stimulusId={stimulus.id} /> : undefined}
+          />
+        ))}
       {stimulus.body && <div className="font-reading text-base leading-7 whitespace-pre-line">{stimulus.body}</div>}
     </article>
   );
