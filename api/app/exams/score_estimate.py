@@ -25,7 +25,7 @@ class Estimate:
     tdn: Tdn
 
 
-def _round(x: float) -> int:
+def round_half_up(x: float) -> int:
     # Python'un round()'u banker yuvarlaması yapar (round(2.5) == 2); burada 0,5 yukarı gider.
     return int(Decimal(str(x)).quantize(Decimal(1), rounding=ROUND_HALF_UP))
 
@@ -45,7 +45,7 @@ def tdn_for_scaled(scaled: int) -> Tdn:
 
 def linear_v1(raw: float, max_score: float) -> Estimate:
     """Lesen/Hören (dijital): skaliert = round(20 × doğru oranı)."""
-    scaled = _round(20 * _ratio(raw, max_score))
+    scaled = round_half_up(20 * _ratio(raw, max_score))
     return Estimate("linear_v1", scaled, tdn_for_scaled(scaled))
 
 
@@ -63,7 +63,7 @@ def papier_linear_v1(raw: float, max_score: float) -> Estimate:
 def writing_scaled(scores: list[float]) -> Estimate:
     """Schreiben: 2 görev × 0–5 = 0–10 → ×2 = 0–20 (eksik görev 0 sayılır)."""
     total = sum(max(0.0, min(5.0, s)) for s in scores[:2])
-    scaled = _round(total * 2)
+    scaled = round_half_up(total * 2)
     return Estimate("schreiben_v1", scaled, tdn_for_scaled(scaled))
 
 
@@ -72,7 +72,7 @@ def speaking_scaled(scores: list[float]) -> Estimate:
     if not scores:
         return Estimate("sprechen_v1", 0, "unter3")
     mean = sum(max(0.0, min(5.0, s)) for s in scores) / len(scores)
-    scaled = _round(mean / 5 * 20)
+    scaled = round_half_up(mean / 5 * 20)
     return Estimate("sprechen_v1", scaled, tdn_for_scaled(scaled))
 
 

@@ -48,7 +48,7 @@ P03 (Lesen görevleri ve içerik, ses oynatıcının exam modu), P04 (yazma ekra
     - Önerilen sonraki alıştırmalar
   - **Kabul:** Bant sınırları birim testli (4/5, 9/10, 15/16 geçişleri). Sonuç ekranından zayıf görev tipinin alıştırmasına tek tıkla gidiliyor.
 
-- [ ] **P06-T05 – İlerleme API'si**
+- [x] **P06-T05 – İlerleme API'si**
   - **Ne:** `GET /api/progress/summary`:
     - Beceri başına son 30 gündeki ortalama doğru oranı veya KI puanı
     - Zaman serisi
@@ -81,6 +81,20 @@ P03 (Lesen görevleri ve içerik, ses oynatıcının exam modu), P04 (yazma ekra
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-12 · eren · P06-T05: ilerleme API'si
+
+- **`GET /api/progress/summary?days=30`** (7–365), modül `api/app/progress/` (`router.py` sorgular, `summary.py` saf hesaplar, `schemas.py`). Alanlar:
+  - `skills`: her zaman Lesen/Hören/Schreiben/Sprechen (veri yoksa `count: 0`, diğerleri `null`). `avg_ratio` (0–1), Schreiben/Sprechen için `avg_ki_score` (0–5), `scaled` (0–20), `tdn`, `trend` (son en çok 5 deneme − önceki aynı sayıda, 0–20 ölçeğinde), `last_at`.
+  - `series`: gün × beceri ortalaması (0–20) ve sayısı. T06'daki grafik için.
+  - `task_types` ve `weak_task_types` (en zayıf 3; tam başarı hariç, eşitlikte çok deneme öne).
+  - `error_categories`: Schreiben ve Sprechen için ayrı ayrı en sık 3 hata kategorisi.
+  - `simulations`: biten sınav oturumları (son 20; tahmini puan ve TDN T04'teki `score_estimate` ile).
+  - `study_seconds_total` / `study_seconds_window`: deneme başına başlangıç → gönderim (Schreiben/Sprechen'de son gönderim) süresi, deneme başına en çok 1 saat.
+- **Veri kaynakları:** Lesen/Hören = gönderilmiş denemeler (`raw_score/max_score`); Schreiben/Sprechen = biten gönderimlerin KI puanı (`feedback.score`). Puansız gönderimler (SPR-1) yalnızca çalışma süresine sayılır. Alıştırma ve sınav denemeleri birlikte sayılır.
+- `score_estimate._round` → `round_half_up` (genel kullanım).
+- **Testler** (`tests/test_progress.py`): boş kullanıcı geçerli boş yanıt; sabit test verisiyle ortalama, 0–20, TDN, eğilim, zayıf 3 tip, hata kategorileri, simülasyon, zaman serisi ve çalışma süresi; pencere dışı veri, başka kullanıcının verisi, `days` sınırları, oturumsuz 401.
+
 
 ### 2026-12-12 · eren · P06-T04: tahmini puan ve sonuç ekranı
 
