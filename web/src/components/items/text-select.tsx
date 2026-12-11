@@ -65,6 +65,15 @@ export function TextSelect({
       <p className="text-sm text-muted-foreground" aria-live="polite">
         {t("markiert", { n: selected.size, max: item.select_count })}
       </p>
+      {/* Fazla işaret puan düşürür (doğru − fazla); öğrenci bunu göndermeden önce bilmeli (P03-T02). */}
+      {!result && selected.size > item.select_count && (
+        <p
+          role="alert"
+          className="rounded-lg bg-warning-subtle px-3 py-2 text-sm text-foreground"
+        >
+          {t("zuVieleMarkiert", { max: item.select_count })}
+        </p>
+      )}
     </div>
   );
 }

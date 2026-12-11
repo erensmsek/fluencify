@@ -208,7 +208,7 @@ def test_count_words_ignores_gap_markers():
     assert count_words("Ich gehe {{g1}} nach Hause, weil es spät ist.") == 8
 
 
-@pytest.mark.parametrize("name", ["ex-les1", "ex-les2", "ex-les3", "ex-les4"])
+@pytest.mark.parametrize("name", [f"ex-les{n}" for n in range(1, 8)])
 def test_lesen_examples_follow_task_type_rules(name):
     """P03-T01: LES-1…4 örnekleri düzenleri test etmek için; kurallara uyarı vermeden uyar."""
     errors, warnings = check_task_rules(Task.model_validate(example(name)))

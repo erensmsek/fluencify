@@ -1,0 +1,58 @@
+id: ex-les5
+schema_version: 1
+task_type: LES-5
+exam_format: digital
+skill: lesen
+level: B2
+topics: [bildung, hochschule_alltag]
+title: "Zwei Wege zum Studienabschluss"
+instructions: >-
+  Lesen Sie den Text. Auf welches Studienmodell bezieht sich die Aussage: auf das Teilzeitstudium,
+  auf das Fernstudium, auf beide oder auf keines? Wählen Sie für jede Aussage eine Kategorie.
+timing:
+  work_seconds: 540
+stimulus:
+  - id: s1
+    kind: text
+    title: "Studieren neben Beruf und Familie"
+    body: |
+      Nicht alle Studierenden können sich ganz auf ihr Studium konzentrieren. Viele arbeiten, betreuen Kinder oder pflegen Angehörige. Für sie bieten Hochschulen inzwischen zwei Modelle an, die sich auf den ersten Blick ähneln, im Alltag aber deutlich unterscheiden: das Teilzeitstudium und das Fernstudium.
+
+      Im Teilzeitstudium besuchen die Studierenden dieselben Lehrveranstaltungen wie ihre Kommilitoninnen und Kommilitonen in Vollzeit, belegen pro Semester jedoch nur etwa die Hälfte der Kurse. Die Regelstudienzeit verdoppelt sich dadurch. Wer dieses Modell wählt, muss trotzdem regelmäßig auf dem Campus erscheinen, denn die meisten Seminare finden zu festen Zeiten statt. Ein Vorteil ist der direkte Kontakt zu Lehrenden und anderen Studierenden, der gerade in schwierigen Fächern sehr hilfreich sein kann. Problematisch ist allerdings, dass viele Stundenpläne noch immer auf Vollzeitstudierende zugeschnitten sind. Wer morgens arbeitet, findet oft keine passenden Seminare und muss einzelne Kurse um ein Semester verschieben.
+
+      Das Fernstudium dagegen ist weitgehend unabhängig von Ort und Zeit. Die Lernmaterialien werden online bereitgestellt, und Prüfungen können oft in regionalen Prüfungszentren abgelegt werden. Diese Freiheit verlangt allerdings viel Selbstdisziplin. Studien zeigen, dass ein erheblicher Teil der Fernstudierenden das Studium nicht beendet, häufig weil ihnen der Austausch mit anderen fehlt. Viele Anbieter versuchen deshalb, mit virtuellen Lerngruppen und gelegentlichen Präsenzwochenenden gegenzusteuern. Wer diese Angebote nutzt, bleibt nach Angaben der Anbieter deutlich häufiger bis zum Abschluss dabei.
+
+      Gemeinsam ist beiden Modellen, dass sie den Studierenden mehr Zeit für Arbeit und Familie lassen als ein klassisches Vollzeitstudium. Beide werden außerdem von Arbeitgebern zunehmend anerkannt, weil Absolventinnen und Absolventen zeigen, dass sie Belastungen gut bewältigen können. Ein Unterschied besteht bei den Kosten: Während das Teilzeitstudium an staatlichen Hochschulen in der Regel nur die üblichen Semesterbeiträge kostet, verlangen private Fernhochschulen oft hohe monatliche Gebühren.
+
+      Welches Modell das richtige ist, hängt also stark von der persönlichen Situation ab. Fachleute raten, vor der Entscheidung genau zu prüfen, wie viel Zeit pro Woche tatsächlich zur Verfügung steht und wie wichtig einem der persönliche Kontakt ist.
+items:
+  - id: i1
+    type: category
+    prompt: "Worauf bezieht sich die Aussage?"
+    categories:
+      - {id: teilzeit, text: "Teilzeitstudium"}
+      - {id: fern, text: "Fernstudium"}
+      - {id: beide, text: "beide"}
+      - {id: keines, text: "keines"}
+    statements:
+      - {id: a1, text: "Man muss zu festen Zeiten an der Hochschule anwesend sein."}
+      - {id: a2, text: "Viele Studierende brechen das Studium vorzeitig ab."}
+      - {id: a3, text: "Es lässt mehr Zeit für Beruf und Familie als ein Vollzeitstudium."}
+      - {id: a4, text: "Die Studiendauer ist genauso lang wie im Vollzeitstudium."}
+      - {id: a5, text: "Bei manchen Anbietern fallen hohe monatliche Kosten an."}
+      - {id: a6, text: "Arbeitgeber schätzen Absolventinnen und Absolventen dieses Modells immer mehr."}
+      - {id: a7, text: "Man lernt dieselben Inhalte in Kursen gemeinsam mit Vollzeitstudierenden."}
+    answer: {a1: teilzeit, a2: fern, a3: beide, a4: keines, a5: fern, a6: beide, a7: teilzeit}
+    explanation: >-
+      a1 und a7: Absatz 2 (Teilzeit, feste Zeiten, dieselben Lehrveranstaltungen). a2 und a5: Absatz 3
+      und 4 (Fernstudium, Abbruch; private Fernhochschulen). a3 und a6: Absatz 4 („Gemeinsam ist beiden
+      Modellen …“). a4: Im Teilzeitstudium verdoppelt sich die Studienzeit, zum Fernstudium sagt der
+      Text nichts dazu.
+scoring:
+  mode: auto
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-11

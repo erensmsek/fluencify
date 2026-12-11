@@ -28,7 +28,7 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
     `task_type` → düzen eşlemesi `components/tasks/registry.ts` dosyasında tutulur. Yeni görev tipi = yeni kayıt.
   - **Kabul:** `_examples` içinde her tip için bir görev uçtan uca çözülür. Düzen 1280 px ve 360 px genişlikte kullanılabilir.
 
-- [ ] **P03-T02 – Lesen düzenleri: LES-5…LES-7 (S)**
+- [x] **P03-T02 – Lesen düzenleri: LES-5…LES-7 (S)**
   - **Ne:**
     - LES-5: 7 ifade × 4 kategori tablosu.
     - LES-6: 4 ifade ↔ 8 seçenekli kavram çifti.
@@ -84,6 +84,15 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-11 · eren · P03-T02 bitti (LES-5…7 düzenleri)
+
+- **Ortak iskelet:** `tasks/layout-parts.tsx` → `SplitLayout` (metin solda, görevler sağda yapışkan panelde, mobilde "Text | Aufgaben"). LES-3…7 hepsi bunu kullanıyor. Eşleştirme paneli (A–H seçenek listesi + hedef başına seçim kutusu) `tasks/match-panel.tsx` → `MatchPanel`; LES-4 ve LES-6 ortak kullanıyor. **T04 için:** HOE düzenleri de aynı parçalarla kurulabilir.
+- **LES-5:** 4 sütunlu tablo 26 rem'lik panele ve telefona sığmadığından her ifade bir kart, altında 4 kategori düğmesi (`role="radio"`). Sonuçta doğru kategori yeşil ve ✓ ile gösterilir.
+- **LES-6:** `MatchPanel` ("Begriffe" başlığı), hedef metni ifadenin kendisi (metinde aranmaz).
+- **LES-7:** Özet sağda `TextSelect` ile. Öğrenci `select_count`'tan fazla cümle işaretleyince `TextSelect`'te uyarı çıkar (fazla işaret puan düşürür) — bu uyarı tüm `text_select` görevlerinde geçerli. Grafik verisi şimdilik mevcut `ChartData` tablosu olarak görünür; T06 gerçek grafiği getirecek.
+- **Örnekler:** `ex-les5…7` (özgün, `auto_checked`), kurallara uyarı vermeden uyuyor; `test_lesen_examples_follow_task_type_rules` artık LES-1…7'yi kapsıyor.
+- **Deneme:** 1280 ve 375 px'te üçü de uçtan uca çözüldü; LES-4 yeniden düzenlemeden sonra da çalışıyor.
 
 ### 2026-12-11 · eren · P03-T01 bitti (LES-1…4 düzenleri)
 

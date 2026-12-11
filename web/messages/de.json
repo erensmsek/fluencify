@@ -199,7 +199,8 @@
       "abgebrochen": "Verschieben abgebrochen."
     },
     "richtig": "richtig",
-    "falsch": "falsch"
+    "falsch": "falsch",
+    "zuVieleMarkiert": "Sie haben mehr als {max} Stellen markiert. Für jede zusätzliche Markierung wird ein Punkt abgezogen."
   },
   "lesen": {
     "ansicht": "Ansicht",
@@ -214,7 +215,9 @@
     "sprachhandlungen": "Sprachhandlungen",
     "sprachhandlungFuer": "Sprachhandlung für Abschnitt {n}",
     "abschnittWaehlen": "Abschnitt {n}: Sprachhandlung wählen",
-    "abschnitt": "Abschnitt"
+    "abschnitt": "Abschnitt",
+    "begriffe": "Begriffe",
+    "begriffFuer": "Begriff für Aussage {n}"
   },
   "dev": {
     "items": {

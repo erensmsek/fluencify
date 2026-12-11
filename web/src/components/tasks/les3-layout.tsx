@@ -4,10 +4,9 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { paragraphs } from "@/lib/lesen-layout";
-import { cn } from "@/lib/utils";
 import type { Stimulus } from "@/lib/tasks";
 
-import { ItemCard, PaneSwitch, ReadingCard, stickyPanel, type Pane } from "./layout-parts";
+import { ItemCard, ReadingCard, SplitLayout, type Pane } from "./layout-parts";
 import type { LayoutProps, TaskLayout } from "./types";
 
 /** Numaralı paragraflarla uzun okuma metni (açıklamalar "Absatz 3" diye gösterir). */
@@ -24,7 +23,9 @@ export function NumberedText({ stimulus }: { stimulus: Stimulus }) {
             >
               {i + 1}
             </span>
-            <p className="font-reading text-base leading-7 whitespace-pre-line">{p}</p>
+            <p className="font-reading text-base leading-7 whitespace-pre-line">
+              {p}
+            </p>
           </div>
         ))}
       </div>
@@ -36,18 +37,29 @@ export function NumberedText({ stimulus }: { stimulus: Stimulus }) {
  * LES-3 Multiple-Choice: uzun metin solda sayfa ile kayar, 7 soru sağda yapışkan panelde
  * (kendi içinde kayar). Mobilde metin ve sorular arasında sekme ile geçilir.
  */
-function Les3Layout({ task, answers, setAnswer, disabled, results, renderStimulus, footer }: LayoutProps) {
+function Les3Layout({
+  task,
+  answers,
+  setAnswer,
+  disabled,
+  results,
+  renderStimulus,
+  footer,
+}: LayoutProps) {
   const [pane, setPane] = useState<Pane>("text");
   return (
-    <div className="flex flex-col gap-4">
-      <PaneSwitch pane={pane} onChange={setPane} />
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
-        <div className={cn("flex flex-col gap-4", pane !== "text" && "max-lg:hidden")}>
-          {task.stimulus.map((s) =>
-            s.kind === "text" && s.body ? <NumberedText key={s.id} stimulus={s} /> : renderStimulus(s),
-          )}
-        </div>
-        <div className={cn(stickyPanel, pane !== "fragen" && "max-lg:hidden")}>
+    <SplitLayout
+      pane={pane}
+      onPaneChange={setPane}
+      text={task.stimulus.map((s) =>
+        s.kind === "text" && s.body ? (
+          <NumberedText key={s.id} stimulus={s} />
+        ) : (
+          renderStimulus(s)
+        ),
+      )}
+      panel={
+        <>
           {task.items.map((item, i) => (
             <ItemCard
               key={item.id}
@@ -62,9 +74,9 @@ function Les3Layout({ task, answers, setAnswer, disabled, results, renderStimulu
             />
           ))}
           {footer}
-        </div>
-      </div>
-    </div>
+        </>
+      }
+    />
   );
 }
 

@@ -6,7 +6,15 @@ import { ItemCard } from "./layout-parts";
 import type { LayoutProps } from "./types";
 
 /** Varsayılan düzen (P02): uyaranlar solda yapışkan, item'lar sağda. Kayıtlı olmayan bütün tipler. */
-export function DefaultLayout({ task, answers, setAnswer, disabled, results, renderStimulus, footer }: LayoutProps) {
+export function DefaultLayout({
+  task,
+  answers,
+  setAnswer,
+  disabled,
+  results,
+  renderStimulus,
+  footer,
+}: LayoutProps) {
   const hasStimulus = task.stimulus.length > 0;
   return (
     <div className={cn("grid gap-6", hasStimulus && "lg:grid-cols-2")}>

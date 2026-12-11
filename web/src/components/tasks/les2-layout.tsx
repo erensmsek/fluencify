@@ -11,7 +11,14 @@ import type { LayoutProps, TaskLayout } from "./types";
  * sürüklenemez gösterilir; puanlamaya dahil değildir. Altında sıralanacak 5 parça
  * (karar 2026-12-11, P03 devir notları).
  */
-function Les2Layout({ task, answers, setAnswer, disabled, results, footer }: LayoutProps) {
+function Les2Layout({
+  task,
+  answers,
+  setAnswer,
+  disabled,
+  results,
+  footer,
+}: LayoutProps) {
   const t = useTranslations("lesen");
   const item = task.items[0];
   const anfang = task.stimulus.filter((s) => s.kind === "text" && s.body);
@@ -29,7 +36,9 @@ function Les2Layout({ task, answers, setAnswer, disabled, results, footer }: Lay
           }
           className="border-dashed bg-subtle"
         >
-          <div className="font-reading text-base leading-7 whitespace-pre-line">{s.body}</div>
+          <div className="font-reading text-base leading-7 whitespace-pre-line">
+            {s.body}
+          </div>
         </ReadingCard>
       ))}
       <ItemCard
