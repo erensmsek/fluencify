@@ -8,7 +8,7 @@ Akış (04 §5):
 4. Transkript, süre ve metrikler kaydedilir, **ses dosyası silinir**, durum `analyzing` olur.
    Bu ara adım commit edilir: değerlendirme (T05) başarısız olup yeniden denenirse STT
    tekrarlanmaz (ses zaten silinmiştir).
-5. Değerlendirme: `analyze_speaking` (P05-T05'te LLM + rubrik; şimdilik puansız geri bildirim).
+5. Değerlendirme: `analyze_speaking` → `speaking_pipeline` (rubrik + LLM + sert kurallar, P05-T05).
 
 Ses dosyası hiçbir durumda kalıcı değildir: başarılı STT'den sonra, yeniden denenemeyecek
 hatada ve son denemede silinir; arada kalanları worker `purge_orphan_audio` ile temizler.
@@ -180,8 +180,11 @@ def transcribe_submission(
 
 
 def analyze_speaking(db: Session, sub: Submission, task: Task) -> Feedback:
-    """Adım 5. P05-T05 burayı LLM + rubrikle değiştirir; şimdilik puansız geri bildirim."""
-    return Feedback(score=None, criteria={}, summary=None)
+    """Adım 5: rubrik + LLM değerlendirmesi (`speaking_pipeline`, P05-T05)."""
+    from app.submissions.speaking_pipeline import handle_analysis
+
+    db.refresh(sub, ["speech_metrics"])
+    return handle_analysis(task, sub)
 
 
 def handle_speaking(

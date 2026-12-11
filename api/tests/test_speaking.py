@@ -25,6 +25,21 @@ GERMAN = (
 )
 
 
+@pytest.fixture(autouse=True)
+def _fake_evaluation(monkeypatch):
+    """Worker testlerinde LLM/LanguageTool çağrılmaz (değerlendirme: test_speaking_pipeline)."""
+    from app.ai.llm_gateway import LLMResult
+    from app.ai.speaking_rubric import SPEAKING_CRITERIA
+    from app.submissions import speaking_pipeline
+
+    def llm(_messages, _schema, _kind):
+        crit = {k: {"score": 3, "comment": "ok"} for k in SPEAKING_CRITERIA}
+        return LLMResult({"score": 3, "summary": "ok", "criteria": crit}, "fake", "m", 1)
+
+    monkeypatch.setattr(speaking_pipeline, "_default_llm", llm)
+    monkeypatch.setattr(speaking_pipeline.languagetool, "check_text", lambda _t: [])
+
+
 # --- STT gateway ---------------------------------------------------------------------
 
 
@@ -247,7 +262,9 @@ def test_worker_transcribes_saves_metrics_and_deletes_audio(
     m = body["speech_metrics"]
     assert m["word_count"] == len(GERMAN.split())
     assert m["fluency_band"] in {"niedrig", "mittel", "hoch"}
-    assert body["feedback"]["score"] is None  # Bewertung folgt in P05-T05
+    # Fake-LLM gibt 3; 6,5 s von 60 s Sprechzeit → Regel SHORT_ANSWER begrenzt auf 2
+    assert body["feedback"]["score"] == 2
+    assert "SHORT_ANSWER" in body["feedback"]["criteria"]["meta"]["applied_rules"]
     assert len(calls) == 1
     # Ses ve geçici wav diskte kalmaz
     assert _files(speech_dir) == []

@@ -42,9 +42,9 @@ P04-T01 (gateway), P04-T03 (LanguageTool), P04-T04 (worker ve gönderimler). T06
   - **Ne:** `api/app/ai/speech_metrics.py`: zaman damgalarından konuşma süresi, kelime/dk, 0,5 sn ve 1,5 sn'den uzun duraklama sayısı, dolgu sözcüğü sayısı (äh, ähm, hm, also … yapılandırılabilir liste), konuşma süresinin verilen süreye oranı, (varsa) ortalama kelime güveni. Sonuç `speech_metrics` tablosuna yazılır. Arayüz için basit bir "Flüssigkeit (Schätzung)" bandı (niedrig/mittel/hoch) hesaplanır. Eşikler yapılandırma dosyasında tutulur.
   - **Kabul:** Sabit zaman damgalı test verileriyle birim testleri. Eşikler Devir notlarında gerekçelendirilmiş.
 
-- [ ] **P05-T05 – Sprechen rubrikleri ve değerlendirme hattı**
+- [~] **P05-T05 – Sprechen rubrikleri ve değerlendirme hattı**
   - **Ne:**
-    - `content/rubrics/SPR-2.yaml`, `SPR-3.yaml` (0–5, [04 §5](../04-yapay-zeka-stratejisi.md#5-sprechen-akışı-spr-17) kriterleri). SPR-3 için kaynak metne sadakat göstergeleri eklenir.
+    - `content/rubrics/sprechen/SPR-2.yaml`, `SPR-3.yaml` (0–5, [04 §5](../04-yapay-zeka-stratejisi.md#5-sprechen-akışı-spr-17) kriterleri). SPR-3 için kaynak metne sadakat göstergeleri eklenir.
     - SPR-1 puanlanmaz (ısınma), yalnızca kısa geri bildirim alır.
     - `speaking_pipeline.py`: transkript + metrikler + görev (+ SPR-3 kaynak metni) → LLM → doğrulama → sert kurallar (ör. konuşma süresinin %30'undan azı kullanıldıysa en fazla 2) → kayıt.
 
@@ -83,6 +83,28 @@ P04-T01 (gateway), P04-T03 (LanguageTool), P04-T04 (worker ve gönderimler). T06
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-12 · eren · P05-T05: rubrikler ve değerlendirme hattı (kod bitti, gerçek kayıtlarla kalibrasyon bekliyor)
+
+- **Rubrikler:** `content/rubrics/sprechen/` → `SPR-1` (`scored: false`), `SPR-2`, `SPR-3` (`source_based: true`), `GEN-SPEAK` (ex-speech için). 7 kriter: inhalt, aufgabenerfuellung, situationsangemessenheit, kohaerenz, sprachliche_mittel, korrektheit, fluessigkeit (04 §5). Yazma rubrikleriyle (`content/rubrics/*.yaml`, P04-T05, erenbag) karışmasın diye **alt klasörde** ve ayrı modülde (`app/ai/speaking_rubric.py`); erenbag'in dosyalarına dokunulmadı (yalnızca `writing_pipeline`'dan `locate_quote`/`merge_annotations` içe aktarılıyor).
+- **Hat:** `app/submissions/speaking_pipeline.py` + istem `app/ai/prompts/sprechen.md`. Girdi: görev (SPR-3'te kaynak metin), transkript, T04 metrikleri. LLM'e transkriptin STT çıktısı olduğu (yazım/noktalama değerlendirilmez), duraklamaların yalnızca metriklerde göründüğü söylenir. LanguageTool transkriptte yalnızca dilbilgisi için (yazım, noktalama ve büyük harf kuralları atılır). Çıktı: puan, 7 kriter + yorum, güçlü yönler, öneriler, işaretler (transkriptte bulunan alıntılar), Redemittel, `better_phrasings` (T07'deki "bessere Formulierung").
+- **Sert kurallar:** sürenin < %30'u → en fazla 2 (`SHORT_ANSWER`); `inhalt` ≤ 1 → en fazla 1; SPR-3'te kaynak dışı bilgi → `aufgabenerfuellung` −1; metrik bandı "niedrig" → `fluessigkeit` en fazla 2. SPR-1: `Feedback.score` boş, kriterlerde yalnızca yorum. Telaffuzdan söz eden güçlü yön/öneri maddeleri kodla atılır (LLM istemdeki yasağa rağmen bir kez "klare Aussprache" yazdı).
+- **Worker:** `speaking.analyze_speaking` artık bu hattı çağırıyor; hata kodları `LLM_UNAVAILABLE` (yeniden denenebilir, STT tekrarlanmaz), `RUBRIC_MISSING`.
+- **Örnek görevler:** `ex-spr2` (B2, Wohnheim oder WG), `ex-spr3` (B2, 267 kelimelik özgün metin "Klausur per Mausklick", metin 240 sn görünür).
+- **Gerçek LLM denemesi (12.12, Groq gpt-oss-120b, uydurma transkriptler, gerçek kayıt değil):**
+
+| Örnek | Not | Kurallar | Yorum |
+|---|---|---|---|
+| SPR-2 güçlü (C1'e yakın, 86/90 sn) | 5 | – | beklenen 4–5 |
+| SPR-2 orta (B1, sık „äh“) | 3 | – | beklenen 2–3; `korrektheit` 4 cömert („weil es ist billig“) |
+| SPR-2 zayıf (A2, 24/90 sn) | 1 | – | beklenen 1 |
+| SPR-3 iyi özet | 5 | – | beklenen 4–5 |
+| SPR-3 kaynak hataları + kendi görüşü | 1 | SOURCE_ERRORS | 3 kaynak hatasını doğru buldu |
+| SPR-1 (puansız) | – | – | puan gizlendi; test görevi ile transkript uyuşmadığı için „konu dışı“ dedi (benim test hatam) |
+
+  Sıralama tutarlı. **Groq ücretsiz kotası** art arda istekte 429 verdi (dakikalık token sınırı); worker'da sorun değil (zincir sıradaki sağlayıcıya geçer, yeniden deneme var), ama demo öncesi önbellek (`DEMO_MODE`) düşünülmeli.
+- **Kabul için kalan:** ekipten 3 kişinin 6 gerçek kaydı (ör. ex-spr2 ve ex-spr3, farklı seviyeler) → buraya tablo: kişi, görev, beklenen bant, KI notu. Görülen eğilim: korrektheit cömert olabilir; gerekirse rubrik örnekleri artırılır.
+
 
 ### 2026-12-12 · eren · P05-T03 bitti (STT gateway, yükleme, worker)
 

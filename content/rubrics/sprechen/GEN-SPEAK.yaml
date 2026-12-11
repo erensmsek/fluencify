@@ -1,0 +1,45 @@
+# KI-Rubrik für allgemeine Sprechübungen (GEN-SPEAK, A1–B1), P05-T05. Keine TestDaF-Aufgabe:
+# einfache, ermutigende Rückmeldung.
+id: GEN-SPEAK
+skill: sprechen
+title: "Allgemeine Sprechübung"
+task_summary: >-
+  Kurze Sprechübung zu einem Alltagsthema (z. B. sich vorstellen). Bewertet wird, ob die Punkte
+  der Aufgabe angesprochen werden und ob die Antwort für das angegebene Niveau verständlich und
+  sprachlich angemessen ist. Maßstab ist das Niveau der Aufgabe, nicht C1.
+bands:
+  5: "Alle Punkte der Aufgabe, für das Niveau sehr sicher und flüssig."
+  4: "Fast alle Punkte, wenige Fehler für das Niveau, meist flüssig."
+  3: "Mehrere Punkte, verständlich trotz Fehlern, einige Pausen."
+  2: "Wenige Punkte, viele Fehler oder Pausen, teilweise schwer verständlich."
+  1: "Kaum Bezug zur Aufgabe, nur einzelne Wörter."
+  0: "Keine verwertbare Antwort."
+criteria:
+  inhalt:
+    name: "Inhalt"
+    indicators: ["Punkte der Aufgabe angesprochen"]
+  aufgabenerfuellung:
+    name: "Aufgabenerfüllung"
+    indicators: ["Antwort passt zur Aufgabenstellung", "Sprechzeit genutzt"]
+  situationsangemessenheit:
+    name: "Situationsangemessenheit"
+    indicators: ["Passender Ton für die Situation"]
+  kohaerenz:
+    name: "Kohärenz"
+    indicators: ["Sätze sinnvoll verbunden (und, aber, weil)"]
+  sprachliche_mittel:
+    name: "Sprachliche Mittel"
+    indicators: ["Wortschatz passend zum Niveau"]
+  korrektheit:
+    name: "Korrektheit"
+    indicators: ["Verbstellung, Konjugation", "Verständlich trotz Fehlern"]
+  fluessigkeit:
+    name: "Flüssigkeit"
+    indicators: ["Sprechtempo und Pausen laut Messwerten, gemessen am Niveau"]
+examples:
+  - transcript: >-
+      Hallo, ich heiße Ayşe. Ich komme aus der Türkei, aus Izmir. Jetzt wohne ich in Istanbul und
+      ich studiere Informatik. In meiner Freizeit spiele ich gern Volleyball und ich lese Bücher.
+    note: "Niveau A2, ca. 45 Sekunden"
+    score: 4
+    rationale: "Alle Punkte, für A2 korrekt und verständlich; etwas kurz für eine Minute."

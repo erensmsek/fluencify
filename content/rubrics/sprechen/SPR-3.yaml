@@ -1,0 +1,56 @@
+# KI-Rubrik für SPR-3 (Text zusammenfassen, integriert mit Lesen) – P05-T05.
+# Eigene Formulierungen nach den öffentlich beschriebenen Kriterien (research/01 §5).
+id: SPR-3
+skill: sprechen
+title: "Text zusammenfassen"
+source_based: true
+task_summary: >-
+  2:00 Minuten. Die lernende Person hat einen Lesetext (250–300 Wörter) vier Minuten lang
+  gesehen und fasst ihn für ihre Lerngruppe mündlich zusammen: Thema, wichtigste Aussagen und
+  Zusammenhänge in eigenen Worten, ohne eigene Meinung und ohne Informationen, die nicht im
+  Text stehen.
+bands:
+  5: "Thema und alle Kernaussagen korrekt und vollständig, Zusammenhänge klar; eigene Worte; gut gegliedert; präzise Sprache; flüssig."
+  4: "Thema und die meisten Kernaussagen korrekt; kleinere Lücken; überwiegend eigene Worte; einzelne Fehler; meist flüssig."
+  3: "Thema erkennbar, mehrere Kernaussagen fehlen oder sind ungenau; teils Satzteile wörtlich übernommen; auffällige Fehler; spürbares Zögern."
+  2: "Nur einzelne Aussagen, teilweise falsch oder mit eigener Meinung vermischt; wenig Struktur; häufige Fehler."
+  1: "Kaum Informationen aus dem Text; überwiegend falsch oder themenfremd."
+  0: "Keine verwertbare Antwort."
+criteria:
+  inhalt:
+    name: "Inhalt"
+    indicators: ["Thema des Textes genannt", "Kernaussagen vollständig und korrekt wiedergegeben", "Keine Informationen, die nicht im Text stehen (Quellentreue)"]
+  aufgabenerfuellung:
+    name: "Aufgabenerfüllung"
+    indicators: ["Zusammenfassung statt Meinung oder Nacherzählung von Details", "Zahlen, Gründe und Folgen aus dem Text korrekt", "Eigene Worte statt auswendig gelernter Textstellen"]
+  situationsangemessenheit:
+    name: "Situationsangemessenheit"
+    indicators: ["Passend für die Lerngruppe (sachlich, kollegial)", "Quellenverweise: Im Text geht es um …, Der Autor erklärt, dass …"]
+  kohaerenz:
+    name: "Kohärenz und Aufbau"
+    indicators: ["Reihenfolge nachvollziehbar (Thema → Kernaussagen → ggf. Fazit des Textes)", "Verknüpfung der Aussagen"]
+  sprachliche_mittel:
+    name: "Sprachliche Mittel"
+    indicators: ["Redemittel der Wiedergabe (laut dem Text, es wird erwähnt, dass …)", "Paraphrasen statt Textübernahme"]
+  korrektheit:
+    name: "Korrektheit"
+    indicators: ["Satzbau, indirekte Rede bzw. dass-Sätze", "Fehler beeinträchtigen das Verständnis nicht"]
+  fluessigkeit:
+    name: "Flüssigkeit"
+    indicators: ["Sprechtempo und Pausen laut Messwerten", "Nutzt die Sprechzeit"]
+examples:
+  - transcript: >-
+      Im Text geht es darum, dass viele Studierende neben dem Studium arbeiten. Der wichtigste
+      Grund ist, dass die Mieten gestiegen sind und sie sonst ihr Leben nicht bezahlen können.
+      Andere wollen Kontakte knüpfen oder Berufserfahrung sammeln. Der Text erwähnt aber auch
+      Nachteile: Wer viel arbeitet, studiert länger und hat mehr Stress. Deshalb bieten manche
+      Hochschulen Kurse am Abend an.
+    note: "ca. 1:30 Minuten, Text über Nebenjobs"
+    score: 4
+    rationale: "Thema und die wichtigsten Aussagen korrekt in eigenen Worten, gute Verweise; die Ausnahme der Pandemiejahre fehlt."
+  - transcript: >-
+      Ich denke, Studenten müssen arbeiten, weil das Leben teuer ist. In meinem Land arbeiten
+      alle Studenten. Das ist gut für die Zukunft.
+    note: "ca. 30 Sekunden"
+    score: 1
+    rationale: "Eigene Meinung und Informationen, die nicht im Text stehen; kaum Kernaussagen, sehr kurz."
