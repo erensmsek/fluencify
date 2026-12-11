@@ -37,6 +37,29 @@ def _get_own_attempt(db: Session, attempt_id: uuid.UUID, user: User) -> Attempt:
     return attempt
 
 
+def grade_attempt(attempt: Attempt, task: Task, responses: dict) -> None:
+    """Cevapları puanlar ve denemeyi kapatır (commit çağıran yapar). Sınav oturumu da kullanır."""
+    total = 0
+    for item in task.items:
+        response = responses.get(item.id)
+        score = score_item(item, response)
+        total += score.points
+        attempt.responses.append(
+            ItemResponse(
+                item_id=item.id,
+                response=response,
+                is_correct=score.is_correct,
+                points=score.points,
+                max_points=score.max_points,
+                needs_review=score.needs_review,
+            )
+        )
+    attempt.raw_score = total
+    attempt.max_score = task.max_score()
+    attempt.status = "submitted"
+    attempt.submitted_at = datetime.now(UTC)
+
+
 def _result(attempt: Attempt, task: Task) -> AttemptResult:
     show_solutions = attempt.mode == "practice"
     by_id = {r.item_id: r for r in attempt.responses}
@@ -137,26 +160,7 @@ def submit_attempt(
     if attempt.status == "submitted":
         raise AppError(409, "ATTEMPT_ALREADY_SUBMITTED", "Dieser Versuch wurde bereits abgegeben.")
     task = get_task_or_404(db, attempt.task_id)
-
-    total = 0
-    for item in task.items:
-        response = body.responses.get(item.id)
-        score = score_item(item, response)
-        total += score.points
-        attempt.responses.append(
-            ItemResponse(
-                item_id=item.id,
-                response=response,
-                is_correct=score.is_correct,
-                points=score.points,
-                max_points=score.max_points,
-                needs_review=score.needs_review,
-            )
-        )
-    attempt.raw_score = total
-    attempt.max_score = task.max_score()
-    attempt.status = "submitted"
-    attempt.submitted_at = datetime.now(UTC)
+    grade_attempt(attempt, task, body.responses)
     db.commit()
     db.refresh(attempt)
     return _result(attempt, task)

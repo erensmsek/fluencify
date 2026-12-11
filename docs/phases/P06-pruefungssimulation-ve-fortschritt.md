@@ -1,6 +1,6 @@
 # P06 – Sınav Simülasyonu ve İlerleme Paneli
 
-**Durum:** Bekliyor · **Hedef:** Demo · **Önerilen pencere:** 15–16.12
+**Durum:** Devam ediyor · **Hedef:** Demo · **Önerilen pencere:** 15–16.12
 
 ## Amaç
 
@@ -19,7 +19,7 @@ P03 (Lesen görevleri ve içerik, ses oynatıcının exam modu), P04 (yazma ekra
 
 ## Görevler
 
-- [ ] **P06-T01 – Sınav oturumu (backend)**
+- [x] **P06-T01 – Sınav oturumu (backend)**
   - **Ne:** `exam_sessions` tablosu. `exams/` modülü:
     - `POST /api/exam-sessions` (exam_set_id).
     - `GET .../current`: geçerli görev, `current_deadline`, sıra numarası.
@@ -81,3 +81,14 @@ P03 (Lesen görevleri ve içerik, ses oynatıcının exam modu), P04 (yazma ekra
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-12 · eren · P06-T01: sınav oturumu (backend)
+
+- **Tablo:** `exam_sessions` (migration 0008): görev sırası oturum başında sabitlenir (`task_ids`), `current_index`, `current_attempt_id`, `current_deadline`, ara cevaplar `draft`, `speed`, sonuç `raw_score`/`max_score`. Her görev için `mode=exam`, `exam_session_id` dolu bir `Attempt` açılır (Hören'in tek dinleme kaydı `audio/{id}/played` bu denemeyle çalışır).
+- **API (`app/exams/router.py`):** `GET /api/exam-sets/{id}` (başlangıç ekranı: görevler, süreler, toplam), `POST /api/exam-sessions` (açık oturum varsa onu döndürür: 200), `GET …/current`, `POST …/answer` ve `POST …/next` (`task_index` zorunlu; geçerli görev değilse **409 TASK_CLOSED**), `GET …/result` (bitmeden 409).
+- **Süre kuralı:** zamanlayıcı yok; her istekte `deadline + 5 sn` geçmişse görev `draft` ile puanlanıp kapanır, sıradaki görevin süresi **öncekinin bitişinden** başlar (uzun süre uzak kalan kullanıcıda zincirleme kapanır). Görev süresi `app/exams/timing.py`: Lesen/Schreiben `work_seconds`; Hören preview + ses süresi (ffprobe, önbellekli) × dinleme sayısı + review; Sprechen okuma + muhatap sesi + hazırlık + konuşma + 30 sn yükleme payı.
+- **Demo hızlandırma:** `speed` (1–60) yalnızca `DEMO_MODE=true` iken; aksi hâlde 403 `SPEED_NOT_ALLOWED`.
+- **Puanlama:** alıştırmadaki kod `attempts.router.grade_attempt`'e taşındı, iki yer aynı kodu kullanıyor.
+- **Örnek set:** `content/_examples/exam_sets/ex-lesen-sim.yaml` (ex-les1…7, 53 dk). `lesen-sim-01` (P03-T07) gelince T03 onu kullanır.
+- **Testler:** `api/tests/test_exam_sessions.py` (sahte saat): 409 önceki/ileri görev, tolerans içi/dışı süre aşımı ve draft puanlama, sürdürme ve kalan süre, uzun yokluk → tümü kapanır, tam doğru çözüm → tam puan, başka kullanıcı 404, hız bayrağı, Hören/Sprechen süre hesabı.
+
