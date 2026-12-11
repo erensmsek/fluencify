@@ -163,13 +163,6 @@
       "punkteItem": "{points}/{max}",
       "pruefen": "Bitte prüfen Sie Ihre Antwort selbst: Sie ist nicht eindeutig richtig oder falsch.",
       "erklaerung": "Erklärung"
-    },
-    "modus": {
-      "pruefung": "Prüfungsmodus",
-      "pruefungHinweis": "Das Audio läuft nur einmal. Lösungen sehen Sie nach der Abgabe nicht.",
-      "uebungHinweis": "Übungsmodus: Sie können das Audio anhalten, zurückspulen und mehrmals hören.",
-      "zurPruefung": "Im Prüfungsmodus bearbeiten",
-      "zurUebung": "Zum Übungsmodus"
     }
   },
   "items": {
@@ -340,33 +333,6 @@
       "text": "Die Seite konnte nicht angezeigt werden. Bitte versuchen Sie es noch einmal.",
       "nochmal": "Erneut versuchen",
       "start": "Zur Startseite"
-    }
-  },
-  "audio": {
-    "player": "Audio",
-    "playerMitTitel": "Audio: {titel}",
-    "abspielen": "Abspielen",
-    "pause": "Pause",
-    "zurueck": "{n} Sekunden zurück",
-    "vor": "{n} Sekunden vor",
-    "position": "Position im Audio",
-    "tempo": "Geschwindigkeit",
-    "nochmal": "Nochmal hören",
-    "transkript": "Transkript",
-    "transkriptZeigen": "Transkript anzeigen",
-    "transkriptVerbergen": "Transkript ausblenden",
-    "transkriptHinweis": "Das Transkript können Sie sich ansehen, nachdem Sie das Audio einmal ganz gehört haben.",
-    "transkriptFehler": "Das Transkript konnte nicht geladen werden.",
-    "ladefehler": "Die Audiodatei konnte nicht geladen werden.",
-    "laedt": "Wird geladen …",
-    "einmal": "Sie hören den Text nur einmal",
-    "starten": "Audio starten",
-    "blockiert": "Ihr Browser hat die automatische Wiedergabe blockiert. Starten Sie das Audio bitte selbst.",
-    "phase": {
-      "preview": "Lesen Sie jetzt die Aufgaben. Das Audio startet in {zeit}.",
-      "listening": "Hören Sie jetzt zu.",
-      "review": "Sie haben noch {zeit}, um Ihre Antworten zu ergänzen.",
-      "done": "Die Hörzeit ist vorbei. Sie können jetzt abgeben."
     }
   }
 }

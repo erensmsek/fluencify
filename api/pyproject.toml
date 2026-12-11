@@ -22,7 +22,6 @@ dependencies = [
 dev = [
   "pytest>=8.2",
   "ruff>=0.6",
-  "ruamel.yaml>=0.18",  # tools/tts_generate.py testleri (transkript yazımı)
 ]
 
 [build-system]
