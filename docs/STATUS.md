@@ -26,7 +26,7 @@
 | P08 Öğretmen modülü (temel) | Bekliyor (opsiyonel) | 0/6 | Yalnızca P03–P06 15.12'ye kadar biterse |
 | P09 TestDaF komplett | Demodan sonra | – | |
 | P10 Öğrenme yolu A1–C1 | Demodan sonra | – | |
-| P11 Kelime kartları | Demodan sonra | – | |
+| P11 Kelime kartları | Demodan sonra | – | 11.12: T08 eklendi, `uni-sicher.pdf`'den yalnızca kelimeler (OCR), kaynakça gösterilmez |
 | P12 Canlı quiz ve oyunlaştırma | Demodan sonra | – | |
 | P13 Öğretmen modülü (genişletilmiş) | Demodan sonra | – | |
 | P14 Okul pilotu ve işletme | Demodan sonra | – | |
@@ -75,6 +75,7 @@
 
 | Tarih | Karar | Gerekçe |
 |---|---|---|
+| 2026-12-11 | **Kitaptan yalnızca kelime:** `uni-sicher.pdf`'den (P11-T08) yalnızca kelimeler alınır; alıştırma, cümle ve kutu metinleri alınmaz, kart açıklamaları ve örnekleri özgün. Uygulamada kaynakça gösterilmez, kaynak deste `meta`'sında iç kayıt. PDF commit edilmez. | Kelimeler tek başına telifli içerik sayılmaz; kitabın metinleri ve alıştırmaları kopyalanmaz (CLAUDE.md §3). |
 | 2026-12-11 | **LES-2'de sabit metin başı puanlanmaz:** metin başı görevin metin uyaranıdır, sıralanan 5 parça 5 puan eder. | Şema değişmeden P03-T01'deki açık soru kapandı; gerçek sınavdaki gibi başlangıç sabit, puan öğrenciye anlaşılır (ekrandaki 5 parça = 5 puan). |
 | 2026-12-10 | **Tek görevlik sınav modu:** `POST /api/attempts` `mode: "exam"` kabul eder; aynı görevde açık sınav denemesi varsa onu döndürür. Arayüzde `/aufgabe/<id>?modus=pruefung`. Sesin ilk çalınma anı `attempts.audio_played_at`'te; yenilemede ses baştan çalmaz, gerçek zamana göre kaldığı yerden sürer. | P03-T03 kabul kriteri (yenilemeye dayanıklı tek dinleme) sunucu kaydı gerektiriyor. P06'nın oturumlu sınavı (`exam_session_id`) bunun üstüne kurulur; sürdürme yalnızca oturumsuz denemeler için. |
 | 2026-12-10 | **Yeni fazlar P19 (çalışma planı algoritması, önceden P10-T08) ve P20 (ana sayfa "Heute": yapılacaklar listesi).** P19 seviye, sınav tarihi, hedef TDN, günlük süre ve sonuçlardan gerekçeli haftalık plan üretir; P20 bu planı girişte bugünün yapılacakları olarak gösterir. P20, ilerleme grafiklerini `/fortschritt`'e taşımayı öneriyor (P06-T06 ile koordinasyon gerekli). | Kullanıcı kararı (eren): öğrenci girişte ne yapacağını görmeli. Algoritma kural tabanlı ve deterministik, yapay zekâ yok. |
