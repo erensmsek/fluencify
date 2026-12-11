@@ -48,6 +48,21 @@ class Settings(BaseSettings):
     # true: önbellekte bu girdiye ait herhangi bir yanıt varsa API çağrılmaz (demo güvencesi)
     demo_mode: bool = False
 
+    # --- Konuşma: STT ve yükleme (P05-T03, 04 §5) ---
+    # Sıra: soldan sağa. groq → GROQ_API_KEY gerekir; local → STT_LOCAL_URL (stt-local servisi).
+    stt_provider_chain: str = "groq,local"
+    stt_groq_model: str = "whisper-large-v3"
+    stt_local_url: str = ""  # ör. http://stt-local:9000/v1 (docker compose --profile stt-local)
+    stt_local_model: str = "small"
+    stt_timeout_seconds: float = 60.0
+    stt_local_timeout_seconds: float = 300.0  # CPU'da 3 dk'lık kayıt birkaç dakika sürebilir
+    # API ve worker'ın paylaştığı geçici ses klasörü; dosyalar transkriptten sonra silinir.
+    speech_upload_dir: str = "/data/speech"
+    speech_max_bytes: int = 10 * 1024 * 1024
+    speech_max_seconds: float = 180.0
+    # Bir sebeple işlenmeden kalan ses dosyaları bu süreden sonra silinir (worker).
+    speech_orphan_hours: float = 24.0
+
     # --- LanguageTool (P04-T03, 04 §1) ---
     languagetool_url: str = "http://languagetool:8010"
     languagetool_timeout_seconds: float = 20.0

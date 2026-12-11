@@ -27,6 +27,12 @@ def test_media_is_served_with_range_support(client):
     assert client.get("/media/../.env").status_code == 404
 
 
+def test_media_hides_scenario_sources(client):
+    """P03-T04: _sources/ transkriptleri içerir; sınav kilidini atlatmamak için servis edilmez."""
+    assert client.get("/media/_sources/ex-audio.yaml").status_code == 404
+    assert client.get("/media/audio/tts-manifest.json").status_code == 200
+
+
 def test_exam_attempt_is_resumed_and_audio_played_once(user_client):
     first = _exam(user_client)
     assert first.status_code == 201

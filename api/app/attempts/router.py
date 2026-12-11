@@ -37,8 +37,33 @@ def _get_own_attempt(db: Session, attempt_id: uuid.UUID, user: User) -> Attempt:
     return attempt
 
 
-def _result(attempt: Attempt, task: Task) -> AttemptResult:
-    show_solutions = attempt.mode == "practice"
+def grade_attempt(attempt: Attempt, task: Task, responses: dict) -> None:
+    """Cevapları puanlar ve denemeyi kapatır (commit çağıran yapar). Sınav oturumu da kullanır."""
+    total = 0
+    for item in task.items:
+        response = responses.get(item.id)
+        score = score_item(item, response)
+        total += score.points
+        attempt.responses.append(
+            ItemResponse(
+                item_id=item.id,
+                response=response,
+                is_correct=score.is_correct,
+                points=score.points,
+                max_points=score.max_points,
+                needs_review=score.needs_review,
+            )
+        )
+    attempt.raw_score = total
+    attempt.max_score = task.max_score()
+    attempt.status = "submitted"
+    attempt.submitted_at = datetime.now(UTC)
+
+
+def _result(attempt: Attempt, task: Task, show_solutions: bool | None = None) -> AttemptResult:
+    # Alıştırmada çözüm hemen; sınav oturumunda oturum bitince (show_solutions: after_finish)
+    if show_solutions is None:
+        show_solutions = attempt.mode == "practice"
     by_id = {r.item_id: r for r in attempt.responses}
     items = []
     for item in task.items:
@@ -137,26 +162,7 @@ def submit_attempt(
     if attempt.status == "submitted":
         raise AppError(409, "ATTEMPT_ALREADY_SUBMITTED", "Dieser Versuch wurde bereits abgegeben.")
     task = get_task_or_404(db, attempt.task_id)
-
-    total = 0
-    for item in task.items:
-        response = body.responses.get(item.id)
-        score = score_item(item, response)
-        total += score.points
-        attempt.responses.append(
-            ItemResponse(
-                item_id=item.id,
-                response=response,
-                is_correct=score.is_correct,
-                points=score.points,
-                max_points=score.max_points,
-                needs_review=score.needs_review,
-            )
-        )
-    attempt.raw_score = total
-    attempt.max_score = task.max_score()
-    attempt.status = "submitted"
-    attempt.submitted_at = datetime.now(UTC)
+    grade_attempt(attempt, task, body.responses)
     db.commit()
     db.refresh(attempt)
     return _result(attempt, task)
@@ -169,7 +175,19 @@ def get_attempt(
     attempt = _get_own_attempt(db, attempt_id, user)
     if attempt.status != "submitted":
         raise AppError(409, "ATTEMPT_NOT_SUBMITTED", "Dieser Versuch wurde noch nicht abgegeben.")
-    return _result(attempt, get_task_or_404(db, attempt.task_id))
+    return _result(
+        attempt, get_task_or_404(db, attempt.task_id), _session_finished(db, attempt) or None
+    )
+
+
+def _session_finished(db: Session, attempt: Attempt) -> bool:
+    """Deneme bitmiş bir sınav oturumuna mı ait? (P06-T04: çözümler sınav sonunda açılır)"""
+    if attempt.exam_session_id is None:
+        return False
+    from app.exams.models import ExamSession  # döngüsel içe aktarmayı önler
+
+    s = db.get(ExamSession, attempt.exam_session_id)
+    return s is not None and s.status == "finished"
 
 
 @router.get("", response_model=AttemptHistory)

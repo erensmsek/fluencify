@@ -1,0 +1,46 @@
+# KI-Rubrik für SPR-1 (Rat geben) – P05-T05. Aufwärmaufgabe: wird NICHT benotet,
+# nur kurze Rückmeldung. Eigene Formulierungen nach den öffentlich beschriebenen Kriterien (research/01 §5).
+id: SPR-1
+skill: sprechen
+title: "Rat geben"
+scored: false
+task_summary: >-
+  Aufwärmaufgabe (45 Sekunden): Eine Kommilitonin oder ein Kommilitone schildert im privaten
+  Gespräch (z. B. in der Mensa) ein kleines Problem. Die lernende Person gibt Ratschläge und
+  Tipps, persönlich und freundlich (duzen ist passend).
+bands:
+  5: "Mehrere passende Ratschläge, begründet, natürlich formuliert; persönlicher, freundlicher Ton; flüssig."
+  4: "Passende Ratschläge mit kurzer Begründung; Ton passt; kleine Fehler oder Zögern."
+  3: "Ein bis zwei Ratschläge, wenig begründet; Ton teils unpassend; deutliche Fehler, aber verständlich."
+  2: "Ratschlag kaum erkennbar oder sehr knapp; viele Pausen und Fehler."
+  1: "Kaum Bezug zur Situation; nur einzelne Wörter."
+  0: "Keine verwertbare Antwort."
+criteria:
+  inhalt:
+    name: "Inhalt"
+    indicators: ["Ratschläge passen zum geschilderten Problem", "Mindestens ein Rat wird kurz begründet"]
+  aufgabenerfuellung:
+    name: "Aufgabenerfüllung"
+    indicators: ["Es werden tatsächlich Ratschläge gegeben (nicht nur Mitleid oder eigene Geschichte)"]
+  situationsangemessenheit:
+    name: "Situationsangemessenheit"
+    indicators: ["Persönliche, freundliche Anrede (du)", "Redemittel für Ratschläge: Du könntest …, An deiner Stelle würde ich …, Wie wäre es, wenn …"]
+  kohaerenz:
+    name: "Kohärenz"
+    indicators: ["Ratschläge verbunden (außerdem, oder, vielleicht auch)"]
+  sprachliche_mittel:
+    name: "Sprachliche Mittel"
+    indicators: ["Konjunktiv II für Ratschläge", "Alltagswortschatz passend"]
+  korrektheit:
+    name: "Korrektheit"
+    indicators: ["Verbstellung, Konjunktiv-Formen", "Fehler stören das Verständnis nicht"]
+  fluessigkeit:
+    name: "Flüssigkeit"
+    indicators: ["Spricht ohne lange Pausen", "Nutzt die Sprechzeit"]
+examples:
+  - transcript: >-
+      Ach, das kenne ich. Also, du könntest vielleicht in der Bibliothek lernen, da ist es ruhig.
+      Oder, äh, an deiner Stelle würde ich mit deinem Mitbewohner sprechen, vielleicht kann er
+      die Musik leiser machen. Und Kopfhörer helfen auch manchmal.
+    note: "Problem: laute WG beim Lernen, ca. 40 Sekunden"
+    rationale: "Drei passende Ratschläge, freundlicher Ton, Konjunktiv II korrekt. Rückmeldung: gut; ein Rat könnte begründet werden."

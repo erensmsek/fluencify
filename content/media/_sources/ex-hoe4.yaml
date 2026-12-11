@@ -1,0 +1,15 @@
+# Hören senaryosu (P03-T04). Üretmek için: python tools/tts_generate.py content/media/_sources/ex-hoe4.yaml
+# Biçim: içerik ekibi rehberindeki gibi "İsim (K/E): metin". (K) kadın, (E) erkek sesi alır.
+id: ex-hoe4
+task: content/_examples/ex-hoe4.yaml
+stimulus: s1
+dialog: |
+  Jana (K): Also, unsere Fachschaft soll ja bis nächste Woche eine Stellungnahme schreiben: Sollen in Zukunft alle Vorlesungen aufgezeichnet und online gestellt werden? Ich fange einfach mal an. Ich finde die Idee gut, vor allem für Leute, die neben dem Studium arbeiten müssen. Ich selbst arbeite zweimal pro Woche in einem Café und verpasse dadurch regelmäßig eine Statistikvorlesung. Mit einer Aufzeichnung könnte ich den Stoff abends nachholen.
+  Mehmet (E): Das verstehe ich, Jana. Trotzdem habe ich Bedenken. Wenn alles online ist, kommt irgendwann kaum noch jemand in den Hörsaal. Und dann fehlt genau das, was ein Studium ausmacht: Man stellt spontan eine Frage, man diskutiert nach der Vorlesung mit anderen, man lernt Leute kennen. Im ersten Semester habe ich meine Lerngruppe in der Mensa nach einer Vorlesung gefunden. Das wäre online nie passiert.
+  Sophie (K): Ich glaube, Mehmet, das hängt sehr vom Fach ab. In großen Einführungsvorlesungen mit fünfhundert Leuten stellt sowieso fast niemand eine Frage. Da ist der Hörsaal eher anonym. Für mich ist das Wichtigste etwas anderes: Ich habe eine Hörbehinderung, und in vielen Räumen verstehe ich die Lehrenden schlecht. Bei einer Aufzeichnung kann ich Untertitel einschalten oder die Lautstärke anpassen. Das wäre für mich eine riesige Erleichterung.
+  Lukas (E): Das ist ein wichtiger Punkt, den ich gar nicht bedacht hatte. Ich sehe allerdings ein praktisches Problem. Viele Lehrende wollen nicht gefilmt werden, weil sie Angst haben, dass Ausschnitte aus dem Zusammenhang gerissen und im Internet verbreitet werden. Ein Kollege meines Vaters ist Dozent, und genau das ist ihm einmal passiert. Wenn wir eine Pflicht fordern, werden wir also auf viel Widerstand stoßen.
+  Jana (K): Dann fordern wir eben keine Pflicht, sondern ein Angebot. Wer aufzeichnen möchte, bekommt Unterstützung und Technik von der Hochschule.
+  Mehmet (E): Damit könnte ich leben, wenn die Aufzeichnungen erst nach der Vorlesung online gehen und nicht live übertragen werden. Sonst sitzt man doch lieber zu Hause.
+  Sophie (K): Und die Aufnahmen sollten nur für Studierende mit Login sichtbar sein. Das würde auch Lukas' Problem lösen.
+  Lukas (E): Stimmt, damit wären sicher mehr Lehrende einverstanden. Ich würde außerdem vorschlagen, dass wir erst einmal ein Semester lang testen, wie die Aufzeichnungen genutzt werden. Danach können wir mit echten Zahlen argumentieren und nicht nur mit Vermutungen.
+  Jana (K): Gut, dann schreibe ich einen ersten Entwurf mit diesen Punkten und schicke ihn euch bis Freitag.

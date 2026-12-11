@@ -1,0 +1,15 @@
+# Lesen simülasyonu (örnek, P06): 7 örnek Lesen görevi resmi sıra ve sürelerle (4/5/15/6/9/7/7 dk).
+# Gerçek demo seti lesen-sim-01 (P03-T07) hazır olunca bunun yerine o kullanılır.
+id: ex-lesen-sim
+kind: section_simulation
+section: lesen
+exam_format: digital
+title: "Lesen – Simulation (Beispiel)"
+tasks: [ex-les1, ex-les2, ex-les3, ex-les4, ex-les5, ex-les6, ex-les7]
+rules:
+  enforce_timing: true
+  timing_scope: task
+  allow_back: false
+  auto_advance: true
+  show_solutions: after_finish
+score_estimate: linear_v1

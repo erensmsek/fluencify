@@ -1,0 +1,56 @@
+id: ex-les6
+schema_version: 1
+task_type: LES-6
+exam_format: digital
+skill: lesen
+level: C1
+topics: [bildung, wirtschaft]
+title: "Das duale Studium"
+instructions: >-
+  Lesen Sie den Text. Ordnen Sie jeder Aussage den passenden Begriff zu. Vier Begriffe passen nicht.
+timing:
+  work_seconds: 420
+stimulus:
+  - id: s1
+    kind: text
+    title: "Hörsaal und Betrieb: Chancen und Grenzen des dualen Studiums"
+    body: |
+      Das duale Studium verbindet ein Hochschulstudium mit regelmäßigen Praxisphasen in einem Unternehmen. Die Zahl der Angebote ist in den vergangenen zwanzig Jahren stark gestiegen, und viele Abiturientinnen und Abiturienten sehen darin einen idealen Einstieg ins Berufsleben.
+
+      Für die Studierenden liegt der offensichtlichste Gewinn im Gehalt, das sie während des gesamten Studiums vom Unternehmen erhalten. Sie sind damit finanziell unabhängig und müssen nicht nebenher jobben. Zudem sammeln sie früh Berufserfahrung, die ihnen später bei Bewerbungen einen Vorsprung verschafft. Allerdings ist die Belastung hoch: Semesterferien gibt es kaum, und Prüfungsphasen fallen oft mit anspruchsvollen Projekten im Betrieb zusammen. Wer sich mit Anfang zwanzig für mehrere Jahre an einen Arbeitgeber bindet, verliert außerdem einen Teil seiner beruflichen Beweglichkeit.
+
+      Die Unternehmen wiederum profitieren davon, dass sie ihre künftigen Fachkräfte genau nach ihren Bedürfnissen ausbilden können. Gerade in Branchen mit Personalmangel ist das ein wichtiges Argument. Hinzu kommt, dass die Studierenden die Abläufe im Betrieb nach dem Abschluss bereits kennen und deshalb kaum eingearbeitet werden müssen. Doch die Investition ist nicht ohne Risiko: Nicht wenige Absolventinnen und Absolventen wechseln kurz nach dem Abschluss zu einem besser bezahlenden Konkurrenten, und die Ausbildungskosten sind dann verloren.
+
+      Auch für die Hochschulen hat das Modell zwei Seiten. Die Zusammenarbeit mit der Wirtschaft bringt aktuelle Fragestellungen in die Lehre und oft auch zusätzliche Mittel. Kritiker befürchten jedoch, dass die Inhalte zu stark von den Interessen einzelner Betriebe bestimmt werden und die wissenschaftliche Unabhängigkeit darunter leidet. Außerdem ist die Betreuung aufwendig, weil Lehrende ihre Termine mit den Praxisphasen in zahlreichen Unternehmen abstimmen müssen.
+
+      Ob das duale Studium langfristig ein Erfolgsmodell bleibt, wird wohl davon abhängen, ob es gelingt, berufliche Praxis und wissenschaftliche Bildung in einem ausgewogenen Verhältnis zu halten.
+items:
+  - id: i1
+    type: match
+    prompt: "Welcher Begriff passt zu der Aussage?"
+    targets:
+      - {id: t1, text: "Wer dual studiert, kann ohne Nebenjob studieren, weil er durchgehend bezahlt wird."}
+      - {id: t2, text: "Ausgebildete Fachkräfte verlassen den Betrieb manchmal direkt nach dem Studium."}
+      - {id: t3, text: "Betriebe könnten zu viel Einfluss darauf bekommen, was gelehrt wird."}
+      - {id: t4, text: "Studierende legen sich früh auf einen Arbeitgeber fest."}
+    options:
+      - {id: chance_stud, text: "Chance für Studierende"}
+      - {id: risiko_stud, text: "Risiko für Studierende"}
+      - {id: chance_unt, text: "Chance für Unternehmen"}
+      - {id: risiko_unt, text: "Risiko für Unternehmen"}
+      - {id: chance_hs, text: "Chance für Hochschulen"}
+      - {id: risiko_hs, text: "Risiko für Hochschulen"}
+      - {id: chance_ges, text: "Chance für die Gesellschaft"}
+      - {id: risiko_ges, text: "Risiko für die Gesellschaft"}
+    answer: {t1: chance_stud, t2: risiko_unt, t3: risiko_hs, t4: risiko_stud}
+    explanation: >-
+      1: Absatz 2, Gehalt während des Studiums. 2: Absatz 3, Wechsel zum Konkurrenten. 3: Absatz 4,
+      Kritik an zu großem Einfluss der Betriebe. 4: Absatz 2, „verliert … berufliche Beweglichkeit“.
+scoring:
+  mode: auto
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-11

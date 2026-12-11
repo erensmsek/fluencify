@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, CircleAlert, RotateCcw, XCircle } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { useParams, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useCallback, useState } from "react";
@@ -10,10 +10,14 @@ import Link from "next/link";
 import { AudioPlayer, type AudioPhase } from "@/components/audio/audio-player";
 import { Loading } from "@/components/common/loading";
 import { StatusPanel } from "@/components/common/status-panel";
-import { initialValue, isAnswered, ItemView } from "@/components/items/item-view";
+import { initialValue, isAnswered } from "@/components/items/item-view";
+import {
+  isSpeakingTask,
+  SpeakingTask,
+} from "@/components/speaking/speaking-task";
+import { layoutEntry } from "@/components/tasks/registry";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { isWritingTask, WritingTask } from "@/components/writing/writing-task";
-import { cn } from "@/lib/utils";
 import { ApiError } from "@/lib/api";
 import {
   useExamAttempt,
@@ -24,7 +28,7 @@ import {
   type Attempt,
   type AttemptMode,
   type AttemptResult,
-  type ItemResult,
+  type Stimulus,
   type TaskPublic,
 } from "@/lib/tasks";
 
@@ -35,7 +39,8 @@ export function TaskView() {
   const tn = useTranslations("nav");
   const { id } = useParams<{ id: string }>();
   // ?modus=pruefung: tek görevlik sınav modu (ses bir kez, çözüm yok). Tam sınav: P06.
-  const mode: AttemptMode = useSearchParams().get("modus") === "pruefung" ? "exam" : "practice";
+  const mode: AttemptMode =
+    useSearchParams().get("modus") === "pruefung" ? "exam" : "practice";
   const { data: task, error, isPending } = useTask(id);
 
   if (isPending) return <Loading />;
@@ -45,7 +50,10 @@ export function TaskView() {
       <div className="flex flex-col gap-6">
         <BackLink />
         <StatusPanel title={notFound ? t("nichtGefunden") : t("ladefehler")}>
-          <Link href="/ueben" className={buttonVariants({ variant: "outline" })}>
+          <Link
+            href="/ueben"
+            className={buttonVariants({ variant: "outline" })}
+          >
             {tn("ueben")}
           </Link>
         </StatusPanel>
@@ -55,7 +63,17 @@ export function TaskView() {
   // key: başka bir göreve geçildiğinde cevaplar sıfırlansın.
   // Yazma görevleri (tek open_text item'ı, ör. SCH-1/SCH-2) kendi ekranını kullanır (P04-T06).
   if (isWritingTask(task)) return <WritingTask key={task.id} task={task} />;
-  if (mode === "exam") return <ExamTaskSolver key={`${task.id}-exam`} task={task} />;
+  // Konuşma görevleri (tek speech item'ı): SOPI akışı, alıştırma ve sınav modu (P05-T06).
+  if (isSpeakingTask(task))
+    return (
+      <SpeakingTask
+        key={`${task.id}-${mode}`}
+        task={task}
+        exam={mode === "exam"}
+      />
+    );
+  if (mode === "exam")
+    return <ExamTaskSolver key={`${task.id}-exam`} task={task} />;
   return <TaskSolver key={task.id} task={task} />;
 }
 
@@ -78,14 +96,26 @@ function ExamTaskSolver({ task }: { task: TaskPublic }) {
     );
   }
   // key: yeni deneme = sıfırdan cevaplar ve oynatıcı.
-  return <TaskSolver key={attempt.data.id} task={task} exam={{ attempt: attempt.data, reset }} />;
+  return (
+    <TaskSolver
+      key={attempt.data.id}
+      task={task}
+      exam={{ attempt: attempt.data, reset }}
+    />
+  );
 }
 
 function freshAnswers(task: TaskPublic): Record<string, unknown> {
   return Object.fromEntries(task.items.map((i) => [i.id, initialValue(i)]));
 }
 
-function TaskSolver({ task, exam }: { task: TaskPublic; exam?: { attempt: Attempt; reset: () => void } }) {
+function TaskSolver({
+  task,
+  exam,
+}: {
+  task: TaskPublic;
+  exam?: { attempt: Attempt; reset: () => void };
+}) {
   const t = useTranslations("aufgabe");
   const [answers, setAnswers] = useState(() => freshAnswers(task));
   const [result, setResult] = useState<AttemptResult | null>(null);
@@ -97,15 +127,19 @@ function TaskSolver({ task, exam }: { task: TaskPublic; exam?: { attempt: Attemp
 
   const resultsById = new Map(result?.items.map((r) => [r.item_id, r]));
   const open = task.items.filter((i) => !isAnswered(i, answers[i.id])).length;
-  const hasStimulus = task.stimulus.length > 0;
+  // Görev tipine özgü düzen (P03-T01, components/tasks/registry.ts); yoksa varsayılan düzen.
+  const layout = layoutEntry(task);
 
   function onSubmit() {
-    submit.mutate({ responses: answers, attemptId: exam?.attempt.id }, {
-      onSuccess: (r) => {
-        setResult(r);
-        window.scrollTo({ top: 0, behavior: "smooth" });
+    submit.mutate(
+      { responses: answers, attemptId: exam?.attempt.id },
+      {
+        onSuccess: (r) => {
+          setResult(r);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        },
       },
-    });
+    );
   }
 
   function restart() {
@@ -121,77 +155,70 @@ function TaskSolver({ task, exam }: { task: TaskPublic; exam?: { attempt: Attemp
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  const renderStimulus = (s: Stimulus) => (
+    <StimulusView
+      key={s.id}
+      stimulus={s}
+      taskId={task.id}
+      audio={
+        exam && s.kind === "audio" && s.src ? (
+          <AudioPlayer
+            mode="exam"
+            src={s.src}
+            label={s.title}
+            previewSeconds={task.timing.preview_seconds}
+            reviewSeconds={task.timing.review_seconds}
+            playedAt={exam.attempt.audio_played_at[s.id] ?? null}
+            onPlayStart={() =>
+              markPlayed.mutate({
+                attemptId: exam.attempt.id,
+                stimulusId: s.id,
+              })
+            }
+            onPhaseChange={onPhaseChange}
+          />
+        ) : undefined
+      }
+    />
+  );
+
+  const footer = result ? (
+    <Button size="lg" className="self-start" onClick={restart}>
+      <RotateCcw />
+      {t("nochmal")}
+    </Button>
+  ) : (
+    <div className="flex flex-col items-start gap-2">
+      {open > 0 && (
+        <p className="text-sm text-muted-foreground">
+          {t("offen", { n: open })}
+        </p>
+      )}
+      {submit.isError && <p className="text-sm text-error">{t("fehler")}</p>}
+      <Button size="lg" onClick={onSubmit} disabled={submit.isPending}>
+        {submit.isPending ? t("wirdAbgegeben") : t("abgeben")}
+      </Button>
+    </div>
+  );
+
   return (
     <div className="flex flex-col gap-6">
-      <TaskHeader task={task}>{hasAudio(task) && <ModeSwitch task={task} exam={!!exam} />}</TaskHeader>
+      <TaskHeader task={task}>
+        {hasAudio(task) && <ModeSwitch task={task} exam={!!exam} />}
+      </TaskHeader>
 
       {result && <ResultSummary result={result} onRestart={restart} />}
 
-      <div className={cn("grid gap-6", hasStimulus && "lg:grid-cols-2")}>
-        {hasStimulus && (
-          <div className="flex flex-col gap-4 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:self-start lg:overflow-y-auto">
-            {task.stimulus.map((s) => (
-              <StimulusView
-                key={s.id}
-                stimulus={s}
-                taskId={task.id}
-                audio={
-                  exam && s.kind === "audio" && s.src ? (
-                    <AudioPlayer
-                      mode="exam"
-                      src={s.src}
-                      label={s.title}
-                      previewSeconds={task.timing.preview_seconds}
-                      reviewSeconds={task.timing.review_seconds}
-                      playedAt={exam.attempt.audio_played_at[s.id] ?? null}
-                      onPlayStart={() => markPlayed.mutate({ attemptId: exam.attempt.id, stimulusId: s.id })}
-                      onPhaseChange={onPhaseChange}
-                    />
-                  ) : undefined
-                }
-              />
-            ))}
-          </div>
-        )}
-        <div className="flex flex-col gap-4">
-          {task.items.map((item, i) => (
-            <section
-              key={item.id}
-              aria-label={t("frage", { n: i + 1 })}
-              className="flex flex-col gap-3 rounded-2xl border bg-surface px-5 pt-[18px] pb-5"
-            >
-              {task.items.length > 1 && (
-                <p className="text-[11px] font-semibold tracking-[1px] text-muted-foreground uppercase">
-                  {t("frage", { n: i + 1 })}
-                </p>
-              )}
-              <ItemView
-                item={item}
-                value={answers[item.id]}
-                onChange={(v) => setAnswers((a) => ({ ...a, [item.id]: v }))}
-                disabled={!!result || submit.isPending}
-                result={resultsById.get(item.id)}
-              />
-              {resultsById.has(item.id) && <ItemFeedback result={resultsById.get(item.id)!} />}
-            </section>
-          ))}
-
-          {result ? (
-            <Button size="lg" className="self-start" onClick={restart}>
-              <RotateCcw />
-              {t("nochmal")}
-            </Button>
-          ) : (
-            <div className="flex flex-col items-start gap-2">
-              {open > 0 && <p className="text-sm text-muted-foreground">{t("offen", { n: open })}</p>}
-              {submit.isError && <p className="text-sm text-error">{t("fehler")}</p>}
-              <Button size="lg" onClick={onSubmit} disabled={submit.isPending}>
-                {submit.isPending ? t("wirdAbgegeben") : t("abgeben")}
-              </Button>
-            </div>
-          )}
-        </div>
-      </div>
+      <layout.component
+        task={task}
+        answers={answers}
+        setAnswer={(itemId, v) => setAnswers((a) => ({ ...a, [itemId]: v }))}
+        disabled={!!result || submit.isPending}
+        results={resultsById}
+        renderStimulus={renderStimulus}
+        footer={footer}
+        exam={!!exam}
+      />
     </div>
   );
 }
@@ -202,9 +229,18 @@ function ModeSwitch({ task, exam }: { task: TaskPublic; exam: boolean }) {
   const href = `/aufgabe/${encodeURIComponent(task.id)}${exam ? "" : "?modus=pruefung"}`;
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]">
-      {exam && <span className="rounded-md bg-primary-subtle px-2 py-0.5 font-semibold text-primary">{t("pruefung")}</span>}
-      <span className="text-muted-foreground">{exam ? t("pruefungHinweis") : t("uebungHinweis")}</span>
-      <Link href={href} className="font-medium text-primary underline-offset-4 hover:underline">
+      {exam && (
+        <span className="rounded-md bg-primary-subtle px-2 py-0.5 font-semibold text-primary">
+          {t("pruefung")}
+        </span>
+      )}
+      <span className="text-muted-foreground">
+        {exam ? t("pruefungHinweis") : t("uebungHinweis")}
+      </span>
+      <Link
+        href={href}
+        className="font-medium text-primary underline-offset-4 hover:underline"
+      >
         {exam ? t("zurUebung") : t("zurPruefung")}
       </Link>
     </div>
@@ -212,27 +248,46 @@ function ModeSwitch({ task, exam }: { task: TaskPublic; exam: boolean }) {
 }
 
 /** Sonuç özeti (Figma 30:146): yüzde halkası, puan, "Nochmal üben". */
-function ResultSummary({ result, onRestart }: { result: AttemptResult; onRestart: () => void }) {
+function ResultSummary({
+  result,
+  onRestart,
+}: {
+  result: AttemptResult;
+  onRestart: () => void;
+}) {
   const t = useTranslations("aufgabe");
   const auto = result.max_score > 0;
-  const pct = auto ? Math.round(((result.raw_score ?? 0) / result.max_score) * 100) : 0;
+  const pct = auto
+    ? Math.round(((result.raw_score ?? 0) / result.max_score) * 100)
+    : 0;
   return (
     <section
       aria-live="polite"
       className="flex flex-wrap items-center gap-x-6 gap-y-4 rounded-2xl border-[1.5px] border-tinte-200 bg-surface px-5 py-5 md:px-7 md:py-6"
     >
       {auto && <ScoreRing pct={pct} />}
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <h2 className="text-[13px] font-semibold tracking-[0.4px] text-muted-foreground">{t("ergebnis.titel")}</h2>
+      <div className="flex min-w-40 flex-1 flex-col gap-1">
+        <h2 className="text-[13px] font-semibold tracking-[0.4px] text-muted-foreground">
+          {t("ergebnis.titel")}
+        </h2>
         {auto ? (
           <p className="font-heading text-2xl font-bold tracking-[-0.6px] md:text-[30px]">
-            {t("ergebnis.punkte", { raw: result.raw_score ?? 0, max: result.max_score })}
+            {t("ergebnis.punkte", {
+              raw: result.raw_score ?? 0,
+              max: result.max_score,
+            })}
           </p>
         ) : (
-          <p className="text-muted-foreground">{t("ergebnis.nichtAutomatisch")}</p>
+          <p className="text-muted-foreground">
+            {t("ergebnis.nichtAutomatisch")}
+          </p>
         )}
       </div>
-      <Button variant="outline" onClick={onRestart} className="h-10 rounded-[10px] [&_svg]:size-4">
+      <Button
+        variant="outline"
+        onClick={onRestart}
+        className="h-10 rounded-[10px] [&_svg]:size-4"
+      >
         <RotateCcw />
         {t("nochmal")}
       </Button>
@@ -247,7 +302,14 @@ function ScoreRing({ pct }: { pct: number }) {
   return (
     <div className="relative size-[72px] shrink-0">
       <svg viewBox="0 0 72 72" className="size-full -rotate-90" aria-hidden>
-        <circle cx="36" cy="36" r={r} fill="none" strokeWidth="8" className="stroke-subtle" />
+        <circle
+          cx="36"
+          cy="36"
+          r={r}
+          fill="none"
+          strokeWidth="8"
+          className="stroke-subtle"
+        />
         <circle
           cx="36"
           cy="36"
@@ -259,40 +321,9 @@ function ScoreRing({ pct }: { pct: number }) {
           className="stroke-primary"
         />
       </svg>
-      <span className="absolute inset-0 flex items-center justify-center font-heading text-lg font-bold">{pct} %</span>
-    </div>
-  );
-}
-
-function ItemFeedback({ result }: { result: ItemResult }) {
-  const t = useTranslations("aufgabe.ergebnis");
-  if (!result.auto_scored) return null;
-  const state = result.is_correct ? "richtig" : result.points > 0 ? "teilweise" : "falsch";
-  const Icon = state === "richtig" ? CheckCircle2 : state === "teilweise" ? CircleAlert : XCircle;
-  return (
-    <div className="mt-1 flex flex-col gap-2 border-t pt-4 text-sm">
-      <p
-        className={cn(
-          "inline-flex items-center gap-1.5 font-semibold",
-          state === "richtig" && "text-success",
-          state === "teilweise" && "text-warning",
-          state === "falsch" && "text-error",
-        )}
-      >
-        <Icon className="size-4" />
-        {t(state)}
-        {result.max_points > 1 && (
-          <span className="font-normal text-muted-foreground">
-            · {t("punkteItem", { points: result.points, max: result.max_points })}
-          </span>
-        )}
-      </p>
-      {result.needs_review && <p className="text-warning">{t("pruefen")}</p>}
-      {result.explanation && (
-        <p className="leading-[21px]">
-          <span className="font-medium">{t("erklaerung")}:</span> {result.explanation}
-        </p>
-      )}
+      <span className="absolute inset-0 flex items-center justify-center font-heading text-lg font-bold">
+        {pct} %
+      </span>
     </div>
   );
 }

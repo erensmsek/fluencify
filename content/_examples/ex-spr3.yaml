@@ -1,0 +1,43 @@
+id: ex-spr3
+schema_version: 1
+task_type: SPR-3
+exam_format: digital
+skill: sprechen
+level: B2
+topics: [hochschule_alltag, digitalisierung]
+title: "Prüfungen am Computer"
+instructions: >-
+  Sie bereiten mit Ihrer Lerngruppe eine Diskussion vor. Lesen Sie den Text. Sie haben dafür
+  vier Minuten Zeit. Danach wird der Text ausgeblendet. Fassen Sie den Text für Ihre Lerngruppe
+  zusammen: Worum geht es, und was sind die wichtigsten Aussagen? Sie sprechen zwei Minuten.
+timing:
+  prep_seconds: 30
+  answer_seconds: 120
+  stimulus_visible_seconds: 240
+stimulus:
+  - id: s1
+    kind: text
+    title: "Klausur per Mausklick"
+    body: |
+      An immer mehr Hochschulen schreiben Studierende ihre Klausuren nicht mehr auf Papier, sondern am Computer. An einer mittelgroßen Universität in Norddeutschland finden inzwischen fast die Hälfte aller Prüfungen in einem eigenen Prüfungszentrum mit 200 Rechnern statt. Vor fünf Jahren waren es noch weniger als zehn Prozent. Andere Hochschulen planen ähnliche Zentren oder lassen Prüfungen auf den eigenen Laptops der Studierenden schreiben.
+
+      Die Hochschulen nennen dafür vor allem praktische Gründe. Lehrende müssen keine Handschriften mehr entziffern, und Aufgaben mit festen Lösungen, etwa Multiple-Choice-Fragen, werden automatisch ausgewertet. Dadurch erhalten die Studierenden ihre Noten oft schon nach wenigen Tagen statt nach mehreren Wochen. Außerdem lassen sich Aufgaben mit Videos, Diagrammen oder Programmcode stellen, die auf Papier nicht möglich wären.
+
+      Viele Studierende begrüßen die Entwicklung, weil sie ohnehin am Laptop mitschreiben und schneller tippen als schreiben. In einer Befragung gaben allerdings rund ein Drittel an, dass sie am Bildschirm nervöser seien. Sie befürchten technische Probleme, zum Beispiel einen Absturz kurz vor Ende der Prüfungszeit. Die Hochschulen speichern die Antworten deshalb jede Minute automatisch, sodass bei einem Fehler höchstens wenige Sätze verloren gehen.
+
+      Kritik kommt auch von einigen Lehrenden. Sie weisen darauf hin, dass sich in Fächern wie Mathematik oder Chemie Rechenwege und Formeln am Computer nur umständlich darstellen lassen. Zudem sei der Aufbau eines Prüfungszentrums teuer: Neben den Geräten brauche man Personal, das bei Störungen sofort helfen kann.
+
+      Fachleute empfehlen daher, Prüfungen nicht vollständig zu digitalisieren, sondern je nach Fach zu entscheiden. Wichtig sei außerdem, dass Studierende das Prüfungssystem vorher in Probeklausuren kennenlernen. Nur so könne man vermeiden, dass die Technik und nicht das Wissen über das Ergebnis entscheidet.
+items:
+  - id: i1
+    type: speech
+    prompt: "Fassen Sie den Text für Ihre Lerngruppe zusammen."
+scoring:
+  mode: rubric_ai
+  rubric_id: SPR-3
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-12

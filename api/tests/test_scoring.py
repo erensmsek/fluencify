@@ -216,3 +216,37 @@ def test_open_text_not_auto_scored():
     item = OpenTextItem.model_validate({"id": "i1", "type": "open_text"})
     s = score_item(item, "Ein Text")
     assert (s.points, s.max_points, s.is_correct) == (0, 0, False)
+
+
+# --------------------------------------------------------------------------- HOE-1 (P03-T04)
+
+
+def _hoe1_items():
+    from pathlib import Path
+
+    import yaml
+
+    from app.content.schema import Task
+
+    path = Path(__file__).resolve().parents[2] / "content" / "_examples" / "ex-hoe1.yaml"
+    task = Task.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+    return {i.id: i for i in task.items}
+
+
+@pytest.mark.parametrize(
+    ("item_id", "response", "points"),
+    [
+        ("i1", "mindestens 2 Monate", 1),
+        ("i1", "zwei monate", 1),
+        ("i2", "450 €", 1),
+        ("i3", "6 Wochen vor Beginn", 1),
+        ("i4", "Prüfungsausschuss", 1),
+        ("i4", "Pruefungsausschuss", 1),  # umlaut yazımı
+        ("i4", "Prufungsausschuss", 1),  # bir harf hata (6+ harf)
+        ("i4", "Professor", 0),
+        ("i5", "dienstags", 1),
+        ("i5", "Mittwoch", 0),
+    ],
+)
+def test_hoe1_short_answers_are_tolerant(item_id, response, points):
+    assert score_item(_hoe1_items()[item_id], response).points == points

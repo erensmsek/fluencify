@@ -42,8 +42,28 @@ export type Submission = {
   created_at: string;
   finished_at: string | null;
   feedback: WritingFeedback | null;
+  /** Konuşma (P05): STT'den hemen sonra dolar, değerlendirme bitmeden. */
+  transcript?: string | null;
+  duration_sec?: number | null;
+  speech_metrics?: SpeechMetrics | null;
   /** Bu kullanıcı geri bildirimi "Feedback melden" ile bildirdi mi? */
   reported: boolean;
+};
+
+/** Akıcılık ölçüleri; arayüzde "Flüssigkeit (Schätzung)". Telaffuz ölçülmez. */
+export type SpeechMetrics = {
+  speaking_seconds: number;
+  word_count: number;
+  words_per_minute: number;
+  pause_count: number;
+  long_pause_count: number;
+  filler_count: number;
+  speaking_time_ratio: number;
+  mean_word_confidence: number | null;
+  fluency_band: "niedrig" | "mittel" | "hoch";
+  fillers: string[];
+  /** [Wort, Start, Ende] (s) – für Pausen im Transkript. */
+  words?: [string, number, number][];
 };
 
 const POLL_MS = 2000;
@@ -52,9 +72,11 @@ const POLL_MS = 2000;
 export function useSubmission(id: string | null) {
   return useQuery({
     queryKey: ["submission", id],
-    queryFn: () => apiFetch<Submission>(`/api/submissions/${encodeURIComponent(id!)}`),
+    queryFn: () =>
+      apiFetch<Submission>(`/api/submissions/${encodeURIComponent(id!)}`),
     enabled: !!id,
-    refetchInterval: (q) => (isFinished(q.state.data?.status) ? false : POLL_MS),
+    refetchInterval: (q) =>
+      isFinished(q.state.data?.status) ? false : POLL_MS,
     // Sekme arka plandayken de sorgulamaya devam et: öğrenci beklerken başka sekmeye geçebilir.
     refetchIntervalInBackground: true,
     retry: 2,
@@ -62,7 +84,10 @@ export function useSubmission(id: string | null) {
 }
 
 /** Gönderim adımları arasında saklanan ilerleme (taslakla birlikte localStorage'a yazılır). */
-export type SendProgress = { attemptId: string | null; attemptSubmitted: boolean };
+export type SendProgress = {
+  attemptId: string | null;
+  attemptSubmitted: boolean;
+};
 
 type SendInput = {
   taskId: string;
@@ -81,7 +106,13 @@ type SendInput = {
 export function useSendWriting() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async ({ taskId, itemId, text, progress, onProgress }: SendInput) => {
+    mutationFn: async ({
+      taskId,
+      itemId,
+      text,
+      progress,
+      onProgress,
+    }: SendInput) => {
       const p = { ...progress };
       if (!p.attemptId) {
         // Not: API şimdilik yalnızca "practice" kabul ediyor; sınav modu P06'da eklenecek.
@@ -100,10 +131,13 @@ export function useSendWriting() {
         p.attemptSubmitted = true;
         onProgress({ ...p });
       }
-      return apiFetch<{ id: string; status: SubmissionStatus }>("/api/submissions/writing", {
-        method: "POST",
-        body: JSON.stringify({ attempt_id: p.attemptId, text }),
-      });
+      return apiFetch<{ id: string; status: SubmissionStatus }>(
+        "/api/submissions/writing",
+        {
+          method: "POST",
+          body: JSON.stringify({ attempt_id: p.attemptId, text }),
+        },
+      );
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["tasks"] });
@@ -117,12 +151,19 @@ export function useRetrySubmission() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (id: string) =>
-      apiFetch<Submission>(`/api/submissions/${encodeURIComponent(id)}/retry`, { method: "POST" }),
+      apiFetch<Submission>(`/api/submissions/${encodeURIComponent(id)}/retry`, {
+        method: "POST",
+      }),
     onSuccess: (sub) => qc.setQueryData(["submission", sub.id], sub),
   });
 }
 
-export const REPORT_REASONS = ["bewertung", "fehlermarkierung", "unverstaendlich", "sonstiges"] as const;
+export const REPORT_REASONS = [
+  "bewertung",
+  "fehlermarkierung",
+  "unverstaendlich",
+  "sonstiges",
+] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number];
 
 /** "Feedback melden": gerekçe ve isteğe bağlı yorumla kaydedilir (P04-T07). */
@@ -130,11 +171,16 @@ export function useReportFeedback(submissionId: string) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (body: { reason: ReportReason; comment?: string }) =>
-      apiFetch<{ id: string }>(`/api/submissions/${encodeURIComponent(submissionId)}/report`, {
-        method: "POST",
-        body: JSON.stringify(body),
-      }),
+      apiFetch<{ id: string }>(
+        `/api/submissions/${encodeURIComponent(submissionId)}/report`,
+        {
+          method: "POST",
+          body: JSON.stringify(body),
+        },
+      ),
     onSuccess: () =>
-      qc.setQueryData<Submission>(["submission", submissionId], (s) => (s ? { ...s, reported: true } : s)),
+      qc.setQueryData<Submission>(["submission", submissionId], (s) =>
+        s ? { ...s, reported: true } : s,
+      ),
   });
 }

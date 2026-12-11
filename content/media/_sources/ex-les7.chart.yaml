@@ -1,0 +1,12 @@
+# Grafik tanımı (P03-T06). Üretmek için: python tools/chart_generate.py content/media/_sources/ex-les7.chart.yaml
+id: ex-les7
+task: content/_examples/ex-les7.yaml
+stimulus: s2
+type: bar
+title: "Verkehrsmittel auf dem Weg zur Hochschule"
+x: Verkehrsmittel
+series: ["vor 5 Jahren", "heute"]
+y_label: "Anteil der Studierenden"
+unit: "%"
+source: "Quelle: Befragung an einer Hochschule in Norddeutschland, n = 2.400 (fiktive Daten)"
+data: ex-les7.csv

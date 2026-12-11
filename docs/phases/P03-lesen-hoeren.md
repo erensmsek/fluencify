@@ -18,17 +18,17 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 
 ## Görevler
 
-- [ ] **P03-T01 – Lesen düzenleri: LES-1…LES-4 (M)**
+- [x] **P03-T01 – Lesen düzenleri: LES-1…LES-4 (M)**
   - **Ne:** Görev tipine özgü sunumlar:
     - LES-1: boşluklar metnin içinde, seçenekler yan panelde.
-    - LES-2: 5 metin parçasını sıralama; ilk parça sabit gösterilir (gerçek sınavdaki gibi). Puan parça başına (02 §5). İlk parça sabit gösterilirse o parça puanlamaya dahil edilmez; P03'te kararlaştırılır.
+    - LES-2: 5 metin parçasını sıralama; ilk parça sabit gösterilir (gerçek sınavdaki gibi). Puan parça başına (02 §5). Karar (2026-12-11): sabit metin başı görevin metin uyaranıdır (`stimulus`), sıralanan 5 parçaya dahil değildir ve puanlanmaz.
     - LES-3: uzun metin, kaydırılabilir; sorular sabit sağ panelde.
     - LES-4: işaretli metin bölümleri ↔ 8 Sprachhandlung seçeneği.
 
     `task_type` → düzen eşlemesi `components/tasks/registry.ts` dosyasında tutulur. Yeni görev tipi = yeni kayıt.
   - **Kabul:** `_examples` içinde her tip için bir görev uçtan uca çözülür. Düzen 1280 px ve 360 px genişlikte kullanılabilir.
 
-- [ ] **P03-T02 – Lesen düzenleri: LES-5…LES-7 (S)**
+- [x] **P03-T02 – Lesen düzenleri: LES-5…LES-7 (S)**
   - **Ne:**
     - LES-5: 7 ifade × 4 kategori tablosu.
     - LES-6: 4 ifade ↔ 8 seçenekli kavram çifti.
@@ -43,7 +43,7 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
     Durum aşamaları (`preview → listening → review → done`) bileşen dışına olay olarak verilir (P06 sınav motoru kullanacak). Medya `/media/...` üzerinden servis edilir.
   - **Kabul:** Exam modunda sayfa yenilense bile ses baştan oynamaz (dinlenme durumu deneme kaydında `audio_played_at` olarak tutulur). Practice modunda bütün kontroller çalışır.
 
-- [ ] **P03-T04 – Hören düzenleri: HOE-1, HOE-6, HOE-7 (M), HOE-4 (S)**
+- [x] **P03-T04 – Hören düzenleri: HOE-1, HOE-6, HOE-7 (M), HOE-4 (S)**
   - **Ne:**
     - HOE-1: "Übersicht" tablosu ve hücrelerde `short_answer` alanları.
     - HOE-6: 5 MC.
@@ -57,7 +57,7 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
   - **Ne:** `tools/tts_generate.py`: senaryo YAML'ı ([05 §4](../05-icerik-uretim-sureci.md#4-ses-üretimi-hören)) → Piper ile satır satır sentez → duraklamalarla birleştirme → ffmpeg ile ses düzeyi normalleştirme → `content/media/audio/<id>.mp3`. Transkripti görev dosyasının `stimulus.transcript` alanına yazar. Almanca Piper seslerinden en az 2 kadın + 2 erkek ses dinlenip seçilir ve `tools/voices.yaml` dosyasına kaydedilir.
   - **Kabul:** 2 konuşmacılı örnek bir senaryo tek komutla mp3'e dönüşür. Sesler ayırt edilebilir. Script aynı girdiyle aynı çıktıyı verir.
 
-- [ ] **P03-T06 – Grafik üretimi**
+- [x] **P03-T06 – Grafik üretimi**
   - **Ne:** `tools/chart_generate.py`: CSV/JSON veri + başlık/eksen/kaynak → sınav tarzında sade PNG (matplotlib, Almanca etiketler, ondalık virgül). Çubuk, çizgi ve pasta grafik türleri. Veri ayrıca görev YAML'ına (`stimulus.data`) yazılır (LLM değerlendirmesi için, bkz. P04).
   - **Kabul:** LES-7 ve SCH-2 örnek görevleri için grafik üretilir, `validate_content` medya kontrolünden geçer.
 
@@ -84,6 +84,43 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-12 · eren · P03-T06 bitti (grafik üretimi)
+
+- **Araç:** `tools/chart_generate.py` (`*.chart.yaml` tanımı + CSV/JSON/satır listesi → `content/media/charts/<id>.png`). Türler: çubuk (gruplu), çizgi, pasta. Almanca sayı biçimi (`format_de`), birimden önce boşluk ("12 %"). Görevdeki grafik uyaranına `src`, `data` ve yoksa `alt` yazılır (ruamel, yorumlar korunur). Ayrıntı ve kullanım: `docs/05` §5.
+- **Tekrarlanabilir:** PNG meta verisinde sürüm/tarih yok; aynı tanım aynı imajda aynı baytları verir (test). Repoya giren grafikler Docker `tools` imajıyla üretilir; `matplotlib` `tools/requirements-tools.txt`'e eklendi (imajı yeniden kurmak gerekir: `docker compose --profile tools build tools`).
+- **Örnekler:** LES-7 grafiği artık PNG (önceki elle yazılmış tablo yerine). Yeni `ex-sch2` (SCH-2, metin + çizgi grafik, `rubric_id: SCH-2`): P04-T08'in örnek görevleri bu yolla üretilebilir.
+- **Web:** Grafik görseli varsa altında "Daten als Tabelle anzeigen" (`<details>`, aynı `ChartData` tablosu). Grafik yazıları dar sütunda okunabilsin diye büyük tutuldu.
+- **Testler:** `api/tests/test_chart_generate.py` (sayı biçimi, CSV, hatalar, görev yazımı, PNG; `matplotlib` yoksa çizim testleri atlanır, CI'da atlanıyor) ve repodaki tanımların görevlerle uyumu. `tts_generate.py` artık `*.chart.yaml` dosyalarını atlıyor (ikisi de `_sources/` altında).
+- **P03'te kod görevleri bitti** (T01–T06). Kalanlar içerik: T07 (Lesen içeriği), T08 (Hören içeriği), T09 (strateji kartları).
+
+### 2026-12-11 · eren · P03-T04 bitti (HOE-1/4/6/7 düzenleri)
+
+- **Ortak iskelet:** `tasks/hoeren-parts.tsx` → `HoerenFrame`: tek sütun (ses → görevler → gönder). Alıştırma modunda gönderimden sonra `TranscriptReview` ("Transkript mit Lösungsstellen") çıkar; sınav modunda çıkmaz (`LayoutProps.exam` yeni).
+- **Çözüm yerleri:** Şemaya alan eklenmedi. Item'ın `explanation` alıntıları („…“) transkriptte aranır ve soru numarasıyla işaretlenir (`web/src/lib/hoeren-layout.ts`). Alıntı önünde "3:" varsa o numara kullanılır (HOE-4: tek item, 6 ifade). **İçerik kuralı** `docs/05` §3'e eklendi; test: `test_hoeren_explanation_quotes_appear_in_transcript`. Açıklamalar görev ayrıntısında değil sonuçta geldiği için transkript ancak gönderimden sonra işaretlenebiliyor.
+- **HOE-1:** "Übersicht" tablosu (`<dl>`, solda item `prompt`, sağda kısa cevap), mobilde alt alta. Puanlama P02-T05 kurallarıyla; umlaut/yazım toleransı testi `test_hoe1_short_answers_are_tolerant`.
+- **HOE-4:** Kişi rozetleri (baş harf, beceri renkleri) + `CategoryCards` (LES-5'ten ayrıldı, `tasks/category-cards.tsx`). Demo için video yerine ses + rozet.
+- **HOE-6:** `ItemCard`'lar. **HOE-7:** yazılı metin `text_select` (kelime başına segment); kayıtla kelime kelime aynı, yalnızca 4 kelime farklı (test: `test_hoe7_written_text_differs_from_audio_in_answer_words_only`).
+- **Güvenlik:** `/media/_sources/` artık 404 (`MediaFiles`, `api/app/main.py`): senaryolar transkript içerdiği için sınav kilidi atlatılabiliyordu (PR #11 incelemesindeki bulgu). `_` veya `.` ile başlayan her yol gizli.
+- **Örnekler:** `ex-hoe1/4/6/7` + senaryolar `content/media/_sources/ex-hoe*.yaml`, sesler Piper ile (Docker `tools` imajı; Docker bind mount sorunu yüzünden kod konteynere tar ile verildi). Hören sorumlusu sesleri bir kez dinlemeli.
+- **Açık nokta:** Gerçek sınav modu akışı (önizleme süresi → tek dinleme → cevap süresi) P06'da; burada `?modus=pruefung` ile tek görevde çalışıyor ve transkript gösterilmiyor.
+
+### 2026-12-11 · eren · P03-T02 bitti (LES-5…7 düzenleri)
+
+- **Ortak iskelet:** `tasks/layout-parts.tsx` → `SplitLayout` (metin solda, görevler sağda yapışkan panelde, mobilde "Text | Aufgaben"). LES-3…7 hepsi bunu kullanıyor. Eşleştirme paneli (A–H seçenek listesi + hedef başına seçim kutusu) `tasks/match-panel.tsx` → `MatchPanel`; LES-4 ve LES-6 ortak kullanıyor. **T04 için:** HOE düzenleri de aynı parçalarla kurulabilir.
+- **LES-5:** 4 sütunlu tablo 26 rem'lik panele ve telefona sığmadığından her ifade bir kart, altında 4 kategori düğmesi (`role="radio"`). Sonuçta doğru kategori yeşil ve ✓ ile gösterilir.
+- **LES-6:** `MatchPanel` ("Begriffe" başlığı), hedef metni ifadenin kendisi (metinde aranmaz).
+- **LES-7:** Özet sağda `TextSelect` ile. Öğrenci `select_count`'tan fazla cümle işaretleyince `TextSelect`'te uyarı çıkar (fazla işaret puan düşürür) — bu uyarı tüm `text_select` görevlerinde geçerli. Grafik verisi şimdilik mevcut `ChartData` tablosu olarak görünür; T06 gerçek grafiği getirecek.
+- **Örnekler:** `ex-les5…7` (özgün, `auto_checked`), kurallara uyarı vermeden uyuyor; `test_lesen_examples_follow_task_type_rules` artık LES-1…7'yi kapsıyor.
+- **Deneme:** 1280 ve 375 px'te üçü de uçtan uca çözüldü; LES-4 yeniden düzenlemeden sonra da çalışıyor.
+
+### 2026-12-11 · eren · P03-T01 bitti (LES-1…4 düzenleri)
+
+- **Kayıt:** `web/src/components/tasks/registry.ts` (`task_type` → düzen). Her düzen `accepts(task)` ile görevin ona uyup uymadığını söyler; uymayan veya kayıtlı olmayan görevler `DefaultLayout`'u (eski iki sütun) kullanır. `TaskSolver` (`practice/task-view.tsx`) durumu tutar ve düzene `answers`, `setAnswer`, `results`, `renderStimulus` (ses oynatıcı dahil) ve `footer` (Abgeben/Nochmal) verir. **T02/T04 için:** yeni tip = `tasks/lesX-layout.tsx` + registry'ye bir satır; ortak parçalar `tasks/layout-parts.tsx` (`ItemCard`, `ReadingCard`, `PaneSwitch`, `stickyPanel`).
+- **Düzenler:** LES-1 boşluklar metin içinde numaralı düğme, seçenekler sağ panelde (mobilde ekranın altında yapışkan), seçince sıradaki boş boşluğa geçer. LES-2 tek sütun; metnin başı görevin metin uyaranı olarak sabit ("Textanfang · vorgegeben"), 5 parça puanlanır (karar yukarıda, görev metninde). LES-3 numaralı paragraflar + sağda yapışkan soru paneli. LES-4 metindeki işaretli bölümler = `match` hedefleri: **hedef metni metinde aynen geçmeli** (`markPassages`, test: `test_les4_targets_appear_in_text`); bölüme tıklayınca ilgili seçim kutusuna gidilir. LES-3/4 mobilde "Text | Aufgaben" sekmeleriyle.
+- **Örnekler:** `content/_examples/ex-les1…4.yaml` (özgün, `auto_checked`), kurallara uyarı vermeden uyuyor. Doğrulayıcı artık `order` parçalarını da metin uzunluğuna sayıyor (LES-2: 100–150 kelime = metin başı + parçalar).
+- **Deneme:** 1280 ve 360 px'te dördü de uçtan uca çözüldü (tarayıcıda). Saf mantık `web/src/lib/lesen-layout.ts` (+ test). Yapışkan paneller sabit üst menünün altında (`lg:top-20`); varsayılan düzen de aynı şekilde düzeltildi. Sonuç kutusu mobilde artık sıkışmıyor.
+- **Not:** Docker Desktop 11.12'de yeni klasör bağlayamıyordu (`mkdir /Volumes/e-ssd: file exists`); test için kod konteynere kopyalandı. Docker Desktop yeniden başlatılınca düzelmesi bekleniyor.
 
 ### 2026-12-11 · yigithan → eren · Devir
 

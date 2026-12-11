@@ -193,6 +193,8 @@ def test_repo_scenarios_match_their_tasks():
     """content/media/_sources altındaki her senaryonun transkripti görevdekiyle aynı olmalı."""
     cfg = tts.load_voice_config()
     for path in sorted((ROOT / "content" / "media" / "_sources").glob("*.yaml")):
+        if path.name.endswith(".chart.yaml"):
+            continue  # grafik tanımı (P03-T06)
         sc = tts.parse_scenario(path, cfg)
         assert (ROOT / "content" / "media" / "audio" / f"{sc.id}.mp3").is_file(), path.name
         if sc.task:

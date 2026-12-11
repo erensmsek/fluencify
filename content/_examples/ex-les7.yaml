@@ -1,0 +1,61 @@
+id: ex-les7
+schema_version: 1
+task_type: LES-7
+exam_format: digital
+skill: lesen
+level: B2
+topics: [umwelt, hochschule_alltag]
+title: "Wie Studierende zur Uni kommen"
+instructions: >-
+  Lesen Sie den Text und sehen Sie sich die Grafik an. Lesen Sie dann die Zusammenfassung. Drei Sätze
+  der Zusammenfassung enthalten Fehler. Markieren Sie genau diese drei Sätze.
+timing:
+  work_seconds: 420
+stimulus:
+  - id: s1
+    kind: text
+    title: "Mit dem Rad in den Hörsaal"
+    body: |
+      Wie kommen Studierende eigentlich zu ihrer Hochschule? Eine Befragung an einer mittelgroßen Universität in Norddeutschland liefert dazu aufschlussreiche Zahlen. Teilgenommen haben rund 2.400 Studierende aller Fakultäten.
+
+      Am häufigsten nutzen die Befragten das Fahrrad: 41 Prozent fahren an einem typischen Tag mit dem Rad zum Campus. Vor fünf Jahren lag dieser Anteil noch bei 33 Prozent. Die Verantwortlichen führen den Anstieg vor allem auf die neuen Radwege zurück, die die Stadt seitdem angelegt hat. Auch die Zahl der Abstellplätze auf dem Gelände wurde deutlich erhöht.
+
+      Mit Bus und Bahn kommen 30 Prozent der Studierenden. Viele von ihnen wohnen in umliegenden Gemeinden, aus denen der Weg mit dem Rad zu weit wäre. Kritisiert wird hier vor allem, dass die Busse in den Morgenstunden häufig überfüllt sind.
+
+      Nur noch 12 Prozent kommen mit dem eigenen Auto, vor fünf Jahren waren es 19 Prozent. Als Gründe nennen die Befragten die hohen Parkgebühren und die gestiegenen Benzinpreise. Die übrigen Studierenden gehen zu Fuß, weil sie in unmittelbarer Nähe der Hochschule wohnen.
+
+      Die Hochschulleitung möchte den Radverkehr weiter fördern und plant eine Werkstatt, in der Studierende ihre Räder kostenlos reparieren können.
+  - id: s2
+    kind: chart
+    title: "Verkehrsmittel auf dem Weg zur Hochschule (Anteil in Prozent)"
+    src: charts/ex-les7.png
+    data:
+      - {Verkehrsmittel: Fahrrad, vor 5 Jahren: 33, heute: 41}
+      - {Verkehrsmittel: Bus und Bahn, vor 5 Jahren: 31, heute: 30}
+      - {Verkehrsmittel: Auto, vor 5 Jahren: 19, heute: 12}
+      - {Verkehrsmittel: zu Fuß, vor 5 Jahren: 17, heute: 17}
+    alt: 'Balkendiagramm: Verkehrsmittel auf dem Weg zur Hochschule. Fahrrad: vor 5 Jahren 33 %, heute 41 %; Bus und Bahn: vor 5 Jahren 31 %, heute 30 %; Auto: vor 5 Jahren 19 %, heute 12 %; zu Fuß: vor 5 Jahren 17 %, heute 17 %.'
+items:
+  - id: i1
+    type: text_select
+    prompt: "Zusammenfassung: Klicken Sie auf die drei fehlerhaften Sätze."
+    segments:
+      - {id: z1, text: "An einer Universität in Norddeutschland wurden rund 2.400 Studierende zu ihrem Weg zur Hochschule befragt."}
+      - {id: z2, text: "Das Fahrrad ist heute das beliebteste Verkehrsmittel."}
+      - {id: z3, text: "Der Anteil der Radfahrenden ist vor allem wegen günstigerer Fahrräder gestiegen."}
+      - {id: z4, text: "Knapp ein Drittel der Studierenden fährt mit öffentlichen Verkehrsmitteln."}
+      - {id: z5, text: "Der Anteil der Studierenden, die zu Fuß gehen, hat sich in fünf Jahren verdoppelt."}
+      - {id: z6, text: "Weniger Studierende als früher kommen mit dem Auto."}
+      - {id: z7, text: "Die Hochschule will künftig mehr Parkplätze für Autos bauen."}
+    answer: [z3, z5, z7]
+    explanation: >-
+      z3: Grund sind die neuen Radwege, nicht günstigere Fahrräder. z5: Laut Grafik ist der Anteil
+      gleich geblieben (17 Prozent). z7: Geplant ist eine Fahrradwerkstatt, keine Parkplätze.
+scoring:
+  mode: auto
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-11

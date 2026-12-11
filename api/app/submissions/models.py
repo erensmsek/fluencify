@@ -1,4 +1,5 @@
-"""Gönderim tabloları: submissions, feedback, error_annotations (03 §4, P04-T04).
+"""Gönderim tabloları: submissions, feedback, error_annotations, speech_metrics (03 §4, P04-T04,
+P05-T04).
 
 `submissions.status` durum makinesi:
 
@@ -13,12 +14,16 @@ Metin hiçbir durumda silinmez veya değiştirilmez (başarısız işte de korun
 
 import uuid
 from datetime import datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import DateTime, Float, ForeignKey, Integer, String, Text, func
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.db import Base
+
+if TYPE_CHECKING:
+    from app.ai.speech_metrics import SpeechMetrics
 
 STATUS_QUEUED = "queued"
 STATUS_TRANSCRIBING = "transcribing"
@@ -52,6 +57,9 @@ class Submission(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
+    speech_metrics: Mapped["SpeechMetricsRow | None"] = relationship(
+        back_populates="submission", cascade="all, delete-orphan", uselist=False
+    )
     feedback: Mapped["Feedback | None"] = relationship(
         back_populates="submission", cascade="all, delete-orphan", uselist=False
     )
@@ -120,3 +128,46 @@ class FeedbackReport(Base):
     reason: Mapped[str] = mapped_column(String(32))  # REPORT_REASONS
     comment: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class SpeechMetricsRow(Base):
+    """Konuşma gönderiminin akıcılık metrikleri (P05-T04, `app.ai.speech_metrics`).
+
+    Telaffuz değil, zaman damgalarından türetilen ölçüler; arayüzde "Flüssigkeit (Schätzung)".
+    """
+
+    __tablename__ = "speech_metrics"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    submission_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("submissions.id", ondelete="CASCADE"), unique=True
+    )
+    speaking_seconds: Mapped[float] = mapped_column(Float)
+    word_count: Mapped[int] = mapped_column(Integer)
+    words_per_minute: Mapped[float] = mapped_column(Float)
+    pause_count: Mapped[int] = mapped_column(Integer)
+    long_pause_count: Mapped[int] = mapped_column(Integer)
+    filler_count: Mapped[int] = mapped_column(Integer)
+    speaking_time_ratio: Mapped[float] = mapped_column(Float)
+    mean_word_confidence: Mapped[float | None] = mapped_column(Float)
+    fluency_band: Mapped[str] = mapped_column(String(16))  # niedrig | mittel | hoch
+    details: Mapped[dict] = mapped_column(JSONB, default=dict)  # fluency_points, fillers
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    submission: Mapped[Submission] = relationship(back_populates="speech_metrics")
+
+    @classmethod
+    def from_metrics(cls, submission_id: uuid.UUID, m: "SpeechMetrics") -> "SpeechMetricsRow":
+        return cls(
+            submission_id=submission_id,
+            speaking_seconds=m.speaking_seconds,
+            word_count=m.word_count,
+            words_per_minute=m.words_per_minute,
+            pause_count=m.pause_count,
+            long_pause_count=m.long_pause_count,
+            filler_count=m.filler_count,
+            speaking_time_ratio=m.speaking_time_ratio,
+            mean_word_confidence=m.mean_word_confidence,
+            fluency_band=m.fluency_band,
+            details={"fluency_points": m.fluency_points, "fillers": m.fillers},
+        )
