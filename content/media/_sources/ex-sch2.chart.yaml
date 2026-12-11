@@ -1,0 +1,12 @@
+# Grafik tanımı (P03-T06). Üretmek için: python tools/chart_generate.py content/media/_sources/ex-sch2.chart.yaml
+id: ex-sch2
+task: content/_examples/ex-sch2.yaml
+stimulus: s2
+type: line
+title: "Studierende mit Nebenjob während der Vorlesungszeit"
+x: Jahr
+series: ["Bachelor", "Master"]
+y_label: "Anteil der Studierenden"
+unit: "%"
+source: "Quelle: Studierendenbefragung, verschiedene Jahrgänge (fiktive Daten)"
+data: ex-sch2.csv

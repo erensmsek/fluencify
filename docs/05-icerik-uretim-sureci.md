@@ -72,8 +72,10 @@ lines:
 
 ## 5. Grafik üretimi (SCH-2, LES-7, SPR-4)
 
-- Veri `content/media/_sources/<id>.csv` dosyasında tutulur. `tools/chart_generate.py` matplotlib ile sınav tarzında sade bir grafik üretir (başlık, eksen etiketleri, kaynak satırı Almanca).
-- Grafik verisi görev dosyasına da yazılır (`stimulus.data`). LLM, SCH-2 değerlendirmesinde görsel yerine bu veriyi kullanır.
+- Veri `content/media/_sources/<id>.csv` dosyasında (Excel'den ";" ile kaydedilebilir, "12,5" ve "1.234" gibi Almanca sayılar olur), grafiğin tanımı `content/media/_sources/<id>.chart.yaml` dosyasındadır: tür (`bar`, `line`, `pie`), başlık, kategori sütunu (`x`), değer sütunları (`series`), eksen adı, birim ve kaynak satırı. Örnek: `ex-les7.chart.yaml`, `ex-sch2.chart.yaml`.
+- `tools/chart_generate.py` matplotlib ile sınav tarzında sade bir PNG üretir (`content/media/charts/<id>.png`): Almanca etiketler, ondalık virgül, "12 %" biçimi, kaynak satırı altta. Komut: `docker compose --profile tools run --rm tools python tools/chart_generate.py content/media/_sources/<id>.chart.yaml`.
+- Araç görevdeki grafik uyaranına `src`, `data` (satır listesi) ve yoksa `alt` (ekran okuyucu metni) yazar. LLM, SCH-2 değerlendirmesinde görsel yerine `data`yı kullanır. Uygulamada grafiğin altında "Daten als Tabelle anzeigen" ile aynı veri tablo olarak açılır.
+- Veriler kurgusaldır ve kaynak satırında "(fiktive Daten)" yazar; gerçek bir istatistikten alınırsa kaynağı tam yazılır ve kopyalama kuralı (§1) geçerlidir.
 
 ## 6. Strateji kartları
 

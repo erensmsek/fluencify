@@ -57,7 +57,7 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
   - **Ne:** `tools/tts_generate.py`: senaryo YAML'ı ([05 §4](../05-icerik-uretim-sureci.md#4-ses-üretimi-hören)) → Piper ile satır satır sentez → duraklamalarla birleştirme → ffmpeg ile ses düzeyi normalleştirme → `content/media/audio/<id>.mp3`. Transkripti görev dosyasının `stimulus.transcript` alanına yazar. Almanca Piper seslerinden en az 2 kadın + 2 erkek ses dinlenip seçilir ve `tools/voices.yaml` dosyasına kaydedilir.
   - **Kabul:** 2 konuşmacılı örnek bir senaryo tek komutla mp3'e dönüşür. Sesler ayırt edilebilir. Script aynı girdiyle aynı çıktıyı verir.
 
-- [ ] **P03-T06 – Grafik üretimi**
+- [x] **P03-T06 – Grafik üretimi**
   - **Ne:** `tools/chart_generate.py`: CSV/JSON veri + başlık/eksen/kaynak → sınav tarzında sade PNG (matplotlib, Almanca etiketler, ondalık virgül). Çubuk, çizgi ve pasta grafik türleri. Veri ayrıca görev YAML'ına (`stimulus.data`) yazılır (LLM değerlendirmesi için, bkz. P04).
   - **Kabul:** LES-7 ve SCH-2 örnek görevleri için grafik üretilir, `validate_content` medya kontrolünden geçer.
 
@@ -84,6 +84,15 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-12 · eren · P03-T06 bitti (grafik üretimi)
+
+- **Araç:** `tools/chart_generate.py` (`*.chart.yaml` tanımı + CSV/JSON/satır listesi → `content/media/charts/<id>.png`). Türler: çubuk (gruplu), çizgi, pasta. Almanca sayı biçimi (`format_de`), birimden önce boşluk ("12 %"). Görevdeki grafik uyaranına `src`, `data` ve yoksa `alt` yazılır (ruamel, yorumlar korunur). Ayrıntı ve kullanım: `docs/05` §5.
+- **Tekrarlanabilir:** PNG meta verisinde sürüm/tarih yok; aynı tanım aynı imajda aynı baytları verir (test). Repoya giren grafikler Docker `tools` imajıyla üretilir; `matplotlib` `tools/requirements-tools.txt`'e eklendi (imajı yeniden kurmak gerekir: `docker compose --profile tools build tools`).
+- **Örnekler:** LES-7 grafiği artık PNG (önceki elle yazılmış tablo yerine). Yeni `ex-sch2` (SCH-2, metin + çizgi grafik, `rubric_id: SCH-2`): P04-T08'in örnek görevleri bu yolla üretilebilir.
+- **Web:** Grafik görseli varsa altında "Daten als Tabelle anzeigen" (`<details>`, aynı `ChartData` tablosu). Grafik yazıları dar sütunda okunabilsin diye büyük tutuldu.
+- **Testler:** `api/tests/test_chart_generate.py` (sayı biçimi, CSV, hatalar, görev yazımı, PNG; `matplotlib` yoksa çizim testleri atlanır, CI'da atlanıyor) ve repodaki tanımların görevlerle uyumu. `tts_generate.py` artık `*.chart.yaml` dosyalarını atlıyor (ikisi de `_sources/` altında).
+- **P03'te kod görevleri bitti** (T01–T06). Kalanlar içerik: T07 (Lesen içeriği), T08 (Hören içeriği), T09 (strateji kartları).
 
 ### 2026-12-11 · eren · P03-T04 bitti (HOE-1/4/6/7 düzenleri)
 

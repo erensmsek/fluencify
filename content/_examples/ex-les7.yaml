@@ -28,12 +28,13 @@ stimulus:
   - id: s2
     kind: chart
     title: "Verkehrsmittel auf dem Weg zur Hochschule (Anteil in Prozent)"
-    alt: "Tabelle: Fahrrad 33 und 41 Prozent, Bus und Bahn 31 und 30 Prozent, Auto 19 und 12 Prozent, zu Fuß 17 und 17 Prozent, jeweils vor fünf Jahren und heute."
+    src: charts/ex-les7.png
     data:
-      - {Verkehrsmittel: "Fahrrad", "vor 5 Jahren": 33, heute: 41}
-      - {Verkehrsmittel: "Bus und Bahn", "vor 5 Jahren": 31, heute: 30}
-      - {Verkehrsmittel: "Auto", "vor 5 Jahren": 19, heute: 12}
-      - {Verkehrsmittel: "zu Fuß", "vor 5 Jahren": 17, heute: 17}
+      - {Verkehrsmittel: Fahrrad, vor 5 Jahren: 33, heute: 41}
+      - {Verkehrsmittel: Bus und Bahn, vor 5 Jahren: 31, heute: 30}
+      - {Verkehrsmittel: Auto, vor 5 Jahren: 19, heute: 12}
+      - {Verkehrsmittel: zu Fuß, vor 5 Jahren: 17, heute: 17}
+    alt: 'Balkendiagramm: Verkehrsmittel auf dem Weg zur Hochschule. Fahrrad: vor 5 Jahren 33 %, heute 41 %; Bus und Bahn: vor 5 Jahren 31 %, heute 30 %; Auto: vor 5 Jahren 19 %, heute 12 %; zu Fuß: vor 5 Jahren 17 %, heute 17 %.'
 items:
   - id: i1
     type: text_select

@@ -511,9 +511,14 @@ def main(argv: list[str] | None = None) -> int:
     if not args.scenarios:
         ap.print_help()
         return 2
+    # _sources/ grafik tanımlarını da (*.chart.yaml, tools/chart_generate.py) içerir: atlanır.
+    scenarios = [p for p in args.scenarios if not p.name.endswith(".chart.yaml")]
+    if not scenarios:
+        print("ses senaryosu yok (*.chart.yaml dosyaları chart_generate.py ile üretilir)")
+        return 2
     synth = piper_synth()
     failed = 0
-    for path in args.scenarios:
+    for path in scenarios:
         try:
             generate(path.resolve(), cfg, synth, force=args.force, cache=line_cache_dir())
         except ScenarioError as e:

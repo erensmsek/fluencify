@@ -96,6 +96,8 @@ export function StimulusView({
         <img src={stimulus.src!} alt={stimulus.alt ?? ""} className="max-w-full rounded-lg" />
       )}
       {stimulus.kind === "chart" && !stimulus.src && stimulus.data != null && <ChartData data={stimulus.data} />}
+      {/* Grafik görseli varken veri isteğe bağlı tablo olarak da açılabilir (ekran okuyucu, yakınlaştırma). */}
+      {stimulus.kind === "chart" && stimulus.src && stimulus.data != null && <ChartDataDetails data={stimulus.data} />}
       {stimulus.kind === "audio" &&
         stimulus.src &&
         (audio ?? (
@@ -108,6 +110,20 @@ export function StimulusView({
         ))}
       {stimulus.body && <div className="font-reading text-base leading-7 whitespace-pre-line">{stimulus.body}</div>}
     </article>
+  );
+}
+
+function ChartDataDetails({ data }: { data: unknown }) {
+  const t = useTranslations("aufgabe");
+  return (
+    <details className="group rounded-lg border px-3 py-2 text-sm">
+      <summary className="cursor-pointer font-medium text-muted-foreground outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50">
+        {t("datenAlsTabelle")}
+      </summary>
+      <div className="pt-2">
+        <ChartData data={data} />
+      </div>
+    </details>
   );
 }
 
