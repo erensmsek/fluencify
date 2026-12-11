@@ -11,6 +11,10 @@ import { AudioPlayer, type AudioPhase } from "@/components/audio/audio-player";
 import { Loading } from "@/components/common/loading";
 import { StatusPanel } from "@/components/common/status-panel";
 import { initialValue, isAnswered } from "@/components/items/item-view";
+import {
+  isSpeakingTask,
+  SpeakingTask,
+} from "@/components/speaking/speaking-task";
 import { layoutEntry } from "@/components/tasks/registry";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { isWritingTask, WritingTask } from "@/components/writing/writing-task";
@@ -59,6 +63,9 @@ export function TaskView() {
   // key: başka bir göreve geçildiğinde cevaplar sıfırlansın.
   // Yazma görevleri (tek open_text item'ı, ör. SCH-1/SCH-2) kendi ekranını kullanır (P04-T06).
   if (isWritingTask(task)) return <WritingTask key={task.id} task={task} />;
+  // Konuşma görevleri (tek speech item'ı): kayıt → gönderim → transkript (P05-T03).
+  if (isSpeakingTask(task) && mode === "practice")
+    return <SpeakingTask key={task.id} task={task} />;
   if (mode === "exam")
     return <ExamTaskSolver key={`${task.id}-exam`} task={task} />;
   return <TaskSolver key={task.id} task={task} />;

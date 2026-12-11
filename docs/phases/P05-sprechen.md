@@ -30,7 +30,7 @@ P04-T01 (gateway), P04-T03 (LanguageTool), P04-T04 (worker ve gönderimler). T06
     - Kayıt öncesi "Mikrofontest" ekranı.
   - **Kabul:** Chrome, Firefox, Edge ve Safari'de (güncel sürümler) kayıt alınıp yüklenebiliyor. Kontrol listesi Devir notlarında.
 
-- [ ] **P05-T03 – STT gateway ve konuşma işleyicisi (worker)**
+- [x] **P05-T03 – STT gateway ve konuşma işleyicisi (worker)**
   - **Ne:**
     - `api/app/ai/stt_gateway.py`: `STT_PROVIDER_CHAIN` (Groq Whisper large-v3 ücretsiz kota → yerel faster-whisper `small`/int8). İstek: `language=de`, segment ve kelime zaman damgaları, dolgu sözcükleri için başlangıç istemi.
     - `POST /api/submissions/speaking` (multipart, ≤ 10 MB, ≤ 3 dk).
@@ -83,6 +83,26 @@ P04-T01 (gateway), P04-T03 (LanguageTool), P04-T04 (worker ve gönderimler). T06
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-12 · eren · P05-T03 bitti (STT gateway, yükleme, worker)
+
+- **STT gateway:** `api/app/ai/stt_gateway.py`. Zincir `STT_PROVIDER_CHAIN=groq,local`; anahtarı/adresi boş olan atlanır, 429/5xx/zaman aşımında sıradakine geçilir. İkisi de OpenAI uyumlu `/audio/transcriptions` (`verbose_json`, kelime + segment zaman damgaları, `language=de`, dolgu içeren başlangıç istemi). Groq `GROQ_API_KEY`'i LLM ile paylaşır (ek anahtar yok).
+- **Yerel yedek:** `infra/stt-local/` (faster-whisper `small`, int8, CPU). `docker compose --profile stt-local up -d stt-local` + `.env`: `STT_LOCAL_URL=http://stt-local:9000/v1`. Model ilk istekte iner (~480 MB, `whisper_models` volume'unda kalır). Girdi her zaman worker'ın hazırladığı 16 kHz mono wav; PyAV kullanılmıyor (sürüm uyumsuzluğu çıkmıştı).
+- **Yükleme:** `POST /api/submissions/speaking` (multipart `attempt_id`, `audio`). webm/opus, mp4/aac (Safari), ogg, wav, mp3. Sınırlar: ≤ 10 MB (413), ffprobe ile ≤ 3 dk + 2 sn pay (422), okunamayan dosya 422 `AUDIO_INVALID`. Dosya adı rastgele, yalnızca ad saklanır. Hata durumunda dosya hemen silinir.
+- **Worker (`app/submissions/speaking.py`):** ffmpeg → wav 16 kHz → STT → < 5 kelime ise `failed (NO_SPEECH)` → transkript, süre ve `speech_metrics` (T04; kelime zamanları da `details.words`'te, T07 için) kaydedilir → **ses silinir** → `analyzing` (ara commit). Değerlendirme (`analyze_speaking`) şimdilik puansız `Feedback` döner; **T05 burayı değiştirecek**. Değerlendirme başarısız olup yeniden denenirse STT tekrarlanmaz.
+- **Ses dosyası kalmaz:** başarılı STT, `NO_SPEECH`/`AUDIO_INVALID`/`AUDIO_MISSING` (yeniden denenemez, `can_retry=false`) ve 3. denemede `STT_UNAVAILABLE` sonrası silinir. `STT_UNAVAILABLE`'da ilk iki denemede ses bekler (retry için). Worker 60 sn'de bir 24 saatten eski dosyaları da siler (`SPEECH_ORPHAN_HOURS`). API ve worker `speech_uploads` volume'unu paylaşır (`/data/speech`).
+- **Web:** Tek `speech` item'lı görevler (alıştırma modu) yeni `SpeakingTask` ekranını kullanır: Mikrofontest → kayıt (süre `answer_seconds`'tan, en fazla 3 dk) → "Aufnahme senden" → durum → transkript + ölçüler (KI-Einschätzung etiketi, "Aussprache wird nicht bewertet"). SOPI akışı (T06) ve ayrıntılı geri bildirim (T07) bunun yerine/üstüne gelir.
+- **Ölçümler (12.12, Claude; 60 sn'lik Piper Almanca örneği `ex-hoe1.mp3`'ten):**
+
+| Sağlayıcı | Süre | Kelime | Not |
+|---|---|---|---|
+| Groq whisper-large-v3 | **2,1 sn** (kabul: ≤ 15 sn) | 147 | metin doğru |
+| Yerel faster-whisper small int8 (Mac, Docker CPU) | **8,9 sn** (model önbellekte) | 149 | birkaç kelime hatası ("Ein Name ist Eibas"), ortalama güven 0,93 |
+
+  Tarayıcıda uçtan uca (sahte mikrofon = Piper sesi, 16 sn): yükleme → Groq (1,4 sn) → transkript + ölçüler ekranda, ses klasörü boş, `audio_path` boş.
+- **Testler:** `api/tests/test_speaking.py` (17 test: sağlayıcı zinciri ve istek alanları, segmentten kelime türetme, yükleme sınırları ve dosya kalmaması, Safari mp4, başkasının denemesi, NO_SPEECH, bozuk ses, STT kesintisi ve 3. denemede silme, yeniden deneme, analiz hatasında transkriptin korunması, yetim dosya temizliği). Testler ffmpeg ister (API imajında var).
+- **Dikkat:** `python-multipart` bağımlılığı eklendi → `docker compose build api worker` gerekir. Gerçek mikrofonla 4 tarayıcı denemesi (T02 tablosu) artık "yükleme" sütununu da kapsayabilir.
+
 
 ### 2026-12-12 · eren · P05-T04 bitti (akıcılık metrikleri)
 

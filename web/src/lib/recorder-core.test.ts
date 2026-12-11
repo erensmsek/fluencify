@@ -7,7 +7,9 @@ import {
   formatClock,
   levelFromSamples,
   micErrorKind,
+  needsNewRecording,
   pickMimeType,
+  speakingErrorKey,
 } from "./recorder-core.ts";
 
 test("pickMimeType: webm/opus zuerst, Safari mp4, sonst leer", () => {
@@ -72,4 +74,12 @@ test("browserFamily", () => {
     ),
     "safari",
   );
+});
+
+test("speakingErrorKey und needsNewRecording", () => {
+  assert.equal(speakingErrorKey("NO_SPEECH"), "NO_SPEECH");
+  assert.equal(speakingErrorKey("LLM_UNAVAILABLE"), "allgemein");
+  assert.equal(speakingErrorKey(null), "allgemein");
+  assert.equal(needsNewRecording("NO_SPEECH"), true);
+  assert.equal(needsNewRecording("STT_UNAVAILABLE"), false);
 });

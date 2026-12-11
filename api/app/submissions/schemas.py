@@ -43,6 +43,20 @@ class FeedbackOut(BaseModel):
     annotations: list[AnnotationOut]
 
 
+class SpeechMetricsOut(BaseModel):
+    # Arayüzde "Flüssigkeit (Schätzung)"; telaffuz ölçülmez (04 §5).
+    speaking_seconds: float
+    word_count: int
+    words_per_minute: float
+    pause_count: int
+    long_pause_count: int
+    filler_count: int
+    speaking_time_ratio: float
+    mean_word_confidence: float | None
+    fluency_band: str
+    fillers: list[str] = []
+
+
 class SubmissionOut(BaseModel):
     id: uuid.UUID
     attempt_id: uuid.UUID
@@ -55,6 +69,10 @@ class SubmissionOut(BaseModel):
     created_at: datetime
     finished_at: datetime | None
     feedback: FeedbackOut | None = None
+    # Konuşma (P05): transkript ve metrikler STT'den hemen sonra gelir (değerlendirme bitmeden)
+    transcript: str | None = None
+    duration_sec: float | None = None
+    speech_metrics: SpeechMetricsOut | None = None
     # Bu kullanıcı geri bildirimi daha önce "Feedback melden" ile bildirdi mi? (P04-T07)
     reported: bool = False
 

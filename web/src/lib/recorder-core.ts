@@ -90,3 +90,36 @@ export function browserFamily(userAgent: string): BrowserFamily {
   if (/Safari\//.test(userAgent)) return "safari";
   return "other";
 }
+
+/** Konuşma gönderimi hata kodları; `de.json` → `sprechen.fehler.<kod>`. Bilinmeyenler `allgemein`. */
+export const SPEAKING_ERROR_CODES = [
+  "NO_SPEECH",
+  "AUDIO_INVALID",
+  "AUDIO_MISSING",
+  "AUDIO_TOO_LARGE",
+  "AUDIO_TOO_LONG",
+  "AUDIO_TYPE",
+  "STT_UNAVAILABLE",
+  "NETWORK_ERROR",
+] as const;
+export type SpeakingErrorCode = (typeof SPEAKING_ERROR_CODES)[number];
+
+export function speakingErrorKey(
+  code: string | null | undefined,
+): SpeakingErrorCode | "allgemein" {
+  return (SPEAKING_ERROR_CODES as readonly string[]).includes(code ?? "")
+    ? (code as SpeakingErrorCode)
+    : "allgemein";
+}
+
+/** Bu hatalarda aynı kayıt yeniden gönderilmez; öğrenci yeniden kaydeder. */
+export function needsNewRecording(code: string | null | undefined): boolean {
+  return [
+    "NO_SPEECH",
+    "AUDIO_INVALID",
+    "AUDIO_MISSING",
+    "AUDIO_TOO_LONG",
+    "AUDIO_TYPE",
+    "AUDIO_TOO_LARGE",
+  ].includes(code ?? "");
+}

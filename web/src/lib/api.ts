@@ -13,7 +13,10 @@ export class ApiError extends Error {
   }
 }
 
-export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
+export async function apiFetch<T>(
+  path: string,
+  init: RequestInit = {},
+): Promise<T> {
   let res: Response;
   try {
     res = await fetch(path, {
@@ -29,7 +32,37 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
   const body = await res.json().catch(() => null);
   if (!res.ok) {
     const err = body?.error;
-    throw new ApiError(res.status, err?.code ?? "UNKNOWN", err?.message ?? "", err?.details ?? []);
+    throw new ApiError(
+      res.status,
+      err?.code ?? "UNKNOWN",
+      err?.message ?? "",
+      err?.details ?? [],
+    );
+  }
+  return body as T;
+}
+
+/** Dosya yükleme (multipart). Content-Type'ı tarayıcı sınır (boundary) ile kendisi yazar. */
+export async function apiUpload<T>(path: string, form: FormData): Promise<T> {
+  let res: Response;
+  try {
+    res = await fetch(path, {
+      method: "POST",
+      body: form,
+      credentials: "same-origin",
+    });
+  } catch {
+    throw new ApiError(0, "NETWORK_ERROR", "");
+  }
+  const body = await res.json().catch(() => null);
+  if (!res.ok) {
+    const err = body?.error;
+    throw new ApiError(
+      res.status,
+      err?.code ?? "UNKNOWN",
+      err?.message ?? "",
+      err?.details ?? [],
+    );
   }
   return body as T;
 }

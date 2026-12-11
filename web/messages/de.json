@@ -279,6 +279,48 @@
       }
     }
   },
+  "sprechen": {
+    "mikrofonPruefen": "Mikrofon testen",
+    "senden": "Aufnahme senden",
+    "datenschutz": "Ihre Aufnahme wird nur zur Auswertung verschickt und gelöscht, sobald der Text erkannt ist. Gespeichert wird nur das Transkript.",
+    "erneutSenden": "Erneut senden",
+    "erneutAuswerten": "Erneut auswerten",
+    "neuAufnehmen": "Neu aufnehmen",
+    "status": {
+      "sending": "Aufnahme wird hochgeladen …",
+      "queued": "Aufnahme ist in der Warteschlange …",
+      "transcribing": "Ihre Sprache wird erkannt …",
+      "analyzing": "Rückmeldung wird erstellt …"
+    },
+    "fehler": {
+      "NO_SPEECH": "In der Aufnahme wurde keine oder zu wenig Sprache erkannt. Prüfen Sie Ihr Mikrofon und nehmen Sie Ihre Antwort erneut auf.",
+      "AUDIO_INVALID": "Die Aufnahme konnte nicht gelesen werden. Bitte nehmen Sie sie erneut auf.",
+      "AUDIO_MISSING": "Die Aufnahme ist nicht mehr vorhanden. Bitte nehmen Sie sie erneut auf.",
+      "AUDIO_TOO_LARGE": "Die Aufnahme ist zu groß (höchstens 10 MB).",
+      "AUDIO_TOO_LONG": "Die Aufnahme ist zu lang (höchstens 3 Minuten).",
+      "AUDIO_TYPE": "Ihr Browser liefert ein Audioformat, das wir nicht verarbeiten können. Bitte verwenden Sie Chrome, Edge, Firefox oder Safari.",
+      "STT_UNAVAILABLE": "Die Spracherkennung ist gerade nicht erreichbar. Bitte versuchen Sie es in einigen Minuten erneut.",
+      "NETWORK_ERROR": "Der Server ist nicht erreichbar. Bitte prüfen Sie Ihre Verbindung.",
+      "allgemein": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+    },
+    "ergebnis": {
+      "transkript": "Ihre Antwort als Text",
+      "kiEinschaetzung": "KI-Einschätzung",
+      "woerterProMinute": "Wörter pro Minute",
+      "pausen": "Pausen",
+      "lang": "{n} lang",
+      "fuellwoerter": "Füllwörter (äh, ähm …)",
+      "sprechzeit": "Sprechzeit",
+      "fluessigkeit": "Flüssigkeit (Schätzung)",
+      "band": {
+        "niedrig": "niedrig",
+        "mittel": "mittel",
+        "hoch": "hoch"
+      },
+      "hinweis": "Die Werte werden automatisch aus der Spracherkennung berechnet. Die Aussprache wird nicht bewertet. Eine ausführliche Rückmeldung zu Inhalt und Sprache folgt bald.",
+      "nochmal": "Noch einmal sprechen"
+    }
+  },
   "dev": {
     "items": {
       "titel": "Item-Komponenten (nur Entwicklung)",
