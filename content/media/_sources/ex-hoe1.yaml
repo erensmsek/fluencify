@@ -1,0 +1,15 @@
+# Hören senaryosu (P03-T04). Üretmek için: python tools/tts_generate.py content/media/_sources/ex-hoe1.yaml
+# Biçim: içerik ekibi rehberindeki gibi "İsim (K/E): metin". (K) kadın, (E) erkek sesi alır.
+id: ex-hoe1
+task: content/_examples/ex-hoe1.yaml
+stimulus: s1
+dialog: |
+  Frau Albers (K): Herzlich willkommen zu unserer Informationsveranstaltung über Praktika im Ausland. Mein Name ist Albers, ich arbeite im International Office und berate Studierende, die während des Studiums Berufserfahrung in einem anderen Land sammeln möchten. Ich gebe Ihnen heute einen kurzen Überblick über die wichtigsten Regeln, danach können Sie gern Fragen stellen.
+  Frau Albers (K): Zunächst zur Dauer. Wenn Sie über unser Programm gefördert werden möchten, muss das Praktikum mindestens zwei Monate dauern. Kürzere Praktika sind natürlich möglich, aber dann bekommen Sie leider kein Geld von uns. Nach oben gibt es eine Grenze von zwölf Monaten pro Studienabschnitt.
+  Frau Albers (K): Damit sind wir schon beim Thema Geld. Die Förderung hängt vom Zielland ab, weil das Leben nicht überall gleich teuer ist. In den meisten europäischen Ländern erhalten Sie einen monatlichen Zuschuss von 450 Euro. Für Länder mit besonders hohen Lebenshaltungskosten, zum Beispiel Norwegen oder die Schweiz, gibt es etwas mehr. Bitte beachten Sie: Der Zuschuss ersetzt kein Gehalt. Viele Unternehmen zahlen zusätzlich eine kleine Vergütung, und beides dürfen Sie kombinieren.
+  Frau Albers (K): Ein ganz wichtiger Punkt ist die Frist. Ihre vollständige Bewerbung muss spätestens sechs Wochen vor Beginn des Praktikums bei uns sein. Das klingt nach viel Zeit, aber erfahrungsgemäß wird es am Ende oft knapp, weil noch Unterschriften fehlen. Planen Sie also lieber großzügig.
+  Student (E): Entschuldigung, welche Unterschriften meinen Sie genau?
+  Frau Albers (K): Gute Frage. Sie brauchen eine Vereinbarung, in der steht, was Sie während des Praktikums lernen und ob es im Studium angerechnet wird. Diese Vereinbarung unterschreiben drei Seiten: Sie selbst, das Unternehmen und Ihre Hochschule. Für die Hochschule unterschreibt nicht Ihre Professorin oder Ihr Professor, sondern der Prüfungsausschuss Ihres Fachs. Viele Studierende wissen das nicht und verlieren dadurch Zeit.
+  Student (E): Und wenn ich noch gar keinen Praktikumsplatz habe?
+  Frau Albers (K): Dann ist es noch nicht zu spät. Auf unserer Webseite finden Sie eine Liste mit Partnerunternehmen, die regelmäßig Studierende unserer Hochschule aufnehmen. Außerdem lohnt es sich, Ihre Dozentinnen und Dozenten zu fragen, denn viele haben Kontakte ins Ausland.
+  Frau Albers (K): Zum Schluss noch etwas Organisatorisches. Wenn Sie persönlich beraten werden möchten, kommen Sie in meine Sprechstunde. Sie findet jeden Dienstag von 14 bis 16 Uhr statt, und zwar im Raum 112 im Hauptgebäude. Eine Anmeldung ist nicht nötig. Sie können mir aber auch jederzeit eine E-Mail schreiben. Ich wünsche Ihnen viel Erfolg bei der Suche und freue mich auf Ihre Fragen.

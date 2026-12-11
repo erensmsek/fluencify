@@ -1,0 +1,17 @@
+# Hören senaryosu (P03-T04). Üretmek için: python tools/tts_generate.py content/media/_sources/ex-hoe6.yaml
+# Biçim: içerik ekibi rehberindeki gibi "İsim (K/E): metin". (K) kadın, (E) erkek sesi alır.
+id: ex-hoe6
+task: content/_examples/ex-hoe6.yaml
+stimulus: s1
+dialog: |
+  Moderatorin (K): Guten Abend und willkommen zu „Campus aktuell“. Viele Studierende kennen das: Vor einer Prüfung lernt man bis spät in die Nacht und schläft nur wenige Stunden. Ob das eine gute Idee ist, darüber spreche ich heute mit dem Schlafforscher Dr. Jonas Hartmann. Herr Hartmann, was passiert eigentlich im Gehirn, während wir schlafen?
+  Dr. Hartmann (E): Guten Abend. Lange hat man geglaubt, dass das Gehirn im Schlaf einfach abschaltet. Heute wissen wir, dass es im Gegenteil sehr aktiv ist. Vor allem in den Tiefschlafphasen werden die Informationen des Tages noch einmal verarbeitet und vom Kurzzeitgedächtnis ins Langzeitgedächtnis übertragen. Man kann sagen: Im Schlaf wird das Gelernte sortiert und gespeichert.
+  Moderatorin (K): Das heißt, wer vor einer Prüfung die Nacht durchlernt, schadet sich selbst?
+  Dr. Hartmann (E): In den meisten Fällen ja. In unseren Studien haben wir zwei Gruppen verglichen. Die eine Gruppe hat abends gelernt und dann normal geschlafen, die andere hat dieselbe Zeit gelernt, aber die halbe Nacht wach verbracht. Am nächsten Morgen konnte sich die erste Gruppe an deutlich mehr Inhalte erinnern. Der Unterschied lag bei etwa zwanzig Prozent.
+  Moderatorin (K): Das ist eine Menge. Spielt es denn auch eine Rolle, wann man lernt?
+  Dr. Hartmann (E): Ja, aber anders, als viele denken. Es gibt keine Uhrzeit, die für alle Menschen ideal ist. Manche sind morgens fit, andere erst am späten Nachmittag. Wichtiger ist, dass zwischen dem Lernen und dem Schlafen nicht zu viel Neues passiert. Wer abends noch eine Stunde Vokabeln wiederholt und danach schlafen geht, behält sie oft besser als jemand, der nach dem Lernen noch stundenlang Serien schaut.
+  Moderatorin (K): Und was ist mit einem kurzen Mittagsschlaf? Hilft der auch?
+  Dr. Hartmann (E): Ein kurzer Schlaf von etwa zwanzig Minuten kann tatsächlich helfen, sich danach besser zu konzentrieren. Für das Speichern von Wissen reicht er aber meistens nicht aus, weil man in so kurzer Zeit kaum in den Tiefschlaf kommt. Wer länger als eine halbe Stunde schläft, fühlt sich danach außerdem oft müder als vorher.
+  Moderatorin (K): Viele Studierende sagen, sie hätten einfach keine Zeit für acht Stunden Schlaf. Was raten Sie ihnen?
+  Dr. Hartmann (E): Ich rate ihnen, das Lernen besser zu verteilen. Wer erst drei Tage vor der Prüfung anfängt, kommt fast automatisch in Zeitnot. Wer dagegen über mehrere Wochen jeden Tag eine Stunde lernt, braucht keine Nachtschichten. Und noch ein praktischer Tipp: Das Handy gehört nachts nicht neben das Bett. Schon das Licht des Bildschirms kann das Einschlafen um eine halbe Stunde verzögern.
+  Moderatorin (K): Herr Hartmann, vielen Dank für das Gespräch.

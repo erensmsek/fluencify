@@ -43,7 +43,7 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
     Durum aşamaları (`preview → listening → review → done`) bileşen dışına olay olarak verilir (P06 sınav motoru kullanacak). Medya `/media/...` üzerinden servis edilir.
   - **Kabul:** Exam modunda sayfa yenilense bile ses baştan oynamaz (dinlenme durumu deneme kaydında `audio_played_at` olarak tutulur). Practice modunda bütün kontroller çalışır.
 
-- [ ] **P03-T04 – Hören düzenleri: HOE-1, HOE-6, HOE-7 (M), HOE-4 (S)**
+- [x] **P03-T04 – Hören düzenleri: HOE-1, HOE-6, HOE-7 (M), HOE-4 (S)**
   - **Ne:**
     - HOE-1: "Übersicht" tablosu ve hücrelerde `short_answer` alanları.
     - HOE-6: 5 MC.
@@ -84,6 +84,17 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-11 · eren · P03-T04 bitti (HOE-1/4/6/7 düzenleri)
+
+- **Ortak iskelet:** `tasks/hoeren-parts.tsx` → `HoerenFrame`: tek sütun (ses → görevler → gönder). Alıştırma modunda gönderimden sonra `TranscriptReview` ("Transkript mit Lösungsstellen") çıkar; sınav modunda çıkmaz (`LayoutProps.exam` yeni).
+- **Çözüm yerleri:** Şemaya alan eklenmedi. Item'ın `explanation` alıntıları („…“) transkriptte aranır ve soru numarasıyla işaretlenir (`web/src/lib/hoeren-layout.ts`). Alıntı önünde "3:" varsa o numara kullanılır (HOE-4: tek item, 6 ifade). **İçerik kuralı** `docs/05` §3'e eklendi; test: `test_hoeren_explanation_quotes_appear_in_transcript`. Açıklamalar görev ayrıntısında değil sonuçta geldiği için transkript ancak gönderimden sonra işaretlenebiliyor.
+- **HOE-1:** "Übersicht" tablosu (`<dl>`, solda item `prompt`, sağda kısa cevap), mobilde alt alta. Puanlama P02-T05 kurallarıyla; umlaut/yazım toleransı testi `test_hoe1_short_answers_are_tolerant`.
+- **HOE-4:** Kişi rozetleri (baş harf, beceri renkleri) + `CategoryCards` (LES-5'ten ayrıldı, `tasks/category-cards.tsx`). Demo için video yerine ses + rozet.
+- **HOE-6:** `ItemCard`'lar. **HOE-7:** yazılı metin `text_select` (kelime başına segment); kayıtla kelime kelime aynı, yalnızca 4 kelime farklı (test: `test_hoe7_written_text_differs_from_audio_in_answer_words_only`).
+- **Güvenlik:** `/media/_sources/` artık 404 (`MediaFiles`, `api/app/main.py`): senaryolar transkript içerdiği için sınav kilidi atlatılabiliyordu (PR #11 incelemesindeki bulgu). `_` veya `.` ile başlayan her yol gizli.
+- **Örnekler:** `ex-hoe1/4/6/7` + senaryolar `content/media/_sources/ex-hoe*.yaml`, sesler Piper ile (Docker `tools` imajı; Docker bind mount sorunu yüzünden kod konteynere tar ile verildi). Hören sorumlusu sesleri bir kez dinlemeli.
+- **Açık nokta:** Gerçek sınav modu akışı (önizleme süresi → tek dinleme → cevap süresi) P06'da; burada `?modus=pruefung` ile tek görevde çalışıyor ve transkript gösterilmiyor.
 
 ### 2026-12-11 · eren · P03-T02 bitti (LES-5…7 düzenleri)
 

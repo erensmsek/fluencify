@@ -15,6 +15,8 @@ export type LayoutProps = {
   renderStimulus: (stimulus: Stimulus) => ReactNode;
   /** Abgeben / Nochmal üben bloğu: düzen uygun yere koyar. */
   footer: ReactNode;
+  /** Sınav modu (`?modus=pruefung`): çözüm ve transkript gösterilmez (P03-T03/T04). */
+  exam: boolean;
 };
 
 export type TaskLayout = {

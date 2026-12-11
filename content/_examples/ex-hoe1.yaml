@@ -1,0 +1,78 @@
+id: ex-hoe1
+schema_version: 1
+task_type: HOE-1
+exam_format: digital
+skill: hoeren
+level: B1
+topics: [hochschule_alltag, arbeit]
+title: "Praktikum im Ausland"
+instructions: >-
+  Sie hören eine Informationsveranstaltung im International Office. Lesen Sie zuerst die Übersicht.
+  Hören Sie dann den Text und ergänzen Sie die Übersicht in Stichworten.
+timing:
+  work_seconds: 300
+  preview_seconds: 45
+  review_seconds: 30
+  listen_count: 1
+stimulus:
+  - id: s1
+    kind: audio
+    title: "Infoveranstaltung: Praktikum im Ausland"
+    # Erzeugt mit tools/tts_generate.py aus content/media/_sources/ex-hoe1.yaml (P03-T05).
+    src: audio/ex-hoe1.mp3
+    transcript: |
+      Frau Albers: Herzlich willkommen zu unserer Informationsveranstaltung über Praktika im Ausland. Mein Name ist Albers, ich arbeite im International Office und berate Studierende, die während des Studiums Berufserfahrung in einem anderen Land sammeln möchten. Ich gebe Ihnen heute einen kurzen Überblick über die wichtigsten Regeln, danach können Sie gern Fragen stellen.
+      Frau Albers: Zunächst zur Dauer. Wenn Sie über unser Programm gefördert werden möchten, muss das Praktikum mindestens zwei Monate dauern. Kürzere Praktika sind natürlich möglich, aber dann bekommen Sie leider kein Geld von uns. Nach oben gibt es eine Grenze von zwölf Monaten pro Studienabschnitt.
+      Frau Albers: Damit sind wir schon beim Thema Geld. Die Förderung hängt vom Zielland ab, weil das Leben nicht überall gleich teuer ist. In den meisten europäischen Ländern erhalten Sie einen monatlichen Zuschuss von 450 Euro. Für Länder mit besonders hohen Lebenshaltungskosten, zum Beispiel Norwegen oder die Schweiz, gibt es etwas mehr. Bitte beachten Sie: Der Zuschuss ersetzt kein Gehalt. Viele Unternehmen zahlen zusätzlich eine kleine Vergütung, und beides dürfen Sie kombinieren.
+      Frau Albers: Ein ganz wichtiger Punkt ist die Frist. Ihre vollständige Bewerbung muss spätestens sechs Wochen vor Beginn des Praktikums bei uns sein. Das klingt nach viel Zeit, aber erfahrungsgemäß wird es am Ende oft knapp, weil noch Unterschriften fehlen. Planen Sie also lieber großzügig.
+      Student: Entschuldigung, welche Unterschriften meinen Sie genau?
+      Frau Albers: Gute Frage. Sie brauchen eine Vereinbarung, in der steht, was Sie während des Praktikums lernen und ob es im Studium angerechnet wird. Diese Vereinbarung unterschreiben drei Seiten: Sie selbst, das Unternehmen und Ihre Hochschule. Für die Hochschule unterschreibt nicht Ihre Professorin oder Ihr Professor, sondern der Prüfungsausschuss Ihres Fachs. Viele Studierende wissen das nicht und verlieren dadurch Zeit.
+      Student: Und wenn ich noch gar keinen Praktikumsplatz habe?
+      Frau Albers: Dann ist es noch nicht zu spät. Auf unserer Webseite finden Sie eine Liste mit Partnerunternehmen, die regelmäßig Studierende unserer Hochschule aufnehmen. Außerdem lohnt es sich, Ihre Dozentinnen und Dozenten zu fragen, denn viele haben Kontakte ins Ausland.
+      Frau Albers: Zum Schluss noch etwas Organisatorisches. Wenn Sie persönlich beraten werden möchten, kommen Sie in meine Sprechstunde. Sie findet jeden Dienstag von 14 bis 16 Uhr statt, und zwar im Raum 112 im Hauptgebäude. Eine Anmeldung ist nicht nötig. Sie können mir aber auch jederzeit eine E-Mail schreiben. Ich wünsche Ihnen viel Erfolg bei der Suche und freue mich auf Ihre Fragen.
+items:
+  - id: i1
+    type: short_answer
+    prompt: "Mindestdauer für eine Förderung"
+    accepted: ["zwei Monate", "2 Monate", "mindestens zwei Monate", "mindestens 2 Monate"]
+    keywords_all: ["monate"]
+    keywords_any: ["zwei", "2"]
+    max_words: 4
+    explanation: "„muss das Praktikum mindestens zwei Monate dauern“"
+  - id: i2
+    type: short_answer
+    prompt: "Monatlicher Zuschuss (meiste Länder in Europa)"
+    accepted: ["450 Euro", "450", "450 €", "vierhundertfünfzig Euro"]
+    keywords_any: ["450"]
+    max_words: 3
+    explanation: "„erhalten Sie einen monatlichen Zuschuss von 450 Euro“"
+  - id: i3
+    type: short_answer
+    prompt: "Bewerbung spätestens"
+    accepted: ["sechs Wochen vor Beginn", "6 Wochen vor Beginn", "sechs Wochen vorher", "6 Wochen vorher", "sechs Wochen vor dem Praktikum", "6 Wochen vor dem Praktikum"]
+    keywords_all: ["wochen"]
+    keywords_any: ["sechs", "6"]
+    max_words: 6
+    explanation: "„spätestens sechs Wochen vor Beginn des Praktikums“"
+  - id: i4
+    type: short_answer
+    prompt: "Unterschrift für die Hochschule von"
+    accepted: ["Prüfungsausschuss", "dem Prüfungsausschuss", "vom Prüfungsausschuss", "Prüfungsausschuss des Fachs"]
+    keywords_any: ["prüfungsausschuss"]
+    max_words: 4
+    explanation: "„sondern der Prüfungsausschuss Ihres Fachs“"
+  - id: i5
+    type: short_answer
+    prompt: "Sprechstunde (Tag)"
+    accepted: ["Dienstag", "dienstags", "jeden Dienstag", "Dienstag 14 bis 16 Uhr", "Dienstag 14-16 Uhr"]
+    keywords_any: ["dienstag", "dienstags"]
+    max_words: 5
+    explanation: "„Sie findet jeden Dienstag von 14 bis 16 Uhr statt“"
+scoring:
+  mode: auto
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-11

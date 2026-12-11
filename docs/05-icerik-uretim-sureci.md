@@ -33,6 +33,7 @@
 - [ ] Metin uzunluğu aralıkta mı? Konu alan bilgisi gerektirmeden anlaşılıyor mu?
 - [ ] Her sorunun **tek** savunulabilir doğru cevabı var mı? Çeldiriciler makul ama açıkça yanlış mı?
 - [ ] Cevap metinde mi? Açıklama (explanation) cevabın yerini gösteriyor mu?
+- [ ] **Hören:** `explanation` cevabın geçtiği yeri transkriptten **aynen** alıntılıyor mu („…“ içinde; kısaltma için „… …“)? Uygulama gönderimden sonra bu alıntıları transkriptte işaretler. Tek item'da birden çok ifade varsa (HOE-4) alıntının önüne ifade numarası yazılır: `1: „…“ 2: „…“`. HOE-7'de yazılı metin kayıtla kelime kelime aynıdır, yalnızca işaretlenecek kelimeler tek kelimeyle değiştirilir.
 - [ ] Soru, metni okumadan genel bilgiyle çözülebiliyor mu? (Çözülebiliyorsa düzelt.)
 - [ ] Hören: transkriptteki bilgi sırası soru sırasıyla uyumlu mu? Konuşmacılar ayırt edilebiliyor mu?
 - [ ] Schreiben/Sprechen: görev noktaları net mi? Süreye uygun mu? Rubrikte bu göreve özgü beklentiler yazılı mı?

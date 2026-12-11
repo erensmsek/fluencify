@@ -219,6 +219,13 @@
     "begriffe": "Begriffe",
     "begriffFuer": "Begriff für Aussage {n}"
   },
+  "hoeren": {
+    "uebersicht": "Übersicht",
+    "personen": "Personen",
+    "transkriptLoesungen": "Transkript mit Lösungsstellen",
+    "loesungsstellenHinweis": "Markiert sind die Stellen, an denen Sie die Lösung hören. Die Zahl nennt die Aufgabe.",
+    "loesungZu": "Lösung zu Aufgabe"
+  },
   "dev": {
     "items": {
       "titel": "Item-Komponenten (nur Entwicklung)",

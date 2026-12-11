@@ -4,6 +4,10 @@
 import type { TaskPublic } from "@/lib/tasks";
 
 import { DefaultLayout } from "./default-layout";
+import { hoe1Layout } from "./hoe1-layout";
+import { hoe4Layout } from "./hoe4-layout";
+import { hoe6Layout } from "./hoe6-layout";
+import { hoe7Layout } from "./hoe7-layout";
 import { les1Layout } from "./les1-layout";
 import { les2Layout } from "./les2-layout";
 import { les3Layout } from "./les3-layout";
@@ -26,6 +30,10 @@ export const TASK_LAYOUTS: Record<string, TaskLayout> = {
   "LES-5": les5Layout,
   "LES-6": les6Layout,
   "LES-7": les7Layout,
+  "HOE-1": hoe1Layout,
+  "HOE-4": hoe4Layout,
+  "HOE-6": hoe6Layout,
+  "HOE-7": hoe7Layout,
 };
 
 /** Görevin düzeni: kayıtlıysa ve görev ona uyuyorsa o, değilse varsayılan düzen. */

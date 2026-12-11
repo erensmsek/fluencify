@@ -1,0 +1,93 @@
+id: ex-hoe6
+schema_version: 1
+task_type: HOE-6
+exam_format: digital
+skill: hoeren
+level: B2
+topics: [gesundheit, bildung]
+title: "Lernen im Schlaf?"
+instructions: >-
+  Sie hören ein Interview aus einer Radiosendung. Lesen Sie zuerst die Aufgaben. Hören Sie dann
+  das Interview und wählen Sie bei jeder Aufgabe die richtige Antwort.
+timing:
+  work_seconds: 300
+  preview_seconds: 60
+  review_seconds: 30
+  listen_count: 1
+stimulus:
+  - id: s1
+    kind: audio
+    title: "Campus aktuell: Lernen und Schlaf"
+    # Erzeugt mit tools/tts_generate.py aus content/media/_sources/ex-hoe6.yaml (P03-T05).
+    src: audio/ex-hoe6.mp3
+    transcript: |
+      Moderatorin: Guten Abend und willkommen zu „Campus aktuell“. Viele Studierende kennen das: Vor einer Prüfung lernt man bis spät in die Nacht und schläft nur wenige Stunden. Ob das eine gute Idee ist, darüber spreche ich heute mit dem Schlafforscher Dr. Jonas Hartmann. Herr Hartmann, was passiert eigentlich im Gehirn, während wir schlafen?
+      Dr. Hartmann: Guten Abend. Lange hat man geglaubt, dass das Gehirn im Schlaf einfach abschaltet. Heute wissen wir, dass es im Gegenteil sehr aktiv ist. Vor allem in den Tiefschlafphasen werden die Informationen des Tages noch einmal verarbeitet und vom Kurzzeitgedächtnis ins Langzeitgedächtnis übertragen. Man kann sagen: Im Schlaf wird das Gelernte sortiert und gespeichert.
+      Moderatorin: Das heißt, wer vor einer Prüfung die Nacht durchlernt, schadet sich selbst?
+      Dr. Hartmann: In den meisten Fällen ja. In unseren Studien haben wir zwei Gruppen verglichen. Die eine Gruppe hat abends gelernt und dann normal geschlafen, die andere hat dieselbe Zeit gelernt, aber die halbe Nacht wach verbracht. Am nächsten Morgen konnte sich die erste Gruppe an deutlich mehr Inhalte erinnern. Der Unterschied lag bei etwa zwanzig Prozent.
+      Moderatorin: Das ist eine Menge. Spielt es denn auch eine Rolle, wann man lernt?
+      Dr. Hartmann: Ja, aber anders, als viele denken. Es gibt keine Uhrzeit, die für alle Menschen ideal ist. Manche sind morgens fit, andere erst am späten Nachmittag. Wichtiger ist, dass zwischen dem Lernen und dem Schlafen nicht zu viel Neues passiert. Wer abends noch eine Stunde Vokabeln wiederholt und danach schlafen geht, behält sie oft besser als jemand, der nach dem Lernen noch stundenlang Serien schaut.
+      Moderatorin: Und was ist mit einem kurzen Mittagsschlaf? Hilft der auch?
+      Dr. Hartmann: Ein kurzer Schlaf von etwa zwanzig Minuten kann tatsächlich helfen, sich danach besser zu konzentrieren. Für das Speichern von Wissen reicht er aber meistens nicht aus, weil man in so kurzer Zeit kaum in den Tiefschlaf kommt. Wer länger als eine halbe Stunde schläft, fühlt sich danach außerdem oft müder als vorher.
+      Moderatorin: Viele Studierende sagen, sie hätten einfach keine Zeit für acht Stunden Schlaf. Was raten Sie ihnen?
+      Dr. Hartmann: Ich rate ihnen, das Lernen besser zu verteilen. Wer erst drei Tage vor der Prüfung anfängt, kommt fast automatisch in Zeitnot. Wer dagegen über mehrere Wochen jeden Tag eine Stunde lernt, braucht keine Nachtschichten. Und noch ein praktischer Tipp: Das Handy gehört nachts nicht neben das Bett. Schon das Licht des Bildschirms kann das Einschlafen um eine halbe Stunde verzögern.
+      Moderatorin: Herr Hartmann, vielen Dank für das Gespräch.
+items:
+  - id: i1
+    type: single_choice
+    prompt: "Was geschieht laut Dr. Hartmann im Tiefschlaf?"
+    options:
+      - {id: a, text: "Das Gehirn ruht sich vollständig aus."}
+      - {id: b, text: "Gelerntes wird ins Langzeitgedächtnis übertragen."}
+      - {id: c, text: "Unwichtige Informationen werden gelöscht."}
+      - {id: d, text: "Man träumt von den Inhalten des Tages."}
+    answer: b
+    explanation: "„vom Kurzzeitgedächtnis ins Langzeitgedächtnis übertragen“"
+  - id: i2
+    type: single_choice
+    prompt: "Was zeigte die Studie mit zwei Gruppen?"
+    options:
+      - {id: a, text: "Beide Gruppen erinnerten sich gleich gut."}
+      - {id: b, text: "Die Gruppe ohne Schlaf lernte schneller."}
+      - {id: c, text: "Die Gruppe mit normalem Schlaf erinnerte sich an mehr."}
+      - {id: d, text: "Die Gruppe ohne Schlaf machte zwanzig Prozent weniger Fehler."}
+    answer: c
+    explanation: "„konnte sich die erste Gruppe an deutlich mehr Inhalte erinnern“"
+  - id: i3
+    type: single_choice
+    prompt: "Was ist laut Dr. Hartmann beim Zeitpunkt des Lernens wichtig?"
+    options:
+      - {id: a, text: "Man sollte immer morgens lernen."}
+      - {id: b, text: "Man sollte nach dem Lernen nicht mehr viel Neues aufnehmen."}
+      - {id: c, text: "Man sollte nur am späten Nachmittag lernen."}
+      - {id: d, text: "Man sollte beim Lernen Serien als Pause nutzen."}
+    answer: b
+    explanation: "„dass zwischen dem Lernen und dem Schlafen nicht zu viel Neues passiert“"
+  - id: i4
+    type: single_choice
+    prompt: "Was sagt Dr. Hartmann über den Mittagsschlaf?"
+    options:
+      - {id: a, text: "Er ersetzt den Schlaf in der Nacht."}
+      - {id: b, text: "Er sollte mindestens eine Stunde dauern."}
+      - {id: c, text: "Er verbessert vor allem das Speichern von Wissen."}
+      - {id: d, text: "Er kann die Konzentration verbessern."}
+    answer: d
+    explanation: "„kann tatsächlich helfen, sich danach besser zu konzentrieren“"
+  - id: i5
+    type: single_choice
+    prompt: "Was empfiehlt Dr. Hartmann Studierenden mit wenig Zeit?"
+    options:
+      - {id: a, text: "Sie sollen das Lernen über mehrere Wochen verteilen."}
+      - {id: b, text: "Sie sollen in der Prüfungszeit weniger schlafen."}
+      - {id: c, text: "Sie sollen nachts mit dem Handy Vokabeln lernen."}
+      - {id: d, text: "Sie sollen drei Tage vor der Prüfung anfangen."}
+    answer: a
+    explanation: "„Ich rate ihnen, das Lernen besser zu verteilen.“"
+scoring:
+  mode: auto
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-11

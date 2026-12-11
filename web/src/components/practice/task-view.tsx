@@ -35,7 +35,8 @@ export function TaskView() {
   const tn = useTranslations("nav");
   const { id } = useParams<{ id: string }>();
   // ?modus=pruefung: tek görevlik sınav modu (ses bir kez, çözüm yok). Tam sınav: P06.
-  const mode: AttemptMode = useSearchParams().get("modus") === "pruefung" ? "exam" : "practice";
+  const mode: AttemptMode =
+    useSearchParams().get("modus") === "pruefung" ? "exam" : "practice";
   const { data: task, error, isPending } = useTask(id);
 
   if (isPending) return <Loading />;
@@ -45,7 +46,10 @@ export function TaskView() {
       <div className="flex flex-col gap-6">
         <BackLink />
         <StatusPanel title={notFound ? t("nichtGefunden") : t("ladefehler")}>
-          <Link href="/ueben" className={buttonVariants({ variant: "outline" })}>
+          <Link
+            href="/ueben"
+            className={buttonVariants({ variant: "outline" })}
+          >
             {tn("ueben")}
           </Link>
         </StatusPanel>
@@ -55,7 +59,8 @@ export function TaskView() {
   // key: başka bir göreve geçildiğinde cevaplar sıfırlansın.
   // Yazma görevleri (tek open_text item'ı, ör. SCH-1/SCH-2) kendi ekranını kullanır (P04-T06).
   if (isWritingTask(task)) return <WritingTask key={task.id} task={task} />;
-  if (mode === "exam") return <ExamTaskSolver key={`${task.id}-exam`} task={task} />;
+  if (mode === "exam")
+    return <ExamTaskSolver key={`${task.id}-exam`} task={task} />;
   return <TaskSolver key={task.id} task={task} />;
 }
 
@@ -78,14 +83,26 @@ function ExamTaskSolver({ task }: { task: TaskPublic }) {
     );
   }
   // key: yeni deneme = sıfırdan cevaplar ve oynatıcı.
-  return <TaskSolver key={attempt.data.id} task={task} exam={{ attempt: attempt.data, reset }} />;
+  return (
+    <TaskSolver
+      key={attempt.data.id}
+      task={task}
+      exam={{ attempt: attempt.data, reset }}
+    />
+  );
 }
 
 function freshAnswers(task: TaskPublic): Record<string, unknown> {
   return Object.fromEntries(task.items.map((i) => [i.id, initialValue(i)]));
 }
 
-function TaskSolver({ task, exam }: { task: TaskPublic; exam?: { attempt: Attempt; reset: () => void } }) {
+function TaskSolver({
+  task,
+  exam,
+}: {
+  task: TaskPublic;
+  exam?: { attempt: Attempt; reset: () => void };
+}) {
   const t = useTranslations("aufgabe");
   const [answers, setAnswers] = useState(() => freshAnswers(task));
   const [result, setResult] = useState<AttemptResult | null>(null);
@@ -101,12 +118,15 @@ function TaskSolver({ task, exam }: { task: TaskPublic; exam?: { attempt: Attemp
   const layout = layoutEntry(task);
 
   function onSubmit() {
-    submit.mutate({ responses: answers, attemptId: exam?.attempt.id }, {
-      onSuccess: (r) => {
-        setResult(r);
-        window.scrollTo({ top: 0, behavior: "smooth" });
+    submit.mutate(
+      { responses: answers, attemptId: exam?.attempt.id },
+      {
+        onSuccess: (r) => {
+          setResult(r);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        },
       },
-    });
+    );
   }
 
   function restart() {
@@ -136,7 +156,12 @@ function TaskSolver({ task, exam }: { task: TaskPublic; exam?: { attempt: Attemp
             previewSeconds={task.timing.preview_seconds}
             reviewSeconds={task.timing.review_seconds}
             playedAt={exam.attempt.audio_played_at[s.id] ?? null}
-            onPlayStart={() => markPlayed.mutate({ attemptId: exam.attempt.id, stimulusId: s.id })}
+            onPlayStart={() =>
+              markPlayed.mutate({
+                attemptId: exam.attempt.id,
+                stimulusId: s.id,
+              })
+            }
             onPhaseChange={onPhaseChange}
           />
         ) : undefined
@@ -151,7 +176,11 @@ function TaskSolver({ task, exam }: { task: TaskPublic; exam?: { attempt: Attemp
     </Button>
   ) : (
     <div className="flex flex-col items-start gap-2">
-      {open > 0 && <p className="text-sm text-muted-foreground">{t("offen", { n: open })}</p>}
+      {open > 0 && (
+        <p className="text-sm text-muted-foreground">
+          {t("offen", { n: open })}
+        </p>
+      )}
       {submit.isError && <p className="text-sm text-error">{t("fehler")}</p>}
       <Button size="lg" onClick={onSubmit} disabled={submit.isPending}>
         {submit.isPending ? t("wirdAbgegeben") : t("abgeben")}
@@ -161,7 +190,9 @@ function TaskSolver({ task, exam }: { task: TaskPublic; exam?: { attempt: Attemp
 
   return (
     <div className="flex flex-col gap-6">
-      <TaskHeader task={task}>{hasAudio(task) && <ModeSwitch task={task} exam={!!exam} />}</TaskHeader>
+      <TaskHeader task={task}>
+        {hasAudio(task) && <ModeSwitch task={task} exam={!!exam} />}
+      </TaskHeader>
 
       {result && <ResultSummary result={result} onRestart={restart} />}
 
@@ -173,6 +204,7 @@ function TaskSolver({ task, exam }: { task: TaskPublic; exam?: { attempt: Attemp
         results={resultsById}
         renderStimulus={renderStimulus}
         footer={footer}
+        exam={!!exam}
       />
     </div>
   );
@@ -184,9 +216,18 @@ function ModeSwitch({ task, exam }: { task: TaskPublic; exam: boolean }) {
   const href = `/aufgabe/${encodeURIComponent(task.id)}${exam ? "" : "?modus=pruefung"}`;
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]">
-      {exam && <span className="rounded-md bg-primary-subtle px-2 py-0.5 font-semibold text-primary">{t("pruefung")}</span>}
-      <span className="text-muted-foreground">{exam ? t("pruefungHinweis") : t("uebungHinweis")}</span>
-      <Link href={href} className="font-medium text-primary underline-offset-4 hover:underline">
+      {exam && (
+        <span className="rounded-md bg-primary-subtle px-2 py-0.5 font-semibold text-primary">
+          {t("pruefung")}
+        </span>
+      )}
+      <span className="text-muted-foreground">
+        {exam ? t("pruefungHinweis") : t("uebungHinweis")}
+      </span>
+      <Link
+        href={href}
+        className="font-medium text-primary underline-offset-4 hover:underline"
+      >
         {exam ? t("zurUebung") : t("zurPruefung")}
       </Link>
     </div>
@@ -194,10 +235,18 @@ function ModeSwitch({ task, exam }: { task: TaskPublic; exam: boolean }) {
 }
 
 /** Sonuç özeti (Figma 30:146): yüzde halkası, puan, "Nochmal üben". */
-function ResultSummary({ result, onRestart }: { result: AttemptResult; onRestart: () => void }) {
+function ResultSummary({
+  result,
+  onRestart,
+}: {
+  result: AttemptResult;
+  onRestart: () => void;
+}) {
   const t = useTranslations("aufgabe");
   const auto = result.max_score > 0;
-  const pct = auto ? Math.round(((result.raw_score ?? 0) / result.max_score) * 100) : 0;
+  const pct = auto
+    ? Math.round(((result.raw_score ?? 0) / result.max_score) * 100)
+    : 0;
   return (
     <section
       aria-live="polite"
@@ -205,16 +254,27 @@ function ResultSummary({ result, onRestart }: { result: AttemptResult; onRestart
     >
       {auto && <ScoreRing pct={pct} />}
       <div className="flex min-w-40 flex-1 flex-col gap-1">
-        <h2 className="text-[13px] font-semibold tracking-[0.4px] text-muted-foreground">{t("ergebnis.titel")}</h2>
+        <h2 className="text-[13px] font-semibold tracking-[0.4px] text-muted-foreground">
+          {t("ergebnis.titel")}
+        </h2>
         {auto ? (
           <p className="font-heading text-2xl font-bold tracking-[-0.6px] md:text-[30px]">
-            {t("ergebnis.punkte", { raw: result.raw_score ?? 0, max: result.max_score })}
+            {t("ergebnis.punkte", {
+              raw: result.raw_score ?? 0,
+              max: result.max_score,
+            })}
           </p>
         ) : (
-          <p className="text-muted-foreground">{t("ergebnis.nichtAutomatisch")}</p>
+          <p className="text-muted-foreground">
+            {t("ergebnis.nichtAutomatisch")}
+          </p>
         )}
       </div>
-      <Button variant="outline" onClick={onRestart} className="h-10 rounded-[10px] [&_svg]:size-4">
+      <Button
+        variant="outline"
+        onClick={onRestart}
+        className="h-10 rounded-[10px] [&_svg]:size-4"
+      >
         <RotateCcw />
         {t("nochmal")}
       </Button>
@@ -229,7 +289,14 @@ function ScoreRing({ pct }: { pct: number }) {
   return (
     <div className="relative size-[72px] shrink-0">
       <svg viewBox="0 0 72 72" className="size-full -rotate-90" aria-hidden>
-        <circle cx="36" cy="36" r={r} fill="none" strokeWidth="8" className="stroke-subtle" />
+        <circle
+          cx="36"
+          cy="36"
+          r={r}
+          fill="none"
+          strokeWidth="8"
+          className="stroke-subtle"
+        />
         <circle
           cx="36"
           cy="36"
@@ -241,7 +308,9 @@ function ScoreRing({ pct }: { pct: number }) {
           className="stroke-primary"
         />
       </svg>
-      <span className="absolute inset-0 flex items-center justify-center font-heading text-lg font-bold">{pct} %</span>
+      <span className="absolute inset-0 flex items-center justify-center font-heading text-lg font-bold">
+        {pct} %
+      </span>
     </div>
   );
 }

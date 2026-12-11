@@ -1,9 +1,11 @@
 from pathlib import Path
 
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from sqlalchemy.orm import Session
+from starlette.responses import Response
+from starlette.types import Scope
 
 from app.attempts.router import router as attempts_router
 from app.auth.router import router as auth_router
@@ -24,11 +26,25 @@ app.include_router(content_router)
 app.include_router(attempts_router)
 app.include_router(submissions_router)
 
+
+class MediaFiles(StaticFiles):
+    """content/media/ servisi; `_` veya `.` ile başlayan yollar (ör. `_sources/`) dışarı verilmez.
+
+    `_sources/` Hören senaryolarını, yani transkriptleri içerir: açık olursa sınav modundaki
+    transkript kilidi (GET /api/tasks/{id}/transcripts) atlanabilirdi (P03-T04).
+    """
+
+    async def get_response(self, path: str, scope: Scope) -> Response:
+        if any(part.startswith(("_", ".")) for part in Path(path).parts):
+            raise HTTPException(status_code=404)
+        return await super().get_response(path, scope)
+
+
 # Ses, görsel ve grafikler: content/media/ → /media/... (P03-T03). Range istekleri desteklenir
 # (ses oynatıcıda ileri/geri sarma). Web tarafında next.config.ts /media/* isteklerini buraya iletir.
 app.mount(
     "/media",
-    StaticFiles(directory=Path(get_settings().content_dir) / "media", check_dir=False),
+    MediaFiles(directory=Path(get_settings().content_dir) / "media", check_dir=False),
     name="media",
 )
 

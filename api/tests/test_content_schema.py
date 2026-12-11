@@ -1,6 +1,7 @@
 """P02-T01/T02: içerik şeması, görev tipi kuralları ve doğrulama aracı."""
 
 import copy
+import re
 import textwrap
 from pathlib import Path
 
@@ -230,6 +231,42 @@ def test_les4_targets_appear_in_text():
     data = example("ex-les4")
     body = data["stimulus"][0]["body"]
     assert all(t["text"] in body for t in data["items"][0]["targets"])
+
+
+@pytest.mark.parametrize("name", ["ex-hoe1", "ex-hoe4", "ex-hoe6", "ex-hoe7"])
+def test_hoeren_examples_follow_task_type_rules(name):
+    """P03-T04: HOE-1/4/6/7 örnekleri kurallara uyarı vermeden uyar."""
+    errors, warnings = check_task_rules(Task.model_validate(example(name)))
+    assert (errors, warnings) == ([], [])
+
+
+_QUOTE = re.compile(r"[„\"“]([^“”\"]+)[“”\"]")
+
+
+@pytest.mark.parametrize("name", ["ex-audio", "ex-hoe1", "ex-hoe4", "ex-hoe6", "ex-hoe7"])
+def test_hoeren_explanation_quotes_appear_in_transcript(name):
+    """Gönderimden sonra transkriptte çözüm yerleri `explanation` alıntılarıyla işaretlenir
+    (web/src/lib/hoeren-layout.ts): alıntılar transkriptte aynen geçmeli ("…" = kısaltma)."""
+    data = example(name)
+    transcript = " ".join(s.get("transcript") or "" for s in data["stimulus"])
+    for item in data["items"]:
+        quotes = _QUOTE.findall(item.get("explanation") or "")
+        assert quotes, f"{item['id']}: alıntı yok"
+        for q in quotes:
+            for part in re.split(r"…|\.\.\.", q):
+                part = part.strip().rstrip(".,;:!?")
+                if len(part) >= 3:
+                    assert part in transcript, f"{item['id']}: {part!r}"
+
+
+def test_hoe7_written_text_differs_from_audio_in_answer_words_only():
+    """HOE-7: yazılı metin kayıtla kelime kelime aynı, yalnızca işaretlenecek 4 kelime farklı."""
+    data = example("ex-hoe7")
+    item = data["items"][0]
+    spoken = data["stimulus"][0]["transcript"].split(":", 1)[1].split()
+    assert len(item["segments"]) == len(spoken)
+    differing = [s["id"] for s, w in zip(item["segments"], spoken, strict=True) if s["text"] != w]
+    assert differing == item["answer"] and len(differing) == 4
 
 
 # --------------------------------------------------------------------------- doğrulama aracı
