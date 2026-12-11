@@ -157,3 +157,17 @@ def test_days_query_bounds(user_client, fixed_now):
 
 def test_requires_login(client):
     assert client.get("/api/progress/summary").status_code == 401
+
+
+def test_demo_data_gives_meaningful_panel(user_client, db, fixed_now):
+    from app.auth.models import User
+    from app.progress.demo_data import add_demo_data
+
+    user = db.query(User).one()
+    n = add_demo_data(db, user, now=NOW)
+    assert n >= 10
+    body = user_client.get("/api/progress/summary").json()
+    assert sum(s["count"] for s in body["skills"]) == n
+    assert {s["skill"] for s in body["skills"] if s["count"]} >= {"lesen", "hoeren"}
+    assert len(body["weak_task_types"]) == 3 and len(body["simulations"]) == 2
+    assert body["series"] and body["error_categories"] and body["study_seconds_window"] > 0

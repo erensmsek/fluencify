@@ -63,6 +63,10 @@
       "leer": "Sie haben noch keine Aufgabe abgegeben.",
       "punkte": "{raw} von {max}",
       "ohnePunkte": "ohne Punkte"
+    },
+    "stand": {
+      "titel": "Ihr Stand (letzte 30 Tage)",
+      "details": "Zum Fortschritt"
     }
   },
   "platzhalter": {
@@ -640,6 +644,72 @@
       "fortsetzenHinweis": "Haben Sie eine Simulation nicht beendet, geht es dort weiter.",
       "fehler": "Die Simulation konnte nicht gestartet werden.",
       "tempoFehler": "Die Zeitbeschleunigung ist nur im Demo-Modus verfügbar."
+    }
+  },
+  "fortschritt": {
+    "titel": "Fortschritt",
+    "untertitel": "Ihre Ergebnisse der letzten {tage} Tage",
+    "ladefehler": "Ihr Fortschritt konnte nicht geladen werden.",
+    "lernzeit": "Lernzeit in den letzten {tage} Tagen: {h, plural, =0 {} one {# Std. } other {# Std. }}{m} Min.",
+    "fertigkeit": {
+      "keineDaten": "Noch keine Ergebnisse. Starten Sie eine Übung.",
+      "richtig": "{p} % richtig · {count, plural, one {# Übung} other {# Übungen}}",
+      "kiSchnitt": "Ø {n} von 5 · {count, plural, one {# Abgabe} other {# Abgaben}}",
+      "trend": {
+        "up": "+{n} Punkte zuletzt",
+        "down": "−{n} Punkte zuletzt",
+        "flat": "Gleichbleibend"
+      },
+      "ki": "KI-Einschätzung"
+    },
+    "verlauf": {
+      "titel": "Geschätzte Punktzahl pro Tag (0–20)",
+      "hinweis": "Tagesdurchschnitt. Linien bei 5, 10 und 16 markieren die Grenzen zu TDN 3, 4 und 5. Schätzung – kein offizielles TestDaF-Ergebnis.",
+      "leer": "Noch keine Werte für diesen Zeitraum.",
+      "legende": "Fertigkeiten im Diagramm",
+      "aria": "Liniendiagramm mit geschätzten Punktzahlen an {n} Tagen. Die Werte stehen auch in der Tabelle darunter.",
+      "punkte": "{n} / 20",
+      "tabelle": "Als Tabelle anzeigen",
+      "datum": "Datum"
+    },
+    "schwerpunkte": {
+      "titel": "Deine Schwerpunkte",
+      "hinweis": "Diese Aufgabentypen gelingen Ihnen noch am wenigsten.",
+      "leer": "Keine Schwachstellen gefunden – weiter so!",
+      "richtig": "{p} % der Punkte · {count, plural, one {# Versuch} other {# Versuche}}",
+      "ueben": "Üben"
+    },
+    "fehler": {
+      "titel": "Häufige Fehler",
+      "hinweis": "Die häufigsten Fehlerarten in Ihren Texten und Aufnahmen (KI-Einschätzung).",
+      "leer": "Noch keine Schreib- oder Sprechaufgabe ausgewertet.",
+      "anzahl": "{n}×",
+      "kategorien": {
+        "grammatik": "Grammatik",
+        "rechtschreibung": "Rechtschreibung",
+        "zeichensetzung": "Zeichensetzung",
+        "wortschatz": "Wortschatz",
+        "kohaerenz": "Zusammenhang",
+        "aufgabe": "Aufgabe",
+        "register": "Register"
+      }
+    },
+    "simulationen": {
+      "titel": "Simulationen",
+      "leer": "Sie haben noch keine Prüfungssimulation abgeschlossen.",
+      "starten": "Zur Prüfungssimulation",
+      "datum": "Datum",
+      "pruefung": "Prüfung",
+      "punkte": "Punktzahl",
+      "tdn": "Entspricht etwa"
+    },
+    "leer": {
+      "titel": "Starten Sie mit einer Lesen-Übung",
+      "text": "Hier sehen Sie bald, wie Sie sich entwickeln und woran Sie arbeiten sollten.",
+      "schritt1": "Lösen Sie eine Übung – zum Beispiel eine Lesen-Aufgabe.",
+      "schritt2": "Ihre Ergebnisse erscheinen hier als geschätzte Punktzahl (0–20) und TDN-Stufe.",
+      "schritt3": "„Deine Schwerpunkte“ zeigt Ihnen, welche Aufgabentypen Sie üben sollten.",
+      "aktion": "Lesen üben"
     }
   }
 }

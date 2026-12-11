@@ -58,7 +58,7 @@ P03 (Lesen görevleri ve içerik, ses oynatıcının exam modu), P04 (yazma ekra
     - Toplam çalışma süresi
   - **Kabul:** Sabit test verisiyle doğru toplamlar. Yeni kullanıcıda boş ama geçerli yanıt.
 
-- [ ] **P06-T06 – İlerleme paneli (`/fortschritt`)**
+- [x] **P06-T06 – İlerleme paneli (`/fortschritt`)**
   - **Karar (2026-12-10, Eren):** Grafikler ve ilerleme paneli `/fortschritt` sayfasına konur. `/dashboard` (Übersicht) sade kalır: karşılama, "Weiter, wo Sie aufgehört haben", hızlı bağlantılar ve en fazla 4 beceri özeti (her biri `/fortschritt`'e bağlantı). P20 daha sonra `/dashboard`'ı "Heute" ana sayfasına çevirir; böylece grafikleri tekrar taşımak gerekmez.
   - **Ne:**
     - Beceri kartları (Lesen/Hören/Schreiben/Sprechen: son tahmini 0–20 veya ortalama, eğilim oku).
@@ -81,6 +81,19 @@ P03 (Lesen görevleri ve içerik, ses oynatıcının exam modu), P04 (yazma ekra
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-12 · eren · P06-T06: ilerleme paneli
+
+- **`/fortschritt`** (`components/progress/`): `progress-view.tsx` (sayfa), `skill-cards.tsx`, `progress-chart.tsx`. Veri: `lib/progress.ts` (`useProgress`, `hasProgress`), saf yardımcılar `lib/progress-core.ts` (testli).
+  - Beceri kartları: x/20, TDN rozeti, % doğru ya da Ø KI puanı, eğilim oku ve metni, Schreiben/Sprechen'de "KI-Einschätzung". Kart, o becerinin alıştırma listesine gider.
+  - Grafik: **Recharts** (yeni bağımlılık, MIT). Günlük tahmini 0–20 puan, zaman ekseni gerçek tarihe göre ölçekli (boş günler görünür), düz çizgi (yumuşatma yanıltıcı tepe çiziyordu). Y ekseni çizgileri TDN sınırlarında (5/10/16). Renkler beceri renkleri (`--skill-*`), beceriye bağlı. İpucu kutusu, ikonlu lejant ve "Als Tabelle anzeigen" var: renk tek başına anlam taşımıyor. Not: Lesen rengi (#0b7c7e) palet doğrulayıcısında doygunluk alt sınırının biraz altında; bu yüzden lejant ve tablo zorunlu tutuldu.
+  - "Deine Schwerpunkte" (en zayıf 3 tip, tek tıkla alıştırma), "Häufige Fehler" (Schreiben/Sprechen, KI), "Simulationen" (tablo, sonuç ekranına bağlantı), son 30 günün çalışma süresi.
+  - Boş durum: "Starten Sie mit einer Lesen-Übung", 3 adımlık kısa tur ve "Lesen üben" düğmesi.
+- **`/dashboard`:** veri varsa boş durum bloğunun yerine "Ihr Stand (letzte 30 Tage)": 4 kısa beceri kartı (`compact`, mobilde 2 sütun), hepsi `/fortschritt`'e gider. Veri yoksa eski boş durum kalır.
+- **Demo verisi:** `python -m app.progress.demo_data <email>` (yalnızca `DEMO_MODE=true`). Kayıtlı bir hesaba 30 güne yayılmış ~30 sonuç, KI gönderimleri, hata kategorileri ve 2 simülasyon ekler; hesap ya da şifre oluşturmaz. Sabit tohumlu, puanlar zamanla yükselir. Testi `test_progress.py` içinde.
+- **Deneme (12.12, tarayıcı):** yeni hesapta boş durum; demo verisi (29 sonuç) sonrası kartlar, grafik (ipucu "17,1 / 20"), zayıf tipler, hata kategorileri, simülasyon tablosu. `/dashboard`'da kısa kartlar, 5 bağlantı `/fortschritt`'e. 375 px'te taşma yok, konsol temiz.
+- **Dikkat:** Projede ortak prettier ayarı yok, mevcut dosyalar ~120 karakter genişliğinde. `npx prettier --write` bir klasöre verilirse başkalarının dosyalarını 80 karaktere göre yeniden yazar; yalnızca kendi dosyalarınıza ve `--print-width 120` ile kullanın.
+
 
 ### 2026-12-12 · eren · P06-T05: ilerleme API'si
 
