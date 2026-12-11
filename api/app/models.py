@@ -12,5 +12,6 @@ from app.submissions.models import (  # noqa: F401
     ErrorAnnotation,
     Feedback,
     FeedbackReport,
+    SpeechMetricsRow,
     Submission,
 )

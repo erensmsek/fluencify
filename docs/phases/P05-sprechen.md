@@ -38,7 +38,7 @@ P04-T01 (gateway), P04-T03 (LanguageTool), P04-T04 (worker ve gönderimler). T06
     - Yerel model Docker'da ayrı bir profil olarak eklenir (`--profile stt-local`) ki varsayılan imaj şişmesin.
   - **Kabul:** 60 sn'lik Almanca kayıt Groq ile ≤ 15 sn'de transkribe ediliyor. Groq kapalıyken yerel yedek çalışıyor (daha yavaş olabilir). İşlem bitince ses dosyası diskte kalmıyor (test).
 
-- [ ] **P05-T04 – Akıcılık metrikleri**
+- [x] **P05-T04 – Akıcılık metrikleri**
   - **Ne:** `api/app/ai/speech_metrics.py`: zaman damgalarından konuşma süresi, kelime/dk, 0,5 sn ve 1,5 sn'den uzun duraklama sayısı, dolgu sözcüğü sayısı (äh, ähm, hm, also … yapılandırılabilir liste), konuşma süresinin verilen süreye oranı, (varsa) ortalama kelime güveni. Sonuç `speech_metrics` tablosuna yazılır. Arayüz için basit bir "Flüssigkeit (Schätzung)" bandı (niedrig/mittel/hoch) hesaplanır. Eşikler yapılandırma dosyasında tutulur.
   - **Kabul:** Sabit zaman damgalı test verileriyle birim testleri. Eşikler Devir notlarında gerekçelendirilmiş.
 
@@ -83,6 +83,20 @@ P04-T01 (gateway), P04-T03 (LanguageTool), P04-T04 (worker ve gönderimler). T06
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-12 · eren · P05-T04 bitti (akıcılık metrikleri)
+
+- **Kod:** `api/app/ai/speech_metrics.py` → `compute_metrics(words, answer_seconds)`. Girdi STT'nin kelime zaman damgaları (`Word(text, start, end, probability)`), ses gerekmez. Çıktı: konuşma süresi (ilk kelime → son kelime), kelime sayısı ve kelime/dk (**dolgular hariç**), duraklama (> 0,5 sn) ve uzun duraklama (> 1,5 sn) sayısı, dolgu sayısı ve listesi, kullanılan süre oranı, ortalama kelime güveni (yalnızca STT verirse; Groq vermez, faster-whisper verir), "Flüssigkeit (Schätzung)" bandı.
+- **Tablo:** `speech_metrics` (migration `0007`, `submission_id` başına bir satır, gönderim silinince silinir). `SpeechMetricsRow.from_metrics()` ile yazılır. Worker'a bağlanması T03/T05'te.
+- **Eşikler** `api/app/ai/speech_metrics.yaml` dosyasında; kalibrasyonda (T05, örnek kayıtlar) yalnızca bu dosya değişir. Gerekçeler:
+  - *Duraklama 0,5 / 1,5 sn:* 04 §5'teki tanım. 0,5 sn akıcılık araştırmalarında yaygın "sessiz duraklama" alt sınırı (daha kısası nefes/doğal ara); 1,5 sn üstü genelde kelime veya fikir arama.
+  - *Kelime/dk 75 / 110:* Ana dilde rahat konuşma ~140–180 kelime/dk. B1 öğrenciler sınavda çoğunlukla 70–100, C1'e yakın konuşanlar 110+ civarında. Dolgular sayılmadığı için eşikler muhafazakâr tutuldu.
+  - *Uzun duraklama/dk ≤ 1 iyi, ≤ 3 kabul; dolgu/dk ≤ 4 iyi, ≤ 8 kabul:* 2 dakikalık bir cevapta 2'den az uzun duraklama ve ~8 "äh" doğal sayılır; daha sık olanı dinleyeni yorar.
+  - *Süre oranı 0,4 / 0,7 ve 0,3 tavanı:* Verilen sürenin %30'undan azı kullanılırsa band en fazla "niedrig" (T05'teki sert kuralla uyumlu: < %30 → puan en fazla 2).
+  - Band: 4 ölçüt × 0–2 puan; ≥ 6 hoch, ≥ 3 mittel. Ölçek kaba ve bilerek üç kademeli: ince puan rubrikte LLM'in işi, band yalnızca yön gösterir.
+- **Dolgular:** "äh, ähm, öh, hm …" ve uzatılmış yazımlar ("äähm", "hmm") her zaman sayılır. "also, sozusagen, halt, genau …" gerçek sözcük de olduğu için yalnızca önünde ve arkasında duraklama varsa veya başka bir dolguya bitişikse sayılır; cevabın başındaki "Also, …" sayılmaz. Whisper dolguları zaman zaman yazmadan atar; bu yüzden T03'te başlangıç istemi ("Ähm, also, äh, ich denke …") verilmeli, yine de dolgu sayısı alt sınır olarak okunmalı.
+- **Testler:** `api/tests/test_speech_metrics.py` (11 test: eşik sınırları, dolgu türleri ve bağlam, sırasız girdi, band ve tavan, kararsız B1 profili, veritabanına yazma). Migration geri alma/yeniden kurma denendi.
+
 
 ### 2026-12-12 · eren · P05-T02: kayıt bileşeni (kod bitti, tarayıcı listesi açık)
 
