@@ -62,7 +62,7 @@ lines:
 ```
 
 - Çalıştırma: `python tools/tts_generate.py content/media/_sources/<id>.yaml` (bağımlılıklar: `tools/requirements-tools.txt` + ffmpeg) veya Docker ile `docker compose --profile tools run --rm tools python tools/tts_generate.py content/media/_sources/<id>.yaml`. Sesler ilk çalıştırmada Hugging Face'ten (`rhasspy/piper-voices`) indirilir. Ses örnekleri: `--samples`.
-- **Tekrarlanabilirlik:** Piper modelindeki gürültü üreteçlerine sabit tohum eklenir ve her satır ayrı oturumda sentezlenir; aynı senaryo her makinede aynı mp3'ü verir. Senaryo değişmediyse mp3 yeniden üretilmez (`content/media/audio/tts-manifest.json`); değişen satırlar yeniden sentezlenir.
+- **Tekrarlanabilirlik:** Piper modelindeki gürültü üreteçlerine sabit tohum eklenir ve her satır ayrı oturumda sentezlenir; aynı senaryo **aynı ortamda** aynı mp3'ü verir. ffmpeg sürümü farklı bir makinede baytlar değişebilir (ses aynı duyulur). Bu yüzden repoya girecek sesler **Docker `tools` servisiyle** üretilir. Senaryo değişmediyse mp3 yeniden üretilmez (`content/media/audio/tts-manifest.json`); değişen satırlar yeniden sentezlenir.
 
 - `tools/tts_generate.py` her satırı Piper ile sentezler, satırları birleştirip normalleştirir ve `content/media/audio/<id>.mp3` dosyasını üretir. Transkript görev dosyasına otomatik yazılır.
 - Hız: Piper'ın `length_scale` ayarıyla doğal hıza yakın (sınavdaki konuşma hızına benzer) bir değer seçilir (varsayılan `tools/voices.yaml` › `ayarlar.length_scale`; senaryoda `length_scale:` ile değiştirilebilir, ör. A1–A2 için daha yavaş).

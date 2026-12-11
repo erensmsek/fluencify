@@ -28,8 +28,10 @@ Senaryo biçimi (docs/05-icerik-uretim-sureci.md §4). İki yazım da olur:
       - {speaker: prof, text: "Vielen Dank …"}
 
 Çıktı: content/media/audio/<id>.mp3 ve (task verildiyse) görevin `stimulus.transcript` alanı.
-Aynı girdi aynı çıktıyı verir: satırlar girdinin özetiyle önbelleğe alınır ve senaryo değişmediyse
-mp3 yeniden üretilmez (`content/media/audio/tts-manifest.json`). Yeniden üretmek için --force.
+Aynı girdi, aynı ortamda aynı çıktıyı verir (ffmpeg sürümü farklıysa baytlar değişebilir). Repoya
+girecek sesler Docker `tools` servisiyle üretilir; bu servis ekibin referans ortamıdır. Satırlar
+girdinin özetiyle önbelleğe alınır ve senaryo değişmediyse mp3 yeniden üretilmez
+(`content/media/audio/tts-manifest.json`). Yeniden üretmek için --force.
 """
 
 from __future__ import annotations

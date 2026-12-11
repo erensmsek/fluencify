@@ -15,7 +15,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 
-import tts_generate as tts  # noqa: E402
+# API konteynerinde yalnızca api/ bağlı, tools/ yok (docker compose exec api pytest):
+# orada bu testler atlanır. CI ve yerel çalıştırmada (repo kökü görünürken) çalışır.
+tts = pytest.importorskip("tts_generate", reason="tools/ klasörü bu ortamda yok (API konteyneri)")
 
 needs_ffmpeg = pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg yok")
 
