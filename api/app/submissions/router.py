@@ -111,6 +111,7 @@ def _out(sub: Submission, reported: bool = False) -> SubmissionOut:
             mean_word_confidence=sm.mean_word_confidence,
             fluency_band=sm.fluency_band,
             fillers=(sm.details or {}).get("fillers", []),
+            words=(sm.details or {}).get("words", []),
         ),
         feedback=None
         if fb is None

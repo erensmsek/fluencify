@@ -27,7 +27,7 @@ from pathlib import Path
 from sqlalchemy.orm import Session
 
 from app.ai import stt_gateway
-from app.ai.speech_metrics import compute_metrics, normalize
+from app.ai.speech_metrics import compute_metrics, normalize, trim_hallucinations
 from app.attempts.models import Attempt
 from app.content.models import TaskRow
 from app.content.schema import Task
@@ -157,8 +157,14 @@ def transcribe_submission(
     finally:
         wav.unlink(missing_ok=True)
 
-    spoken = [w for w in result.words if normalize(w.text)]
-    if len(result.text.split()) < MIN_WORDS or len(spoken) < MIN_WORDS:
+    words = trim_hallucinations(result.words, result.duration)
+    text = result.text
+    if len(words) < len(result.words):
+        dropped = result.words[len(words)].text.strip()
+        cut = text.rfind(dropped) if dropped else -1
+        text = text[:cut].rstrip() if cut > 0 else text
+    spoken = [w for w in words if normalize(w.text)]
+    if len(text.split()) < MIN_WORDS or len(spoken) < MIN_WORDS:
         raise _fail_without_audio(db, sub, "NO_SPEECH")
 
     metrics = compute_metrics(spoken, _answer_seconds(task))
@@ -171,7 +177,7 @@ def transcribe_submission(
     }
     db.query(SpeechMetricsRow).filter_by(submission_id=sub.id).delete()
     db.add(row)
-    sub.transcript = result.text
+    sub.transcript = text
     sub.duration_sec = result.duration if result.duration is not None else sub.duration_sec
     delete_audio(sub)
     sub.status = STATUS_ANALYZING

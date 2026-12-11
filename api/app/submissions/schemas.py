@@ -55,6 +55,8 @@ class SpeechMetricsOut(BaseModel):
     mean_word_confidence: float | None
     fluency_band: str
     fillers: list[str] = []
+    # [Wort, Start, Ende] in Sekunden: Pausen im Transkript anzeigen (P05-T07)
+    words: list[tuple[str, float, float]] = []
 
 
 class SubmissionOut(BaseModel):

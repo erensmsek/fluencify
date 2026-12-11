@@ -319,6 +319,71 @@
       },
       "hinweis": "Die Werte werden automatisch aus der Spracherkennung berechnet. Die Aussprache wird nicht bewertet. Eine ausführliche Rückmeldung zu Inhalt und Sprache folgt bald.",
       "nochmal": "Noch einmal sprechen"
+    },
+    "feedback": {
+      "kiEinschaetzung": "KI-Einschätzung – kein offizielles Ergebnis",
+      "titel": "Rückmeldung zu deiner mündlichen Antwort",
+      "punkteLabel": "{score} von 5 Punkten",
+      "ohneNote": "Diese Aufgabe wird in der Prüfung nicht bewertet – hier bekommst du nur eine Rückmeldung.",
+      "ausspracheHinweis": "Grundlage ist ein automatisches Transkript. Aussprache wird nicht bewertet; Rechtschreibung und Satzzeichen im Transkript stammen von der Spracherkennung.",
+      "regeln": {
+        "zuKurz": "Du hast weniger als ein Drittel der Sprechzeit genutzt. Deshalb höchstens 2 Punkte.",
+        "themaVerfehlt": "Die Antwort passt kaum zur Aufgabe. Deshalb höchstens 1 Punkt.",
+        "quelle": "Du hast Informationen genannt, die nicht in der Quelle stehen.",
+        "fluessigkeit": "Die gemessene Flüssigkeit ist niedrig. Deshalb höchstens 2 Punkte für Flüssigkeit."
+      },
+      "transkript": "Was du gesagt hast",
+      "transkriptHinweis": "Lange Pausen sind mit ihrer Dauer markiert.",
+      "markierungHinweis": "Tippe auf eine Markierung, um die Erklärung zu sehen.",
+      "keineFehler": "Keine Fehler markiert.",
+      "legende": "Legende",
+      "langePause": "Lange Pause",
+      "kategorien": {
+        "grammatik": "Grammatik",
+        "wortschatz": "Wortschatz",
+        "register": "Register",
+        "kohaerenz": "Zusammenhang",
+        "aufgabe": "Aufgabe"
+      },
+      "quelleLT": "LanguageTool",
+      "quelleKI": "KI",
+      "vorschlag": "Vorschlag",
+      "schliessen": "Schließen",
+      "messwerte": {
+        "titel": "Flüssigkeit (Schätzung)",
+        "woerterProMinute": "Wörter pro Minute",
+        "pausen": "Pausen",
+        "davonLang": "davon {n} lang (> 1,5 s)",
+        "fuellwoerter": "Füllwörter",
+        "sprechzeit": "Sprechzeit",
+        "anteil": "{p} % der vorgesehenen Zeit",
+        "fluessigkeit": "Einschätzung",
+        "band": {
+          "niedrig": "niedrig",
+          "mittel": "mittel",
+          "hoch": "hoch"
+        },
+        "hinweis": "Automatisch aus den Zeitstempeln der Spracherkennung berechnet."
+      },
+      "kriterien": {
+        "titel": "Kriterien",
+        "inhalt": "Inhalt",
+        "aufgabenerfuellung": "Aufgabenerfüllung",
+        "situationsangemessenheit": "Situationsangemessenheit",
+        "kohaerenz": "Zusammenhang",
+        "sprachliche_mittel": "Sprachliche Mittel",
+        "korrektheit": "Korrektheit",
+        "fluessigkeit": "Flüssigkeit"
+      },
+      "quellenfehler": "Nicht in der Quelle",
+      "staerken": "Das ist dir gelungen",
+      "verbesserungen": "Das kannst du verbessern",
+      "redemittel": "Nützliche Redemittel",
+      "besserFormuliert": "So kannst du es besser sagen",
+      "gesagt": "Du hast gesagt",
+      "besser": "Besser",
+      "nochmal": "Noch einmal aufnehmen",
+      "modell": "Modell: {model}"
     }
   },
   "dev": {

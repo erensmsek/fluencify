@@ -173,3 +173,21 @@ def test_metrics_row_is_stored(db, user_client):
     assert row.word_count == 20
     assert row.fluency_band == m.fluency_band
     assert row.details["fluency_points"] == m.fluency_points
+
+
+def test_trim_hallucinations_drops_closing_phrase_after_silence():
+    from app.ai.speech_metrics import trim_hallucinations
+
+    base = words(
+        [("Ich", 0.0, 0.3), ("nehme", 0.4, 0.7), ("das", 0.8, 1.0), ("Wohnheim.", 1.1, 1.6)]
+    )
+    tail = words([("Vielen", 9.0, 9.3), ("Dank.", 9.3, 9.6)])
+    assert trim_hallucinations(base + tail) == base
+    # ohne lange Stille bleibt es (echtes „Vielen Dank“ am Ende)
+    close = words([("Vielen", 2.0, 2.3), ("Dank.", 2.3, 2.6)])
+    assert trim_hallucinations(base + close) == base + close
+    # anderer Inhalt nach Stille bleibt
+    other = words([("Also", 9.0, 9.3), ("WG.", 9.4, 9.6)])
+    assert trim_hallucinations(base + other) == base + other
+    # Wörter nach Ende der Aufnahme sind ungültig
+    assert trim_hallucinations(base + other, duration=5.0) == base

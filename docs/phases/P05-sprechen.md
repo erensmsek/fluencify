@@ -62,7 +62,7 @@ P04-T01 (gateway), P04-T03 (LanguageTool), P04-T04 (worker ve gönderimler). T06
     SPR-3'te metin `stimulus_visible_seconds` (240 sn) boyunca görünür, sonra gizlenir. Alıştırma modunda "Erneut aufnehmen" ve süreyi atlama seçenekleri var.
   - **Kabul:** SPR-1/2/3 akışı uçtan uca çalışıyor. Sınav modu bayrağıyla (P06 kullanacak) atlama ve tekrar kapatılabiliyor.
 
-- [ ] **P05-T07 – Konuşma geri bildirim görünümü**
+- [x] **P05-T07 – Konuşma geri bildirim görünümü**
   - **Ne:**
     - Transkript ve üzerinde işaretli dil hataları.
     - Metrik kartları (kelime/dk, duraklamalar, dolgu sözcükleri, kullanılan süre).
@@ -83,6 +83,14 @@ P04-T01 (gateway), P04-T03 (LanguageTool), P04-T04 (worker ve gönderimler). T06
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-12 · eren · P05-T07: konuşma geri bildirim görünümü
+
+- **Bileşen:** `web/src/components/speaking/speaking-feedback.tsx`. Değerlendirme bitince `SpeakingTask` bunu gösterir; analiz sürerken eski sade görünüm (`speaking-result.tsx`: transkript + ölçüler) kalır.
+- **İçerik:** puan (SPR-1'de "nicht bewertet" notu, kriterlerde yalnız yorum), sert kural notları, "Aussprache wird nicht bewertet" bilgisi, işaretli transkript (kategori renkleri yazma görünümüyle aynı), **uzun duraklamalar transkriptte süreleriyle** (API artık `speech_metrics.words` döndürüyor; konum hesabı `web/src/lib/speaking-core.ts`, testli), ölçü kartları, kriterler, kaynak hataları (SPR-3), güçlü yönler/öneriler, Redemittel, "So kannst du es besser sagen" çiftleri, "Feedback melden". `ListCard` ve `ReportFeedback` yazma görünümünden (`feedback-view.tsx`) dışa aktarılarak yeniden kullanıldı; davranışları değişmedi.
+- **Mobil:** işaretler `<button>` yerine `span role="button"` (klavye: Enter/Boşluk). Chrome'da buton satır kırılınca blok gibi davranıyor ve uzun alıntılarda düzen bozuluyordu. **Not (P04 görünümü):** yazma geri bildiriminde uzun işaretlerde aynı sorun olabilir, sahibine bildirilmeli.
+- **Whisper sessizlik uydurması:** tarayıcı denemesinde kaydın sonundaki sessizlikte Whisper "Vielen Dank." ekledi ve konuşma süresini 29 sn → 59 sn şişirdi. `speech_metrics.trim_hallucinations`: uzun sessizlikten (≥ 3 sn) sonra gelen ve tamamı listede olan kapanış ifadesi (`speech_metrics.yaml › hallucinations`) ve ses süresinden sonra başlayan kelimeler atılır; transkript de kesilir.
+- **Deneme (12.12):** Piper ile üretilmiş 30 sn'lik SPR-2 cevabı, sahte mikrofonla tarayıcıdan gönderildi → Groq STT + gpt-oss-120b → ekranda 3/5 (kısa cevap), 5 duraklama işareti, 3 işaret, Redemittel ve daha iyi formülasyonlar. 375 px'te yatay taşma yok.
 
 ### 2026-12-12 · eren · P05-T05: rubrikler ve değerlendirme hattı (kod bitti, gerçek kayıtlarla kalibrasyon bekliyor)
 

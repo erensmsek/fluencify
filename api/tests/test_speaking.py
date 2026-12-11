@@ -262,6 +262,7 @@ def test_worker_transcribes_saves_metrics_and_deletes_audio(
     m = body["speech_metrics"]
     assert m["word_count"] == len(GERMAN.split())
     assert m["fluency_band"] in {"niedrig", "mittel", "hoch"}
+    assert len(m["words"]) == len(GERMAN.split()) and len(m["words"][0]) == 3
     # Fake-LLM gibt 3; 6,5 s von 60 s Sprechzeit → Regel SHORT_ANSWER begrenzt auf 2
     assert body["feedback"]["score"] == 2
     assert "SHORT_ANSWER" in body["feedback"]["criteria"]["meta"]["applied_rules"]

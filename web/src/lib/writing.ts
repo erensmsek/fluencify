@@ -62,6 +62,8 @@ export type SpeechMetrics = {
   mean_word_confidence: number | null;
   fluency_band: "niedrig" | "mittel" | "hoch";
   fillers: string[];
+  /** [Wort, Start, Ende] (s) – für Pausen im Transkript. */
+  words?: [string, number, number][];
 };
 
 const POLL_MS = 2000;

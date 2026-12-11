@@ -14,6 +14,7 @@ import { useRetrySubmission, useSubmission } from "@/lib/writing";
 
 import { MicTest } from "./mic-test";
 import { Recorder } from "./recorder";
+import { SpeakingFeedback } from "./speaking-feedback";
 import { SpeakingResult } from "./speaking-result";
 import type { Recording } from "./use-recorder";
 
@@ -162,8 +163,13 @@ export function SpeakingTask({ task }: { task: TaskPublic }) {
             </section>
           )}
 
-          {sub && (sub.transcript || sub.status === "done") && (
-            <SpeakingResult submission={sub} onStartOver={startOver} />
+          {sub?.status === "done" && sub.feedback ? (
+            <SpeakingFeedback submission={sub} onStartOver={startOver} />
+          ) : (
+            sub &&
+            (sub.transcript || sub.status === "done") && (
+              <SpeakingResult submission={sub} onStartOver={startOver} />
+            )
           )}
         </div>
       </div>

@@ -65,6 +65,21 @@ def normalize(token: str) -> str:
     return _STRIP.sub("", token.strip()).lower()
 
 
+def trim_hallucinations(
+    words: list[Word], duration: float | None = None, cfg: dict[str, Any] | None = None
+) -> list[Word]:
+    """Sondaki uydurma kalıp ifadeyi ve ses süresinden sonra başlayan kelimeleri atar."""
+    cfg = (cfg or load_config())["hallucinations"]
+    kept = [w for w in words if duration is None or w.start < duration]
+    for i in range(len(kept) - 1, 0, -1):
+        if kept[i].start - kept[i - 1].end >= cfg["min_gap_seconds"]:
+            tail = " ".join(t for t in (normalize(w.text) for w in kept[i:]) if t)
+            if tail in cfg["phrases"]:
+                kept = kept[:i]
+            break
+    return kept
+
+
 def _is_hesitation(token: str, cfg: dict[str, Any]) -> bool:
     if token in cfg["always"]:
         return True
