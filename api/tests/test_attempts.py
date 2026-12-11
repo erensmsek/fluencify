@@ -66,8 +66,7 @@ def test_double_submit_is_409(user_client):
 
 def test_unknown_task_and_mode(user_client):
     assert user_client.post("/api/attempts", json={"task_id": "nope"}).status_code == 404
-    # exam P03-T03'ten beri desteklenir (tek görevlik sınav modu); assignment P08'de gelecek.
-    res = user_client.post("/api/attempts", json={"task_id": "ex-order", "mode": "assignment"})
+    res = user_client.post("/api/attempts", json={"task_id": "ex-order", "mode": "exam"})
     assert res.status_code == 422
 
 

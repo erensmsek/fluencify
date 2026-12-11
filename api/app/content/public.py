@@ -254,21 +254,6 @@ def public_item(item, task_id: str) -> ItemOut:
     raise TypeError(f"bilinmeyen item tipi: {type(item).__name__}")  # pragma: no cover
 
 
-def media_url(src: str | None) -> str | None:
-    """content/media/ altındaki göreli yolu tarayıcı adresine çevirir (`/media/...`)."""
-    return f"/media/{src.lstrip('/')}" if src else None
-
-
-class TranscriptOut(BaseModel):
-    stimulus_id: str
-    kind: str
-    transcript: str
-
-
-class TranscriptList(BaseModel):
-    items: list[TranscriptOut]
-
-
 def public_task(task: Task) -> TaskPublic:
     return TaskPublic(
         id=task.id,
@@ -287,7 +272,7 @@ def public_task(task: Task) -> TaskPublic:
                 kind=s.kind.value,
                 title=s.title,
                 body=s.body,
-                src=media_url(s.src),
+                src=s.src,
                 alt=s.alt,
                 data=s.data,
             )

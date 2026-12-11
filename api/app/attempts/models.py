@@ -28,9 +28,6 @@ class Attempt(Base):
     submitted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     raw_score: Mapped[int | None] = mapped_column(Integer)
     max_score: Mapped[int] = mapped_column(Integer, default=0)
-    # Sınav modu tek dinleme kuralı (P03-T03): stimulus_id → ilk çalınma anı (ISO 8601).
-    # Değer bir kez yazılır; sayfa yenilense bile ses yeniden çalınmaz.
-    audio_played_at: Mapped[dict | None] = mapped_column(JSONB)
 
     responses: Mapped[list["ItemResponse"]] = relationship(
         back_populates="attempt", cascade="all, delete-orphan"

@@ -4,13 +4,12 @@ import uuid
 from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field
 
 
 class AttemptCreate(BaseModel):
     task_id: str
-    # exam: tek görevlik sınav modu (P03-T03; sınav oturumu P06), assignment: P08
-    mode: Literal["practice", "exam"] = "practice"
+    mode: Literal["practice"] = "practice"  # exam: P06, assignment: P08
 
 
 class AttemptOut(BaseModel):
@@ -19,13 +18,6 @@ class AttemptOut(BaseModel):
     mode: str
     status: str
     started_at: datetime
-    # stimulus_id → ilk çalınma anı (sınav modunda tek dinleme, P03-T03)
-    audio_played_at: dict[str, datetime] = Field(default_factory=dict)
-
-    @field_validator("audio_played_at", mode="before")
-    @classmethod
-    def _none_to_empty(cls, v: Any) -> Any:
-        return v or {}
 
 
 class AttemptSubmit(BaseModel):
