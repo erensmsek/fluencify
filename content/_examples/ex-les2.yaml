@@ -1,0 +1,41 @@
+id: ex-les2
+schema_version: 1
+task_type: LES-2
+exam_format: digital
+skill: lesen
+level: B1
+topics: [umwelt, hochschule_alltag]
+title: "Ein Repair-Café an der Uni"
+instructions: >-
+  Der Anfang des Textes ist vorgegeben. Bringen Sie die fünf Abschnitte danach in die richtige
+  Reihenfolge.
+timing:
+  work_seconds: 300
+stimulus:
+  - id: s1
+    kind: text
+    title: "Reparieren statt wegwerfen"
+    body: >-
+      Seit dem letzten Wintersemester gibt es auf dem Campus ein Repair-Café.
+items:
+  - id: i1
+    type: order
+    prompt: "Ordnen Sie die Abschnitte."
+    parts:
+      - {id: idee, text: "Die Idee stammt von zwei Studentinnen der Elektrotechnik. Sie hatten bemerkt, dass in den Wohnheimen viele defekte Geräte einfach im Müll landen."}
+      - {id: ablauf, text: "Deshalb organisierten sie einen festen Termin: Jeden zweiten Mittwoch können Studierende kaputte Lampen, Fahrräder oder Kleidung mitbringen."}
+      - {id: helfer, text: "Dort helfen ihnen freiwillige Helferinnen und Helfer, darunter auch einige pensionierte Handwerker aus der Stadt."}
+      - {id: erfolg, text: "Nach einem Jahr ist die Bilanz positiv: Mehr als 300 Gegenstände wurden repariert, und das Café ist meistens voll."}
+      - {id: zukunft, text: "Für das nächste Semester planen die Organisatorinnen deshalb einen zweiten Termin pro Woche."}
+    answer: [idee, ablauf, helfer, erfolg, zukunft]
+    explanation: >-
+      Idee („Sie hatten bemerkt …“) → „Deshalb“ ein fester Termin → „Dort“ = beim Termin → Bilanz
+      nach einem Jahr → „deshalb“ Pläne für die Zukunft.
+scoring:
+  mode: auto
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-11

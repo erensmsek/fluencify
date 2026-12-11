@@ -18,10 +18,10 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 
 ## Görevler
 
-- [ ] **P03-T01 – Lesen düzenleri: LES-1…LES-4 (M)**
+- [x] **P03-T01 – Lesen düzenleri: LES-1…LES-4 (M)**
   - **Ne:** Görev tipine özgü sunumlar:
     - LES-1: boşluklar metnin içinde, seçenekler yan panelde.
-    - LES-2: 5 metin parçasını sıralama; ilk parça sabit gösterilir (gerçek sınavdaki gibi). Puan parça başına (02 §5). İlk parça sabit gösterilirse o parça puanlamaya dahil edilmez; P03'te kararlaştırılır.
+    - LES-2: 5 metin parçasını sıralama; ilk parça sabit gösterilir (gerçek sınavdaki gibi). Puan parça başına (02 §5). Karar (2026-12-11): sabit metin başı görevin metin uyaranıdır (`stimulus`), sıralanan 5 parçaya dahil değildir ve puanlanmaz.
     - LES-3: uzun metin, kaydırılabilir; sorular sabit sağ panelde.
     - LES-4: işaretli metin bölümleri ↔ 8 Sprachhandlung seçeneği.
 
@@ -84,6 +84,14 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-11 · eren · P03-T01 bitti (LES-1…4 düzenleri)
+
+- **Kayıt:** `web/src/components/tasks/registry.ts` (`task_type` → düzen). Her düzen `accepts(task)` ile görevin ona uyup uymadığını söyler; uymayan veya kayıtlı olmayan görevler `DefaultLayout`'u (eski iki sütun) kullanır. `TaskSolver` (`practice/task-view.tsx`) durumu tutar ve düzene `answers`, `setAnswer`, `results`, `renderStimulus` (ses oynatıcı dahil) ve `footer` (Abgeben/Nochmal) verir. **T02/T04 için:** yeni tip = `tasks/lesX-layout.tsx` + registry'ye bir satır; ortak parçalar `tasks/layout-parts.tsx` (`ItemCard`, `ReadingCard`, `PaneSwitch`, `stickyPanel`).
+- **Düzenler:** LES-1 boşluklar metin içinde numaralı düğme, seçenekler sağ panelde (mobilde ekranın altında yapışkan), seçince sıradaki boş boşluğa geçer. LES-2 tek sütun; metnin başı görevin metin uyaranı olarak sabit ("Textanfang · vorgegeben"), 5 parça puanlanır (karar yukarıda, görev metninde). LES-3 numaralı paragraflar + sağda yapışkan soru paneli. LES-4 metindeki işaretli bölümler = `match` hedefleri: **hedef metni metinde aynen geçmeli** (`markPassages`, test: `test_les4_targets_appear_in_text`); bölüme tıklayınca ilgili seçim kutusuna gidilir. LES-3/4 mobilde "Text | Aufgaben" sekmeleriyle.
+- **Örnekler:** `content/_examples/ex-les1…4.yaml` (özgün, `auto_checked`), kurallara uyarı vermeden uyuyor. Doğrulayıcı artık `order` parçalarını da metin uzunluğuna sayıyor (LES-2: 100–150 kelime = metin başı + parçalar).
+- **Deneme:** 1280 ve 360 px'te dördü de uçtan uca çözüldü (tarayıcıda). Saf mantık `web/src/lib/lesen-layout.ts` (+ test). Yapışkan paneller sabit üst menünün altında (`lg:top-20`); varsayılan düzen de aynı şekilde düzeltildi. Sonuç kutusu mobilde artık sıkışmıyor.
+- **Not:** Docker Desktop 11.12'de yeni klasör bağlayamıyordu (`mkdir /Volumes/e-ssd: file exists`); test için kod konteynere kopyalandı. Docker Desktop yeniden başlatılınca düzelmesi bekleniyor.
 
 ### 2026-12-11 · yigithan → eren · Devir
 

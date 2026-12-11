@@ -15,3 +15,4 @@ Bu dosyalar yalnızca `CONTENT_INCLUDE_EXAMPLES=true` iken veritabanına yüklen
 | ex-open-text.yaml | `open_text` (puanlama P04'te) |
 | ex-speech.yaml | `speech` (puanlama P05'te) |
 | ex-audio.yaml | `single_choice` + ses uyaranı (`AudioPlayer`, P03-T03). Ses: `content/media/audio/ex-audio.mp3` (senaryo: `content/media/_sources/ex-audio.yaml`, P03-T05); sınav modu: `/aufgabe/ex-audio?modus=pruefung` |
+| ex-les1.yaml … ex-les4.yaml | TestDaF LES-1…4 (`gap_select`, `order`, `single_choice`, `match`): görev tipine özgü düzenler (P03-T01, `web/src/components/tasks/registry.ts`). LES-4'te `targets[].text` metinde aynen geçmeli (işaretli bölüm) |

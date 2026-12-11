@@ -208,6 +208,30 @@ def test_count_words_ignores_gap_markers():
     assert count_words("Ich gehe {{g1}} nach Hause, weil es spät ist.") == 8
 
 
+@pytest.mark.parametrize("name", ["ex-les1", "ex-les2", "ex-les3", "ex-les4"])
+def test_lesen_examples_follow_task_type_rules(name):
+    """P03-T01: LES-1…4 örnekleri düzenleri test etmek için; kurallara uyarı vermeden uyar."""
+    errors, warnings = check_task_rules(Task.model_validate(example(name)))
+    assert (errors, warnings) == ([], [])
+
+
+def test_order_parts_count_as_material():
+    """LES-2: metin uzunluğu sabit metin başı + sıralanan parçalardan sayılır."""
+    data = example("ex-les2")
+    data["items"][0]["parts"] = [
+        {"id": p["id"], "text": "Wort " * 3} for p in data["items"][0]["parts"]
+    ]
+    _, warnings = check_task_rules(Task.model_validate(data))
+    assert any("LES-2: metin" in w for w in warnings)
+
+
+def test_les4_targets_appear_in_text():
+    """LES-4 düzeni işaretli bölümleri hedef metniyle bulur: metinde aynen geçmeli."""
+    data = example("ex-les4")
+    body = data["stimulus"][0]["body"]
+    assert all(t["text"] in body for t in data["items"][0]["targets"])
+
+
 # --------------------------------------------------------------------------- doğrulama aracı
 
 

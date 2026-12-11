@@ -1,0 +1,66 @@
+id: ex-les1
+schema_version: 1
+task_type: LES-1
+exam_format: digital
+skill: lesen
+level: B2
+topics: [hochschule_alltag, bildung]
+title: "Lernen in der Gruppe"
+instructions: >-
+  Lesen Sie den Text. Wählen Sie für jede Lücke das passende Wort. Klicken Sie dazu auf die Lücke
+  und wählen Sie rechts eine Antwort.
+timing:
+  work_seconds: 240
+items:
+  - id: i1
+    type: gap_select
+    text: |
+      Viele Studierende bereiten sich allein auf Prüfungen vor. Dabei zeigen Befragungen an mehreren Hochschulen, dass Lerngruppen erstaunlich {{g1}} sein können. Wer einem anderen Menschen einen schwierigen Sachverhalt erklärt, muss ihn zuvor selbst gründlich durchdacht haben. Fehler und Lücken im eigenen Verständnis fallen dabei schneller {{g2}} als beim stillen Lesen am Schreibtisch.
+
+      Allerdings funktioniert eine Lerngruppe nicht von selbst. Wichtig ist zunächst, dass sich alle Mitglieder auf feste Termine {{g3}}. Außerdem sollte jede Sitzung ein klares Ziel haben, zum Beispiel die Wiederholung eines bestimmten Kapitels oder die gemeinsame Bearbeitung alter Klausuraufgaben. Gruppen, die sich ohne Plan treffen, verlieren sich oft in Gesprächen über ganz andere Themen.
+
+      Auch die Größe der Gruppe spielt eine Rolle. Bei mehr als fünf Personen kommen nicht mehr alle ausreichend zu Wort, {{g4}} bei nur zwei Personen die Perspektiven schnell ausgehen können. Viele Lernberatungen empfehlen deshalb drei bis vier Mitglieder. Wer unsicher ist, ob eine Lerngruppe zu ihm passt, kann das Modell zunächst für einige Wochen {{g5}} und danach entscheiden, ob er dabeibleiben möchte.
+    gaps:
+      - id: g1
+        options:
+          - {id: a, text: "wirksam"}
+          - {id: b, text: "wirklich"}
+          - {id: c, text: "wichtig"}
+          - {id: d, text: "witzig"}
+      - id: g2
+        options:
+          - {id: a, text: "ein"}
+          - {id: b, text: "auf"}
+          - {id: c, text: "aus"}
+          - {id: d, text: "ab"}
+      - id: g3
+        options:
+          - {id: a, text: "verlassen"}
+          - {id: b, text: "verabreden"}
+          - {id: c, text: "verhalten"}
+          - {id: d, text: "verzichten"}
+      - id: g4
+        options:
+          - {id: a, text: "obwohl"}
+          - {id: b, text: "damit"}
+          - {id: c, text: "während"}
+          - {id: d, text: "sodass"}
+      - id: g5
+        options:
+          - {id: a, text: "ausprobieren"}
+          - {id: b, text: "ausrechnen"}
+          - {id: c, text: "aussprechen"}
+          - {id: d, text: "ausschließen"}
+    answer: {g1: a, g2: b, g3: b, g4: c, g5: a}
+    explanation: >-
+      1: wirksam = mit Wirkung, effektiv. 2: etwas fällt auf = man bemerkt es. 3: sich auf etwas
+      verabreden = etwas gemeinsam festlegen. 4: während drückt hier einen Gegensatz aus.
+      5: etwas ausprobieren = testen, ob es passt.
+scoring:
+  mode: auto
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-11

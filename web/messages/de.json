@@ -201,6 +201,21 @@
     "richtig": "richtig",
     "falsch": "falsch"
   },
+  "lesen": {
+    "ansicht": "Ansicht",
+    "zumText": "Text",
+    "zuDenFragen": "Aufgaben",
+    "leer": "noch leer",
+    "lueckeStatus": "Lücke {n}: {wert}",
+    "antwortPanel": "Antworten zur Lücke",
+    "lueckenNavigation": "Lücken",
+    "textanfang": "Textanfang · vorgegeben",
+    "absatz": "Absatz {n}",
+    "sprachhandlungen": "Sprachhandlungen",
+    "sprachhandlungFuer": "Sprachhandlung für Abschnitt {n}",
+    "abschnittWaehlen": "Abschnitt {n}: Sprachhandlung wählen",
+    "abschnitt": "Abschnitt"
+  },
   "dev": {
     "items": {
       "titel": "Item-Komponenten (nur Entwicklung)",
