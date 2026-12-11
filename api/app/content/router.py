@@ -15,6 +15,8 @@ from app.content.public import (
     TaskList,
     TaskPublic,
     TaskSummary,
+    TranscriptList,
+    TranscriptOut,
     public_task,
 )
 from app.content.schema import ExamFormat, Level, Skill, Task
@@ -116,6 +118,41 @@ def get_task(
     task_id: str, _: User = Depends(get_current_user), db: Session = Depends(get_db)
 ) -> TaskPublic:
     return public_task(get_task_or_404(db, task_id))
+
+
+@router.get("/tasks/{task_id}/transcripts", response_model=TranscriptList)
+def get_transcripts(
+    task_id: str, user: User = Depends(get_current_user), db: Session = Depends(get_db)
+) -> TranscriptList:
+    """Ses/video transkriptleri (alıştırma modunda dinledikten sonra, P03-T03/T04).
+
+    Görev ayrıntısında gönderilmez, çünkü Hören cevaplarını ele verir. Kullanıcının bu
+    görevde açık bir sınav modu denemesi varsa kilitlidir.
+    """
+    task = get_task_or_404(db, task_id)
+    open_exam = db.scalar(
+        select(func.count())
+        .select_from(Attempt)
+        .where(
+            Attempt.user_id == user.id,
+            Attempt.task_id == task.id,
+            Attempt.mode == "exam",
+            Attempt.status == "started",
+        )
+    )
+    if open_exam:
+        raise AppError(
+            403,
+            "TRANSCRIPT_LOCKED",
+            "Das Transkript ist erst nach der Abgabe der Prüfung verfügbar.",
+        )
+    return TranscriptList(
+        items=[
+            TranscriptOut(stimulus_id=s.id, kind=s.kind.value, transcript=s.transcript)
+            for s in task.stimulus
+            if s.transcript
+        ]
+    )
 
 
 @router.get("/strategies/{task_type}", response_model=StrategyCardOut)

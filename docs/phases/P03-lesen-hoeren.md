@@ -1,6 +1,6 @@
 # P03 – Lesen ve Hören (TestDaF Görevleri)
 
-**Durum:** Bekliyor · **Hedef:** Demo · **Önerilen pencere:** 10–15.12 (içerik yazımı 09.12'den itibaren paralel)
+**Durum:** Devam ediyor · **Hedef:** Demo · **Önerilen pencere:** 10–15.12 (içerik yazımı 09.12'den itibaren paralel)
 
 ## Amaç
 
@@ -35,7 +35,7 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
     - LES-7: metin + grafik + özet; özet cümleleri tıklanabilir (`text_select`, tam 3 işaret).
   - **Kabul:** Aynı şekilde uçtan uca çözülür. LES-7'de 3'ten fazla işaret yapılınca uyarı çıkar.
 
-- [ ] **P03-T03 – Ses oynatıcı (`AudioPlayer`)**
+- [x] **P03-T03 – Ses oynatıcı (`AudioPlayer`)**
   - **Ne:** İki mod:
     - `practice`: oynat/durdur, ileri/geri sarma, 0,75×/1×, tekrar dinleme, dinledikten sonra transkripti göster.
     - `exam`: soruları okuma süresi (`preview_seconds`) bitince otomatik başlar; sarma ve duraklatma yok; **bir kez** çalar; ardından `review_seconds` geri sayımı.
@@ -53,7 +53,7 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
     Alıştırma modunda gönderimden sonra transkript ve doğru cevapların yeri vurgulanır.
   - **Kabul:** Her tip uçtan uca çözülür. Kısa cevap puanlaması P02-T05 kurallarıyla çalışır (umlaut ve yazım toleransı testleri).
 
-- [ ] **P03-T05 – TTS hattı (Piper)**
+- [x] **P03-T05 – TTS hattı (Piper)**
   - **Ne:** `tools/tts_generate.py`: senaryo YAML'ı ([05 §4](../05-icerik-uretim-sureci.md#4-ses-üretimi-hören)) → Piper ile satır satır sentez → duraklamalarla birleştirme → ffmpeg ile ses düzeyi normalleştirme → `content/media/audio/<id>.mp3`. Transkripti görev dosyasının `stimulus.transcript` alanına yazar. Almanca Piper seslerinden en az 2 kadın + 2 erkek ses dinlenip seçilir ve `tools/voices.yaml` dosyasına kaydedilir.
   - **Kabul:** 2 konuşmacılı örnek bir senaryo tek komutla mp3'e dönüşür. Sesler ayırt edilebilir. Script aynı girdiyle aynı çıktıyı verir.
 
@@ -84,6 +84,39 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-11 · yigithan → eren · Devir
+
+- **Bitenler (`yigithan` dalında, CI yeşil):** T03 AudioPlayer, T05 Piper TTS. `main`'de **yok**: PR #8 incelemesiz merge edilmiş, PR #9 ile revert edilmişti. Önce `yigithan → main` PR'ı inceleyip alın; dalda revert zaten geri alındı, ek işlem gerekmez.
+- **Boşta (sırayla):** T01 LES-1…4 → T02 LES-5…7 → T04 HOE-1/6/7/4 → T06 grafik. T04, T03'ün `AudioPlayer`'ını (`components/audio/audio-player.tsx`) ve `StimulusView`'daki `audio` prop'unu kullanır; Hören ekran testleri için `ex-audio` örnek görevi ve `/aufgabe/ex-audio?modus=pruefung` hazır.
+- **T06 için:** `tools/Dockerfile` (compose `tools` profili) ffmpeg + Piper içeriyor. Grafik üretimi için `tools/requirements-tools.txt`'e matplotlib eklenebilir; aynı servis kullanılır.
+- **Açık küçük işler:** Kayra `tools/voices.yaml`'daki seçilen sesleri bir kez dinlesin. Sınav modu Firefox/Safari'de (otomatik oynatma engeli → "Audio starten" düğmesi) elle denenmedi.
+- **İçerik rehberi:** Drive'daki sürüm repodaki `docs/icerik-ekibi-rehberi.md`'den farklı (yeni hedefler §2, §9 ile çelişiyor; §5.9'daki "internetten ses kaydı" cümlesi telif kuralıyla çelişiyor). Repodaki kopya güncellenmedi; karar Eren'de. P21'de dikkate alın.
+
+### 2026-12-11 · yigithan · PR #8 merge → PR #9 revert (inceleme bekliyor)
+
+- `yigithan → main` PR #8 incelemesiz merge edildi, aynı gün PR #9 ile geri alındı. `main` şu an PR #8 öncesiyle aynı; T03 ve T05 yalnızca `yigithan` dalında.
+- `yigithan` dalında revert geri alındı (`git merge origin/main` + `git revert eff4de0`). Bu yüzden dalda `git fetch && git merge origin/main` güvenle çalışır. Sonraki `yigithan → main` PR'ı işi `main`'e geri getirir; ayrıca "revert'ün revert'ü" gerekmez.
+- **Başka bir dalda çalışanlar için:** Dalınıza PR #9'dan sonraki `main`'i alırsanız T03/T05 dosyaları sizde de yok olur. Bu beklenen bir durum, siz bir şey yapmayın.
+- PR #8 sonrası `main`'i çekip `docker compose up` çalıştıran biri olduysa, veritabanında migrasyon 0006 vardır. Revert sonrası API "Can't locate revision 0006" diye açılmazsa: önce `yigithan` dalında `docker compose exec api alembic downgrade 0005_feedback_reports` çalıştırın, sonra `main`'e dönün. Ya da PR yeniden merge edilene kadar bekleyin.
+
+### 2026-12-11 · yigithan · P03-T05 bitti (sesler ölçümle seçildi)
+
+- **Ses seçimi (sonradan eklendi):** Kullanıcının dinleme vakti olmadığı için sesler ölçümle seçildi: 4 test cümlesi Whisper small ile yazıya döküldü (kelime hata oranı) + perde ve ses rengi (MFCC) farkı. Seçilenler: `kadin_1` Kerstin (medium, WER %0), `kadin_2` Ramona (low, %4,4; Kerstin'den en farklı tını), `erkek_1` Thorsten (medium, %0), `erkek_2` Pavoque (low, %2,2). Yedek: Eva K (%8,9), Karlsson (%2,2). **Açık:** Hören sorumlusu (Kayra) bir kez dinleyip onaylamalı; beğenilmezse `de_DE-mls-medium` (236 konuşmacılı, orta kalite) denenebilir.
+
+- **Betik:** `tools/tts_generate.py` (+ `tools/voices.yaml`, `tools/requirements-tools.txt`, `tools/Dockerfile`, compose'da `tools` profili). Senaryolar `content/media/_sources/<id>.yaml`. İçerik ekibinin `İsim (K/E): metin` diyalog biçimini doğrudan okur (P21'de Kayra'nın dosyaları elle dönüştürülmeden sese çevrilebilir). Ayrıntılı `lines:` biçimi de var (05 §4).
+- **Tekrarlanabilirlik:** Piper (VITS) modelinde tohumsuz iki `RandomNormalLike` düğümü var; `onnxruntime.set_seed` bunları etkilemiyor. Çözüm: modele `seed` eklenip `<ses>.seed20261210.onnx` olarak saklanıyor ve her satır yeni oturumda sentezleniyor (satır başına ~0,4 sn yükleme). Aynı ortamda sıfırdan iki üretim bayt bayt aynı. **Ama** ffmpeg 6.1 ile 7.1 farklı bayt üretiyor (11.12'de Docker'da görüldü). Bu yüzden repodaki mp3'ler Docker `tools` servisiyle üretilir; `ex-audio.mp3` bu servisle yeniden üretildi. Gürültüyü kapatmak (noise_scale=0) da deterministik ama ses düzleşiyor, bu yüzden seçilmedi.
+- **Sesler:** `voices.yaml`'da 3 kadın + 3 erkek; seçim yukarıda. Not: `*-low` modelleri Piper 1.9 ile "Missing phoneme from id map: ̧" uyarısı veriyor (eski fonem tablosu); medium modellerde yok.
+- **Örnek:** `content/media/audio/ex-audio.mp3` artık gerçek TTS (27,6 sn, Kerstin + Thorsten); T03'teki yer tutucu ton kalktı.
+- **Docker `tools` servisi** 11.12'de denendi: imaj derleniyor, betik konteynerde çalışıyor (Python 3.12, ffmpeg 7.1) ve sıfırdan iki üretim aynı mp3'ü veriyor. `docker compose exec api python -m pytest` API konteynerinde `tools/` klasörünü görmediği için TTS testlerini atlıyor; CI'da ve yerelde bu testler çalışıyor.
+
+### 2026-12-10 · yigithan · P03-T03 bitti (AudioPlayer)
+
+- **Bileşen:** `web/src/components/audio/audio-player.tsx` (`mode="practice" | "exam"`), saf mantık `web/src/lib/audio-phase.ts` (+ `audio-phase.test.ts`), transkript paneli `components/audio/transcript-panel.tsx`. `StimulusView` ses uyaranında varsayılan olarak alıştırma oynatıcısını gösterir; `audio` prop'u ile başka oynatıcı verilebilir.
+- **Sınav modu:** aşamalar `preview → listening → review → done`, `onPhaseChange` ile dışarı verilir. **P06 için:** `onPhaseChange`'i sınav motoruna bağlayın; `onPlayStart` sunucuya `POST /api/attempts/{id}/audio/{stimulus_id}/played` yazar. Yenilemede ses baştan değil, gerçek zamana göre kaldığı yerden sürer (`initialExamState`); review/done aşamasında hiç çalmaz. Tarayıcı kendiliğinden oynatmayı engellerse "Audio starten" düğmesi çıkar.
+- **Sunucu:** `attempts.audio_played_at` (JSONB, `stimulus_id → zaman`, migrasyon 0006). `POST /api/attempts` artık `mode: "exam"` kabul ediyor (tek görevlik sınav modu) ve açık sınav denemesini sürdürüyor; `exam_session_id` dolu denemeler (P06) bu sürdürmeye dahil değil. `GET /api/tasks/{id}/transcripts` (açık sınav denemesi varken 403). Medya: FastAPI `/media` (Range destekli) + `next.config.ts` yönlendirmesi; görev API'si `src`'yi `/media/...` olarak verir (önceden ham yol gidiyordu, görseller kırıktı).
+- **Deneme:** `/aufgabe/ex-audio` (alıştırma) ve `/aufgabe/ex-audio?modus=pruefung` (sınav). Ses uyaranı olan görevlerin yönerge kutusunda mod geçiş bağlantısı var.
+- **Dikkat:** `content/media/audio/ex-audio.mp3` şimdilik **yer tutucu** (iki ton, 12 sn); T05'te Piper ile `tools/scenarios/ex-audio.yaml`'dan üretilip değiştirilecek. Otomatik oynatma engellendiği durum (Safari/Firefox varsayılanı) elle denenmedi.
 
 ### 2026-12-10 · eren → yigithan · Devir
 
