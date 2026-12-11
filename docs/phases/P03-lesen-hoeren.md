@@ -85,6 +85,14 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 
 <!-- En yeni en üstte -->
 
+### 2026-12-11 · yigithan → eren · Devir
+
+- **Bitenler (`yigithan` dalında, CI yeşil):** T03 AudioPlayer, T05 Piper TTS. `main`'de **yok**: PR #8 incelemesiz merge edilmiş, PR #9 ile revert edilmişti. Önce `yigithan → main` PR'ı inceleyip alın; dalda revert zaten geri alındı, ek işlem gerekmez.
+- **Boşta (sırayla):** T01 LES-1…4 → T02 LES-5…7 → T04 HOE-1/6/7/4 → T06 grafik. T04, T03'ün `AudioPlayer`'ını (`components/audio/audio-player.tsx`) ve `StimulusView`'daki `audio` prop'unu kullanır; Hören ekran testleri için `ex-audio` örnek görevi ve `/aufgabe/ex-audio?modus=pruefung` hazır.
+- **T06 için:** `tools/Dockerfile` (compose `tools` profili) ffmpeg + Piper içeriyor. Grafik üretimi için `tools/requirements-tools.txt`'e matplotlib eklenebilir; aynı servis kullanılır.
+- **Açık küçük işler:** Kayra `tools/voices.yaml`'daki seçilen sesleri bir kez dinlesin. Sınav modu Firefox/Safari'de (otomatik oynatma engeli → "Audio starten" düğmesi) elle denenmedi.
+- **İçerik rehberi:** Drive'daki sürüm repodaki `docs/icerik-ekibi-rehberi.md`'den farklı (yeni hedefler §2, §9 ile çelişiyor; §5.9'daki "internetten ses kaydı" cümlesi telif kuralıyla çelişiyor). Repodaki kopya güncellenmedi; karar Eren'de. P21'de dikkate alın.
+
 ### 2026-12-11 · yigithan · PR #8 merge → PR #9 revert (inceleme bekliyor)
 
 - `yigithan → main` PR #8 incelemesiz merge edildi, aynı gün PR #9 ile geri alındı. `main` şu an PR #8 öncesiyle aynı; T03 ve T05 yalnızca `yigithan` dalında.
