@@ -1,7 +1,7 @@
 # Durum Takibi (STATUS)
 
 > Bu dosya projenin canlı durumunu gösterir. Her görev başlangıcında ve bitişinde güncellenir (bkz. [README §5](README.md#5-devam-etme-protokolü)).
-> Son güncelleme: 2026-12-10
+> Son güncelleme: 2026-12-10 (yigithan)
 
 ## Genel durum
 
@@ -17,7 +17,7 @@
 | P00 Planlama | Tamamlandı | 6/6 | Ekip incelemesi bekleniyor |
 | P01 Temel altyapı | Tamamlandı | 8/8 | `main`'de (PR #1). Dal koruması atlandı (ekip kararı) |
 | P02 İçerik modeli ve alıştırma motoru | Tamamlandı | 9/9 | `main`'de (PR #1) |
-| P03 Lesen ve Hören | Devam ediyor | 0/9 | Kod görevleri yigithan'da (10.12). Ekip içeriğinin aktarımı P21'de |
+| P03 Lesen ve Hören | Devam ediyor | 1/9 | Kod görevleri yigithan'da (10.12). T03 bitti (`yigithan` dalında). Ekip içeriğinin aktarımı P21'de |
 | P04 KI-Gateway ve Schreiben | Devam ediyor | 5/9 | T01 `main`'de (PR #3); T03 ve T04 `main`'de (PR #4); T05 kodu `main`'de (PR #5), kalibrasyon T02 setini bekliyor. T06 ve T07 bitti, `main`'de (PR #6). Sırada T08 (Schreiben içeriği, P03-T06'ya bağlı) ve T09; T02 seti ekipten bekleniyor |
 | P05 Sprechen | Bekliyor | 0/8 | |
 | P06 Sınav simülasyonu ve ilerleme | Bekliyor | 0/7 | Karar 10.12: ilerleme grafikleri `/fortschritt`'te, `/dashboard` sade kalır (P06-T06) |
@@ -42,13 +42,14 @@
 
 | Görev | Kim (= dal adı) | Başlangıç | Not |
 |---|---|---|---|
-| P03-T03, T05, T01, T02, T04, T06 (P03 kod görevleri) | yigithan (10.12'de eren'den devralındı) | 2026-12-11 | Sıra ve notlar: P03 devir notları 10.12 |
+| P03-T05 (sırada T01, T02, T04, T06) | yigithan (10.12'de eren'den devralındı) | 2026-12-10 | T03 bitti. Sıra ve notlar: P03 devir notları 10.12 |
 | P04-T02 + P04-T05 (kalibrasyon) | erenbag (10.12'de eren'den geri devredildi) | 2026-12-08 | Kod `main`'de (PR #5); kalan: kalibrasyon seti (SA metinleri) ve ≥ %70 bant uyumu. Plan: P04 devir notları 09.12 ve 10.12 |
 
 ## Son tamamlananlar
 
 | Tarih | Görev | Kim | Not |
 |---|---|---|---|
+| 2026-12-10 | P03-T03 | yigithan | `AudioPlayer` (practice/exam), `attempts.audio_played_at` (migrasyon 0006), `/media` servisi, transkript API'si. `yigithan` dalında. Ayrıntı: P03 devir notları |
 | 2026-12-10 | İçerik ekibi düzeni | eren | Rehber `docs/icerik-ekibi-rehberi.md` (kodsuz, türlere göre örnekler, materyal kuralları), aktarım fazı P21 açıldı |
 | 2026-12-10 | P17-T01…T06 | eren | Figma tasarım dili bütün ekranlarda (logo, renkler, yazılar, Figma'daki ve Figma'da olmayan ekranlar, 404/hata). Yeni ekranlar için: `docs/tasarim-sistemi.md`. Ayrıntı: P17 devir notları |
 | 2026-12-10 | P04-T07 | eren | Geri bildirim görünümü (`FeedbackView`), "Feedback melden" (`feedback_reports` tablosu, migrasyon 0005). `eren` dalında. Ayrıntı: P04 devir notları |
@@ -70,6 +71,7 @@
 
 | Tarih | Karar | Gerekçe |
 |---|---|---|
+| 2026-12-10 | **Tek görevlik sınav modu:** `POST /api/attempts` `mode: "exam"` kabul eder; aynı görevde açık sınav denemesi varsa onu döndürür. Arayüzde `/aufgabe/<id>?modus=pruefung`. Sesin ilk çalınma anı `attempts.audio_played_at`'te; yenilemede ses baştan çalmaz, gerçek zamana göre kaldığı yerden sürer. | P03-T03 kabul kriteri (yenilemeye dayanıklı tek dinleme) sunucu kaydı gerektiriyor. P06'nın oturumlu sınavı (`exam_session_id`) bunun üstüne kurulur; sürdürme yalnızca oturumsuz denemeler için. |
 | 2026-12-10 | **Yeni fazlar P19 (çalışma planı algoritması, önceden P10-T08) ve P20 (ana sayfa "Heute": yapılacaklar listesi).** P19 seviye, sınav tarihi, hedef TDN, günlük süre ve sonuçlardan gerekçeli haftalık plan üretir; P20 bu planı girişte bugünün yapılacakları olarak gösterir. P20, ilerleme grafiklerini `/fortschritt`'e taşımayı öneriyor (P06-T06 ile koordinasyon gerekli). | Kullanıcı kararı (eren): öğrenci girişte ne yapacağını görmeli. Algoritma kural tabanlı ve deterministik, yapay zekâ yok. |
 | 2026-12-10 | **Yeni faz P18: Seviye tespit testi (Einstufungstest)**, P10-T05'ten ayrı faza alındı. Kayıttan sonra teklif edilen, ≤ 15 dk, seviye bloklarıyla ilerleyen kısa test; sonuç `users.level`'a yazılır ve Üben/panel buna göre açılır. Zaman kalırsa demoya (P03'ten sonra). | Kullanıcı kararı (eren): yeni kullanıcının nereden başlayacağını bilmesi önemli; öğrenme yolunun (P10) tamamını beklemeden değer üretiyor. Puanlama kural tabanlı, yapay zekâ yok. |
 | 2026-12-10 | **Yeni faz P17: Figma tasarım dilinin uygulanması, P03/P05/P06'dan önce.** Figma'daki öneri ("Die Stimme" logosu, Tinte + Papier + Textmarker, Bricolage Grotesque / Geist / Literata) uygulamaya aktarılır; Figma'da olmayan sayfalar aynı dille tasarlanır. P15 demodan önceki son cila olarak kalır. | Kullanıcı kararı (eren). Yeni ekranlar baştan bu dille yazılırsa sonradan tek tek elden geçirmek gerekmez. Öneri ekipçe henüz resmen onaylanmadı; renkler tek dosyadan (`globals.css`) değiştirilebilir. |

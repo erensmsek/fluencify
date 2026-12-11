@@ -3,7 +3,7 @@
 import uuid
 from datetime import UTC, datetime
 
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, Depends, Query, Response, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -22,7 +22,7 @@ from app.auth.deps import get_current_user
 from app.auth.models import User
 from app.content.models import TaskRow
 from app.content.router import get_task_or_404
-from app.content.schema import AUTO_SCORED_TYPES, Task
+from app.content.schema import AUTO_SCORED_TYPES, StimulusKind, Task
 from app.core.db import get_db
 from app.core.errors import AppError
 
@@ -72,13 +72,57 @@ def _result(attempt: Attempt, task: Task) -> AttemptResult:
 
 @router.post("", response_model=AttemptOut, status_code=status.HTTP_201_CREATED)
 def create_attempt(
-    body: AttemptCreate, user: User = Depends(get_current_user), db: Session = Depends(get_db)
+    body: AttemptCreate,
+    response: Response,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
 ) -> Attempt:
     task = get_task_or_404(db, body.task_id)
+    if body.mode == "exam":
+        # Sınav modunda açık deneme varsa o sürdürülür (sayfa yenilendi): dinleme durumu
+        # (audio_played_at) korunur, ses baştan çalmaz (P03-T03). Oturumlu sınav: P06.
+        open_attempt = db.scalars(
+            select(Attempt)
+            .where(
+                Attempt.user_id == user.id,
+                Attempt.task_id == task.id,
+                Attempt.mode == "exam",
+                Attempt.status == "started",
+                Attempt.exam_session_id.is_(None),
+            )
+            .order_by(Attempt.started_at.desc())
+            .limit(1)
+        ).first()
+        if open_attempt is not None:
+            response.status_code = status.HTTP_200_OK
+            return open_attempt
     attempt = Attempt(user_id=user.id, task_id=task.id, mode=body.mode, max_score=task.max_score())
     db.add(attempt)
     db.commit()
     db.refresh(attempt)
+    return attempt
+
+
+@router.post("/{attempt_id}/audio/{stimulus_id}/played", response_model=AttemptOut)
+def mark_audio_played(
+    attempt_id: uuid.UUID,
+    stimulus_id: str,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> Attempt:
+    """Sesin çalmaya başladığını kaydeder. İlk zaman damgası korunur (idempotent)."""
+    attempt = _get_own_attempt(db, attempt_id, user)
+    if attempt.status == "submitted":
+        raise AppError(409, "ATTEMPT_ALREADY_SUBMITTED", "Dieser Versuch wurde bereits abgegeben.")
+    task = get_task_or_404(db, attempt.task_id)
+    if not any(s.id == stimulus_id and s.kind == StimulusKind.AUDIO for s in task.stimulus):
+        raise AppError(404, "AUDIO_NOT_FOUND", "Diese Audiodatei gehört nicht zur Aufgabe.")
+    played = dict(attempt.audio_played_at or {})
+    if stimulus_id not in played:
+        played[stimulus_id] = datetime.now(UTC).isoformat()
+        attempt.audio_played_at = played  # yeni sözlük: JSONB değişikliği algılansın
+        db.commit()
+        db.refresh(attempt)
     return attempt
 
 

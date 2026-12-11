@@ -1,6 +1,6 @@
 # P03 – Lesen ve Hören (TestDaF Görevleri)
 
-**Durum:** Bekliyor · **Hedef:** Demo · **Önerilen pencere:** 10–15.12 (içerik yazımı 09.12'den itibaren paralel)
+**Durum:** Devam ediyor · **Hedef:** Demo · **Önerilen pencere:** 10–15.12 (içerik yazımı 09.12'den itibaren paralel)
 
 ## Amaç
 
@@ -35,7 +35,7 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
     - LES-7: metin + grafik + özet; özet cümleleri tıklanabilir (`text_select`, tam 3 işaret).
   - **Kabul:** Aynı şekilde uçtan uca çözülür. LES-7'de 3'ten fazla işaret yapılınca uyarı çıkar.
 
-- [ ] **P03-T03 – Ses oynatıcı (`AudioPlayer`)**
+- [x] **P03-T03 – Ses oynatıcı (`AudioPlayer`)**
   - **Ne:** İki mod:
     - `practice`: oynat/durdur, ileri/geri sarma, 0,75×/1×, tekrar dinleme, dinledikten sonra transkripti göster.
     - `exam`: soruları okuma süresi (`preview_seconds`) bitince otomatik başlar; sarma ve duraklatma yok; **bir kez** çalar; ardından `review_seconds` geri sayımı.
@@ -53,7 +53,7 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
     Alıştırma modunda gönderimden sonra transkript ve doğru cevapların yeri vurgulanır.
   - **Kabul:** Her tip uçtan uca çözülür. Kısa cevap puanlaması P02-T05 kurallarıyla çalışır (umlaut ve yazım toleransı testleri).
 
-- [ ] **P03-T05 – TTS hattı (Piper)**
+- [~] **P03-T05 – TTS hattı (Piper)**
   - **Ne:** `tools/tts_generate.py`: senaryo YAML'ı ([05 §4](../05-icerik-uretim-sureci.md#4-ses-üretimi-hören)) → Piper ile satır satır sentez → duraklamalarla birleştirme → ffmpeg ile ses düzeyi normalleştirme → `content/media/audio/<id>.mp3`. Transkripti görev dosyasının `stimulus.transcript` alanına yazar. Almanca Piper seslerinden en az 2 kadın + 2 erkek ses dinlenip seçilir ve `tools/voices.yaml` dosyasına kaydedilir.
   - **Kabul:** 2 konuşmacılı örnek bir senaryo tek komutla mp3'e dönüşür. Sesler ayırt edilebilir. Script aynı girdiyle aynı çıktıyı verir.
 
@@ -84,6 +84,14 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-10 · yigithan · P03-T03 bitti (AudioPlayer)
+
+- **Bileşen:** `web/src/components/audio/audio-player.tsx` (`mode="practice" | "exam"`), saf mantık `web/src/lib/audio-phase.ts` (+ `audio-phase.test.ts`), transkript paneli `components/audio/transcript-panel.tsx`. `StimulusView` ses uyaranında varsayılan olarak alıştırma oynatıcısını gösterir; `audio` prop'u ile başka oynatıcı verilebilir.
+- **Sınav modu:** aşamalar `preview → listening → review → done`, `onPhaseChange` ile dışarı verilir. **P06 için:** `onPhaseChange`'i sınav motoruna bağlayın; `onPlayStart` sunucuya `POST /api/attempts/{id}/audio/{stimulus_id}/played` yazar. Yenilemede ses baştan değil, gerçek zamana göre kaldığı yerden sürer (`initialExamState`); review/done aşamasında hiç çalmaz. Tarayıcı kendiliğinden oynatmayı engellerse "Audio starten" düğmesi çıkar.
+- **Sunucu:** `attempts.audio_played_at` (JSONB, `stimulus_id → zaman`, migrasyon 0006). `POST /api/attempts` artık `mode: "exam"` kabul ediyor (tek görevlik sınav modu) ve açık sınav denemesini sürdürüyor; `exam_session_id` dolu denemeler (P06) bu sürdürmeye dahil değil. `GET /api/tasks/{id}/transcripts` (açık sınav denemesi varken 403). Medya: FastAPI `/media` (Range destekli) + `next.config.ts` yönlendirmesi; görev API'si `src`'yi `/media/...` olarak verir (önceden ham yol gidiyordu, görseller kırıktı).
+- **Deneme:** `/aufgabe/ex-audio` (alıştırma) ve `/aufgabe/ex-audio?modus=pruefung` (sınav). Ses uyaranı olan görevlerin yönerge kutusunda mod geçiş bağlantısı var.
+- **Dikkat:** `content/media/audio/ex-audio.mp3` şimdilik **yer tutucu** (iki ton, 12 sn); T05'te Piper ile `tools/scenarios/ex-audio.yaml`'dan üretilip değiştirilecek. Otomatik oynatma engellendiği durum (Safari/Firefox varsayılanı) elle denenmedi.
 
 ### 2026-12-10 · eren → yigithan · Devir
 

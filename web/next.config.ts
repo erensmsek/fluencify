@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
-// Tarayıcı her zaman aynı kökene (web) istek atar; /api/* istekleri FastAPI'ye yönlendirilir.
+// Tarayıcı her zaman aynı kökene (web) istek atar; /api/* ve /media/* istekleri FastAPI'ye yönlendirilir.
 // Böylece httpOnly çerez sorunsuz çalışır ve CORS gerekmez.
 const API_URL = process.env.API_URL ?? "http://localhost:8000";
 
@@ -26,7 +26,11 @@ const nextConfig: NextConfig = {
     },
   },
   async rewrites() {
-    return [{ source: "/api/:path*", destination: `${API_URL}/api/:path*` }];
+    return [
+      { source: "/api/:path*", destination: `${API_URL}/api/:path*` },
+      // Ses, görsel ve grafikler (content/media, P03-T03)
+      { source: "/media/:path*", destination: `${API_URL}/media/:path*` },
+    ];
   },
 };
 
