@@ -37,7 +37,7 @@ Her biri ayrıca 1–2 strateji kartı yazar.
   - **Kabul:** Her teslim dosyası envanterde.
 - [ ] **P21-T02 – Dönüştürme aracı.** `tools/convert_inbox.py`: belge (.docx/.md/.txt) → LLM gateway'e görev türüne uygun istem ve [content/_examples](../../content/_examples) şablonları → taslak YAML (`review_status: draft`, `origin: ai_draft`, `authors: [<isim>]`) → `validate_content`. Kelimesi kelimesine aktarım esastır: soru, cevap ve açıklama değiştirilmez. Belirsiz yerler `meta` notu olarak işaretlenir.
   - **Kabul:** Rehberdeki her türden örnek, hatasız YAML'a dönüşüyor. Test var.
-- [ ] **P21-T03 – GEN alıştırmaları.** Dilbilgisi, kelime ve okuma alıştırmaları aktarılır: `content/uebungen/<skill>/<GEN-…>/<id>.yaml`. ID'ler: Mert `mm-`, Emir `et-`, Ali Eren `ay-`, Kayra `kg-`.
+- [~] **P21-T03 – GEN alıştırmaları.** Dilbilgisi, kelime ve okuma alıştırmaları aktarılır: `content/uebungen/<skill>/<GEN-…>/<id>.yaml`. ID'ler: Mert `mm-`, Emir `et-`, Ali Eren `ay-`, Kayra `kg-`.
   - **Kabul:** Hepsi `validate_content`'ten geçiyor ve katalogda görünüyor. Her GEN tipi en az 2 seviyede.
 - [ ] **P21-T04 – Dinleme ve konuşma.** Diyaloglar Piper ile seslendirilir (P03-T05; "İsim (K/E)" → ses seçimi), transkript görevin içine yazılır. Konuşma görevleri `GEN-SPEAK` ve rubrik ile eklenir.
   - **Kabul:** Her ses baştan sona dinlenmiş ve sorularla eşleştiği onaylanmış.
@@ -59,6 +59,13 @@ Her biri ayrıca 1–2 strateji kartı yazar.
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-11 · mert (Claude ile) · Mert'in teslimi ve ön aktarım
+
+- Mert'in Wortschatz teslimi tamam: 6 deste × 25 kart (A1 Wohnen, A1 Essen und Einkaufen, A2 Freizeit und Reisen, B1 Arbeit und Beruf, B2 Hochschule und Studium, B2–C1 Umwelt und Wissenschaft), 12 alıştırma, 53 Redemittel, 2 strateji kartı. Kaynak belgeler `content-inbox/mert/` altında (Drive'a da yükleniyor).
+- **Ön aktarım (P21-T03 ve T06'nın bir kısmı):** 12 alıştırma `content/uebungen/wortschatz/GEN-MATCH/mm-*.yaml` olarak YAML'a çevrildi (6 `match`, 6 `category`). `review_status: auto_checked`, yani Eren'in format incelemesi (`format_reviewed`) yapılmadan seed'de görünmezler (geliştirmede: `--include-drafts`). Strateji kartı `content/strategies/GEN-MATCH.yaml`.
+- Bekleyenler: kartlar P11 şemasını bekliyor (T07). Redemittel, SCH/SPR strateji kartları oluşunca T06'da eklenecek. "So lernen Sie neue Wörter" kartı P11 için.
+- Test düzeltmesi: `tests/conftest.py` → `load_example_bundle()`. `seeded` ve `test_seed` artık yalnızca `_examples` ile çalışıyor. Önceden `content/` altına gerçek içerik gelince katalog ve seed testleri kırılıyordu.
 
 ### 2026-12-10 · eren · Faz açıldı
 

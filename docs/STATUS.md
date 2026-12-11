@@ -36,7 +36,7 @@
 | P18 Seviye tespit testi (Einstufungstest) | Bekliyor | 0/6 | 2026-12-10'da eklendi (önceden P10-T05). Demo, zaman kalırsa P03'ten sonra |
 | P19 Kişisel çalışma planı (algoritma) | Bekliyor | 0/6 | 2026-12-10'da eklendi (önceden P10-T08). P18 ve P06'dan sonra |
 | P20 Ana sayfa "Heute" | Bekliyor | 0/6 | 2026-12-10'da eklendi. P19'dan sonra; `/dashboard` ↔ `/fortschritt` düzeni P06 ile konuşulacak |
-| P21 İçerik ekibi aktarımı | Bekliyor | 0/8 | 2026-12-10'da eklendi. Ekip 16.12'ye kadar belge yüklüyor; aktarım P03–P06'dan sonra (en erken 17.12) |
+| P21 İçerik ekibi aktarımı | Devam ediyor | 0/8 | 2026-12-10'da eklendi. Ekip 16.12'ye kadar belge yüklüyor; aktarım P03–P06'dan sonra (en erken 17.12) |
 | P22 Konu anlatımları | Bekliyor | 0/8 | 2026-12-10'da eklendi. Demodan sonra, P21'den sonra ve P10'dan önce. `/erklaerungen` + alıştırmalardan bağlantılar |
 | P16 Kâğıt tabanlı TestDaF | Bekliyor | 0/7 | Demodan sonra; şema alanları (`exam_format`, `listen_count`) P02-T01'de baştan eklenir |
 
@@ -45,6 +45,7 @@
 | Görev | Kim (= dal adı) | Başlangıç | Not |
 |---|---|---|---|
 | P07 kod görevleri (T03, T05) | erenbag (12.12'de eren'den devralındı) | 2026-12-12 | 12.12 karar: insan kontrolleri (P05 T01/T02/T05) sonraya bırakıldı, kod fazlarıyla devam. P05-T08 içerik ekibiyle P21'de |
+| P21-T03 (Mert'in GEN-MATCH alıştırmaları, ön aktarım) | mert → erenbag (12.12, PR #10 erenbag'e alındı) | 2026-12-12 | 12 YAML `content/uebungen/wortschatz/GEN-MATCH/`, `auto_checked`; format incelemesi (Eren Bağ) bekliyor |
 | P04-T02 + P04-T05 (kalibrasyon) | erenbag (10.12'de eren'den geri devredildi) | 2026-12-08 | Kod `main`'de (PR #5); kalan: kalibrasyon seti (SA metinleri) ve ≥ %70 bant uyumu. Plan: P04 devir notları 09.12 ve 10.12 |
 
 ## Son tamamlananlar
@@ -65,6 +66,7 @@
 | 2026-12-12 | P05-T03 | eren | STT gateway (Groq → yerel faster-whisper), `POST /api/submissions/speaking`, worker konuşma işleyicisi (ses silinir), web konuşma ekranı. `eren` dalında. API imajı yeniden kurulmalı |
 | 2026-12-12 | P05-T04 | eren | `speech_metrics.py` + eşik dosyası + `speech_metrics` tablosu (migration 0007). `eren` dalında |
 | 2026-12-12 | P03-T06 | eren | `tools/chart_generate.py` (çubuk/çizgi/pasta, Almanca biçim), LES-7 grafiği PNG, yeni `ex-sch2`. `eren` dalında |
+| 2026-12-11 | İçerik ekibi: Wortschatz teslimi | mert | 150 kart, 12 alıştırma, 53 Redemittel, 2 strateji kartı. Kaynak: `content-inbox/mert/`. Ayrıntı: P21 devir notları |
 | 2026-12-11 | P03-T04 | eren | HOE-1/4/6/7 düzenleri, gönderimden sonra işaretli transkript, `/media/_sources` kapatıldı, örnekler `ex-hoe*` (Piper sesleri). `eren` dalında |
 | 2026-12-11 | P03-T02 | eren | LES-5…7 düzenleri, ortak `SplitLayout`/`MatchPanel`, `text_select`'te fazla işaret uyarısı, örnekler `ex-les5…7`. `eren` dalında |
 | 2026-12-11 | P03-T01 | eren | LES-1…4 düzenleri, `components/tasks/registry.ts`, örnekler `ex-les1…4`. `eren` dalında. Ayrıntı: P03 devir notları |

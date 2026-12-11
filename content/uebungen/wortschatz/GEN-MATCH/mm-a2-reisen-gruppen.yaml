@@ -1,0 +1,71 @@
+id: mm-a2-reisen-gruppen
+schema_version: 1
+task_type: GEN-MATCH
+exam_format: null
+skill: wortschatz
+level: A2
+topics:
+- reisen
+title: Was gehört wohin?
+instructions: Ordnen Sie jedes Wort der richtigen Gruppe zu.
+timing:
+  work_seconds: 240
+items:
+- id: i1
+  type: category
+  prompt: Zu welcher Gruppe gehört das Wort?
+  categories:
+  - id: k1
+    text: Verkehrsmittel
+  - id: k2
+    text: Unterkunft
+  - id: k3
+    text: Gepäck
+  statements:
+  - id: s1
+    text: der Zug
+  - id: s2
+    text: das Hotel
+  - id: s3
+    text: der Koffer
+  - id: s4
+    text: der Bus
+  - id: s5
+    text: die Pension
+  - id: s6
+    text: der Rucksack
+  - id: s7
+    text: das Flugzeug
+  - id: s8
+    text: die Jugendherberge
+  - id: s9
+    text: die Reisetasche
+  - id: s10
+    text: das Fahrrad
+  - id: s11
+    text: der Campingplatz
+  answer:
+    s1: k1
+    s2: k2
+    s3: k3
+    s4: k1
+    s5: k2
+    s6: k3
+    s7: k1
+    s8: k2
+    s9: k3
+    s10: k1
+    s11: k2
+  explanation: Mit Verkehrsmitteln fährt man, in einer Unterkunft übernachtet man, im Gepäck sind die
+    eigenen Sachen.
+scoring:
+  mode: auto
+strategy_id: GEN-MATCH
+meta:
+  origin: ai_draft
+  authors:
+  - Mert Mirzaoğlu
+  - Claude (KI-Entwurf)
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-11

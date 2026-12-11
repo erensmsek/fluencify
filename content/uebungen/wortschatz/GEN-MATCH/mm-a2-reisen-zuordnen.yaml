@@ -1,0 +1,66 @@
+id: mm-a2-reisen-zuordnen
+schema_version: 1
+task_type: GEN-MATCH
+exam_format: null
+skill: wortschatz
+level: A2
+topics:
+- reisen
+title: Unterwegs
+instructions: Ordnen Sie zu. Nicht alle Sätze passen.
+timing:
+  work_seconds: 300
+items:
+- id: i1
+  type: match
+  prompt: Welche Erklärung passt?
+  targets:
+  - id: t1
+    text: der Bahnhof
+  - id: t2
+    text: der Flughafen
+  - id: t3
+    text: die Fahrkarte
+  - id: t4
+    text: die Unterkunft
+  - id: t5
+    text: umsteigen
+  - id: t6
+    text: der Koffer
+  options:
+  - id: o1
+    text: Hier schläft man auf einer Reise.
+  - id: o2
+    text: Hier fahren die Züge ab.
+  - id: o3
+    text: Hier kauft man frisches Brot.
+  - id: o4
+    text: von einem Zug in einen anderen gehen
+  - id: o5
+    text: Hier starten und landen Flugzeuge.
+  - id: o6
+    text: Hier lernen Kinder lesen und schreiben.
+  - id: o7
+    text: Das braucht man für Bus und Bahn.
+  - id: o8
+    text: Darin packt man die Kleidung für die Reise.
+  answer:
+    t1: o2
+    t2: o5
+    t3: o7
+    t4: o1
+    t5: o4
+    t6: o8
+  explanation: Jedes Wort passt zu seiner Erklärung. Die Bäckerei und die Schule haben nichts mit Reisen
+    zu tun.
+scoring:
+  mode: auto
+strategy_id: GEN-MATCH
+meta:
+  origin: ai_draft
+  authors:
+  - Mert Mirzaoğlu
+  - Claude (KI-Entwurf)
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-11
