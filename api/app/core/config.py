@@ -38,6 +38,9 @@ class Settings(BaseSettings):
     # 429/5xx/zaman aşımında aynı sağlayıcıda kaç kez daha denensin (sonra sıradakine geçilir)
     llm_max_retries: int = 1
     llm_backoff_seconds: float = 1.0
+    # Bir değerlendirmenin toplam süre bütçesi (P04-T09): bu süre dolunca yeni deneme veya
+    # sıradaki sağlayıcı başlatılmaz; süren isteğin zaman aşımı kalan süreye göre kısalır.
+    llm_deadline_seconds: float = 60.0
     llm_temperature: float = 0.2
     groq_api_key: str = ""
     openrouter_api_key: str = ""

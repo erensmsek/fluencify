@@ -296,3 +296,190 @@ def test_load_providers_fills_cloudflare_account_id():
     )
     [cf] = load_providers(settings)
     assert cf.base_url == "https://api.cloudflare.com/client/v4/accounts/abc123/ai/v1"
+
+
+# --- Toplam süre bütçesi ve loglar (P04-T09) -------------------------------------------
+
+
+class FakeClock:
+    """Sahte saat: istekler ve beklemeler zamanı ilerletir (gerçek bekleme yok)."""
+
+    def __init__(self):
+        self.now = 0.0
+
+    def __call__(self) -> float:
+        return self.now
+
+    def sleep(self, s: float) -> None:
+        self.now += s
+
+
+def _timed_gateway(handler, providers, clock, **settings_kw):
+    return LLMGateway(
+        providers,
+        settings=_settings(**settings_kw),
+        transport=httpx.MockTransport(handler),
+        sleep=clock.sleep,
+        clock=clock,
+    )
+
+
+def test_deadline_stops_fallback_after_hanging_provider():
+    clock = FakeClock()
+    seen: list[tuple[str, float]] = []
+
+    def handler(request):
+        host = request.url.host.split(".")[0]
+        timeout = request.extensions["timeout"]["read"]
+        seen.append((host, timeout))
+        clock.now += timeout  # sağlayıcı yanıt vermiyor: zaman aşımı kadar sürer
+        raise httpx.ReadTimeout("hängt", request=request)
+
+    gw = _timed_gateway(
+        handler,
+        [_provider("groq"), _provider("openrouter")],
+        clock,
+        llm_timeout_seconds=45,
+        llm_deadline_seconds=60,
+    )
+    with pytest.raises(LLMUnavailableError) as exc_info:
+        gw.complete_json(MESSAGES, Answer, "schreiben")
+    # 1. istek tam 45 sn; tekrar denemenin zaman aşımı kalan bütçeye göre kısalır (60 - 45 - 0,5)
+    assert seen == [("groq", 45), ("groq", 14.5)]
+    assert clock.now == pytest.approx(60)
+    assert any("Zeitbudget" in f for f in exc_info.value.failures)
+
+
+def test_fast_failure_still_falls_back_within_budget():
+    clock = FakeClock()
+
+    def handler(request):
+        host = request.url.host.split(".")[0]
+        clock.now += 2
+        return _chat("", 503) if host == "groq" else _chat(json.dumps(GOOD))
+
+    gw = _timed_gateway(handler, [_provider("groq"), _provider("openrouter")], clock)
+    assert gw.complete_json(MESSAGES, Answer, "schreiben").provider == "openrouter"
+    assert clock.now < 10
+
+
+def test_retry_skipped_when_budget_too_small_for_another_request():
+    clock = FakeClock()
+    calls = []
+
+    def handler(request):
+        calls.append(request.url.host.split(".")[0])
+        clock.now += 55
+        return _chat("", 503)
+
+    gw = _timed_gateway(handler, [_provider("groq")], clock, llm_deadline_seconds=60)
+    with pytest.raises(LLMUnavailableError):
+        gw.complete_json(MESSAGES, Answer, "schreiben")
+    assert calls == ["groq"]  # 5 sn kaldı: tekrar denemeye değmez
+
+
+def test_logs_are_key_value_and_never_contain_student_text(caplog):
+    rec = Recorder({"groq": [_chat("", 503)], "openrouter": [_chat(json.dumps(GOOD))]})
+    gw, _ = _gateway(rec, [_provider("groq"), _provider("openrouter")], llm_max_retries=0)
+    with caplog.at_level("INFO", logger="app.ai.llm_gateway"):
+        gw.complete_json(MESSAGES, Answer, "schreiben")
+    text = "\n".join(r.getMessage() for r in caplog.records)
+    assert "event=fail task=schreiben provider=groq model=m" in text
+    assert "reason=http_503" in text
+    assert "event=done task=schreiben provider=openrouter model=m latency_ms=" in text
+    assert "cache=miss" in text
+    assert "Berlin" not in text  # öğrenci metni loglanmaz
+
+
+def test_all_providers_down_logs_unavailable(caplog):
+    rec = Recorder({"groq": [_chat("", 503)], "openrouter": [_chat("", 502)]})
+    gw, _ = _gateway(rec, [_provider("groq"), _provider("openrouter")], llm_max_retries=0)
+    with caplog.at_level("INFO", logger="app.ai.llm_gateway"), pytest.raises(LLMUnavailableError):
+        gw.complete_json(MESSAGES, Answer, "schreiben")
+    assert any(
+        "event=unavailable task=schreiben providers=2" in r.getMessage() for r in caplog.records
+    )
+
+
+def test_benchmark_summary_counts_only_fast_successes():
+    from app.ai.benchmark import TEXT, summary
+
+    assert 330 <= len(TEXT.split()) <= 370
+    rows = [
+        {"ok": True, "seconds": 8.0, "provider": "groq"},
+        {"ok": True, "seconds": 61.0, "provider": "openrouter"},
+        {"ok": False, "seconds": 3.0, "error": "LLM_UNAVAILABLE"},
+    ]
+    s = summary(rows)
+    assert s.startswith("Ergebnis: 1/3 erfolgreich")
+    assert "Fehler 1" in s and "'groq': 1" in s
+
+
+def test_total_timeout_even_if_provider_keeps_sending_whitespace():
+    """OpenRouter bağlantıyı boşlukla canlı tutar; httpx okuma zaman aşımı tetiklenmez.
+    Gateway toplam süreyi kendisi keser (P04-T09)."""
+    clock = FakeClock()
+
+    def handler(request):
+        host = request.url.host.split(".")[0]
+        if host == "openrouter":
+
+            def body():
+                for _ in range(100):
+                    clock.now += 5  # her 5 sn'de bir boşluk
+                    yield b" "
+                yield json.dumps({"choices": [{"message": {"content": json.dumps(GOOD)}}]}).encode()
+
+            return httpx.Response(200, content=body())
+        return _chat(json.dumps(GOOD))
+
+    gw = _timed_gateway(
+        handler,
+        [_provider("openrouter"), _provider("groq")],
+        clock,
+        llm_timeout_seconds=45,
+        llm_deadline_seconds=120,
+        llm_max_retries=0,
+    )
+    result = gw.complete_json(MESSAGES, Answer, "schreiben")
+    assert result.provider == "groq"  # openrouter 45 sn'de kesildi, groq'a geçildi
+    assert clock.now <= 55
+
+
+def test_groq_json_validate_failed_uses_failed_generation():
+    """Groq JSON modunda 400 json_validate_failed + failed_generation döner (P04-T09)."""
+    wrapped = "Hier ist die Bewertung:\n```json\n" + json.dumps(GOOD) + "\n```"
+    err = {"error": {"code": "json_validate_failed", "failed_generation": wrapped, "message": "x"}}
+    rec = Recorder({"groq": [httpx.Response(400, json=err)], "openrouter": [_chat("{}")]})
+    gw, _ = _gateway(rec, [_provider("groq"), _provider("openrouter")])
+    result = gw.complete_json(MESSAGES, Answer, "schreiben")
+    assert result.provider == "groq" and result.data == GOOD
+    assert rec.hosts() == ["groq"]
+
+
+def test_other_400_logs_error_code_and_switches(caplog):
+    err = {"error": {"code": "context_length_exceeded", "message": "zu lang"}}
+    rec = Recorder(
+        {"groq": [httpx.Response(400, json=err)], "openrouter": [_chat(json.dumps(GOOD))]}
+    )
+    gw, _ = _gateway(rec, [_provider("groq"), _provider("openrouter")])
+    with caplog.at_level("INFO", logger="app.ai.llm_gateway"):
+        assert gw.complete_json(MESSAGES, Answer, "schreiben").provider == "openrouter"
+    assert any("reason=http_400_context_length_exceeded" in r.getMessage() for r in caplog.records)
+
+
+def test_max_tokens_is_sent_only_when_configured():
+    rec = Recorder({"cloudflare": [_chat(json.dumps(GOOD))], "groq": [_chat(json.dumps(GOOD))]})
+    cf = ProviderConfig(
+        name="cloudflare",
+        base_url="https://cloudflare.test/v1",
+        api_key="k",
+        model="m",
+        max_tokens=2048,
+    )
+    gw, _ = _gateway(rec, [cf])
+    gw.complete_json(MESSAGES, Answer, "schreiben")
+    gw2, _ = _gateway(rec, [_provider("groq")])
+    gw2.complete_json(MESSAGES, Answer, "schreiben")
+    assert rec.calls[0][1]["max_tokens"] == 2048
+    assert "max_tokens" not in rec.calls[1][1]

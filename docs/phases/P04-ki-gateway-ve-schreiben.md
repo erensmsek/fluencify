@@ -75,7 +75,7 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
   - **Bağımlılık:** P03-T06, P04-T05.
   - **Kabul:** 6–8 görev doğrulamadan geçer, katalogda görünür ve geri bildirim üretir.
 
-- [ ] **P04-T09 – Sağlamlık ve performans**
+- [~] **P04-T09 – Sağlamlık ve performans**
   - **Ne:** Sağlayıcı kesintisi ve zaman aşımı senaryolarını mock'larla ve elle test et. Kullanıcıya anlaşılır hata mesajları (`LLM_UNAVAILABLE`, `TEXT_TOO_SHORT`, `NOT_GERMAN`). Yapılandırılmış log (sağlayıcı, model, süre, önbellek). 20 gerçek istekle süre ölçümü.
   - **Kabul:** 350 kelimelik metinde 20 istekten ≥ 18'i 60 sn içinde sonuçlanıyor (ölçüm Devir notlarında). Bütün sağlayıcılar kapalıyken veri kaybı yok.
 
@@ -85,6 +85,24 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
 - Sağlayıcı sorunlarında sistem yedek sağlayıcıya geçer veya metni koruyarak anlaşılır bir hata verir.
 
 ## Devir notları
+
+### 2026-12-13 · erenbag · P04-T09: sağlamlık ve performans (zincir kararı bekliyor)
+
+- **Toplam süre bütçesi** `LLM_DEADLINE_SECONDS=60` (`llm_gateway.py`): bütçe dolunca yeni deneme/sağlayıcı başlatılmaz, her isteğin zaman aşımı kalan süreyle sınırlanır (en az 10 sn). Yanıt **parça parça okunur ve toplam süre denetlenir**: OpenRouter bağlantıyı boşlukla canlı tuttuğu için httpx'in okuma zaman aşımı hiç tetiklenmiyordu (ilk ölçümde 115 sn'lik yanıtlar).
+- **Groq `400 json_validate_failed`**: gövdede `failed_generation` varsa normal yanıt gibi doğrulamaya/düzeltmeye gider. Diğer 4xx'lerde hata kodu loga yazılır (`reason=http_400_context_length_exceeded`).
+- **`max_tokens`** (models.yaml, sağlayıcı başına): Cloudflare'in varsayılanı değerlendirme JSON'unu yarıda kesiyordu (3/3 başarısız → 2048 ile 3/3 başarılı, 12–22 sn).
+- **Yeni sağlayıcı girişi `groq_alt`** (`openai/gpt-oss-20b`, aynı Groq anahtarı; Groq limitleri model başına). Varsayılan zincire EKLENMEDİ.
+- **Loglar** tek satır `anahtar=değer`: `LLM event=done|fail|retry|repair|skip|unavailable task= provider= model= latency_ms= tokens= cache= reason=` ve worker'da `JOB event=done|failed id= kind= score= code= ms= cache= try=`. Öğrenci metni loglanmaz (testli). **Alembic** `fileConfig(..., disable_existing_loggers=False)`: testlerde ve `app.demo.reset`'te migrasyon uygulama loglarını kapatıyordu.
+- **Ölçüm aracı** `python -m app.ai.benchmark [--n 20] [--chain ...]`: worker'ın yaptığı yazma değerlendirmesi (ön kontrol → LanguageTool → LLM), önbellek kapalı, 345 kelimelik özgün metin, `ex-sch2` (görev 100–150 kelime ister; uzun metin en kötü durum). İstekler arka arkaya (Groq dakikalık token sınırını zorlar).
+- **Ölçümler (12–13.12, 20 istek):**
+  | Zincir | ≤ 60 sn | Medyan | p90 | En uzun | Not |
+  |---|---|---|---|---|---|
+  | `groq,openrouter,cloudflare` (eski, süre sınırı yokken) | 12/20 | 35 sn | 96 sn | 115 sn | Groq her 2 istekte 429; OpenRouter 53–115 sn |
+  | `groq,groq_alt,openrouter,cloudflare` (süre sınırıyla) | 14/20 | 12,5 sn | 63 sn | 65 sn | 6× `LLM_UNAVAILABLE`: OpenRouter 45 sn'de kesildi, Cloudflare'e süre kalmadı |
+  | **`groq,groq_alt,cloudflare,openrouter`** | **20/20** | **18 sn** | 35 sn | 45 sn | Groq 10, Cloudflare 9, groq_alt 1 |
+- **Elle kesinti testi:** worker'ın interneti kesildi (`HTTPS_PROXY` ölü adres) → 6 sn'de `failed / LLM_UNAVAILABLE`, metin korundu, `can_retry`; internet geri gelince aynı gönderim retry ile 10 sn'de `done` (deneme 2).
+- **Testler:** gateway 9 yeni (süre bütçesi, boşlukla canlı tutulan bağlantı, json_validate_failed, 400 kodu, max_tokens, log biçimi, öğrenci metni logda yok), pipeline (gerçek gateway + tüm sağlayıcılar 503 → `LLM_UNAVAILABLE`), worker log satırı.
+- **Açık karar:** Kabul (≥ 18/20) yalnızca `groq,groq_alt,cloudflare,openrouter` zinciriyle tutuyor. Varsayılan (`config.py`, `.env.example`) ve herkesin `.env`'indeki `LLM_PROVIDER_CHAIN` değişmeli. **Dikkat (P04-T02 kalibrasyonu):** aynı metne Groq 120b 1–3, Cloudflare llama-3.3 hep 3 verdi; yedek model puanı kayabilir, kalibrasyonda iki model de ölçülmeli.
 
 <!-- En yeni en üstte. P04-T01: sağlayıcı limitleri ve seçilen modeller buraya. -->
 

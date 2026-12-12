@@ -1,7 +1,7 @@
 # Durum Takibi (STATUS)
 
 > Bu dosya projenin canlı durumunu gösterir. Her görev başlangıcında ve bitişinde güncellenir (bkz. [README §5](README.md#5-devam-etme-protokolü)).
-> Son güncelleme: 2026-12-12 (erenbag: P07-T05 kod denetimi bitti)
+> Son güncelleme: 2026-12-13 (erenbag: P07-T05 kod denetimi bitti; P04-T09 sağlamlık, zincir kararı bekliyor)
 
 ## Genel durum
 
@@ -45,6 +45,7 @@
 | Görev | Kim (= dal adı) | Başlangıç | Not |
 |---|---|---|---|
 | P07-T05 ekip serbest testi (30 dk/kişi) | ekip | 2026-12-12 | Kod denetimi ve düzeltmeler bitti (erenbag). Bulunan hatalar P07 devir notlarına |
+| P04-T09 (sağlamlık ve performans) | erenbag | 2026-12-13 | Kod ve testler bitti (60 sn süre bütçesi, loglar, ölçüm aracı). Kabul yalnızca `LLM_PROVIDER_CHAIN=groq,groq_alt,cloudflare,openrouter` ile tutuyor (20/20); zincir kararı bekliyor. Ayrıntı: P04 devir notları |
 | P21-T03 (Mert'in GEN-MATCH alıştırmaları) format incelemesi | Eren Bağ | 2026-12-12 | 12 YAML `content/uebungen/wortschatz/GEN-MATCH/` PR #14 ile `main`'de (PR #10 kapatıldı), `auto_checked`; inceleme sonrası `format_reviewed` |
 | P04-T02 + P04-T05 (kalibrasyon) | erenbag (10.12'de eren'den geri devredildi) | 2026-12-08 | Kod `main`'de (PR #5); kalan: kalibrasyon seti (SA metinleri) ve ≥ %70 bant uyumu. Plan: P04 devir notları 09.12 ve 10.12 |
 
