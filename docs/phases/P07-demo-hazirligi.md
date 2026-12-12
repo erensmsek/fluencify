@@ -38,7 +38,7 @@ P03, P04, P05, P06'nın "M" görevleri.
   - **Ne:** Demoda kullanılacak tüm görevleri bir TestDaF deneyimli üye baştan sona çözer. Yazım, ses ve cevap anahtarı hatalarını düzeltir. `review_status` değerini `approved` yapar.
   - **Kabul:** Demo görevlerinin hepsi `approved`. Düzeltme listesi Devir notlarında.
 
-- [ ] **P07-T05 – Hata temizliği ve arayüz cilası**
+- [~] **P07-T05 – Hata temizliği ve arayüz cilası**
   - **Ne:** Herkes 30 dakika serbest test yapar. Bulunan hatalar önem sırasıyla giderilir. Kontrol listesi:
     - Yükleniyor durumları
     - Boş durumlar
@@ -74,6 +74,20 @@ P03, P04, P05, P06'nın "M" görevleri.
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-12 · erenbag · P07-T05: kod denetimi (ekip serbest testi bekliyor)
+
+Görev `[~]`: Claude ile yapılan otomatik denetim ve düzeltmeler bitti. Ekibin 30 dakikalık serbest testi (T06 provasıyla birleştirilebilir) hâlâ yapılmalı; bulunan hatalar buraya yazılır.
+
+- **Nasıl denetlendi:** Geçici Playwright betikleriyle (commit'lenmedi) 24 sayfa, boş ve dolu hesapla, 375 px ve 1280 px'te: yatay taşma, adsız düğme, etiketsiz alan, `alt`'sız görsel, `h1`, konsol hataları; API 500 / ağ kesik / yavaş API durumları; Tab ile odak çerçevesi. Kodda gömülü arayüz metni taraması (yok).
+- **Düzeltilenler:**
+  - *Orta:* `/dashboard` API hatasında "Willkommen! Starten Sie Ihre erste Übung" ve "noch keine Aufgabe abgegeben" gösteriyordu (hata boş hesap gibi görünüyordu). Artık açık bir hata mesajı (`dashboard.stand.fehler`, `dashboard.zuletzt.fehler`).
+  - *Orta:* `/fortschritt` 375 px'te simülasyon tablosu sayfayı 22 px taşırıyordu (`Section`'a `min-w-0`; tablo kendi içinde kayar).
+  - *Tutarlılık:* Konuşma geri bildirimi ve "Deine Schwerpunkte" "du" ile hitap ediyordu, arayüzün geri kalanı (122 metin) "Sie". 11 metin "Sie"ye çevrildi; "Tippe auf …" → "Klicken Sie auf …" (yazma ile aynı). LLM prompt'ları zaten "Sie" istiyor.
+  - *Erişilebilirlik:* 404, "Aufgabe nicht gefunden" ve yükleme hatası ekranlarında `h1` yoktu: `StatusPanel`'e `headingLevel` eklendi.
+  - *İçerik (örnek):* `ex-les1` yönergesi "wählen Sie rechts eine Antwort" diyordu; mobilde seçenekler aşağıda. "eine Antwort aus" yapıldı. **İçerik ekibine not:** LES-1 yönergelerinde "rechts/links" gibi konum sözcükleri kullanılmasın.
+- **Sorun olmayanlar:** Yükleniyor durumları her sayfada var ("Wird geladen …"); API hatalarında Almanca, anlaşılır mesajlar; sınav ekranı ve sonuç 375 px'te taşmıyor; klavye odağı görünür.
+- **Bilinen, kritik olmayan:** Tarih alanının biçimi (tt.mm.jjjj / mm/dd/yyyy) tarayıcının diline bağlı. Geliştirme modunda Next.js araç çubuğu ekstra bir `h1` ve odaklanabilir öğe ekler (üretimde yok). E2E testleri CI'da yok (T03 notu).
 
 ### 2026-12-12 · erenbag · P07-T03: E2E smoke testleri
 

@@ -49,7 +49,7 @@ export function ExamShell() {
       session.error instanceof ApiError && session.error.status === 404;
     return (
       <div className="pt-10">
-        <StatusPanel title={notFound ? t("nichtGefunden") : t("ladefehler")}>
+        <StatusPanel headingLevel="h1" title={notFound ? t("nichtGefunden") : t("ladefehler")}>
           <Link
             href="/pruefung"
             className={buttonVariants({ variant: "outline" })}
