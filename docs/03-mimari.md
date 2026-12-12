@@ -103,7 +103,7 @@ fluencify_code/
 
 | Tablo | Önemli alanlar |
 |---|---|
-| `users` | id (uuid), email (unique), password_hash, display_name, role (`lernende`/`lehrkraft`/`admin`), failed_logins, locked_until, target_tdn, exam_date, created_at |
+| `users` | id (uuid), email (unique), password_hash, display_name, role (`lernende`/`lehrkraft`/`admin`), failed_logins, locked_until, target_tdn, target_tdn_by_skill (jsonb, bölüm hedefi), exam_date, self_level (A1–C1), created_at |
 | `tasks` | id (text, içerikteki id), task_type, exam_format (`digital`/`papier`/null), skill, level, topics (text[]), title, content (jsonb, tüm YAML), review_status, is_example, active (silinen görev `false` olur), content_hash, updated_at |
 | `exam_sets` | id, kind, section, exam_format, title, task_ids (text[]), rules (jsonb), content, active, content_hash |
 | `strategy_cards` | id (görev tipi kodu, ör. LES-3), content (jsonb), active, content_hash |

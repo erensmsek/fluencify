@@ -19,7 +19,7 @@ P03, P04, P05, P06'nın "M" görevleri.
     - Demo konuşma kaydı için yedek ses dosyası yükleme seçeneği (yalnızca demo modunda).
   - **Kabul:** İnternet kapalıyken demo senaryosunun tamamı önbellekle çalışıyor.
 
-- [ ] **P07-T02 – Demo verisi ve sıfırlama**
+- [x] **P07-T02 – Demo verisi ve sıfırlama**
   - **Ne:** `tools/demo_reset.py` (veya `make demo-reset`): veritabanını sıfırlar, migrasyonları uygular, içeriği yükler, demo hesaplarını oluşturur. Hesaplar: `demo.lernende` boş hesap; `demo.fortgeschritten` 2 haftalık sahte geçmişi olan ve paneli dolu hesap. Şifreler `.env` dosyasında tutulur.
   - **Kabul:** Tek komutla 2 dakikadan kısa sürede temiz demo durumu oluşuyor.
 
@@ -74,3 +74,12 @@ P03, P04, P05, P06'nın "M" görevleri.
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-12 · erenbag · P07-T02: demo verisi ve sıfırlama
+
+- **Komut:** `docker compose exec api python -m app.demo.reset --yes` (kısayol `tools/demo_reset.py`). Kod `api/app/demo/reset.py`. Yalnızca `DEMO_MODE=true` ve iki demo şifresi `.env`'de varken çalışır (`DEMO_LERNENDE_PASSWORD`, `DEMO_FORTGESCHRITTEN_PASSWORD`, ≥ 8 karakter; e-postalar `DEMO_*_EMAIL`, varsayılan `demo.lernende@example.de`, `demo.fortgeschritten@example.de`). `--yes` olmadan çıkar.
+- **Adımlar:** aynı veritabanındaki diğer bağlantılar kapatılır (API/worker bağlantıları `pool_pre_ping` ile kendini yeniler) → `DROP SCHEMA public CASCADE` → `alembic upgrade head` → içerik yüklenir (örnekler dahil: demo şimdilik `content/_examples` görevleriyle) → hesaplar. **`ai_cache` korunur** (P07-T01'de ısıtılan yanıtlar sıfırlamada kaybolmasın); `--clear-cache` ile o da silinir.
+- **Hesaplar:** `demo.lernende` boş ("Lena"). `demo.fortgeschritten` ("Deniz"): `app.progress.demo_data` ile 30 günlük geçmiş (29 sonuç, 2 simülasyon), hedef TDN 4 + Schreiben TDN 5, sınav 30 gün sonra, öz değerlendirme B2; böylece P06-T07 hedef kutusu demoda dolu görünür. Faz dosyasındaki "2 haftalık geçmiş" yerine 30 gün: panel son 30 günü gösteriyor.
+- **Ölçüm (12.12, Docker, geçici veritabanı):** 2,1–2,6 sn (komutun tamamı ~7 sn), iki kez art arda çalıştırıldı; iki hesapla API'den giriş ve ilerleme özeti doğrulandı. `DEMO_MODE=false` → çıkış kodu 2, hiçbir şey silinmedi.
+- **Testler:** `api/tests/test_demo_reset.py` (7): DEMO_MODE/şifre kontrolü, `--yes` zorunlu, tam sıfırlama (eski hesap silinir, önbellek korunur, şifreler doğru, dolu/boş hesap, sürüm 0009), `--clear-cache`, sonrasında engine kullanılabilir.
+- **Demo günü:** `.env`'e şifreleri yaz → `docker compose up -d` → reset → (P07-T01) önbellek ısıtma. Şifreleri sunum yapacak kişiye özelden ilet.

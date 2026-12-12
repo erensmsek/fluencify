@@ -75,6 +75,13 @@ export type User = {
   display_name: string;
   role: Role;
   target_tdn: number | null;
+  /** Bölüm bazında hedef (P06-T07), ör. { schreiben: 5 }. */
+  target_tdn_by_skill: Partial<Record<string, number>> | null;
   exam_date: string | null;
+  self_level: string | null;
   created_at: string;
 };
+
+export type ProfileUpdate = Partial<
+  Pick<User, "display_name" | "target_tdn" | "target_tdn_by_skill" | "exam_date" | "self_level">
+>;

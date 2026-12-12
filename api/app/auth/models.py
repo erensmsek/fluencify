@@ -3,7 +3,7 @@ import uuid
 from datetime import date, datetime
 
 from sqlalchemy import Date, DateTime, Enum, Integer, SmallInteger, String, func
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db import Base
@@ -30,6 +30,9 @@ class User(Base):
     locked_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     target_tdn: Mapped[int | None] = mapped_column(SmallInteger)
     exam_date: Mapped[date | None] = mapped_column(Date)
+    # P06-T07: bölüm bazında hedef ({"schreiben": 5}); yoksa genel target_tdn geçerli.
+    target_tdn_by_skill: Mapped[dict[str, int] | None] = mapped_column(JSONB)
+    self_level: Mapped[str | None] = mapped_column(String(2))  # öz değerlendirme A1–C1
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     def is_locked(self, now: datetime) -> bool:

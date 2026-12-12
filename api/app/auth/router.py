@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.auth import service
 from app.auth.deps import get_current_user
 from app.auth.models import User
-from app.auth.schemas import LoginIn, RegisterIn, UserOut
+from app.auth.schemas import LoginIn, ProfileUpdate, RegisterIn, UserOut
 from app.core.config import get_settings
 from app.core.db import get_db
 from app.core.security import create_access_token
@@ -48,4 +48,19 @@ def logout(response: Response) -> Response:
 
 @router.get("/me", response_model=UserOut)
 def me(user: User = Depends(get_current_user)) -> User:
+    return user
+
+
+@router.patch("/me", response_model=UserOut)
+def update_me(
+    data: ProfileUpdate,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> User:
+    """Profil ve hedefler (P06-T07). Gönderilmeyen alanlar değişmez."""
+    for field in data.model_fields_set:
+        setattr(user, field, getattr(data, field))
+    db.add(user)
+    db.commit()
+    db.refresh(user)
     return user

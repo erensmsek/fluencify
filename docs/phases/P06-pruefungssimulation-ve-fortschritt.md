@@ -69,7 +69,7 @@ P03 (Lesen görevleri ve içerik, ses oynatıcının exam modu), P04 (yazma ekra
     - Boş durum: "Starten Sie mit einer Lesen-Übung" + kısa tur.
   - **Kabul:** 10+ denemesi olan demo hesabıyla `/fortschritt`'te anlamlı bir panel. Boş hesapta yönlendirici boş durum. `/dashboard`'daki beceri özetleri `/fortschritt`'e götürüyor.
 
-- [ ] **P06-T07 – Profil ve hedef**
+- [x] **P06-T07 – Profil ve hedef**
   - **Ne:** `/profil`: görünen ad, hedef TDN (3/4/5, bölüm bazında opsiyonel), sınav tarihi, öz değerlendirme seviyesi. Panelde hedefe göre durum ("Ziel TDN 4 – Schreiben liegt noch darunter") ve sınava kalan gün sayısı.
   - **Kabul:** Profil kaydedilir ve panel hedefe göre mesaj gösterir.
 
@@ -81,6 +81,13 @@ P03 (Lesen görevleri ve içerik, ses oynatıcının exam modu), P04 (yazma ekra
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-12 · erenbag · P06-T07: profil ve hedef
+
+- **API:** `PATCH /api/auth/me` (`ProfileUpdate`): `display_name`, `target_tdn` (3/4/5 ya da null), `target_tdn_by_skill` (`{"schreiben": 5}`; boş sözlük → null), `exam_date` (bugünden önce ya da 3 yıldan sonra → 422), `self_level` (A1–C1). Yalnızca gönderilen alanlar değişir; `email`/`role` gibi alanlar 422 (`extra="forbid"`). Migration `0009_user_goals`: `users.target_tdn_by_skill` (JSONB), `users.self_level`. `UserOut` iki yeni alanı döner. Testler `tests/test_auth.py` (4 yeni).
+- **Web:** `/profil` › "Ziele und Prüfung" formu (`components/profile/goals-form.tsx`; ortak `components/ui/native-select.tsx`). `GoalPanel` (`components/progress/goal-panel.tsx`) `/dashboard`'da "Ihr Stand" altında (veri yokken de görünür) ve `/fortschritt`'te başlığın altında: "Ziel TDN 4 – Schreiben liegt noch darunter.", karışık hedeflerde "… liegt noch unter Ihrem Ziel.", hepsi hedefteyse "Alle Prüfungsteile mit Ergebnissen erreichen Ihr Ziel.", hedef yoksa "Ziel festlegen" bağlantısı; bölüm satırları (altında kalan turuncu) ve "Noch 34 Tage bis zur Prüfung" / "Heute …" / "… vorbei". Hesap `lib/goal-core.ts` (bölüm hedefi > genel hedef, TDN sıralaması, yerel takvimle gün farkı; 8 test). Metinler `de.json` › `profil.ziele`, `ziel`.
+- **Deneme (12.12, tarayıcı):** demo verili geçici hesap (hepsi TDN 4): hedef yok → "Ziel festlegen"; genel 4 + Schreiben 5 → "Schreiben liegt noch unter Ihrem Ziel", Schreiben satırı turuncu; genel 5 → "Ziel TDN 5 – Lesen, Hören, Schreiben und Sprechen liegen noch darunter."; sınav 15.01.2027 → "Noch 34 Tage". 375 px'te taşma yok, konsol temiz. Hesap sonra silindi.
+- **Not:** Öz değerlendirme seviyesi şimdilik yalnızca kaydediliyor; P18 (seviye testi) ve P19 (çalışma planı) kullanabilir.
 
 ### 2026-12-12 · eren → erenbag devri
 

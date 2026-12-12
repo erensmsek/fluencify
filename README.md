@@ -80,6 +80,20 @@ cd web && npm install && npm run lint && npx tsc --noEmit   # frontend kontrolle
 - Docker'daki web'de bir değişiklik görünmüyorsa: `docker compose restart web`.
 - Proje harici bir diskteyse (`/Volumes/...`) ve Colima kullanıyorsanız, o diski Colima'ya bağlamanız gerekir (`~/.colima/default/colima.yaml` → `mounts`). Yoksa konteynerler klasörü boş görür.
 
+### Demo durumunu sıfırlama (P07-T02)
+
+Demodan önce tek komutla temiz durum (2–3 sn). **Veritabanındaki bütün hesapları ve sonuçları siler**; yapay zekâ önbelleği (`ai_cache`) korunur.
+
+1. `.env` → `DEMO_MODE=true`, `DEMO_LERNENDE_PASSWORD=…`, `DEMO_FORTGESCHRITTEN_PASSWORD=…` (en az 8 karakter; e-postalar isteğe bağlı, varsayılanlar `.env.example`'da). Sonra `docker compose up -d` (yeni ayarlar okunsun).
+2. Sıfırla:
+
+```bash
+docker compose exec api python -m app.demo.reset --yes                 # önbellek korunur
+docker compose exec api python -m app.demo.reset --yes --clear-cache   # önbellek de silinir
+```
+
+Sonuç: `demo.lernende@example.de` (boş hesap, "Lena") ve `demo.fortgeschritten@example.de` ("Deniz": 30 günlük geçmiş, 2 simülasyon, hedef TDN 4 + Schreiben TDN 5, sınava 30 gün). `DEMO_MODE=false` iken ya da `--yes` olmadan hiçbir şey silinmez.
+
 ## Teknoloji
 
 Next.js · FastAPI · PostgreSQL · Docker Compose · LanguageTool · Whisper · Piper TTS · ücretsiz kotalı açık LLM'ler

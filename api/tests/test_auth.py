@@ -143,3 +143,72 @@ def test_require_role_allows_lehrkraft(client, db):
     user.role = Role.LEHRKRAFT
     db.commit()
     assert client.get("/api/_test/nur-lehrkraft").status_code == 200
+
+
+# --------------------------------------------------------------------------- profil (P06-T07)
+
+
+def test_profile_update_saves_goals(client):
+    register(client)
+    exam = (datetime.now(UTC).date() + timedelta(days=40)).isoformat()
+    res = client.patch(
+        "/api/auth/me",
+        json={
+            "display_name": "  Anna B. ",
+            "target_tdn": 4,
+            "target_tdn_by_skill": {"schreiben": 5},
+            "exam_date": exam,
+            "self_level": "B2",
+        },
+    )
+    assert res.status_code == 200, res.text
+    body = res.json()
+    assert body["display_name"] == "Anna B."
+    assert body["target_tdn"] == 4
+    assert body["target_tdn_by_skill"] == {"schreiben": 5}
+    assert body["exam_date"] == exam
+    assert body["self_level"] == "B2"
+    # Kalıcı mı?
+    assert client.get("/api/auth/me").json()["target_tdn_by_skill"] == {"schreiben": 5}
+
+
+def test_profile_update_partial_and_clear(client):
+    register(client)
+    client.patch(
+        "/api/auth/me",
+        json={"target_tdn": 5, "self_level": "C1", "target_tdn_by_skill": {"lesen": 3}},
+    )
+    res = client.patch("/api/auth/me", json={"self_level": None, "target_tdn_by_skill": {}})
+    body = res.json()
+    assert res.status_code == 200
+    assert body["target_tdn"] == 5  # gönderilmedi, değişmedi
+    assert body["self_level"] is None
+    assert body["target_tdn_by_skill"] is None  # boş sözlük → temizlenir
+    assert body["display_name"] == "Anna"
+
+
+def test_profile_update_validation_422(client):
+    register(client)
+    yesterday = (datetime.now(UTC).date() - timedelta(days=1)).isoformat()
+    far = (datetime.now(UTC).date() + timedelta(days=365 * 4)).isoformat()
+    bad = [
+        {"target_tdn": 6},
+        {"target_tdn": 2},
+        {"target_tdn_by_skill": {"wortschatz": 4}},
+        {"target_tdn_by_skill": {"lesen": 7}},
+        {"self_level": "C2"},
+        {"display_name": "   "},
+        {"display_name": None},
+        {"exam_date": yesterday},
+        {"exam_date": far},
+        {"email": "x@example.de"},  # değiştirilemez alan
+        {"role": "admin"},
+    ]
+    for payload in bad:
+        res = client.patch("/api/auth/me", json=payload)
+        assert res.status_code == 422, (payload, res.text)
+    assert client.get("/api/auth/me").json()["role"] == "lernende"
+
+
+def test_profile_update_requires_login_401(client):
+    assert client.patch("/api/auth/me", json={"target_tdn": 4}).status_code == 401

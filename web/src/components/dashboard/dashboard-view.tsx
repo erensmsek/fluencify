@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 
 import { Loading } from "@/components/common/loading";
 import { PageTitle } from "@/components/layout/page-title";
+import { GoalPanel } from "@/components/progress/goal-panel";
 import { SkillCards } from "@/components/progress/skill-cards";
 import { buttonVariants } from "@/components/ui/button";
 import { useCurrentUser } from "@/lib/auth";
@@ -37,6 +38,7 @@ export function DashboardView() {
           </div>
           {/* En fazla 4 kısa beceri özeti; grafikler ve ayrıntı /fortschritt'te (P06-T06 kararı). */}
           <SkillCards skills={progress.data.skills} href={() => "/fortschritt"} compact />
+          <GoalPanel user={user} skills={progress.data.skills} />
         </section>
       ) : (
         /* Henüz veri yoksa boş durum. Tek Tinte blok (Figma kuralı). */
@@ -64,6 +66,8 @@ export function DashboardView() {
           />
         </section>
       )}
+      {/* Veri yokken de hedef ve sınava kalan gün görünsün (P06-T07). */}
+      {!withData && progress.data && <GoalPanel user={user} skills={progress.data.skills} />}
       <RecentAttempts />
     </div>
   );

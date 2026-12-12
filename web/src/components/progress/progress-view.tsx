@@ -11,10 +11,12 @@ import { PageTitle } from "@/components/layout/page-title";
 import { buttonVariants } from "@/components/ui/button";
 import { TaskTypeBadge } from "@/components/ui/skill";
 import { TdnBadge } from "@/components/ui/tdn-badge";
+import { useCurrentUser } from "@/lib/auth";
 import { practiceHref } from "@/lib/exam-core";
 import { hasProgress, useProgress, type ProgressSummary } from "@/lib/progress";
 import { studyTime } from "@/lib/progress-core";
 
+import { GoalPanel } from "./goal-panel";
 import { ProgressChart } from "./progress-chart";
 import { SkillCards } from "./skill-cards";
 
@@ -26,12 +28,14 @@ import { SkillCards } from "./skill-cards";
 export function ProgressView() {
   const t = useTranslations("fortschritt");
   const progress = useProgress(30);
-  if (progress.isPending) return <Loading />;
+  const { data: user } = useCurrentUser();
+  if (progress.isPending || !user) return <Loading />;
   if (progress.isError) return <StatusPanel title={t("ladefehler")} />;
   const p = progress.data;
   return (
     <div className="flex flex-col gap-8">
       <PageTitle title={t("titel")} subtitle={t("untertitel", { tage: p.days })} />
+      <GoalPanel user={user} skills={p.skills} />
       {hasProgress(p) ? <Panel p={p} /> : <EmptyState />}
     </div>
   );
