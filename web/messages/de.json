@@ -62,11 +62,13 @@
       "titel": "Zuletzt geübt",
       "leer": "Sie haben noch keine Aufgabe abgegeben.",
       "punkte": "{raw} von {max}",
-      "ohnePunkte": "ohne Punkte"
+      "ohnePunkte": "ohne Punkte",
+      "fehler": "Ihre letzten Übungen konnten nicht geladen werden."
     },
     "stand": {
       "titel": "Ihr Stand (letzte 30 Tage)",
-      "details": "Zum Fortschritt"
+      "details": "Zum Fortschritt",
+      "fehler": "Ihr Stand konnte gerade nicht geladen werden. Bitte laden Sie die Seite neu."
     }
   },
   "platzhalter": {
@@ -345,19 +347,19 @@
     },
     "feedback": {
       "kiEinschaetzung": "KI-Einschätzung – kein offizielles Ergebnis",
-      "titel": "Rückmeldung zu deiner mündlichen Antwort",
+      "titel": "Rückmeldung zu Ihrer mündlichen Antwort",
       "punkteLabel": "{score} von 5 Punkten",
-      "ohneNote": "Diese Aufgabe wird in der Prüfung nicht bewertet – hier bekommst du nur eine Rückmeldung.",
+      "ohneNote": "Diese Aufgabe wird in der Prüfung nicht bewertet – hier bekommen Sie nur eine Rückmeldung.",
       "ausspracheHinweis": "Grundlage ist ein automatisches Transkript. Aussprache wird nicht bewertet; Rechtschreibung und Satzzeichen im Transkript stammen von der Spracherkennung.",
       "regeln": {
-        "zuKurz": "Du hast weniger als ein Drittel der Sprechzeit genutzt. Deshalb höchstens 2 Punkte.",
+        "zuKurz": "Sie haben weniger als ein Drittel der Sprechzeit genutzt. Deshalb höchstens 2 Punkte.",
         "themaVerfehlt": "Die Antwort passt kaum zur Aufgabe. Deshalb höchstens 1 Punkt.",
-        "quelle": "Du hast Informationen genannt, die nicht in der Quelle stehen.",
+        "quelle": "Sie haben Informationen genannt, die nicht in der Quelle stehen.",
         "fluessigkeit": "Die gemessene Flüssigkeit ist niedrig. Deshalb höchstens 2 Punkte für Flüssigkeit."
       },
-      "transkript": "Was du gesagt hast",
+      "transkript": "Was Sie gesagt haben",
       "transkriptHinweis": "Lange Pausen sind mit ihrer Dauer markiert.",
-      "markierungHinweis": "Tippe auf eine Markierung, um die Erklärung zu sehen.",
+      "markierungHinweis": "Klicken Sie auf eine Markierung, um die Erklärung zu sehen.",
       "keineFehler": "Keine Fehler markiert.",
       "legende": "Legende",
       "langePause": "Lange Pause",
@@ -399,11 +401,11 @@
         "fluessigkeit": "Flüssigkeit"
       },
       "quellenfehler": "Nicht in der Quelle",
-      "staerken": "Das ist dir gelungen",
-      "verbesserungen": "Das kannst du verbessern",
+      "staerken": "Das ist Ihnen gelungen",
+      "verbesserungen": "Das können Sie verbessern",
       "redemittel": "Nützliche Redemittel",
-      "besserFormuliert": "So kannst du es besser sagen",
-      "gesagt": "Du hast gesagt",
+      "besserFormuliert": "So können Sie es besser sagen",
+      "gesagt": "Sie haben gesagt",
       "besser": "Besser",
       "nochmal": "Noch einmal aufnehmen",
       "modell": "Modell: {model}"
@@ -692,7 +694,7 @@
       "datum": "Datum"
     },
     "schwerpunkte": {
-      "titel": "Deine Schwerpunkte",
+      "titel": "Ihre Schwerpunkte",
       "hinweis": "Diese Aufgabentypen gelingen Ihnen noch am wenigsten.",
       "leer": "Keine Schwachstellen gefunden – weiter so!",
       "richtig": "{p} % der Punkte · {count, plural, one {# Versuch} other {# Versuche}}",
@@ -727,7 +729,7 @@
       "text": "Hier sehen Sie bald, wie Sie sich entwickeln und woran Sie arbeiten sollten.",
       "schritt1": "Lösen Sie eine Übung – zum Beispiel eine Lesen-Aufgabe.",
       "schritt2": "Ihre Ergebnisse erscheinen hier als geschätzte Punktzahl (0–20) und TDN-Stufe.",
-      "schritt3": "„Deine Schwerpunkte“ zeigt Ihnen, welche Aufgabentypen Sie üben sollten.",
+      "schritt3": "„Ihre Schwerpunkte“ zeigt Ihnen, welche Aufgabentypen Sie üben sollten.",
       "aktion": "Lesen üben"
     }
   },

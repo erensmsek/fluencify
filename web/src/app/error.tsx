@@ -17,7 +17,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
   }, [error]);
   return (
     <SimpleShell>
-      <StatusPanel badge={t("badge")} title={<span className="text-h1">{t("titel")}</span>} text={t("text")}>
+      <StatusPanel headingLevel="h1" badge={t("badge")} title={<span className="text-h1">{t("titel")}</span>} text={t("text")}>
         <Button size="lg" onClick={reset}>
           <RotateCcw />
           {t("nochmal")}

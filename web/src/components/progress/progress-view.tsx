@@ -21,7 +21,7 @@ import { ProgressChart } from "./progress-chart";
 import { SkillCards } from "./skill-cards";
 
 /**
- * Fortschritt (P06-T06): beceri kartları, günlük tahmini puan grafiği, "Deine Schwerpunkte"
+ * Fortschritt (P06-T06): beceri kartları, günlük tahmini puan grafiği, "Ihre Schwerpunkte"
  * (en zayıf görev tipleri → alıştırma), sık hata kategorileri, simülasyon geçmişi, çalışma süresi.
  * Veri yoksa yönlendirici boş durum.
  */
@@ -99,7 +99,7 @@ function Panel({ p }: { p: ProgressSummary }) {
 
 function Section({ id, title, hint, children }: { id: string; title: string; hint?: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-3">
+    <section aria-labelledby={id} className="flex min-w-0 flex-col gap-3">
       <div className="flex flex-col gap-1">
         <h2 id={id} className="text-h3">
           {title}

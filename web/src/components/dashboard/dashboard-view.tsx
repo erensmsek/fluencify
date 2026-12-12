@@ -25,7 +25,12 @@ export function DashboardView() {
   return (
     <div className="flex flex-col gap-7">
       <PageTitle eyebrow={t("ueberschrift")} title={t("begruessung", { name: user.display_name })} />
-      {withData && progress.data ? (
+      {progress.isError ? (
+        /* Hata boş hesap gibi görünmesin: "Willkommen" yerine açık bir mesaj (P07-T05). */
+        <p role="alert" className="rounded-2xl border border-dashed px-6 py-5 text-muted-foreground">
+          {t("stand.fehler")}
+        </p>
+      ) : withData && progress.data ? (
         <section aria-labelledby="stand" className="flex flex-col gap-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 id="stand" className="text-h3">

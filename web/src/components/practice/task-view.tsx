@@ -49,7 +49,7 @@ export function TaskView() {
     return (
       <div className="flex flex-col gap-6">
         <BackLink />
-        <StatusPanel title={notFound ? t("nichtGefunden") : t("ladefehler")}>
+        <StatusPanel headingLevel="h1" title={notFound ? t("nichtGefunden") : t("ladefehler")}>
           <Link
             href="/ueben"
             className={buttonVariants({ variant: "outline" })}
@@ -91,7 +91,7 @@ function ExamTaskSolver({ task }: { task: TaskPublic }) {
     return (
       <div className="flex flex-col gap-6">
         <BackLink />
-        <StatusPanel title={t("ladefehler")} />
+        <StatusPanel headingLevel="h1" title={t("ladefehler")} />
       </div>
     );
   }

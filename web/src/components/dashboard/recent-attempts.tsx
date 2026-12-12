@@ -12,13 +12,17 @@ export function RecentAttempts() {
   const t = useTranslations("dashboard.zuletzt");
   const tf = useTranslations("fertigkeiten");
   const format = useFormatter();
-  const { data, isPending } = useRecentAttempts(5);
+  const { data, isPending, isError } = useRecentAttempts(5);
 
   return (
     <section className="overflow-hidden rounded-2xl border bg-surface">
       <h2 className="px-6 pt-5 pb-3 font-heading text-xl font-semibold tracking-[-0.3px]">{t("titel")}</h2>
       {isPending ? (
         <Loading />
+      ) : isError ? (
+        <p role="alert" className="px-6 pb-6 text-sm text-muted-foreground">
+          {t("fehler")}
+        </p>
       ) : !data?.items.length ? (
         <p className="px-6 pb-6 text-sm text-muted-foreground">{t("leer")}</p>
       ) : (
