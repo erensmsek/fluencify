@@ -31,7 +31,8 @@ class Settings(BaseSettings):
 
     # --- Yapay zekâ: LLM gateway (P04-T01, 04 §2) ---
     # Yalnızca ücretsiz açık modeller. Anahtarlar yalnızca .env dosyasında durur.
-    llm_provider_chain: str = "groq,openrouter,cloudflare,ollama"
+    # Sıra P04-T09 ölçümüyle belirlendi (20/20 ≤ 60 sn); .env içindeki değer bunu ezer.
+    llm_provider_chain: str = "groq,groq_alt,cloudflare,openrouter,ollama"
     # Boşsa api/app/ai/models.yaml kullanılır.
     llm_model_map_file: str = ""
     llm_timeout_seconds: float = 45.0

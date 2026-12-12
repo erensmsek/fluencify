@@ -20,15 +20,18 @@
 
 | Sıra | Sağlayıcı | Neden | Dikkat |
 |---|---|---|---|
-| 1 | **Groq** (ücretsiz plan) | Çok hızlı. Açık ağırlıklı modeller sunuyor (ör. gpt-oss, Llama, Qwen aileleri). Whisper da aynı yerde. | Dakika başı token limiti düşük |
-| 2 | **OpenRouter** (`:free` modeller) | Çok sayıda ücretsiz açık model | Günlük istek limiti var; bazı ücretsiz modeller yoğunlukta yavaşlıyor |
-| 3 | **Cloudflare Workers AI** veya **Gemini API'de Gemma** | Kartsız ücretsiz günlük kota | Gemma ücretsiz katmanında istemler model geliştirmede kullanılabilir (gizlilik notu) |
-| 4 | **Ollama** (yerel, küçük model) | İnternet ve kota gerektirmez | CPU'da yavaş (1–2 dk); yalnızca son çare |
+| 1 | **Groq** (ücretsiz plan, `gpt-oss-120b`) | Çok hızlı (6–8 sn). Açık ağırlıklı modeller sunuyor (ör. gpt-oss, Llama, Qwen aileleri). Whisper da aynı yerde. | Dakika başı token limiti düşük: arka arkaya isteklerde her ikide bir 429 |
+| 2 | **Groq `groq_alt`** (`gpt-oss-20b`) | Limitler model başına ayrı; aynı anahtarla ikinci şans | Uzun değerlendirmede sık geçersiz JSON (`json_validate_failed`); ~2,5 sn kaybettirir |
+| 3 | **Cloudflare Workers AI** (`llama-3.3-70b`) | Kartsız ücretsiz günlük kota; 12–45 sn | `max_tokens` verilmezse JSON yarıda kesilir (models.yaml'da 2048) |
+| 4 | **OpenRouter** (`:free` modeller) | Çok sayıda ücretsiz açık model | Ücretsiz model 50–115 sn sürüyor; 60 sn bütçesinde genelde yetişmez |
+| 5 | **Ollama** (yerel, küçük model) | İnternet ve kota gerektirmez | CPU'da yavaş (1–2 dk); yalnızca son çare |
+
+Sıra P04-T09 ölçümüyle belirlendi (20 gerçek istek, 345 kelime: bu sırayla 20/20 ≤ 60 sn, eski `groq,openrouter,cloudflare` sırasıyla 12/20). Ayrıntı: P04 devir notları.
 
 > **Güncellik uyarısı:** Ücretsiz kotalar ve model listeleri sık değişir. P04-T01'de her sağlayıcının **kendi fiyatlandırma ve limit sayfası** kontrol edilir ve `api/app/ai/models.yaml` dosyası güncel model adlarıyla doldurulur. Bu dokümana sabit model adı yazılmaz. Kriter: **açık ağırlıklı** olmalı, Almancası iyi olmalı, JSON çıktısı güvenilir olmalı, ücretsiz kotası bir demo gününü kaldırmalı.
 
 **Gateway davranışı:**
-- Zaman aşımı 45 sn. 429 veya 5xx durumunda üstel bekleme + sıradaki sağlayıcıya geçiş.
+- İstek başına zaman aşımı 45 sn, değerlendirme başına toplam bütçe 60 sn (`LLM_DEADLINE_SECONDS`). 429 veya 5xx durumunda üstel bekleme + sıradaki sağlayıcıya geçiş.
 - Sağlayıcı başına eşzamanlılık sınırı (varsayılan 2).
 - **Önbellek** (`ai_cache`): aynı girdi, aynı model ve aynı rubrik için tekrar API çağrısı yapılmaz. `DEMO_MODE=true` ise önce önbelleğe bakılır.
 - Her yanıt Pydantic şemasıyla doğrulanır. Geçersizse bir kez "JSON'u düzelt" istemiyle tekrar denenir. Yine geçersizse sıradaki sağlayıcıya geçilir. Hepsi başarısız olursa `failed (LLM_UNAVAILABLE)` döner ve metin kaybolmaz.

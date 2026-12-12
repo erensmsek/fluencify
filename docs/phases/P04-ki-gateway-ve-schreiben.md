@@ -75,7 +75,7 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
   - **Bağımlılık:** P03-T06, P04-T05.
   - **Kabul:** 6–8 görev doğrulamadan geçer, katalogda görünür ve geri bildirim üretir.
 
-- [~] **P04-T09 – Sağlamlık ve performans**
+- [x] **P04-T09 – Sağlamlık ve performans**
   - **Ne:** Sağlayıcı kesintisi ve zaman aşımı senaryolarını mock'larla ve elle test et. Kullanıcıya anlaşılır hata mesajları (`LLM_UNAVAILABLE`, `TEXT_TOO_SHORT`, `NOT_GERMAN`). Yapılandırılmış log (sağlayıcı, model, süre, önbellek). 20 gerçek istekle süre ölçümü.
   - **Kabul:** 350 kelimelik metinde 20 istekten ≥ 18'i 60 sn içinde sonuçlanıyor (ölçüm Devir notlarında). Bütün sağlayıcılar kapalıyken veri kaybı yok.
 
@@ -86,7 +86,7 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
 
 ## Devir notları
 
-### 2026-12-13 · erenbag · P04-T09: sağlamlık ve performans (zincir kararı bekliyor)
+### 2026-12-13 · erenbag · P04-T09: sağlamlık ve performans
 
 - **Toplam süre bütçesi** `LLM_DEADLINE_SECONDS=60` (`llm_gateway.py`): bütçe dolunca yeni deneme/sağlayıcı başlatılmaz, her isteğin zaman aşımı kalan süreyle sınırlanır (en az 10 sn). Yanıt **parça parça okunur ve toplam süre denetlenir**: OpenRouter bağlantıyı boşlukla canlı tuttuğu için httpx'in okuma zaman aşımı hiç tetiklenmiyordu (ilk ölçümde 115 sn'lik yanıtlar).
 - **Groq `400 json_validate_failed`**: gövdede `failed_generation` varsa normal yanıt gibi doğrulamaya/düzeltmeye gider. Diğer 4xx'lerde hata kodu loga yazılır (`reason=http_400_context_length_exceeded`).
@@ -102,7 +102,7 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
   | **`groq,groq_alt,cloudflare,openrouter`** | **20/20** | **18 sn** | 35 sn | 45 sn | Groq 10, Cloudflare 9, groq_alt 1 |
 - **Elle kesinti testi:** worker'ın interneti kesildi (`HTTPS_PROXY` ölü adres) → 6 sn'de `failed / LLM_UNAVAILABLE`, metin korundu, `can_retry`; internet geri gelince aynı gönderim retry ile 10 sn'de `done` (deneme 2).
 - **Testler:** gateway 9 yeni (süre bütçesi, boşlukla canlı tutulan bağlantı, json_validate_failed, 400 kodu, max_tokens, log biçimi, öğrenci metni logda yok), pipeline (gerçek gateway + tüm sağlayıcılar 503 → `LLM_UNAVAILABLE`), worker log satırı.
-- **Açık karar:** Kabul (≥ 18/20) yalnızca `groq,groq_alt,cloudflare,openrouter` zinciriyle tutuyor. Varsayılan (`config.py`, `.env.example`) ve herkesin `.env`'indeki `LLM_PROVIDER_CHAIN` değişmeli. **Dikkat (P04-T02 kalibrasyonu):** aynı metne Groq 120b 1–3, Cloudflare llama-3.3 hep 3 verdi; yedek model puanı kayabilir, kalibrasyonda iki model de ölçülmeli.
+- **Karar (13.12, Eren Bağ):** varsayılan zincir `groq,groq_alt,cloudflare,openrouter,ollama` (`config.py`, `.env.example`, 03-mimari, 04 §2). **Herkes kendi `.env`'indeki `LLM_PROVIDER_CHAIN` satırını bu değere çekmeli** (`.env` varsayılanı ezer), sonra `docker compose up -d api worker`. **Dikkat (P04-T02 kalibrasyonu):** aynı metne Groq 120b 1–3, Cloudflare llama-3.3 hep 3 verdi; yedek model puanı kayabilir, kalibrasyonda iki model de ölçülmeli.
 
 <!-- En yeni en üstte. P04-T01: sağlayıcı limitleri ve seçilen modeller buraya. -->
 
