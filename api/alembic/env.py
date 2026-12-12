@@ -9,7 +9,8 @@ from app.models import Base
 
 config = context.config
 if config.config_file_name is not None:
-    fileConfig(config.config_file_name)
+    # Uygulama loglarını kapatma (testler ve app.demo.reset aynı süreçte migrasyon çalıştırır).
+    fileConfig(config.config_file_name, disable_existing_loggers=False)
 
 # Testler ALEMBIC_DATABASE_URL ile farklı bir veritabanını hedefleyebilir.
 db_url = os.environ.get("ALEMBIC_DATABASE_URL") or get_settings().database_url

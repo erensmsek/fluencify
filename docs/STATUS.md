@@ -1,7 +1,7 @@
 # Durum Takibi (STATUS)
 
 > Bu dosya projenin canlı durumunu gösterir. Her görev başlangıcında ve bitişinde güncellenir (bkz. [README §5](README.md#5-devam-etme-protokolü)).
-> Son güncelleme: 2026-12-12 (erenbag: P07-T05 kod denetimi bitti)
+> Son güncelleme: 2026-12-13 (erenbag: P07-T05 kod denetimi bitti; P04-T09 bitti)
 
 ## Genel durum
 
@@ -20,7 +20,7 @@
 | P01 Temel altyapı | Tamamlandı | 8/8 | `main`'de (PR #1). Dal koruması atlandı (ekip kararı) |
 | P02 İçerik modeli ve alıştırma motoru | Tamamlandı | 9/9 | `main`'de (PR #1) |
 | P03 Lesen ve Hören | Devam ediyor | 6/9 | T03 ve T05 `main`'de (PR #11, 11.12). T01, T02, T04, T06 `main`'de (PR #12, 12.12). Kalan: içerik görevleri T07–T09 (11.12'de yigithan'dan geri devralındı). Ekip içeriğinin aktarımı P21'de |
-| P04 KI-Gateway ve Schreiben | Devam ediyor | 5/9 | T01 `main`'de (PR #3); T03 ve T04 `main`'de (PR #4); T05 kodu `main`'de (PR #5), kalibrasyon T02 setini bekliyor. T06 ve T07 bitti, `main`'de (PR #6). Sırada T08 (Schreiben içeriği, P03-T06'ya bağlı) ve T09; T02 seti ekipten bekleniyor |
+| P04 KI-Gateway ve Schreiben | Devam ediyor | 6/9 | T09 (sağlamlık, 20/20 ≤ 60 sn) bitti, erenbag'de (13.12). T01 `main`'de (PR #3); T03 ve T04 `main`'de (PR #4); T05 kodu `main`'de (PR #5), kalibrasyon T02 setini bekliyor. T06 ve T07 bitti, `main`'de (PR #6). Sırada T08 (Schreiben içeriği, P03-T06'ya bağlı) ve T09; T02 seti ekipten bekleniyor |
 | P05 Sprechen | Devam ediyor | 4/8 | `main`'de (PR #12). 12.12'de eren başladı: T04, T03, T07, T06 bitti (Groq 60 sn → 2 sn, yerel yedek çalışıyor). T05 kodu bitti (gerçek kayıtlarla kalibrasyon bekliyor). T01 akış tasarımı (süre teyidi demo seslerinden bekliyor), T02 kayıt bileşeni kodu bitti (4 tarayıcıda gerçek mikrofon testi bekliyor). Sırada T08 (içerik) |
 | P06 Sınav simülasyonu ve ilerleme | Tamamlandı | 7/7 | T07 (profil ve hedef) bitti, erenbag'de (12.12). T01–T06 `main`'de (PR #12). 12.12'de eren başladı: T01 (oturum backend), T02 (ExamShell), T03 (Lesen simülasyonu, şimdilik `ex-lesen-sim`), T04 (tahmini puan + sonuç ekranı), T05 (ilerleme API'si), T06 (`/fortschritt` paneli) bitti. Karar 10.12: ilerleme grafikleri `/fortschritt`'te, `/dashboard` sade kalır (P06-T06) |
 | P07 Demo hazırlığı | Devam ediyor | 3/8 | T01, T02, T03 `main`'de (PR #13, #14, #15). T05 kod denetimi bitti (erenbag, 12.12), ekibin 30 dk serbest testi bekliyor. Kalan: T04, T06, T07, T08 (ekip/insan işleri) |
@@ -52,6 +52,7 @@
 
 | Tarih | Görev | Kim | Not |
 |---|---|---|---|
+| 2026-12-13 | P04-T09 | erenbag | 60 sn süre bütçesi (toplam süre parça parça denetlenir), yapılandırılmış loglar, `python -m app.ai.benchmark`. Yeni varsayılan zincir `groq,groq_alt,cloudflare,openrouter,ollama`: 20/20 ≤ 60 sn (eski 12/20). **Herkes `.env`'deki `LLM_PROVIDER_CHAIN`'i güncellemeli.** Ayrıntı: P04 devir notları |
 | 2026-12-12 | P07-T05 (kod) | erenbag | 24 sayfa × 2 hesap × 2 genişlik denetimi. Düzeltilen: dashboard hata = boş durum gibi görünüyordu, `/fortschritt` mobil taşma, du/Sie tutarsızlığı (11 metin), 404/hata ekranlarında `h1`, `ex-les1` yönergesi. Ayrıntı: P07 devir notları |
 | 2026-12-12 | P07-T03 | erenbag | Playwright smoke testleri (`web/e2e/`, `npm run test:e2e`): kayıt/giriş, LES-3, yazma, SPR-2 (sahte mikrofon), kısa simülasyon. AI adımları tarayıcıda taklit. 5/5 yeşil, ~20 sn. Ayrıntı: P07 devir notları |
 | 2026-12-12 | P07-T01 | erenbag | `python -m app.demo.warm_cache`, STT önbelleği (yalnızca demo), hazır cevaplar `content/demo/`, demo düğmeleri (yazma/konuşma). İnternetsiz demo tarayıcıda denendi. Ayrıntı: P07 devir notları |

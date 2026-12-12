@@ -383,3 +383,13 @@ def test_other_users_cannot_report(client, seeded, db):
     login_as(client, email="b@example.de", name="B")
     res = client.post(f"/api/submissions/{sub_id}/report", json={"reason": "bewertung"})
     assert res.status_code == 404
+
+
+def test_job_log_line_is_key_value(user_client, db, caplog):
+    """P04-T09: worker her iş için tek satırlık yapılandırılmış log yazar (metin yok)."""
+    _submit(user_client)
+    with caplog.at_level("INFO", logger="app.submissions.queue"):
+        queue.process_next_job(db, {"writing": _failing_handler})
+    line = next(r.getMessage() for r in caplog.records if "JOB event=" in r.getMessage())
+    assert "event=failed" in line and "kind=writing" in line and "code=LLM_UNAVAILABLE" in line
+    assert "ms=" in line and TEXT not in line
