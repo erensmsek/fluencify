@@ -746,5 +746,13 @@
     "vorbei": "Ihr Prüfungstermin ist vorbei.",
     "stand": "Ihr Stand",
     "ohneDaten": "noch keine Daten"
+  },
+  "demo": {
+    "hinweis": "Demo-Modus: vorbereitete Antwort (aus dem Cache, auch ohne Internet).",
+    "textEinfuegen": "Demo-Text einfügen",
+    "audioHinweis": "Demo-Modus: statt Mikrofon eine vorbereitete Aufnahme senden.",
+    "aufnahmeVerwenden": "Demo-Aufnahme senden",
+    "dateiHochladen": "Audiodatei hochladen",
+    "fehler": "Die Aufnahme konnte nicht geladen werden."
   }
 }

@@ -12,7 +12,7 @@ P03, P04, P05, P06'nın "M" görevleri.
 
 ## Görevler
 
-- [ ] **P07-T01 – Demo güvencesi (F-91)**
+- [x] **P07-T01 – Demo güvencesi (F-91)**
   - **Ne:**
     - `DEMO_MODE=true` davranışını doğrula: önbellekte yanıt varsa API çağrılmaz.
     - `tools/warm_cache.py`: demo senaryosundaki yazma ve konuşma görevlerinin önceden hazırlanmış cevaplarını gateway'den geçirip önbelleğe alır.
@@ -74,6 +74,17 @@ P03, P04, P05, P06'nın "M" görevleri.
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-12 · erenbag · P07-T01: demo güvencesi
+
+- **LLM önbelleği (zaten vardı, doğrulandı):** `DEMO_MODE`'da gateway aynı girdiye ait herhangi bir önbellek kaydını kullanır, API çağrılmaz. Yazma girdisi = görev + metin + LanguageTool sonuçları (LanguageTool yerel konteyner), yani birebir aynı metin → aynı anahtar.
+- **Yeni: STT önbelleği** (`stt_gateway.transcribe`): yalnızca `DEMO_MODE`'da, 16 kHz wav içeriğinin SHA-256'sı ile `ai_cache`'e (`task_kind="stt"`). Gerçek öğrenci transkriptleri demo dışında yazılmaz. Konuşma LLM girdisi transkript + ölçülerden oluştuğu için aynı ses dosyası → STT ve LLM ikisi de önbellekten.
+- **Hazır cevaplar:** `content/demo/answers.yaml` → `ex-sch2` metni (`content/demo/ex-sch2.txt`, 118 kelime, kasıtlı hatalar: "das" ↔ "dass", "den höchste Wert") ve `ex-spr2` sesi (`content/media/audio/demo-spr2-antwort.mp3`, Piper `thorsten`, 41 sn; kaynak `content/media/_sources/demo-spr2-antwort.yaml`). `content/demo` içerik yükleyicide atlanır (`SKIP_DIRS`).
+- **`python -m app.demo.warm_cache`** (`api/app/demo/warm_cache.py`, kısayol `tools/warm_cache.py`): her cevap için geçici kullanıcı + deneme + gönderim açar, gerçek worker işleyicisini (`queue.run_job`) çalıştırır, sonunda kullanıcıyı siler. Çıktı: durum, puan, "neu im Cache", süre. Yalnızca `DEMO_MODE=true` ve `AI_CACHE_ENABLED=true`.
+- **Web:** `GET /api/health` artık `demo_mode` döner; `GET /api/demo/answers/{task_id}` (yalnızca demo, giriş gerekli, yoksa 404). `lib/demo.ts`; yazma ekranında "Demo-Text einfügen" (`components/demo/demo-writing-answer.tsx`), SOPI giriş adımında "Demo-Aufnahme senden" + "Audiodatei hochladen" (`components/demo/demo-audio.tsx`). Yalnızca alıştırma modunda; sınav modunda yok.
+- **Ölçüm (12.12):** ısıtma 1. çalıştırma: SCH-2 3/5 (6,9 sn, 1 kayıt), SPR-2 4/5 (10,4 sn, 2 kayıt: STT + LLM); 2. çalıştırma 0 yeni kayıt, ~1,3 sn. **İnternetsiz deneme:** API ve worker `HTTPS_PROXY=http://127.0.0.1:9` ile (Groq'a bağlantı `ConnectError`) ve `DEMO_MODE=true` ile başlatıldı; tarayıcıda "Demo-Text einfügen" → Abgeben → 3/5 geri bildirim; "Demo-Aufnahme senden" → 4/5, transkript ve işaretler. Sayfa yalnızca `localhost:3000`'e istek attı. LES/HÖR/simülasyon zaten yerel.
+- **Testler:** `api/tests/test_demo_cache.py` (8): STT ikinci çağrıda ağa gitmez, yalnızca demo modunda yazar, cevap dosyası, demo uç noktası (demo kapalıyken 404, giriş zorunlu), ısıtma (geçici kullanıcı silinir, hatalar raporlanır), DEMO_MODE kontrolü.
+- **Dikkat:** Docker'daki web yeni klasörleri (`components/demo/`) görmeyebilir: `docker compose restart web`. Demo günü sıra: `.env` (`DEMO_MODE=true`, demo şifreleri) → `docker compose up -d` → `app.demo.reset --yes` → `app.demo.warm_cache` (internet varken) → prova.
 
 ### 2026-12-12 · erenbag · P07-T02: demo verisi ve sıfırlama
 

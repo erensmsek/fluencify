@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { use, useCallback, useEffect, useId, useRef, useState } from "react";
 import { browser } from "react-dom";
 
+import { DemoWritingAnswer } from "@/components/demo/demo-writing-answer";
 import { StimulusView, TaskHeader } from "@/components/practice/task-parts";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api";
@@ -215,6 +216,9 @@ export function WritingTask({ task, mode = "practice" }: Props) {
           />
         )}
       </div>
+      {editable && mode === "practice" && (
+        <DemoWritingAnswer taskId={task.id} onInsert={(text) => update({ text })} />
+      )}
       {editable && (
         <UmlautBar onInsert={(c) => insertIntoTextarea(textareaRef.current, c, (text) => update({ text }))} />
       )}

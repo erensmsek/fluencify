@@ -15,9 +15,10 @@ Ses dosyası saklanmaz: çağıran (worker) transkripti kaydedince dosyayı sile
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import time
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 import httpx
@@ -126,18 +127,74 @@ def _request(
     return res.json()
 
 
+# --- Demo önbelleği (P07-T01) ---------------------------------------------------
+# Yalnızca DEMO_MODE'da: aynı ses dosyası (ör. demo yedek kaydı) ikinci kez API'ye gitmez.
+# Gerçek öğrenci kayıtlarının transkripti önbelleğe yazılmaz.
+STT_TASK_KIND = "stt"
+
+
+def audio_hash(wav: bytes) -> str:
+    return hashlib.sha256(wav).hexdigest()
+
+
+def stt_cache_key(wav_hash: str) -> str:
+    return hashlib.sha256(f"stt|{wav_hash}".encode()).hexdigest()
+
+
+def _demo_cache(s: Settings):
+    if not (s.demo_mode and s.ai_cache_enabled):
+        return None
+    from app.ai.cache import DbCache
+
+    return DbCache()
+
+
+def _from_cache(response: dict) -> Transcript:
+    return Transcript(
+        text=response["text"],
+        words=[Word(**w) for w in response["words"]],
+        duration=response.get("duration"),
+        provider=response["provider"],
+        model=response["model"],
+        latency_ms=0,
+        segments=response.get("segments", []),
+    )
+
+
+def _to_cache(t: Transcript) -> dict:
+    return {
+        "text": t.text,
+        "words": [asdict(w) for w in t.words],
+        "duration": t.duration,
+        "provider": t.provider,
+        "model": t.model,
+        "segments": t.segments,
+    }
+
+
 def transcribe(
     wav_path: Path,
     *,
     settings: Settings | None = None,
     transport: httpx.BaseTransport | None = None,
+    cache=None,
 ) -> Transcript:
-    """16 kHz mono wav dosyasını zincirdeki ilk çalışan sağlayıcıyla yazıya çevirir."""
+    """16 kHz mono wav dosyasını zincirdeki ilk çalışan sağlayıcıyla yazıya çevirir.
+
+    DEMO_MODE'da (veya `cache` verilirse) sonuç ses içeriğinin hash'iyle önbelleğe alınır.
+    """
     s = settings or get_settings()
+    cache = cache if cache is not None else _demo_cache(s)
+    wav = wav_path.read_bytes()
+    wav_hash = audio_hash(wav)
+    if cache is not None:
+        entry = cache.get(stt_cache_key(wav_hash))
+        if entry is not None:
+            log.info("STT cache=hit provider=%s", entry.provider)
+            return _from_cache(entry.response)
     providers = configured_providers(s)
     if not providers:
         raise SttUnavailable("Kein STT-Anbieter konfiguriert (GROQ_API_KEY / STT_LOCAL_URL).")
-    wav = wav_path.read_bytes()
     errors: list[str] = []
     for p in providers:
         timeout = s.stt_timeout_seconds if p.name != "local" else s.stt_local_timeout_seconds
@@ -157,5 +214,15 @@ def transcribe(
         text, words, segments, duration = parse_verbose_json(data)
         latency = int((time.monotonic() - t0) * 1000)
         log.info("STT %s/%s: %d Wörter in %d ms", p.name, p.model, len(words), latency)
-        return Transcript(text, words, duration, p.name, p.model, latency, segments)
+        result = Transcript(text, words, duration, p.name, p.model, latency, segments)
+        if cache is not None:
+            cache.put(
+                key=stt_cache_key(wav_hash),
+                input_hash=wav_hash,
+                task_kind=STT_TASK_KIND,
+                provider=p.name,
+                model=p.model,
+                response=_to_cache(result),
+            )
+        return result
     raise SttUnavailable("; ".join(errors))

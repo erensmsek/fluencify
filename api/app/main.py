@@ -13,6 +13,7 @@ from app.content.router import router as content_router
 from app.core.config import get_settings
 from app.core.db import get_db
 from app.core.errors import register_error_handlers
+from app.demo.router import router as demo_router
 from app.exams.router import router as exams_router
 from app.progress.router import router as progress_router
 from app.submissions.router import router as submissions_router
@@ -29,6 +30,7 @@ app.include_router(attempts_router)
 app.include_router(submissions_router)
 app.include_router(exams_router)
 app.include_router(progress_router)
+app.include_router(demo_router)
 
 
 class MediaFiles(StaticFiles):
@@ -60,4 +62,5 @@ def health(db: Session = Depends(get_db)) -> dict:
         db_status = "ok"
     except Exception:  # noqa: BLE001 – sağlık kontrolü hiçbir zaman çökmemeli
         db_status = "error"
-    return {"status": "ok", "db": db_status}
+    # demo_mode: web, demo yardımcılarını (hazır cevaplar, yedek ses) yalnızca demoda gösterir.
+    return {"status": "ok", "db": db_status, "demo_mode": get_settings().demo_mode}

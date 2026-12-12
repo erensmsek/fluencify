@@ -13,6 +13,7 @@ import {
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { DemoAudio } from "@/components/demo/demo-audio";
 import { StimulusView } from "@/components/practice/task-parts";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -221,6 +222,16 @@ export function SopiFlow({
             <Play />
             {recorder.status === "requesting" ? t("erlaubnis") : t("start")}
           </Button>
+          {!exam && (
+            <DemoAudio
+              taskId={task.id}
+              onSubmit={(rec) => {
+                setPhase("done");
+                setSent(true);
+                onSubmit(rec);
+              }}
+            />
+          )}
         </section>
       )}
 
