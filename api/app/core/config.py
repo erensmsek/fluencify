@@ -47,6 +47,11 @@ class Settings(BaseSettings):
     ai_cache_enabled: bool = True
     # true: önbellekte bu girdiye ait herhangi bir yanıt varsa API çağrılmaz (demo güvencesi)
     demo_mode: bool = False
+    # Demo hesapları (P07-T02, `python -m app.demo.reset`). Şifreler yalnızca .env'de.
+    demo_lernende_email: str = "demo.lernende@example.de"
+    demo_lernende_password: str = ""
+    demo_fortgeschritten_email: str = "demo.fortgeschritten@example.de"
+    demo_fortgeschritten_password: str = ""
 
     # --- Konuşma: STT ve yükleme (P05-T03, 04 §5) ---
     # Sıra: soldan sağa. groq → GROQ_API_KEY gerekir; local → STT_LOCAL_URL (stt-local servisi).
