@@ -1,7 +1,7 @@
 # Durum Takibi (STATUS)
 
 > Bu dosya projenin canlı durumunu gösterir. Her görev başlangıcında ve bitişinde güncellenir (bkz. [README §5](README.md#5-devam-etme-protokolü)).
-> Son güncelleme: 2026-12-12 (erenbag: P06-T07 ve P07-T02 bitti)
+> Son güncelleme: 2026-12-12 (erenbag: P06-T07, P07-T02 ve P07-T01 bitti)
 
 ## Genel durum
 
@@ -23,7 +23,7 @@
 | P04 KI-Gateway ve Schreiben | Devam ediyor | 5/9 | T01 `main`'de (PR #3); T03 ve T04 `main`'de (PR #4); T05 kodu `main`'de (PR #5), kalibrasyon T02 setini bekliyor. T06 ve T07 bitti, `main`'de (PR #6). Sırada T08 (Schreiben içeriği, P03-T06'ya bağlı) ve T09; T02 seti ekipten bekleniyor |
 | P05 Sprechen | Devam ediyor | 4/8 | `main`'de (PR #12). 12.12'de eren başladı: T04, T03, T07, T06 bitti (Groq 60 sn → 2 sn, yerel yedek çalışıyor). T05 kodu bitti (gerçek kayıtlarla kalibrasyon bekliyor). T01 akış tasarımı (süre teyidi demo seslerinden bekliyor), T02 kayıt bileşeni kodu bitti (4 tarayıcıda gerçek mikrofon testi bekliyor). Sırada T08 (içerik) |
 | P06 Sınav simülasyonu ve ilerleme | Tamamlandı | 7/7 | T07 (profil ve hedef) bitti, erenbag'de (12.12). T01–T06 `main`'de (PR #12). 12.12'de eren başladı: T01 (oturum backend), T02 (ExamShell), T03 (Lesen simülasyonu, şimdilik `ex-lesen-sim`), T04 (tahmini puan + sonuç ekranı), T05 (ilerleme API'si), T06 (`/fortschritt` paneli) bitti. Karar 10.12: ilerleme grafikleri `/fortschritt`'te, `/dashboard` sade kalır (P06-T06) |
-| P07 Demo hazırlığı | Devam ediyor | 1/8 | T02 (demo sıfırlama) bitti, erenbag'de (12.12). Sırada T01 (demo güvencesi) |
+| P07 Demo hazırlığı | Devam ediyor | 2/8 | T02 (demo sıfırlama) PR #13'te; T01 (demo güvencesi: önbellek ısıtma, STT önbelleği, internetsiz demo) bitti, erenbag'de (12.12). Sırada T03 (Playwright) |
 | P08 Öğretmen modülü (temel) | Bekliyor (opsiyonel) | 0/6 | Yalnızca P03–P06 15.12'ye kadar biterse |
 | P09 TestDaF komplett | Demodan sonra | – | |
 | P10 Öğrenme yolu A1–C1 | Demodan sonra | – | |
@@ -36,7 +36,7 @@
 | P18 Seviye tespit testi (Einstufungstest) | Bekliyor | 0/6 | 2026-12-10'da eklendi (önceden P10-T05). Demo, zaman kalırsa P03'ten sonra |
 | P19 Kişisel çalışma planı (algoritma) | Bekliyor | 0/6 | 2026-12-10'da eklendi (önceden P10-T08). P18 ve P06'dan sonra |
 | P20 Ana sayfa "Heute" | Bekliyor | 0/6 | 2026-12-10'da eklendi. P19'dan sonra; `/dashboard` ↔ `/fortschritt` düzeni P06 ile konuşulacak |
-| P21 İçerik ekibi aktarımı | Bekliyor | 0/8 | 2026-12-10'da eklendi. Ekip 16.12'ye kadar belge yüklüyor; aktarım P03–P06'dan sonra (en erken 17.12) |
+| P21 İçerik ekibi aktarımı | Devam ediyor | 0/8 | 2026-12-10'da eklendi. Ekip 16.12'ye kadar belge yüklüyor; aktarım P03–P06'dan sonra (en erken 17.12) |
 | P22 Konu anlatımları | Bekliyor | 0/8 | 2026-12-10'da eklendi. Demodan sonra, P21'den sonra ve P10'dan önce. `/erklaerungen` + alıştırmalardan bağlantılar |
 | P16 Kâğıt tabanlı TestDaF | Bekliyor | 0/7 | Demodan sonra; şema alanları (`exam_format`, `listen_count`) P02-T01'de baştan eklenir |
 
@@ -44,13 +44,15 @@
 
 | Görev | Kim (= dal adı) | Başlangıç | Not |
 |---|---|---|---|
-| P07 kod görevleri (T01, T03, T05) | erenbag (12.12'de eren'den devralındı) | 2026-12-12 | 12.12 karar: insan kontrolleri (P05 T01/T02/T05) sonraya bırakıldı, kod fazlarıyla devam. P05-T08 içerik ekibiyle P21'de |
+| P07 kod görevleri (T03, T05) | erenbag (12.12'de eren'den devralındı) | 2026-12-12 | 12.12 karar: insan kontrolleri (P05 T01/T02/T05) sonraya bırakıldı, kod fazlarıyla devam. P05-T08 içerik ekibiyle P21'de |
+| P21-T03 (Mert'in GEN-MATCH alıştırmaları, ön aktarım) | mert → erenbag (12.12, PR #10 erenbag'e alındı) | 2026-12-12 | 12 YAML `content/uebungen/wortschatz/GEN-MATCH/`, `auto_checked`; format incelemesi (Eren Bağ) bekliyor |
 | P04-T02 + P04-T05 (kalibrasyon) | erenbag (10.12'de eren'den geri devredildi) | 2026-12-08 | Kod `main`'de (PR #5); kalan: kalibrasyon seti (SA metinleri) ve ≥ %70 bant uyumu. Plan: P04 devir notları 09.12 ve 10.12 |
 
 ## Son tamamlananlar
 
 | Tarih | Görev | Kim | Not |
 |---|---|---|---|
+| 2026-12-12 | P07-T01 | erenbag | `python -m app.demo.warm_cache`, STT önbelleği (yalnızca demo), hazır cevaplar `content/demo/`, demo düğmeleri (yazma/konuşma). İnternetsiz demo tarayıcıda denendi. Ayrıntı: P07 devir notları |
 | 2026-12-12 | P07-T02 | erenbag | `python -m app.demo.reset --yes`: şema sıfırlama, migrasyon, içerik, `demo.lernende` (boş) ve `demo.fortgeschritten` (dolu, hedefli) hesapları; `ai_cache` korunur; ~3 sn. Ayrıntı: P07 devir notları |
 | 2026-12-12 | P06-T07 | erenbag | `/profil`'de hedef TDN (bölüm bazında opsiyonel), sınav tarihi, öz değerlendirme (`PATCH /api/auth/me`, migration 0009). `/dashboard` ve `/fortschritt`'te hedef durumu ve kalan gün. Ayrıntı: P06 devir notları |
 | 2026-12-12 | P06-T06 | eren | `/fortschritt` paneli: beceri kartları, günlük puan grafiği (Recharts), Schwerpunkte, sık hatalar, simülasyonlar, boş durum. `/dashboard`'da kısa beceri özetleri. Demo verisi komutu `app.progress.demo_data` |
@@ -64,6 +66,7 @@
 | 2026-12-12 | P05-T03 | eren | STT gateway (Groq → yerel faster-whisper), `POST /api/submissions/speaking`, worker konuşma işleyicisi (ses silinir), web konuşma ekranı. `eren` dalında. API imajı yeniden kurulmalı |
 | 2026-12-12 | P05-T04 | eren | `speech_metrics.py` + eşik dosyası + `speech_metrics` tablosu (migration 0007). `eren` dalında |
 | 2026-12-12 | P03-T06 | eren | `tools/chart_generate.py` (çubuk/çizgi/pasta, Almanca biçim), LES-7 grafiği PNG, yeni `ex-sch2`. `eren` dalında |
+| 2026-12-11 | İçerik ekibi: Wortschatz teslimi | mert | 150 kart, 12 alıştırma, 53 Redemittel, 2 strateji kartı. Kaynak: `content-inbox/mert/`. Ayrıntı: P21 devir notları |
 | 2026-12-11 | P03-T04 | eren | HOE-1/4/6/7 düzenleri, gönderimden sonra işaretli transkript, `/media/_sources` kapatıldı, örnekler `ex-hoe*` (Piper sesleri). `eren` dalında |
 | 2026-12-11 | P03-T02 | eren | LES-5…7 düzenleri, ortak `SplitLayout`/`MatchPanel`, `text_select`'te fazla işaret uyarısı, örnekler `ex-les5…7`. `eren` dalında |
 | 2026-12-11 | P03-T01 | eren | LES-1…4 düzenleri, `components/tasks/registry.ts`, örnekler `ex-les1…4`. `eren` dalında. Ayrıntı: P03 devir notları |

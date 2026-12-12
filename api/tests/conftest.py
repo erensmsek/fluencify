@@ -61,15 +61,26 @@ def client():
         yield c
 
 
-@pytest.fixture
-def seeded(db):
-    """content/_examples görevlerini test veritabanına yükler."""
+def load_example_bundle():
+    """content/ klasörünü yükler, ama yalnızca _examples görevlerini bırakır.
+
+    Testler gerçek içerikten (content/uebungen …, P21) bağımsız kalsın diye.
+    """
     from pathlib import Path
 
     from app.content.loader import load_content
-    from app.content.seed import seed_bundle
 
     bundle = load_content(Path(CONTENT_ROOT), include_examples=True)
+    bundle.tasks = {k: v for k, v in bundle.tasks.items() if k in bundle.examples}
+    return bundle
+
+
+@pytest.fixture
+def seeded(db):
+    """content/_examples görevlerini test veritabanına yükler."""
+    from app.content.seed import seed_bundle
+
+    bundle = load_example_bundle()
     assert not bundle.errors, [str(i) for i in bundle.errors]
     seed_bundle(db, bundle, include_drafts=False, include_examples=True)
     return bundle

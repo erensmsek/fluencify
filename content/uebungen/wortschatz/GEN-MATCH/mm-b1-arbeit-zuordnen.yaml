@@ -1,0 +1,66 @@
+id: mm-b1-arbeit-zuordnen
+schema_version: 1
+task_type: GEN-MATCH
+exam_format: null
+skill: wortschatz
+level: B1
+topics:
+- arbeit
+title: Rund um den Job
+instructions: Ordnen Sie zu. Nicht alle Erklärungen passen.
+timing:
+  work_seconds: 300
+items:
+- id: i1
+  type: match
+  prompt: Welche Erklärung passt?
+  targets:
+  - id: t1
+    text: der Lebenslauf
+  - id: t2
+    text: das Vorstellungsgespräch
+  - id: t3
+    text: das Gehalt
+  - id: t4
+    text: die Überstunde
+  - id: t5
+    text: kündigen
+  - id: t6
+    text: einstellen
+  options:
+  - id: o1
+    text: eine Stunde, die man mehr als normal arbeitet
+  - id: o2
+    text: eine Übersicht über Ausbildung und Berufserfahrung
+  - id: o3
+    text: eine Reise ans Meer planen
+  - id: o4
+    text: einen Arbeitsvertrag beenden
+  - id: o5
+    text: ein Gespräch mit der Firma, bevor man die Stelle bekommt
+  - id: o6
+    text: das Geld, das man jeden Monat für die Wohnung bezahlt
+  - id: o7
+    text: das Geld, das man jeden Monat für die Arbeit bekommt
+  - id: o8
+    text: jemandem eine Stelle geben
+  answer:
+    t1: o2
+    t2: o5
+    t3: o7
+    t4: o1
+    t5: o4
+    t6: o8
+  explanation: 'Jedes Wort passt zu seiner Erklärung. Vorsicht: Das Geld für die Wohnung ist die Miete,
+    nicht das Gehalt.'
+scoring:
+  mode: auto
+strategy_id: GEN-MATCH
+meta:
+  origin: ai_draft
+  authors:
+  - Mert Mirzaoğlu
+  - Claude (KI-Entwurf)
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-11

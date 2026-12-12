@@ -94,6 +94,18 @@ docker compose exec api python -m app.demo.reset --yes --clear-cache   # önbell
 
 Sonuç: `demo.lernende@example.de` (boş hesap, "Lena") ve `demo.fortgeschritten@example.de` ("Deniz": 30 günlük geçmiş, 2 simülasyon, hedef TDN 4 + Schreiben TDN 5, sınava 30 gün). `DEMO_MODE=false` iken ya da `--yes` olmadan hiçbir şey silinmez.
 
+### Demo güvencesi: önbellek ve internetsiz demo (P07-T01)
+
+İnternet ya da kota sorunu olsa da demo çalışsın diye, demodaki yazma (`ex-sch2`) ve konuşma (`ex-spr2`) cevapları önceden yapay zekâdan geçirilip önbelleğe alınır. Hazır cevaplar: `content/demo/answers.yaml`.
+
+```bash
+docker compose exec api python -m app.demo.reset --yes      # isteğe bağlı: temiz demo (önbellek korunur)
+docker compose exec api python -m app.demo.warm_cache       # internet + API anahtarları gerekir, ~20 sn
+docker compose exec api python -m app.demo.warm_cache       # tekrar: "neu im Cache: 0" görünmeli
+```
+
+`DEMO_MODE=true` iken yazma ekranında **"Demo-Text einfügen"**, konuşma ekranında **"Demo-Aufnahme senden"** ve **"Audiodatei hochladen"** düğmeleri görünür. Hazır cevap birebir gönderildiği için yanıt önbellekten gelir; internet gerekmez. Mikrofonla yapılan yeni bir kayıt ya da değiştirilmiş bir metin önbellekte olmaz ve internet ister.
+
 ## Teknoloji
 
 Next.js · FastAPI · PostgreSQL · Docker Compose · LanguageTool · Whisper · Piper TTS · ücretsiz kotalı açık LLM'ler
