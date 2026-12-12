@@ -106,6 +106,32 @@ docker compose exec api python -m app.demo.warm_cache       # tekrar: "neu im Ca
 
 `DEMO_MODE=true` iken yazma ekranında **"Demo-Text einfügen"**, konuşma ekranında **"Demo-Aufnahme senden"** ve **"Audiodatei hochladen"** düğmeleri görünür. Hazır cevap birebir gönderildiği için yanıt önbellekten gelir; internet gerekmez. Mikrofonla yapılan yeni bir kayıt ya da değiştirilmiş bir metin önbellekte olmaz ve internet ister.
 
+### E2E smoke testleri (P07-T03)
+
+Demodaki 5 kritik akışı gerçek bir tarayıcıda (Chromium) dener:
+1. Kayıt, çıkış ve giriş
+2. LES-3 alıştırması
+3. Yazma gönderimi ve geri bildirim
+4. SPR-2 konuşma (sahte mikrofon)
+5. 2 görevli kısa simülasyon ve sonuç ekranı
+
+Yapay zekâ adımları (yazma, konuşma) tarayıcıda taklit edilir. Bu yüzden testler kota harcamaz ve internet istemez. Testler çalışan yığına karşı koşar.
+
+```bash
+docker compose up -d                                                   # yığın çalışıyor olmalı
+docker compose exec api python -m app.content.seed --include-examples  # örnek görevler + ex-kurz-sim
+cd web
+npm ci
+npx playwright install chromium     # yalnızca ilk sefer (~150 MB)
+npm run test:e2e                     # 5 test, ~20 sn
+```
+
+Başka bir adrese karşı çalıştırmak için `E2E_BASE_URL=http://... npm run test:e2e` kullanılır. Hata olursa ekran görüntüsü ve iz `web/test-results/` klasörüne, rapor `web/playwright-report/` klasörüne yazılır (`npx playwright show-report`). Her test `@e2e.example.com` uzantılı bir hesap açar. Bu hesapları silmek için:
+
+```bash
+docker compose exec db psql -U fluencify -d fluencify -c "DELETE FROM users WHERE email LIKE '%@e2e.example.com';"
+```
+
 ## Teknoloji
 
 Next.js · FastAPI · PostgreSQL · Docker Compose · LanguageTool · Whisper · Piper TTS · ücretsiz kotalı açık LLM'ler

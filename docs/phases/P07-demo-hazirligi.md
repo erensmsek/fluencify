@@ -23,7 +23,7 @@ P03, P04, P05, P06'nın "M" görevleri.
   - **Ne:** `tools/demo_reset.py` (veya `make demo-reset`): veritabanını sıfırlar, migrasyonları uygular, içeriği yükler, demo hesaplarını oluşturur. Hesaplar: `demo.lernende` boş hesap; `demo.fortgeschritten` 2 haftalık sahte geçmişi olan ve paneli dolu hesap. Şifreler `.env` dosyasında tutulur.
   - **Kabul:** Tek komutla 2 dakikadan kısa sürede temiz demo durumu oluşuyor.
 
-- [ ] **P07-T03 – E2E smoke testleri (Playwright)**
+- [x] **P07-T03 – E2E smoke testleri (Playwright)**
   - **Ne:** 5 kritik akış:
     1. Kayıt ve giriş
     2. LES-3 alıştırması
@@ -74,6 +74,16 @@ P03, P04, P05, P06'nın "M" görevleri.
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-12 · erenbag · P07-T03: E2E smoke testleri
+
+- **Kurulum:** `@playwright/test` (web devDependency), `web/playwright.config.ts`, testler `web/e2e/smoke.spec.ts` + `web/e2e/helpers.ts`, komut `npm run test:e2e`. Çalışan yığına karşı koşar (`E2E_BASE_URL`, varsayılan `http://localhost:3000`). Nasıl çalıştırılacağı kök README'de.
+- **5 akış:** (1) kayıt → çıkış → giriş; (2) `ex-les3` her soruda bir seçenek → "Ihr Ergebnis"; (3) `ex-sch2` metin → Abgeben → geri bildirim + "KI-Einschätzung"; (4) `ex-spr2` Start → Überspringen → ~2,5 sn kayıt → Aufnahme senden → geri bildirim; (5) `ex-kurz-sim` Weiter → Prüfung abgeben → sonuç ekranı.
+- **Taklit (mock):** `POST /api/submissions/{writing|speaking}` ve gönderim sorgusu tarayıcıda (`page.route`) yakalanır, sabit geri bildirim döner. `/api/attempts` ve diğer her şey gerçek API. Worker ve LLM/STT gateway bu testlerde çalışmaz; onlar pytest'te test ediliyor. Mikrofon: Chromium `--use-fake-device-for-media-stream`.
+- **SCH-1 yerine SCH-2:** Örneklerde SCH-1 görevi yok, yazma akışı `ex-sch2` ile test ediliyor. SCH-1 içeriği gelince test kolayca değiştirilebilir.
+- **Yeni örnek set:** `content/_examples/exam_sets/ex-kurz-sim.yaml` (ex-les1 + ex-les2), yalnızca örnekler yüklendiğinde görünür. `test_exam_set_info` artık listede tek set beklemiyor.
+- **Sonuç:** 5/5 yeşil, art arda 3 çalıştırma ~20 sn. Her test `@e2e.example.com` uzantılı yeni bir hesap açar (README'de silme komutu var).
+- **CI'da yok:** CI'da tüm Docker yığınını kurmak gerekiyor, şimdilik yalnızca yerelde çalışıyor. İleride `ci.yml`'e `docker compose up` + `npm run test:e2e` adımı eklenebilir.
 
 ### 2026-12-12 · erenbag · P07-T01: demo güvencesi
 

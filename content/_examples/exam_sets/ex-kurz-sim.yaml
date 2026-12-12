@@ -1,0 +1,15 @@
+# Kısa simülasyon (örnek, P07-T03): Playwright smoke testi için 2 görevli Lesen seti.
+# Yalnızca örnekler yüklendiğinde (geliştirme) görünür.
+id: ex-kurz-sim
+kind: section_simulation
+section: lesen
+exam_format: digital
+title: "Lesen – Kurzsimulation (Beispiel)"
+tasks: [ex-les1, ex-les2]
+rules:
+  enforce_timing: true
+  timing_scope: task
+  allow_back: false
+  auto_advance: true
+  show_solutions: after_finish
+score_estimate: linear_v1
