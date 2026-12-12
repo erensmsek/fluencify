@@ -7,6 +7,8 @@ import { PageTitle } from "@/components/layout/page-title";
 import { Button } from "@/components/ui/button";
 import { useCurrentUser, useLogout } from "@/lib/auth";
 
+import { GoalsForm } from "./goals-form";
+
 /** Baş harfler: "Ayşe Yılmaz" → "AY", "Eren" → "E". */
 function initials(name: string) {
   return name
@@ -48,6 +50,8 @@ export function ProfileView() {
           </div>
         </dl>
       </section>
+      {/* key: kayıttan sonra sunucudaki değerlerle formu yeniden başlatır */}
+      <GoalsForm key={user.id} user={user} />
       <div>
         <Button variant="outline" onClick={() => logout.mutate()}>
           {t("nav.abmelden")}

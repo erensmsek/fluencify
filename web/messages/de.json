@@ -80,6 +80,25 @@
       "lernende": "Lernende/r",
       "lehrkraft": "Lehrkraft",
       "admin": "Administrator/in"
+    },
+    "ziele": {
+      "titel": "Ziele und Prüfung",
+      "text": "Mit Ihrem Ziel zeigen Übersicht und Fortschritt, wo Sie noch üben sollten.",
+      "name": "Angezeigter Name",
+      "zielTdn": "Ziel-TDN (gesamt)",
+      "keinZiel": "Kein Ziel",
+      "teilziele": "Ziel je Prüfungsteil (optional)",
+      "teilzieleHinweis": "Leer lassen, dann gilt das Gesamtziel.",
+      "wieGesamt": "Wie Gesamtziel",
+      "pruefungstermin": "Prüfungstermin",
+      "terminHinweis": "Optional. Wir zeigen Ihnen die verbleibenden Tage.",
+      "selbst": "Selbsteinschätzung",
+      "selbstHinweis": "Welches Niveau haben Sie Ihrer Meinung nach gerade?",
+      "keineAngabe": "Keine Angabe",
+      "speichern": "Speichern",
+      "speichertGerade": "Wird gespeichert …",
+      "gespeichert": "Ihre Angaben wurden gespeichert.",
+      "fehler": "Speichern fehlgeschlagen. Bitte prüfen Sie Ihre Angaben."
     }
   },
   "allgemein": {
@@ -711,5 +730,21 @@
       "schritt3": "„Deine Schwerpunkte“ zeigt Ihnen, welche Aufgabentypen Sie üben sollten.",
       "aktion": "Lesen üben"
     }
+  },
+  "ziel": {
+    "titel": "Ihr Ziel",
+    "kurz": "Ziel TDN {ziel}",
+    "darunter": "Ziel TDN {ziel} – {teile} {anzahl, plural, one {liegt} other {liegen}} noch darunter.",
+    "darunterGemischt": "{teile} {anzahl, plural, one {liegt} other {liegen}} noch unter Ihrem Ziel.",
+    "erreicht": "Alle Prüfungsteile mit Ergebnissen erreichen Ihr Ziel.",
+    "keineDaten": "Noch keine Ergebnisse: {teile}.",
+    "keinZiel": "Legen Sie ein Ziel fest, dann zeigen wir Ihnen, wo Sie noch üben sollten.",
+    "festlegen": "Ziel festlegen",
+    "aendern": "Ziel ändern",
+    "tage": "Noch {tage, plural, one {# Tag} other {# Tage}} bis zur Prüfung",
+    "heute": "Heute ist Ihr Prüfungstag. Viel Erfolg!",
+    "vorbei": "Ihr Prüfungstermin ist vorbei.",
+    "stand": "Ihr Stand",
+    "ohneDaten": "noch keine Daten"
   }
 }

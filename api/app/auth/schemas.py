@@ -1,5 +1,6 @@
 import uuid
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
@@ -43,5 +44,52 @@ class UserOut(BaseModel):
     display_name: str
     role: Role
     target_tdn: int | None
+    target_tdn_by_skill: dict[str, int] | None = None
     exam_date: date | None
+    self_level: str | None = None
     created_at: datetime
+
+
+TdnGoal = Literal[3, 4, 5]
+MainSkill = Literal["lesen", "hoeren", "schreiben", "sprechen"]
+SelfLevel = Literal["A1", "A2", "B1", "B2", "C1"]
+MAX_EXAM_DATE_YEARS = 3
+
+
+class ProfileUpdate(BaseModel):
+    """PATCH /api/auth/me (P06-T07). Yalnızca gönderilen alanlar değişir; null alanı temizler."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    display_name: str | None = Field(default=None, min_length=1, max_length=100)
+    target_tdn: TdnGoal | None = None
+    target_tdn_by_skill: dict[MainSkill, TdnGoal] | None = None
+    exam_date: date | None = None
+    self_level: SelfLevel | None = None
+
+    @field_validator("display_name")
+    @classmethod
+    def strip_name(cls, v: str | None) -> str | None:
+        if v is None:
+            raise ValueError("Name darf nicht leer sein.")
+        v = v.strip()
+        if not v:
+            raise ValueError("Name darf nicht leer sein.")
+        return v
+
+    @field_validator("target_tdn_by_skill")
+    @classmethod
+    def empty_to_none(cls, v: dict | None) -> dict | None:
+        return v or None
+
+    @field_validator("exam_date")
+    @classmethod
+    def plausible_date(cls, v: date | None) -> date | None:
+        if v is None:
+            return v
+        today = date.today()
+        if v < today:
+            raise ValueError("Der Prüfungstermin liegt in der Vergangenheit.")
+        if v > today + timedelta(days=365 * MAX_EXAM_DATE_YEARS):
+            raise ValueError("Der Prüfungstermin liegt zu weit in der Zukunft.")
+        return v

@@ -3,7 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 
-import { ApiError, apiFetch, type User } from "@/lib/api";
+import { ApiError, apiFetch, type ProfileUpdate, type User } from "@/lib/api";
 
 export const ME_KEY = ["auth", "me"] as const;
 
@@ -50,5 +50,15 @@ export function useLogout() {
       qc.setQueryData(ME_KEY, null);
       router.replace("/login");
     },
+  });
+}
+
+/** Profil ve hedefler (P06-T07): yalnızca gönderilen alanlar değişir. */
+export function useUpdateProfile() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (data: ProfileUpdate) =>
+      apiFetch<User>("/api/auth/me", { method: "PATCH", body: JSON.stringify(data) }),
+    onSuccess: (user) => qc.setQueryData(ME_KEY, user),
   });
 }
