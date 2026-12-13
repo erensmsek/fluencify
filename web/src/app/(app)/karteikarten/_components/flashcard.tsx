@@ -35,7 +35,7 @@ export function Flashcard({
       type="button"
       onClick={onFlip}
       aria-pressed={flipped}
-      aria-label={flipped ? t("karte.zurueckdrehen") : t("karte.umdrehen")}
+      aria-roledescription={t("karte.rolle")}
       className="group relative block h-[340px] w-full rounded-[20px] text-left outline-none [perspective:1200px] focus-visible:ring-3 focus-visible:ring-ring/50 md:h-[360px]"
     >
       <span

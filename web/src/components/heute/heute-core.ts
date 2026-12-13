@@ -34,7 +34,8 @@ export type HeuteCards = {
   due_total: number;
   new_total: number;
   reviewed_today: number;
-  suggested_deck: { id: string; title: string } | null;
+  /** Önerilen deste; `stats` varsa sayılar bu desteye göre (oturum da yalnızca bu deste). */
+  suggested_deck: { id: string; title: string; stats?: { due: number; new: number } } | null;
 };
 
 export type HeuteProgress = {
@@ -68,14 +69,16 @@ export function buildHeute(input: {
 function cardRule(cards: HeuteCards | null | undefined): HeuteItem | null {
   if (!cards || !cards.suggested_deck) return null;
   const deck = cards.suggested_deck;
-  if (cards.due_total > 0) {
+  const due = deck.stats?.due ?? cards.due_total;
+  const fresh = deck.stats?.new ?? cards.new_total;
+  if (due > 0) {
     return {
       kind: "kartenFaellig",
       skill: "wortschatz",
       href: `/karteikarten/${deck.id}/wiederholen`,
-      minutes: Math.max(2, Math.min(15, Math.ceil(cards.due_total / 4))),
+      minutes: Math.max(2, Math.min(15, Math.ceil(Math.min(due, 20) / 4))),
       done: false,
-      values: { deck: deck.title, count: cards.due_total },
+      values: { deck: deck.title, count: due },
     };
   }
   if (cards.reviewed_today > 0) {
@@ -88,14 +91,14 @@ function cardRule(cards: HeuteCards | null | undefined): HeuteItem | null {
       values: { count: cards.reviewed_today },
     };
   }
-  if (cards.new_total > 0) {
+  if (fresh > 0) {
     return {
       kind: "kartenNeu",
       skill: "wortschatz",
       href: `/karteikarten/${deck.id}/wiederholen`,
-      minutes: Math.ceil(Math.min(NEW_CARDS_PER_DAY, cards.new_total) / 2),
+      minutes: Math.ceil(Math.min(NEW_CARDS_PER_DAY, fresh) / 2),
       done: false,
-      values: { deck: deck.title, count: Math.min(NEW_CARDS_PER_DAY, cards.new_total) },
+      values: { deck: deck.title, count: Math.min(NEW_CARDS_PER_DAY, fresh) },
     };
   }
   return null;

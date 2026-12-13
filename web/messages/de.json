@@ -786,10 +786,8 @@
     "plural": "Plural",
     "karte": {
       "umdrehen": "Umdrehen",
-      "zurueckdrehen": "Zurück zur Vorderseite",
       "hinweisVorne": "Wissen Sie die Bedeutung? Dann umdrehen.",
-      "vorderseite": "Vorderseite",
-      "rueckseite": "Rückseite"
+      "rolle": "Karteikarte (zum Umdrehen klicken)"
     },
     "bewertung": {
       "gewusst": "Gewusst",
@@ -809,8 +807,8 @@
     },
     "lernmodus": {
       "position": "Karte {current} von {total}",
-      "zurueck": "Vorherige Karte",
-      "weiter": "Nächste Karte",
+      "zurueck": "Zurück",
+      "weiter": "Weiter",
       "mischen": "Mischen",
       "sortiert": "Reihenfolge",
       "tastatur": "Tastatur: Leertaste = umdrehen, ← / → = blättern",

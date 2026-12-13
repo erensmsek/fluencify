@@ -74,6 +74,15 @@ test("Keine Simulation, wenn kürzlich eine gemacht wurde oder kein Prüfungsdat
   assert.ok(!noDate.some((i) => i.kind === "simulation"));
 });
 
+test("Zahlen kommen vom vorgeschlagenen Stapel, wenn vorhanden", () => {
+  const items = buildHeute({
+    cards: { due_total: 28, new_total: 75, reviewed_today: 0, suggested_deck: { ...deck, stats: { due: 9, new: 4 } } },
+    today,
+  });
+  assert.equal(items[0].kind, "kartenFaellig");
+  assert.equal(items[0].values.count, 9);
+});
+
 test("Ohne Daten keine Einträge", () => {
   assert.deepEqual(buildHeute({ today }), []);
 });
