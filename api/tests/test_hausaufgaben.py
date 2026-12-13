@@ -266,6 +266,10 @@ def test_result_detail_read_only(db, setup):
     items = detail["attempts"][0]["items"]
     assert items[0]["response"] == "b" and items[0]["is_correct"] is True
     assert items[0]["solution"] is not None  # öğretmen çözümü görür
+    # Okunur metin: seçenek kimliği yerine seçenek metni, soru metni dolu
+    shown = detail["anzeige"][detail["attempts"][0]["id"]]["i1"]
+    assert shown["frage"] and shown["antwort"] and shown["antwort"] != "b"
+    assert detail["titel"]["ex-single-choice"]
 
     stranger = _client_student("x@example.de", "X")
     sid = stranger.get("/api/auth/me").json()["id"]

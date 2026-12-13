@@ -10,8 +10,8 @@ from app.attempts.models import Attempt
 from app.attempts.router import _result as attempt_result  # salt okunur sonuç (çözümlerle)
 from app.auth.deps import get_current_user
 from app.auth.models import User
+from app.classes import anzeige, service
 from app.classes import assignments as hausaufgaben
-from app.classes import service
 from app.classes.deps import require_lehrkraft
 from app.classes.models import Assignment, SchoolClass
 from app.classes.schemas import (
@@ -24,6 +24,7 @@ from app.classes.schemas import (
     ErgebnisDetail,
     ErgebnisUebersicht,
     ErgebnisZeile,
+    ItemAnzeige,
     JoinIn,
     LehrkraftOut,
     MemberOut,
@@ -31,6 +32,7 @@ from app.classes.schemas import (
     SchwierigesItem,
     StudentAssignmentOut,
 )
+from app.content.models import TaskRow
 from app.content.router import get_task_or_404
 from app.core.db import get_db
 from app.core.errors import AppError
@@ -285,7 +287,20 @@ def assignment_result_detail(
         attempts = [db.get(Attempt, c.attempt_id)]
     for att in attempts:
         if att is not None and att.status == "submitted":
-            detail.attempts.append(attempt_result(att, get_task_or_404(db, att.task_id), True))
+            result = attempt_result(att, get_task_or_404(db, att.task_id), True)
+            detail.attempts.append(result)
+            row = db.get(TaskRow, att.task_id)
+            content = row.content if row else {}
+            detail.titel[att.task_id] = str(content.get("title") or att.task_id)
+            items = {str(i.get("id")): i for i in content.get("items") or []}
+            detail.anzeige[str(att.id)] = {
+                r.item_id: ItemAnzeige(
+                    frage=anzeige.frage(items.get(r.item_id, {"id": r.item_id})),
+                    antwort=anzeige.wert(items.get(r.item_id, {}), r.response),
+                    loesung=anzeige.wert(items.get(r.item_id, {}), r.solution),
+                )
+                for r in result.items
+            }
     if c.submission_id is not None:
         detail.submission = submission_out(db.get(Submission, c.submission_id))
     return detail

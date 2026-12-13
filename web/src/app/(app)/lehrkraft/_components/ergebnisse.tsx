@@ -182,26 +182,38 @@ function Detail({ assignmentId, userId }: { assignmentId: string; userId: string
       <p className="text-xs text-muted-foreground">{t("nurLesen")}</p>
       {data.attempts.map((att) => (
         <div key={att.id} className="flex flex-col gap-2">
-          {data.attempts.length > 1 && <p className="text-label-s text-muted-foreground">{att.task_id}</p>}
-          <ul className="flex flex-col gap-1.5">
-            {att.items.map((it) => (
-              <li key={it.item_id} className="flex flex-wrap items-start gap-2 text-sm">
-                {it.is_correct ? (
-                  <CheckCircle2 aria-label={t("richtig")} className="size-4 shrink-0 text-success" />
-                ) : (
-                  <XCircle aria-label={t("falsch")} className="size-4 shrink-0 text-error" />
-                )}
-                <span className="font-mono text-xs text-muted-foreground">{it.item_id}</span>
-                <span>
-                  {t("antwort")}: <strong>{anzeige(it.response) ?? t("keineAntwort")}</strong>
-                </span>
-                {!it.is_correct && it.solution != null && (
-                  <span className="text-muted-foreground">
-                    · {t("loesung")}: {anzeige(it.solution)}
-                  </span>
-                )}
-              </li>
-            ))}
+          {data.attempts.length > 1 && (
+            <p className="text-label-s text-muted-foreground">{data.titel?.[att.task_id] ?? att.task_id}</p>
+          )}
+          <ul className="flex flex-col gap-3">
+            {att.items.map((it) => {
+              const a = data.anzeige?.[att.id]?.[it.item_id];
+              const antwort = a ? a.antwort : anzeige(it.response);
+              const loesung = a ? a.loesung : anzeige(it.solution);
+              return (
+                <li key={it.item_id} className="flex items-start gap-2 text-sm">
+                  {it.is_correct ? (
+                    <CheckCircle2 aria-label={t("richtig")} className="mt-0.5 size-4 shrink-0 text-success" />
+                  ) : (
+                    <XCircle aria-label={t("falsch")} className="mt-0.5 size-4 shrink-0 text-error" />
+                  )}
+                  <div className="flex min-w-0 flex-col gap-0.5">
+                    {a?.frage && <p className="text-muted-foreground">{a.frage}</p>}
+                    <p>
+                      {t("antwort")}: <strong>{antwort ?? t("keineAntwort")}</strong>
+                      {it.max_points > 1 && (
+                        <span className="text-muted-foreground"> · {t("punkte", { n: it.points, von: it.max_points })}</span>
+                      )}
+                    </p>
+                    {!it.is_correct && loesung && (
+                      <p className="text-muted-foreground">
+                        {t("loesung")}: {loesung}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </div>
       ))}
@@ -226,7 +238,7 @@ function Detail({ assignmentId, userId }: { assignmentId: string; userId: string
   );
 }
 
-/** Cevap/çözüm değeri ekranda: metin olduğu gibi, liste ve nesne kısa JSON. */
+/** Sunucu okunur metin vermediyse yedek: metin olduğu gibi, liste ve nesne kısa JSON. */
 function anzeige(v: unknown): string | null {
   if (v === null || v === undefined || v === "") return null;
   if (typeof v === "string" || typeof v === "number") return String(v);

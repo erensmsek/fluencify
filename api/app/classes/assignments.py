@@ -23,6 +23,7 @@ from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from app.attempts.models import Attempt, ItemResponse
+from app.classes import anzeige
 from app.classes.models import Assignment, ClassMember, SchoolClass
 from app.content.models import ExamSetRow, TaskRow
 from app.core.errors import AppError
@@ -261,8 +262,7 @@ def hardest_items(db: Session, a: Assignment, limit: int = 3) -> list[dict]:
     for task_id in {t for t, _ in stats}:
         row = db.get(TaskRow, task_id)
         for item in (row.content.get("items") if row else None) or []:
-            text = item.get("prompt") or item.get("stem") or item.get("text") or ""
-            prompts[(task_id, item.get("id"))] = str(text)[:160]
+            prompts[(task_id, item.get("id"))] = anzeige.frage(item)
     out = [
         {
             "task_id": t,

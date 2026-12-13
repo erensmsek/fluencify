@@ -51,6 +51,12 @@ P02 (görevler ve denemeler). Öğrenci ekranları için P03 ve P04'ün çalış
 
 <!-- En yeni en üstte -->
 
+### 2026-12-13 (öğleden sonra) · yigithan · Eren'in listesinden bulutta test edilebilenler + bir düzeltme
+
+- **Test edildi (Claude, otomatik, Playwright + Chrome, bulut):** *Prüfungsmodus ödevi* (öğrencide `/aufgabe/…?modus=pruefung` açılıyor, teslimden sonra "Erledigt", öğretmende "1/1 erledigt"); *Prüfungssimulation ödevi* (`/pruefung` → "Simulation starten" → 2 görev → "Prüfung abgeben" → öğrencide "Erledigt", öğretmen ayrıntısında iki görev); *Abgabefrist* alanı **Chrome'da** (`datetime-local` → "bis 15.12.2026, 18:00").
+- **Bulunan ve düzeltilen kusur:** öğretmenin sonuç ayrıntısında cevap ve çözüm ham veri olarak görünüyordu (`{"g1":"a",…}`, `["zukunft","helfer",…]`) ve "Schwierigste Fragen"de boşluk yer tutucuları (`{{g1}}`) çıkıyordu. Yeni `api/app/classes/anzeige.py` kimlikleri görev metnine çeviriyor: tek seçim → seçenek metni, boşluk doldurma → "(1) weil · (2) Bevor", eşleştirme/gruplama → "sol → sağ", sıralama → "1. … · 2. …", kelime seçme → kelimeler. Ayrıntı uç noktası artık `anzeige` (soru/cevap/çözüm) ve `titel` (görev başlığı) alanlarını da veriyor; ekranda soru metni, cevap, çözüm ve 1 puandan büyük sorularda "n/m Punkte" görünüyor. Test: `tests/test_anzeige.py` (4) + `test_hausaufgaben.py`'de ek kontrol.
+- **Hâlâ Eren'de:** Firefox/Safari'de tarih alanı (bulutta bu tarayıcılar indirilemiyor), LLM'li yazma ödevi, Docker.
+
 ### 2026-12-13 · yigithan · P08-T05 bitti (sonuç tablosu) + T03 düzeltmesi
 
 - **T03 düzeltmesi (önemli):** Yazma/konuşma görevlerinde deneme hiç `submitted` olmuyor; teslim `submissions` kaydı. İlk sürüm bu ödevleri hiç "erledigt" saymıyordu. Artık ilk gönderim de teslim sayılıyor; puan en son tamamlanan gönderimin `feedback.score`'u (0–5, KI). Test: `test_writing_submission_completes_assignment_with_ki_score`.

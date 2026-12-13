@@ -138,6 +138,14 @@ class ErgebnisUebersicht(BaseModel):
     hardest_items: list[SchwierigesItem]
 
 
+class ItemAnzeige(BaseModel):
+    """Okunur soru/cevap/çözüm (kimlikler görev metnine çevrilmiş)."""
+
+    frage: str
+    antwort: str | None = None
+    loesung: str | None = None
+
+
 class ErgebnisDetail(BaseModel):
     user_id: uuid.UUID
     display_name: str
@@ -145,3 +153,6 @@ class ErgebnisDetail(BaseModel):
     submitted_at: datetime | None
     attempts: list[AttemptResult] = []
     submission: SubmissionOut | None = None
+    # attempt_id → item_id → okunur metin; task_id → görev başlığı
+    anzeige: dict[str, dict[str, ItemAnzeige]] = {}
+    titel: dict[str, str] = {}

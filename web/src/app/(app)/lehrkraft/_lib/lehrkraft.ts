@@ -224,6 +224,9 @@ export type ErgebnisDetail = {
   submitted_at: string | null;
   attempts: AttemptResult[];
   submission: Submission | null;
+  /** attempt_id → item_id → okunur soru/cevap/çözüm (sunucuda görev metnine çevrilmiş) */
+  anzeige: Record<string, Record<string, { frage: string; antwort: string | null; loesung: string | null }>>;
+  titel: Record<string, string>;
 };
 
 export function useErgebnisse(assignmentId: string) {

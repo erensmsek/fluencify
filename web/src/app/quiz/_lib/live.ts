@@ -118,10 +118,37 @@ export function useLiveSocket(
       };
     };
 
+    // Telefon ekranı kilitlenince veya ağ değişince bağlantı sessizce ölebilir (açık görünür ama
+    // mesaj gelmez). Sayfa ≥ 3 sn gizli kaldıktan sonra görünür olunca veya ağ geri gelince
+    // hemen temiz bir bağlantı kurulur; token ile aynı oyuncu olarak dönülür.
+    let hiddenAt: number | null = null;
+    const reconnectNow = () => {
+      if (stopped) return;
+      clearTimeout(timer);
+      const old = wsRef.current;
+      wsRef.current = null;
+      old?.close();
+      setStatus("reconnecting");
+      connect();
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") {
+        hiddenAt = Date.now();
+      } else if (hiddenAt != null) {
+        const away = Date.now() - hiddenAt;
+        hiddenAt = null;
+        if (away >= 3000) reconnectNow();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("online", reconnectNow);
+
     connect();
     return () => {
       stopped = true;
       clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("online", reconnectNow);
       wsRef.current?.close();
       wsRef.current = null;
     };

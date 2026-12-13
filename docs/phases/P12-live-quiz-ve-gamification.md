@@ -24,6 +24,13 @@ F-80, F-81, F-82.
 
 <!-- En yeni en üstte -->
 
+### 2026-12-13 (öğleden sonra) · yigithan · Yeniden bağlanma sağlamlaştırıldı
+
+- **Sorun:** Telefon ekranı kilitlenince veya ağ değişince WebSocket bazen kapanmadan "ölü" kalabilir; istemci bunu uzun süre fark etmez. Chrome'un çevrimdışı benzetiminde de açık bağlantı hemen düşmüyor (uyarı çıkmıyordu).
+- **Düzeltme (`web/src/app/quiz/_lib/live.ts`):** sayfa en az 3 sn gizli kalıp tekrar görünür olunca veya tarayıcı "online" olayı verince hemen temiz bir bağlantı kurulur; telefon token ile aynı oyuncu olarak döner (puan, cevap korunur). Kısa gizlenmede (< 3 sn) yeniden bağlanılmaz. Tahta da aynı kancayı kullanıyor.
+- **Test kaydı (Claude, otomatik, Playwright):** 2 telefon + tahta; Lena cevap verir → ağ 6 sn kapalı → bu sırada tahtada "Auflösen" → ağ açılınca Lena'da "Richtig! +999", "Platz 1 von 2", puan korunmuş; sayfa 3,5 sn gizli → görünür: yeni bağlantı, durum doğru; 1 sn gizli: yeni bağlantı yok; sonraki adım ("Zur Rangliste") telefona ulaşıyor; bitirince "Das Quiz ist beendet.". Not: geliştirme modunda ilk açılışta iki bağlantı görünür (React StrictMode), üretimde bir.
+- **Hâlâ Eren'de:** gerçek iPhone/Android'de ekran kilidi ve Wi‑Fi ↔ mobil veri geçişi.
+
 ### 2026-12-13 · yigithan · P12-T03 + T04 bitti (tahta ve telefon ekranları)
 
 - **Akış:** `/lehrkraft/quiz/[id]` → "Live starten" → `/quiz/tafel/<PIN>` (tahta, menüsüz tam ekran). Öğrenciler telefonda `/quiz` adresine girer (PIN + takma ad; `/quiz?pin=123456` ile PIN hazır gelir). Hesap gerekmez; girişli öğrenciye adının ilk kelimesi önerilir.
