@@ -66,7 +66,7 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
   - **Bağımlılık:** P04-T01 (gateway).
   - **Kabul:** Görevlerin hepsi `format_reviewed` veya üstünde. Katalogda her Lesen ve GEN tipi en az 3 görevle ve en az 2 farklı seviyede görünüyor. Bir Lesen simülasyonu için gereken 7 görev hazır (`content/exam_sets/lesen-sim-01.yaml`).
 
-- [~] **P03-T08 – Hören içeriği** (13.12, kayra)
+- [x] **P03-T08 – Hören içeriği** (13.12, kayra)
   - **Ne:** HOE-1, HOE-4, HOE-6, HOE-7 için **3–4'er görev (B1 · B2 · C1)**: senaryo + TTS + sorular + transkript. Konuşma hızı ve bilgi sırası kontrol edilir.
   - **Bağımlılık:** P03-T05, P03-T07.
   - **Kabul:** Görevler `format_reviewed`. Her sesi bir ekip üyesi baştan sona dinleyip sorularla eşleştiğini onaylamış.
@@ -85,11 +85,17 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 
 <!-- En yeni en üstte -->
 
+### 2026-12-13 · kayra · P03-T08 bitti (Hören içeriği)
+
+- 12 görev: HOE-1, HOE-4, HOE-6, HOE-7 × B1/B2/C1, hepsi `format_reviewed`. Son toplu `check --promote`: 12/12 temiz, çözüm testlerinin hepsi tam. Doğrulayıcı 0 hata (kalan 4 uyarı Lesen dosyalarında).
+- Dinlemede bulunan hatalar düzeltildi (bkz. aşağıdaki notlar); planlanan 15.12 düzeltme adımı bu yüzden öne alındı.
+- Sonraki pencerede: P05-T08 (SPR-1/2/3), aynı ses kuralı (1 kadın + 2 erkek).
+
 ### 2026-12-13 · kayra · P03-T08 (HOE-6, HOE-7 bitti)
 
 - `content/testdaf/hoeren/HOE-6/` (radyo röportajı, 5 single_choice) ve `HOE-7/` (tek konuşmacı, 4 değiştirilmiş kelime, text_select): her tipten B1/B2/C1 (6 görev). Hepsi `check --promote` temiz (çözüm testi tam), kayra dinledi → `format_reviewed`.
 - HOE-7'de kelime kimlikleri (`w1…wN`) konuşulan metnin `split()` sırasından gelir; metni değiştirirsen cevap kimliklerini de yeniden say. Çözüm testi "zwei/drei" gibi küçük sayı değişikliklerini kaçırıyordu, daha belirgin değişiklik seçildi.
-- Piper "schon im Februar"ı bozuk okudu, cümle ay adı olmadan yazıldı. HOE-1/4/6/7'nin hepsi hazır; P03-T08 15.12'deki son dinleme/düzeltmeden sonra [x] yapılacak.
+- Piper "schon im Februar"ı bozuk okudu, cümle ay adı olmadan yazıldı.
 - Sonraki pencerede: istenirse son düzeltmeler, sonra P05-T08 (SPR-1/2/3) aynı ses kuralıyla.
 
 ### 2026-12-13 · kayra · P03-T08 (HOE-1, HOE-4 bitti; HOE-6/7 sırada)
