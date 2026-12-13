@@ -26,7 +26,7 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
     - Mock'lu testler geçer: ilk sağlayıcı 429 dönünce ikinciye geçer, geçersiz JSON düzeltilir, önbellek isabetinde API çağrılmaz.
     - `tools/llm_smoke.py` gerçek sağlayıcılarla bir test isteği atıp sağlayıcı, model ve süreyi yazdırır.
 
-- [ ] **P04-T02 – Kalibrasyon seti ve model seçimi**
+- [x] **P04-T02 – Kalibrasyon seti ve model seçimi**
   - **Ne:** `content/calibration/` altına SCH-1 ve SCH-2 için 12 metin ve her birinin beklenen bandı ([04 §3](../04-yapay-zeka-stratejisi.md#3-model-seçimi-ve-kalibrasyon-p04-t02)). `tools/eval_feedback.py`: aday modellerle seti çalıştırır, JSON geçerliliğini, banda uyumu (±1), tutarlılığı (3 tekrar) ve gecikmeyi raporlar.
   - **Bağımlılık:** P04-T01. Tam çalıştırma için P04-T05.
   - **Kabul:** En az 3 aday model karşılaştırılmış, sonuç tablosu Devir notlarında. Seçilen model zincirin başında, karar STATUS.md'de.
@@ -39,7 +39,7 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
   - **Ne:** `submissions`, `feedback`, `error_annotations`, `ai_cache` tabloları + migrasyon. Durum makinesi ([03 §4](../03-mimari.md#submissionsstatus-durum-makinesi)). `worker.py`: `status='queued'` kayıtları `FOR UPDATE SKIP LOCKED` ile alır ve `kind` alanına göre işleyiciye (writing/speaking) yönlendirir. Takılı kalan işleri (`locked_at` > 5 dk) kurtarır. API uç noktaları: `POST /api/submissions/writing` (202), `GET /api/submissions/{id}`, `POST /api/submissions/{id}/retry` (en fazla 3 deneme).
   - **Kabul:** İki worker aynı işi almıyor (eşzamanlılık testi). Başarısız iş metni kaybetmiyor, retry çalışıyor.
 
-- [~] **P04-T05 – Schreiben rubrikleri ve değerlendirme hattı**
+- [x] **P04-T05 – Schreiben rubrikleri ve değerlendirme hattı**
   - **Ne:**
     - `content/rubrics/SCH-1.yaml` ve `SCH-2.yaml`: 0–5 bant tanımları, kriterler ve göstergeler, 2'şer few-shot örnek.
     - `api/app/ai/prompts/schreiben.md`: Almanca sistem istemi; geri bildirim sade Almanca.
@@ -105,6 +105,21 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
 - **Karar (13.12, Eren Bağ):** varsayılan zincir `groq,groq_alt,cloudflare,openrouter,ollama` (`config.py`, `.env.example`, 03-mimari, 04 §2). **Herkes kendi `.env`'indeki `LLM_PROVIDER_CHAIN` satırını bu değere çekmeli** (`.env` varsayılanı ezer), sonra `docker compose up -d api worker`. **Dikkat (P04-T02 kalibrasyonu):** aynı metne Groq 120b 1–3, Cloudflare llama-3.3 hep 3 verdi; yedek model puanı kayabilir, kalibrasyonda iki model de ölçülmeli.
 
 <!-- En yeni en üstte. P04-T01: sağlayıcı limitleri ve seçilen modeller buraya. -->
+
+### 2026-12-14 · erenbag · P04-T02 + P04-T05 kalibrasyonu bitti
+
+- **Set:** `content/calibration/kal-01…12.yaml` (README aynı klasörde). Okuldan hoca puanlı SA metinleri gelmediği için 04 §3'teki yedek yol: 12 özgün metin, 6 SCH-1 (sch1-0001…0003) + 6 SCH-2 (sch2-0001…0003), A2'den C1'e; beklenen puan (0–5) rubrik bantlarına ve sert kurallara göre verildi, gerekçe her dosyada `rationale`. Kasıtlı vakalar: konu dışı (kal-05 → OFF_TOPIC ≤ 1), SCH-1 < 120 kelime (kal-06 → ≤ 2), SCH-2 > 200 kelime (kal-12 → ≤ 3), grafikle çelişen bilgi + kendi görüş (kal-10), eksik görev noktası (kal-04). Her bant (0–1 / 2–3 / 4–5) temsil ediliyor. "Hoca notu TDN mi puan mı" sorusu bu sette yok: beklenen değer doğrudan 0–5 puan. Hoca puanlı metin gelirse aynı biçimde eklenir.
+- **Araç:** `python tools/eval_feedback.py [--models groq,groq_alt,cloudflare] [--repeats 3] [--only …] [--pause 35]` → `app/ai/calibration.py`. Gerçek hattı (`evaluate_writing`) her model için yedeksiz, önbelleksiz çalıştırır; başarı, ±1 uyum, aynı bant, tutarlılık (tekrarlarda en yüksek − en düşük ≤ 1), sapma (model − beklenen), süre. İçerik yükleyici `calibration/` klasörünü atlar (`loader.SKIP_DIRS`). Testler `api/tests/test_calibration.py`.
+- **Sonuçlar (14.12):**
+  | Model | Puanlanan | ±1 uyum | Aynı bant | Tutarlılık (3 tekrar) | Sapma | Ort. süre |
+  |---|---|---|---|---|---|---|
+  | groq `gpt-oss-120b` | 12/12 (35 sn aralıkla) | 100 % | 100 % | 3/3 metin | −0,25 | 6,9 sn |
+  | cloudflare `llama-3.3-70b` | 12/12 | 100 % | 100 % | 6/6 metin | −0,17 | 13,4 sn |
+  | groq_alt `gpt-oss-20b` | 4/12 | 100 % | 100 % | – | 0 | 6,2 sn |
+  Tam eşleşme: groq 9/12, cloudflare 10/12. İki model de üst uçta sert: beklenen 5 olan C1 metinlerine çoğunlukla 4 veriyor (arayüzde 4 ve 5 aynı TDN 5'e denk geldiği için TDN tahmini değişmiyor).
+- **Karar:** Zincir değişmedi: `groq,groq_alt,cloudflare,openrouter,ollama`. Groq hem doğru hem en hızlı; Cloudflare eşit doğrulukta güvenilir yedek. groq_alt kalibrasyonda zayıf: çoğu istekte 429 (aynı anahtarın kotası) ve `json_validate_failed`. Zincirde kalabilir çünkü ~2,5 sn'de hata verip Cloudflare'e geçiyor, ama puan vermesine güvenilmemeli; ileride çıkarılabilir. (STATUS "Kararlar" tablosuna eren yazar; P23 §4.)
+- **Dikkat:** Groq ücretsiz kotası arka arkaya isteklerde 429 veriyor (6 sn aralıkla 12'de 6 başarısız). Kalibrasyonu `--pause 35` ile çalıştırın; tam set yaklaşık 8 dk.
+- **Sonraki iyileştirme (isteğe bağlı):** C1'de 5'e ulaşmayan sertlik için `schreiben.md` istemine "5 = tam puan da verilebilir" örneği; istem değişince aynı araçla regresyon ölçümü.
 
 ### 2026-12-14 · erenbag · P04-T08 bitti (2/2): SCH-2 görevleri
 

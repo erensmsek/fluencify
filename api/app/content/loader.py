@@ -23,6 +23,7 @@ SKIP_DIRS = {
     "lernpfad",
     "decks",
     "einstufung",
+    "calibration",  # P04-T02: KI-Bewertung kalibrasyon metinleri, görev değil
 }  # başka fazların dosyaları (einstufung: P18)
 
 
