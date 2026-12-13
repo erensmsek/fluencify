@@ -9,6 +9,7 @@
 Kapanış kodları: 4404 PIN geçersiz, 4401 oturum yok, 4403 yetki yok.
 """
 
+import contextlib
 import json
 import uuid
 
@@ -111,6 +112,14 @@ async def _error(ws: WebSocket, e: live.LiveError) -> None:
     await ws.send_text(json.dumps({"type": "error", "code": e.code, "message": e.message}))
 
 
+ENDED = 4410  # oturum öğretmen tarafından bitirildi
+
+
+async def _safe_close(ws: WebSocket, code: int) -> None:
+    with contextlib.suppress(Exception):  # zaten kapanmış olabilir
+        await ws.close(code=code)
+
+
 @router.websocket("/api/quiz/live/{pin}/host")
 async def host_socket(ws: WebSocket, pin: str) -> None:
     session = live.registry.get(pin)
@@ -138,11 +147,13 @@ async def host_socket(ws: WebSocket, pin: str) -> None:
                     elif action == "next":
                         session.next()
                     elif action == "end":
-                        for p in session.players.values():
-                            for sock in list(p.sockets):
-                                await live._safe_send(sock, json.dumps({"type": "ended"}))
+                        # Herkese "ended" + 4410 ile kapat: istemciler yeniden bağlanmayı denemez.
+                        socks = [s for p in session.players.values() for s in p.sockets]
+                        socks += [h for h in session.hosts if h is not ws]
+                        for sock in [*socks, ws]:
+                            await live._safe_send(sock, json.dumps({"type": "ended"}))
+                            await _safe_close(sock, ENDED)
                         live.registry.remove(pin)
-                        await ws.close()
                         return
                     else:
                         continue

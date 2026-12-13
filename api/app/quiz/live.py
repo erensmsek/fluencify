@@ -110,8 +110,16 @@ class LiveSession:
         left = self.duration - (time.monotonic() - self.question_started)
         return max(0, int(left * 1000))
 
+    def shown_score(self, player: Player) -> int:
+        """Soru açıkken o sorunun puanı henüz gösterilmez (doğru/yanlış çözümden önce belli olmasın)."""
+        if self.state == QUESTION and (mine := player.answers.get(self.index)) is not None:
+            return player.score - mine.points
+        return player.score
+
     def ranking(self) -> list[Player]:
-        return sorted(self.players.values(), key=lambda p: (-p.score, p.nickname.lower()))
+        return sorted(
+            self.players.values(), key=lambda p: (-self.shown_score(p), p.nickname.lower())
+        )
 
     def rank_of(self, player: Player) -> int:
         return self.ranking().index(player) + 1
@@ -253,7 +261,7 @@ class LiveSession:
             "title": self.title,
             "state": self.state,
             "nickname": player.nickname,
-            "score": player.score,
+            "score": self.shown_score(player),
             "rank": self.rank_of(player),
             "players": len(self.players),
             "question": q,

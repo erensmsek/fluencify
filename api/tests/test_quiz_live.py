@@ -188,6 +188,27 @@ def test_full_game(db, teacher, server):
     assert run.question_stats[0]["answered"] == 2
 
 
+def test_score_hidden_until_reveal(teacher, server):
+    """Soru açıkken puan/sıra değişmez; doğru mu yanlış mı çözümde belli olur."""
+    _, pin = _live(teacher)
+    with (
+        host_ws(server, pin, teacher) as host,
+        play_ws(server, pin) as p1,
+        play_ws(server, pin) as p2,
+    ):
+        host.receive_json()
+        join(p1, "Lena")
+        join(p2, "Deniz")
+        host.send_json({"type": "start"})
+        until(p1, state("question"))
+        p1.send_json({"type": "answer", "option_id": "b"})  # doğru, Deniz henüz cevaplamadı
+        mine = until(p1, lambda m: m["type"] == "state" and m["answered"])
+        assert mine["state"] == "question" and mine["score"] == 0 and mine["correct"] is None
+        host.send_json({"type": "next"})  # çözüm
+        after = until(p1, state("reveal"))
+        assert after["score"] > 0 and after["correct"] is True and after["rank"] == 1
+
+
 def test_nickname_taken_and_rejoin_keeps_score(teacher, server):
     _, pin = _live(teacher)
     with host_ws(server, pin, teacher) as host:
@@ -209,7 +230,9 @@ def test_nickname_taken_and_rejoin_keeps_score(teacher, server):
             back = join(again, "egal", token=token)
             assert back["type"] == "joined" and back["nickname"] == "Lena"
             st = until(again, lambda m: m["type"] == "state")
-            assert st["score"] > 0 and st["answered"] is True
+            assert st["answered"] is True and st["score"] == 0  # puan çözüme kadar gizli
+            host.send_json({"type": "next"})
+            assert until(again, state("reveal"))["score"] > 0  # puan korunmuş
 
 
 @pytest.mark.parametrize("who", ["anon", "student", "other_teacher"])
@@ -264,6 +287,11 @@ def test_teacher_can_end_session(teacher, server):
         join(p1, "Lena")
         host.send_json({"type": "end"})
         assert until(p1, lambda m: m["type"] == "ended")["type"] == "ended"
+        assert until(host, lambda m: m["type"] == "ended")["type"] == "ended"
+        for ws in (p1, host):
+            with pytest.raises(ConnectionClosed) as exc:
+                ws.receive_json()
+            assert exc.value.rcvd.code == 4410
     assert TestClient(app).get(f"/api/quiz/live/{pin}").status_code == 404
 
 

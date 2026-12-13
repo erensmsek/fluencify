@@ -953,7 +953,88 @@
       "richtig": "richtige Antwort",
       "loeschen": "Quiz löschen",
       "wirklichLoeschen": "Wirklich löschen",
-      "abbrechen": "Abbrechen"
+      "abbrechen": "Abbrechen",
+      "liveStarten": "Live starten",
+      "liveHinweis": "Die Tafelansicht öffnet sich im Vollbild. Ihre Lernenden machen mit dem Handy mit.",
+      "liveFehler": "Die Live-Runde konnte nicht gestartet werden. Bitte versuchen Sie es erneut."
+    },
+    "live": {
+      "frageVon": "Frage {n} von {total}",
+      "sekunden": "{s, plural, one {# Sekunde} other {# Sekunden}}",
+      "verbinden": "Verbindung wird hergestellt …",
+      "wiederverbinden": "Verbindung unterbrochen – neuer Versuch …",
+      "beendet": {
+        "titel": "Das Quiz ist beendet.",
+        "text": "Danke fürs Mitmachen!"
+      },
+      "punkte": "{n, plural, one {# Punkt} other {# Punkte}}",
+      "platz": "Platz {n}",
+      "rangliste": "Rangliste",
+      "siegerehrung": "Siegerehrung"
+    },
+    "tafel": {
+      "beitretenAuf": "Mitmachen auf",
+      "pin": "Spiel-PIN",
+      "spieler": "{n, plural, =0 {Noch niemand dabei} one {# Person dabei} other {# Personen dabei}}",
+      "warten": "Warten auf Mitspielende …",
+      "starten": "Quiz starten",
+      "aufloesen": "Auflösen",
+      "zurRangliste": "Zur Rangliste",
+      "naechsteFrage": "Nächste Frage",
+      "zurSiegerehrung": "Zur Siegerehrung",
+      "beenden": "Quiz beenden",
+      "wirklichBeenden": "Wirklich beenden?",
+      "antworten": "{n} / {total} Antworten",
+      "richtig": "richtige Antwort",
+      "vollbild": "Vollbild",
+      "tastatur": "Leertaste oder → = weiter",
+      "zurueck": "Zurück zu den Quizzen",
+      "fehler": {
+        "pin": "Diese Live-Runde gibt es nicht mehr.",
+        "anmelden": "Bitte melden Sie sich als Lehrkraft an.",
+        "zugriff": "Diese Live-Runde gehört einer anderen Lehrkraft."
+      },
+      "aktionFehler": {
+        "NO_PLAYERS": "Es ist noch niemand beigetreten.",
+        "ALREADY_STARTED": "Das Quiz läuft bereits."
+      }
+    },
+    "spiel": {
+      "titel": "Live-Quiz",
+      "untertitel": "Gib die PIN von der Tafel ein.",
+      "pin": "Spiel-PIN",
+      "pinPlatzhalter": "123456",
+      "weiter": "Weiter",
+      "pinFalsch": "Zu dieser PIN läuft kein Quiz. Prüfe die Zahl an der Tafel.",
+      "name": "Dein Spielname",
+      "namePlatzhalter": "z. B. Lena",
+      "nameHinweis": "Dieser Name erscheint an der Tafel.",
+      "mitmachen": "Mitmachen",
+      "anderePin": "Andere PIN",
+      "dabei": "Du bist dabei, {name}!",
+      "warten": "Gleich geht's los. Schau zur Tafel.",
+      "antwortGesendet": "Antwort gesendet",
+      "wartenAufAndere": "Warte auf die anderen …",
+      "richtig": "Richtig!",
+      "falsch": "Leider falsch",
+      "keineAntwort": "Keine Antwort",
+      "plus": "+{n}",
+      "deinPlatz": "Platz {rank} von {total}",
+      "gesamt": "Gesamt: {n, plural, one {# Punkt} other {# Punkte}}",
+      "endstand": "Dein Endstand",
+      "fehler": {
+        "NICK_TAKEN": "Dieser Name ist schon vergeben. Wähle einen anderen.",
+        "NICK_REQUIRED": "Bitte gib einen Namen ein.",
+        "SESSION_FULL": "Das Quiz ist voll.",
+        "QUIZ_OVER": "Dieses Quiz ist schon vorbei.",
+        "NOT_OPEN": "Die Zeit für diese Frage ist abgelaufen.",
+        "ALREADY_ANSWERED": "Du hast schon geantwortet.",
+        "BAD_OPTION": "Diese Antwort gibt es nicht.",
+        "unbekannt": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+      },
+      "nochmal": "Neues Quiz beitreten",
+      "richtigeAntwort": "Richtige Antwort: {text}",
+      "zeit": "noch {s} s"
     }
   }
 }

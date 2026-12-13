@@ -1,6 +1,6 @@
 # P12 – Canlı Quiz (Kahoot Benzeri) ve Oyunlaştırma
 
-**Durum:** Vitrin sürümü yapılıyor (T01–T04, A4, 13.12–) · önceki plan: demodan sonra · **Ön koşul:** P02, P08 (sınıflar)
+**Durum:** Vitrin sürümü bitti (T01–T04, A4, 13.12) — T05+ demodan sonra · önceki plan: demodan sonra · **Ön koşul:** P02, P08 (sınıflar)
 
 ## Amaç
 
@@ -14,8 +14,8 @@ F-80, F-81, F-82.
 
 - [x] **P12-T01 – Quiz tanımı.** Öğretmen soru bankasından (seçmeli item tipleri: `single_choice`, `gap_select`, `category`) veya kart destesinden quiz oluşturur: soru listesi, soru başına süre (10–60 sn), puanlama (doğruluk + hız). **Kabul:** Quiz kaydediliyor ve önizleniyor.
 - [x] **P12-T02 – Canlı oturum altyapısı.** FastAPI WebSocket. Oturum durumları: `lobby → question → reveal → leaderboard → … → podium`. 6 haneli PIN. Durum sunucuda tutulur (tek süreçte bellek içinde; ölçek gerekirse Redis pub/sub). Bağlantı koparsa yeniden katılım. **Kabul:** 30 sanal istemciyle yük testi; gecikme < 300 ms.
-- [ ] **P12-T03 – Öğretmen ekranı (tahta).** Büyük yazılı soru ve medya, geri sayım, cevap dağılımı grafiği, sıralama, sonraki soruya geçiş. Sunum modu düzeni (P13 ile ortak). **Kabul:** Projeksiyonda (1920×1080) okunaklı.
-- [ ] **P12-T04 – Öğrenci ekranı (telefon).** PIN + takma ad ile katılım (sınıf üyesiyse hesapla). Büyük cevap düğmeleri, anlık geri bildirim, kendi sırası. **Kabul:** 360 px telefonda rahat kullanım.
+- [x] **P12-T03 – Öğretmen ekranı (tahta).** Büyük yazılı soru ve medya, geri sayım, cevap dağılımı grafiği, sıralama, sonraki soruya geçiş. Sunum modu düzeni (P13 ile ortak). **Kabul:** Projeksiyonda (1920×1080) okunaklı.
+- [x] **P12-T04 – Öğrenci ekranı (telefon).** PIN + takma ad ile katılım (sınıf üyesiyse hesapla). Büyük cevap düğmeleri, anlık geri bildirim, kendi sırası. **Kabul:** 360 px telefonda rahat kullanım.
 - [ ] **P12-T05 – Quiz raporu.** Oturum sonunda öğretmene item bazında doğru oranı ve en zor sorular. Sonuçlar isteğe bağlı olarak sınıf sonuçlarına eklenir. **Kabul:** Rapor ekranı ve CSV dışa aktarma.
 - [ ] **P12-T06 – Tek kişilik quiz (F-81).** Öğrenci istediği konu veya görev tipinden 10 soruluk süreli quiz çözer. Kendi rekorunu kırmaya çalışır. **Kabul:** Panelden başlatılabiliyor.
 - [ ] **P12-T07 – XP, seri ve rozetler (F-82).** `xp_events` (alıştırma, simülasyon, kart tekrarı), günlük seri (streak), rozetler (ör. "Erste Simulation", "7 Tage in Folge", "TDN 4 im Lesen"). Paneldeki gösterim sade tutulur, dikkat dağıtmaz. **Kabul:** Kurallar yapılandırma dosyasında ve birim testli.
@@ -23,6 +23,19 @@ F-80, F-81, F-82.
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-13 · yigithan · P12-T03 + T04 bitti (tahta ve telefon ekranları)
+
+- **Akış:** `/lehrkraft/quiz/[id]` → "Live starten" → `/quiz/tafel/<PIN>` (tahta, menüsüz tam ekran). Öğrenciler telefonda `/quiz` adresine girer (PIN + takma ad; `/quiz?pin=123456` ile PIN hazır gelir). Hesap gerekmez; girişli öğrenciye adının ilk kelimesi önerilir.
+- **Tahta (`web/src/app/quiz/_components/tafel.tsx`):** lobide büyük PIN + katılma adresi + katılanlar; soruda büyük metin, geri sayım (son 5 sn kırmızı), cevaplayan sayısı; çözümde cevap dağılımı çubukları + doğru şık işaretli; sıralama (ilk 5); podyum (ilk 3). Yazı boyutları ekran genişliğine göre ölçeklenir (`clamp`/`vw`). **Tuşlar:** Boşluk / → / PageDown = sonraki adım (sunum kumandası çalışır). "Vollbild" düğmesi, "Quiz beenden" (onaylı). Girişsiz açılırsa `/login?next=…`, başka öğretmen veya bitmiş PIN için açıklama.
+- **Telefon (`web/src/app/quiz/_components/spiel.tsx`):** 64 px yüksekliğinde renkli + harfli (A–D, renk körlüğü için) cevap düğmeleri; cevaptan sonra "Antwort gesendet"; çözümde "Richtig! +puan" / "Leider falsch" + doğru cevap / "Keine Antwort", kendi sırası ve toplam puan; sonda "Dein Endstand" + ilk 3. Bağlantı koparsa kendiliğinden yeniden bağlanır; sayfa yenilenirse tarayıcıda saklanan token ile aynı oyuncu olarak döner (puan korunur).
+- **Sunucuda iki küçük değişiklik:** (1) Soru açıkken telefona o sorunun puanı ve buna göre sıra gönderilmez, aksi halde başlıktaki puan artışı çözümden önce doğru/yanlışı ele veriyordu. (2) Öğretmen bitirince herkese `ended` gider ve bağlantılar `4410` koduyla kapanır, istemciler yeniden bağlanmayı denemez.
+- **Ortak istemci:** `web/src/app/quiz/_lib/live.ts` (yeniden bağlanan WebSocket kancası, geri sayım, şık renkleri). Metinler `de.json` › `quiz.live`, `quiz.tafel`, `quiz.spiel` (+ `quiz.vorschau.liveStarten…`).
+- **Test kaydı:**
+  - *Claude, otomatik:* API `test_quiz_live.py` 12 test (yeni: puan çözüme kadar gizli; bitirince 4410) + tüm API testleri + ruff; web lint, tsc, 67 birim testi. Playwright, Next dev + gerçek API: **tahta 1920×1080** (lobi → 4 sanal oyuncu → soru → çözüm → sıralama → podyum → bitir; ekran görüntüleriyle okunaklılık kontrolü; anonim → login) ve **telefon 360×740** (yanlış PIN uyarısı, aynı ad uyarısı, cevap, çözüm, cevap vermeyen telefonda "Keine Antwort", sayfa yenileme sonrası puan korunuyor, yatay taşma yok, bitince "Das Quiz ist beendet."). Konsolda yalnızca beklenen 404 (yanlış PIN) ve 401 (hesapsız telefonda `/api/auth/me`). Hidrasyon hatası yok.
+  - *Yiğithan, gözle:* yok.
+  - *Hiç test edilmedi → Eren:* **gerçek telefonlar** (iOS Safari, Android Chrome) aynı Wi‑Fi'da, bilgisayarın IP'siyle (`http://<IP>:3000/quiz`); **gerçek projektör** ve sunum kumandası; tahtadaki tam ekran düğmesi; telefon ekranı kilitlenip açılınca yeniden bağlanma; Docker içinde WebSocket'in Next yönlendirmesinden geçmesi.
+- **Bilinen sınırlar:** QR kod yok (adres + PIN tahtada yazıyor). Soru metninde medya (görsel/ses) yok; mevcut soru kaynağı yalnızca metin. Tahta açık yöntemle (Next dev) test edildi; üretim derlemesi (`next build`) bu ortamda Google Fonts engeli yüzünden çalışmıyor, CI'da kontrol edilir.
 
 ### 2026-12-13 · yigithan · P12-T02 bitti (canlı oturum sunucusu)
 

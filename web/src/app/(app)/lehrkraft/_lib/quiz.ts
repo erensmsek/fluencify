@@ -66,3 +66,12 @@ export function useQuizLoeschen() {
 
 export const QUIZ_SEKUNDEN = [10, 15, 20, 30, 45, 60] as const;
 export const EMPFOHLEN = { min: 5, max: 10, limit: 20 } as const;
+
+export type LiveSitzung = { pin: string; title: string; state: string; players: number };
+
+/** P12-T03: canlı oturum aç (6 haneli PIN). */
+export function useLiveStarten() {
+  return useMutation({
+    mutationFn: (id: string) => apiFetch<LiveSitzung>(`/api/lehrkraft/quiz/${id}/live`, { method: "POST" }),
+  });
+}
