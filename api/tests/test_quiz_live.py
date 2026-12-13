@@ -186,6 +186,11 @@ def test_full_game(db, teacher, server):
     assert [x["nickname"] for x in run.leaderboard] == [x["nickname"] for x in podium["podium"]]
     assert [s["correct"] for s in run.question_stats] == [1, 1]
     assert run.question_stats[0]["answered"] == 2
+    # Önizlemede "Letzte Runden"
+    detail = teacher.get(f"/api/lehrkraft/quiz/{quiz['id']}").json()
+    assert detail["last_run_at"] is not None and len(detail["runs"]) == 1
+    assert detail["runs"][0]["leaderboard"][0]["rank"] == 1
+    assert detail["runs"][0]["question_stats"][1]["players"] == 2
 
 
 def test_score_hidden_until_reveal(teacher, server):

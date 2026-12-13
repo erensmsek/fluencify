@@ -1,6 +1,6 @@
 # P08 – Öğretmen Modülü (Temel)
 
-**Durum:** Vitrin sürümü hazır (T01–T05, 13.12; T06 demo verisi P24'te) · **Hedef:** Demo, yalnızca [06 §5](../06-demo-plani.md#5-karar-noktası-p08-1512-sabahı) karar noktası olumluysa; değilse demodan sonra
+**Durum:** Vitrin sürümü hazır (T01–T06, 13.12; T06 = P24 demo verisi) · **Hedef:** Demo, yalnızca [06 §5](../06-demo-plani.md#5-karar-noktası-p08-1512-sabahı) karar noktası olumluysa; değilse demodan sonra
 
 ## Amaç
 
@@ -39,7 +39,7 @@ P02 (görevler ve denemeler). Öğrenci ekranları için P03 ve P04'ün çalış
   - **Ne:** Ödev başına tablo: öğrenci, durum, puan veya KI puanı, teslim tarihi. Bir satıra tıklayınca öğrencinin cevapları ve KI geri bildirimi (salt okunur) görünür. Sınıf ortalaması ve en zor item'lar gösterilir.
   - **Kabul:** 3 öğrencili demo sınıfıyla doğru tablo. Başka sınıfın verisine erişim yok.
 
-- [ ] **P08-T06 – Demo verisi**
+- [x] **P08-T06 – Demo verisi** (P24 ile yapıldı: 1 sınıf, 9 öğrenci, 4 ödev; bkz. P24 Devir notları)
   - **Ne:** `demo_reset` aracına öğretmen hesabı, 1 sınıf, 3 öğrenci ve 2 ödev (biri tamamlanmış) eklenir.
   - **Kabul:** Demo senaryosuna 1 dakikalık "Lehrkraft-Sicht" adımı eklenebilir.
 

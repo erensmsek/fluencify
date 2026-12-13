@@ -22,7 +22,14 @@ export type QuizSummary = {
   created_at: string;
   last_run_at: string | null;
 };
-export type Quiz = QuizSummary & { questions: QuizFrage[] };
+export type QuizRunde = {
+  id: string;
+  started_at: string;
+  finished_at: string;
+  leaderboard: { rank: number; nickname: string; score: number; correct: number }[];
+  question_stats: { key: string; prompt: string; correct: number; answered: number; players: number }[];
+};
+export type Quiz = QuizSummary & { questions: QuizFrage[]; runs: QuizRunde[] };
 
 const QUIZZE_KEY = ["lehrkraft", "quiz"] as const;
 

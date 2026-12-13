@@ -12,7 +12,14 @@ from app.core.db import get_db
 from app.core.errors import AppError
 from app.quiz import questions as qbank
 from app.quiz.models import Quiz, QuizRun
-from app.quiz.schemas import CandidateQuestion, QuizIn, QuizOut, QuizQuestion, QuizSummary
+from app.quiz.schemas import (
+    CandidateQuestion,
+    QuizIn,
+    QuizOut,
+    QuizQuestion,
+    QuizRunOut,
+    QuizSummary,
+)
 
 router = APIRouter(prefix="/api/lehrkraft/quiz", tags=["quiz"])
 
@@ -48,10 +55,20 @@ def _summary(q: Quiz, last_run=None) -> QuizSummary:
     )
 
 
+RUNS_SHOWN = 5
+
+
 def _out(db: Session, q: Quiz) -> QuizOut:
+    runs = db.scalars(
+        select(QuizRun)
+        .where(QuizRun.quiz_id == q.id)
+        .order_by(QuizRun.finished_at.desc())
+        .limit(RUNS_SHOWN)
+    ).all()
     return QuizOut(
-        **_summary(q, _last_runs(db, [q.id]).get(q.id)).model_dump(),
+        **_summary(q, runs[0].finished_at if runs else None).model_dump(),
         questions=[QuizQuestion(**x) for x in q.questions],
+        runs=[QuizRunOut.model_validate(r, from_attributes=True) for r in runs],
     )
 
 

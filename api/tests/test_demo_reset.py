@@ -23,9 +23,8 @@ def _alembic_head() -> str:
 
     api_dir = Path(__file__).resolve().parents[1]
     cfg = Config(str(api_dir / "alembic.ini"))
-    cfg.set_main_option(
-        "script_location", str(api_dir / "alembic")
-    )  # hangi klasörden çalışırsa çalışsın
+    # hangi klasörden çalışırsa çalışsın
+    cfg.set_main_option("script_location", str(api_dir / "alembic"))
     return ScriptDirectory.from_config(cfg).get_current_head()
 
 

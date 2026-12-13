@@ -1,6 +1,6 @@
 "use client";
 
-// Öğretmen: quiz önizleme (P12-T01). Doğru cevaplar işaretli. "Live starten" T02/T03'te.
+// Öğretmen: quiz önizleme (P12-T01). Doğru cevaplar işaretli, "Live starten" (T03), "Letzte Runden" (P24).
 import { CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 
 import { useQuiz, useQuizLoeschen } from "../_lib/quiz";
 import { QuizLiveStarten } from "./quiz-live-starten";
+import { QuizRunden } from "./quiz-runden";
 
 export function QuizVorschauView() {
   const t = useTranslations("quiz.vorschau");
@@ -48,6 +49,7 @@ export function QuizVorschauView() {
         subtitle={t("meta", { n: data.question_count, s: data.question_seconds })}
       />
       <QuizLiveStarten quizId={data.id} />
+      <QuizRunden runs={data.runs ?? []} />
       <ol className="flex flex-col gap-3">
         {data.questions.map((q, i) => (
           <li key={q.key} className="flex flex-col gap-2 rounded-2xl border bg-surface p-5">

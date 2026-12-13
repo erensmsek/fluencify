@@ -55,5 +55,31 @@ class QuizSummary(BaseModel):
     last_run_at: datetime | None = None
 
 
+class QuizRunRow(BaseModel):
+    rank: int
+    nickname: str
+    score: int
+    correct: int
+
+
+class QuizRunStat(BaseModel):
+    key: str
+    prompt: str
+    correct: int
+    answered: int
+    players: int
+
+
+class QuizRunOut(BaseModel):
+    """Biten canlı oturum (P12-T02'de kaydedilir, önizlemede "Letzte Runden")."""
+
+    id: uuid.UUID
+    started_at: datetime
+    finished_at: datetime
+    leaderboard: list[QuizRunRow]
+    question_stats: list[QuizRunStat]
+
+
 class QuizOut(QuizSummary):
     questions: list[QuizQuestion]
+    runs: list[QuizRunOut] = []  # en yeni önce, en çok 5

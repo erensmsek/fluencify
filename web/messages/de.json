@@ -956,7 +956,18 @@
       "abbrechen": "Abbrechen",
       "liveStarten": "Live starten",
       "liveHinweis": "Die Tafelansicht öffnet sich im Vollbild. Ihre Lernenden machen mit dem Handy mit.",
-      "liveFehler": "Die Live-Runde konnte nicht gestartet werden. Bitte versuchen Sie es erneut."
+      "liveFehler": "Die Live-Runde konnte nicht gestartet werden. Bitte versuchen Sie es erneut.",
+      "runden": {
+        "titel": "Letzte Runden",
+        "datum": "{datum} · {n, plural, one {# Person} other {# Personen}}",
+        "rangliste": "Rangliste",
+        "fragen": "Richtig beantwortet pro Frage",
+        "richtigQuote": "{richtig} von {n}",
+        "platz": "Platz",
+        "name": "Name",
+        "punkte": "Punkte",
+        "richtig": "Richtig"
+      }
     },
     "live": {
       "frageVon": "Frage {n} von {total}",
