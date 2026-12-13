@@ -44,6 +44,7 @@ Bu görev önce P10-T05 olarak planlanmıştı. 2026-12-10'da ayrı faza alınd�
 - **Yapıldı:** `POST /api/placement/{id}/finish` sonucu `users.level` + `users.level_source = "placement"` olarak yazar (`test_finish_writes_user_level`). Kayıttan sonra `/dashboard` yerine `/einstufung` açılır (`web/src/components/auth/register-form.tsx`, tek satır); "Später machen" panele götürür. `web/e2e/helpers.ts` içindeki `register` yardımcısı buna göre "Später machen"e tıklıyor (Playwright yerelde çalıştırılmadı).
 - **Yapılmadı (`[~]`, başka akışların dosyaları):** panelde "Einstufungstest machen" kartı (`/dashboard`, A5 "Heute"), profilde sonuç / "Test wiederholen" / "Niveau selbst wählen" (`profil`), Üben kataloğunda `users.level`'dan varsayılan filtre (`catalog-view.tsx`), `/api/auth/me` çıktısında `level`, menü bağlantısı. eren'le konuşulup sprint sonrasına bırakılabilir.
 - **Denendi:** Tarayıcıda kayıt → `/einstufung` → test → sonuç; veritabanında `level = A2`, `level_source = placement`. Web konteyneri değişen dosyayı görmezse `docker compose restart web`.
+- **Demo verisi (P24-T02):** `api/app/placement/demo_data.py` → `seed_demo(db, users)`; `users["fortgeschritten"]` (Deniz) bitmiş testle B2 olur (A2 5/5 → B1 4/5 → B2 3/5 → C1 1/5), Lena boş kalır. `app.demo.reset`'e bağlanmadı (P24-T03, yigithan/eren). Test: `tests/test_a6_demo_data.py`.
 
 ### 2026-12-13 · emir · P18-T04 test ekranları (vitrin)
 

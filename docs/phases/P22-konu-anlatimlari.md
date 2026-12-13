@@ -114,6 +114,7 @@ Her anlatım kısa ve görseldir: kural, tablo, vurgulu örnekler, "Merke" kutus
 - **API:** `GET /api/erklaerungen?level=&category=&q=`, `GET /api/erklaerungen/{id}` (okundu kaydı, mini kontrol cevapsız), `POST /api/erklaerungen/{id}/check` (puan + açıklama + blok, son sonuç kaydedilir). Tablo `erklaerung_views` (`0010_a6_erklaerungen`, `down_revision = "0010_a6_placement"`: aynı akışın ikinci migrasyonu, zinciri eren sıraya koyar). Testler `tests/test_erklaerungen.py`.
 - **Ekranlar:** `web/src/app/(app)/erklaerungen/` (liste: seviye/kategori sekmeleri, arama, boş durum; detay: bloklar, mobilde kaydırılan tablolar, "Merke" kutusu, "Jetzt üben" → ilgili görevler, mini kontrol). Metinler `de.json` → `erklaerungen`. 1280 ve 375 px'te tarayıcıda denendi. Seviye testi sonuç ekranında "Grammatik wiederholen" → `/erklaerungen`.
 - **Yapılmadı:** menüde "Grammatik" bağlantısı (`app-header.tsx` + `de.json` → `nav`, eren'e sorulacak; şimdilik yalnızca adresle ve seviye testi sonucundan ulaşılıyor), Figma, alıştırma/sonuç ekranından bağlantılar (T05'in büyük kısmı), mini kontrolün ilerleme API'sinde görünmesi (T06), 34 anlatım daha (T07), E2E testi (T08).
+- **Demo verisi (P24-T02):** `api/app/erklaerungen/demo_data.py` → `seed_demo(db, users)`; Deniz üç anlatımı okumuş, Konnektoren 4/4 ve Passiv 3/4 çözmüş olur. `app.demo.reset`'e bağlanmadı (P24-T03).
 
 ### 2026-12-10 · eren · Faz açıldı
 
