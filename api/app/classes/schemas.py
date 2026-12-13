@@ -1,7 +1,8 @@
 import uuid
 from datetime import datetime
+from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator
 
 from app.auth.models import Role
 
@@ -56,3 +57,50 @@ class MyClassOut(BaseModel):
     id: uuid.UUID
     name: str
     teacher_name: str
+
+
+# ----------------------------------------------------------------------------- ödevler (P08-T03)
+
+AssignmentMode = Literal["practice", "exam"]
+AssignmentStatus = Literal["offen", "ueberfaellig", "erledigt", "verspaetet"]
+
+
+class AssignmentIn(BaseModel):
+    task_id: str | None = None
+    exam_set_id: str | None = None
+    mode: AssignmentMode = "practice"
+    title: str | None = Field(default=None, max_length=150)
+    due_at: AwareDatetime | None = None
+
+
+class AssignmentTarget(BaseModel):
+    kind: Literal["task", "exam_set"]
+    id: str
+    title: str
+    skill: str | None = None
+    task_type: str | None = None
+    level: str | None = None
+
+
+class AssignmentOut(BaseModel):
+    id: uuid.UUID
+    class_id: uuid.UUID
+    title: str
+    target: AssignmentTarget
+    mode: AssignmentMode
+    starts_at: datetime
+    due_at: datetime | None
+    created_at: datetime
+    done_count: int
+    member_count: int
+
+
+class StudentAssignmentOut(BaseModel):
+    id: uuid.UUID
+    title: str
+    class_name: str
+    target: AssignmentTarget
+    mode: AssignmentMode
+    due_at: datetime | None
+    status: AssignmentStatus
+    submitted_at: datetime | None

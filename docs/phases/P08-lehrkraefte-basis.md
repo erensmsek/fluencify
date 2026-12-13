@@ -25,7 +25,7 @@ P02 (görevler ve denemeler). Öğrenci ekranları için P03 ve P04'ün çalış
   - **Ne:** `classes`, `class_members` tabloları. Öğretmen: sınıf oluştur, adlandır, 6 karakterlik katılım kodu üret ve yenile, üyeleri listele ve çıkar. Öğrenci: "Klasse beitreten" → kod gir.
   - **Kabul:** Testler: geçersiz kod, aynı sınıfa ikinci katılım, başka öğretmenin sınıfına erişim (403).
 
-- [ ] **P08-T03 – Ödev atama (backend)**
+- [x] **P08-T03 – Ödev atama (backend)**
   - **Ne:** `assignments` tablosu (sınıf, başlık, hedef: `task_id` veya `exam_set_id`, mod: practice/exam, başlangıç, son tarih). Ödev üzerinden yapılan denemeler `attempts.assignment_id` alanıyla bağlanır. Uç noktalar: oluştur, listele (öğretmen ve öğrenci görünümleri), sil.
   - **Kabul:** Öğrenci yalnızca kendi sınıflarının ödevlerini görüyor. Son tarih geçince yeni deneme "verspätet" (gecikmiş) işaretleniyor.
 
@@ -50,6 +50,18 @@ P02 (görevler ve denemeler). Öğrenci ekranları için P03 ve P04'ün çalış
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-13 · yigithan · P08-T03 bitti (ödev backend)
+
+- **Veri:** `assignments` (sınıf, başlık, `task_id` **veya** `exam_set_id` — CHECK ile tam biri, `mode` practice/exam, `starts_at`, `due_at`). Migrasyon `0010_a4_assignments.py` (`down_revision = "0010_a4_classes"`; akışın ikinci migrasyonu) + `attempts.assignment_id` için indeks.
+- **Denemeyi ödeve bağlama (attempts modülüne dokunmadan):** Görev ödevi → öğrencinin o görevde `starts_at`'ten sonra teslim ettiği ilk deneme (sınav modundaki ödevde yalnızca sınav denemeleri; başka ödeve bağlı deneme sayılmaz). Sınav seti → başlangıçtan sonra bitirilen ilk oturum, oturumun denemeleri bağlanır. Bağ, durum ilk sorgulandığında `attempts.assignment_id`'ye yazılır (`api/app/classes/assignments.py`). Görev sayfası ödevden habersiz; P04/P06 akışları değişmedi.
+- **Durum:** `offen`, `ueberfaellig` (son tarih geçti, teslim yok), `erledigt`, `verspaetet` (son tarihten sonra teslim).
+- **API:** Öğretmen `GET/POST /api/lehrkraft/klassen/{id}/hausaufgaben` (liste: `done_count/member_count`), `DELETE /api/lehrkraft/hausaufgaben/{id}` (bağlı denemeler silinmez, bağ kalkar). Öğrenci `GET /api/hausaufgaben` (yalnızca üyesi olduğu sınıflar). Sınav seti ödevi her zaman `exam` modunda; geçmiş son tarih 422 `DUE_IN_PAST`.
+- **Test kaydı:**
+  - *Claude, otomatik:* `api/tests/test_hausaufgaben.py` (15): varsayılanlar, geçersiz hedef/son tarih, sınav seti → exam, yalnızca kendi sınıfı, gerçek deneme teslimiyle `erledigt` + bağ (ödevden önceki deneme sayılmaz), `ueberfaellig` → `verspaetet`, sınav modu ödevi pratik denemeyle tamamlanmaz, bir deneme tek ödeve sayılır, bitmiş sınav oturumu, erişim (403), silmede denemeler korunur → geçti.
+  - *Yiğithan, gözle:* yok (yalnızca API).
+  - *Hiç test edilmedi → Eren:* Docker'da `alembic upgrade head` (iki 0010 migrasyonu art arda).
+
 
 ### 2026-12-13 · yigithan · P08-T02 bitti
 

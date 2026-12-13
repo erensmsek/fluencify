@@ -3,15 +3,20 @@
 import uuid
 
 from fastapi import APIRouter, Depends, Response, status
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
+from app.attempts.models import Attempt
 from app.auth.deps import get_current_user
 from app.auth.models import User
+from app.classes import assignments as hausaufgaben
 from app.classes import service
 from app.classes.deps import require_lehrkraft
-from app.classes.models import SchoolClass
+from app.classes.models import Assignment, SchoolClass
 from app.classes.schemas import (
+    AssignmentIn,
+    AssignmentOut,
+    AssignmentTarget,
     ClassDetail,
     ClassIn,
     ClassOut,
@@ -19,11 +24,14 @@ from app.classes.schemas import (
     LehrkraftOut,
     MemberOut,
     MyClassOut,
+    StudentAssignmentOut,
 )
 from app.core.db import get_db
+from app.core.errors import AppError
 
 router = APIRouter(prefix="/api/lehrkraft", tags=["lehrkraft"])
 klassen_router = APIRouter(prefix="/api/klassen", tags=["klassen"])
+hausaufgaben_router = APIRouter(prefix="/api/hausaufgaben", tags=["hausaufgaben"])
 
 
 def _class_out(klass: SchoolClass, count: int) -> ClassOut:
@@ -127,6 +135,83 @@ def delete_class(
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
+# ----------------------------------------------------------------------------- ödevler (öğretmen)
+
+
+def _assignment_out(db: Session, a: Assignment, member_ids: list[uuid.UUID]) -> AssignmentOut:
+    done = sum(1 for uid in member_ids if hausaufgaben.find_completion(db, a, uid) is not None)
+    return AssignmentOut(
+        id=a.id,
+        class_id=a.class_id,
+        title=a.title,
+        target=AssignmentTarget(**hausaufgaben.target_info(db, a)),
+        mode=a.mode,
+        starts_at=a.starts_at,
+        due_at=a.due_at,
+        created_at=a.created_at,
+        done_count=done,
+        member_count=len(member_ids),
+    )
+
+
+def _get_own_assignment(db: Session, teacher: User, assignment_id: uuid.UUID) -> Assignment:
+    a = db.get(Assignment, assignment_id)
+    if a is None:
+        raise AppError(404, "ASSIGNMENT_NOT_FOUND", "Diese Hausaufgabe gibt es nicht.")
+    service.get_own_class(db, teacher, a.class_id)  # başka öğretmenin ödevi → 403
+    return a
+
+
+@router.get("/klassen/{class_id}/hausaufgaben", response_model=list[AssignmentOut])
+def list_assignments(
+    class_id: uuid.UUID, user: User = Depends(require_lehrkraft), db: Session = Depends(get_db)
+) -> list[AssignmentOut]:
+    klass = service.get_own_class(db, user, class_id)
+    member_ids = [u.id for u, _ in service.members(db, klass.id)]
+    rows = db.scalars(
+        select(Assignment)
+        .where(Assignment.class_id == klass.id)
+        .order_by(Assignment.created_at.desc())
+    ).all()
+    return [_assignment_out(db, a, member_ids) for a in rows]
+
+
+@router.post(
+    "/klassen/{class_id}/hausaufgaben",
+    response_model=AssignmentOut,
+    status_code=status.HTTP_201_CREATED,
+)
+def create_assignment(
+    class_id: uuid.UUID,
+    body: AssignmentIn,
+    user: User = Depends(require_lehrkraft),
+    db: Session = Depends(get_db),
+) -> AssignmentOut:
+    klass = service.get_own_class(db, user, class_id)
+    a = hausaufgaben.create_assignment(
+        db,
+        klass,
+        task_id=body.task_id,
+        exam_set_id=body.exam_set_id,
+        mode=body.mode,
+        title=body.title,
+        due_at=body.due_at,
+    )
+    return _assignment_out(db, a, [u.id for u, _ in service.members(db, klass.id)])
+
+
+@router.delete("/hausaufgaben/{assignment_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_assignment(
+    assignment_id: uuid.UUID, user: User = Depends(require_lehrkraft), db: Session = Depends(get_db)
+) -> Response:
+    a = _get_own_assignment(db, user, assignment_id)
+    # Bağlı denemeler silinmez, yalnızca bağ kalkar (öğrencinin geçmişi korunur).
+    db.execute(update(Attempt).where(Attempt.assignment_id == a.id).values(assignment_id=None))
+    db.delete(a)
+    db.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
 # ----------------------------------------------------------------------------- öğrenci
 
 
@@ -150,3 +235,26 @@ def join_class(
     return MyClassOut(
         id=klass.id, name=klass.name, teacher_name=teacher.display_name if teacher else ""
     )
+
+
+@hausaufgaben_router.get("", response_model=list[StudentAssignmentOut])
+def my_assignments(
+    user: User = Depends(get_current_user), db: Session = Depends(get_db)
+) -> list[StudentAssignmentOut]:
+    """Öğrencinin bütün sınıflarındaki ödevler ve durumları (offen/ueberfaellig/erledigt/verspaetet)."""
+    out = []
+    for a, klass in hausaufgaben.assignments_for_student(db, user.id):
+        done = hausaufgaben.find_completion(db, a, user.id)
+        out.append(
+            StudentAssignmentOut(
+                id=a.id,
+                title=a.title,
+                class_name=klass.name,
+                target=AssignmentTarget(**hausaufgaben.target_info(db, a)),
+                mode=a.mode,
+                due_at=a.due_at,
+                status=hausaufgaben.status_for(a, done),
+                submitted_at=done.submitted_at if done else None,
+            )
+        )
+    return out
