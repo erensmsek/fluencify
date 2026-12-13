@@ -23,6 +23,7 @@ from pydantic import ValidationError
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
+import app.auth.models  # noqa: F401  (users tablosunu kaydeder; decks.owner_id → users.id)
 from app.cards.models import Card, Deck
 from app.cards.schema import DeckSpec
 from app.content.schema import ReviewStatus
