@@ -39,6 +39,8 @@ class Rule:
     categories: int | None = None  # category: kategori sayısı
     words: tuple[int, int] | None = None  # metin/transkript kelime aralığı
     work_seconds: int | None = None
+    listen_count: int | None = None  # dinleme sayısı (tam); None = kural yok
+    fixed_options: tuple[str, ...] | None = None  # single_choice: seçenek metinleri sabit (sırayla)
     extra: dict = field(default_factory=dict)
 
 
@@ -167,9 +169,18 @@ RULES: dict[str, Rule] = {
     "SPR-5": Rule("Thema präsentieren", P, D, _t("speech"), item_count=1),
     "SPR-6": Rule("Argumente wiedergeben und Stellung nehmen", P, D, _t("speech"), item_count=1),
     "SPR-7": Rule("Maßnahmen kritisieren", P, D, _t("speech"), item_count=1),
-    # ---------------------------------------------------------------- kâğıt tabanlı (P16'da sıkılaştırılacak)
+    # ---------------------------------------------------------------- kâğıt tabanlı (P16)
+    # Kaynak: docs/research/02-papierbasierter-testdaf-analizi.md (P16-T01'de teyit edildi).
+    # Kâğıt sürümde süre bölüm başınadır (PAPIER_SECTIONS); görev başına work_seconds yok.
     "LV-1": Rule("Leseverstehen 1: Zuordnung", L, PB, _t("match"), units=10),
-    "LV-2": Rule("Leseverstehen 2: Multiple-Choice", L, PB, _t("single_choice"), units=10),
+    "LV-2": Rule(
+        "Leseverstehen 2: Multiple-Choice",
+        L,
+        PB,
+        _t("single_choice"),
+        units=10,
+        choice_options=3,  # ⚠️ Modelltest PDF'inden teyit bekliyor (araştırma §3)
+    ),
     "LV-3": Rule(
         "Leseverstehen 3: Ja / Nein / Text sagt dazu nichts",
         L,
@@ -177,12 +188,24 @@ RULES: dict[str, Rule] = {
         _t("single_choice"),
         units=10,
         choice_options=3,
+        fixed_options=("Ja", "Nein", "Text sagt dazu nichts"),
     ),
-    "HV-1": Rule("Hörverstehen 1: Kurzantworten", H, PB, _t("short_answer"), units=8),
+    "HV-1": Rule(
+        "Hörverstehen 1: Kurzantworten", H, PB, _t("short_answer"), units=8, listen_count=1
+    ),
     "HV-2": Rule(
-        "Hörverstehen 2: Richtig / Falsch", H, PB, _t("single_choice"), units=10, choice_options=2
+        "Hörverstehen 2: Richtig / Falsch",
+        H,
+        PB,
+        _t("single_choice"),
+        units=10,
+        choice_options=2,
+        listen_count=1,
+        fixed_options=("Richtig", "Falsch"),
     ),
-    "HV-3": Rule("Hörverstehen 3: Kurzantworten", H, PB, _t("short_answer"), units=7),
+    "HV-3": Rule(
+        "Hörverstehen 3: Kurzantworten", H, PB, _t("short_answer"), units=7, listen_count=2
+    ),
     "SA-1": Rule("Schriftlicher Ausdruck", S, PB, _t("open_text"), item_count=1, work_seconds=3600),
     **{
         f"MA-{n}": Rule(f"Mündlicher Ausdruck {n}", P, PB, _t("speech"), item_count=1)
@@ -215,6 +238,26 @@ GENERIC: dict[str, Rule] = {
 }
 
 ALL_RULES: dict[str, Rule] = {**RULES, **GENERIC}
+
+
+@dataclass(frozen=True)
+class PapierSection:
+    """Kâğıt sürümde bir sınav bölümü: tek süre, sonunda cevap kâğıdına aktarma (P16-T04)."""
+
+    name: str
+    task_types: tuple[str, ...]
+    section_seconds: int  # bölümün toplam süresi (aktarma dahil)
+    transfer_seconds: int  # bölüm sonunda Antwortbogen'a aktarma süresi
+    items: int | None = None  # bölümdeki toplam puanlanan birim
+
+
+# Resmi "Aufbau des papierbasierten TestDaF" sayfası (2026-12-13'te teyit edildi).
+PAPIER_SECTIONS: dict[Skill, PapierSection] = {
+    L: PapierSection("Leseverstehen", ("LV-1", "LV-2", "LV-3"), 3600, 600, items=30),
+    H: PapierSection("Hörverstehen", ("HV-1", "HV-2", "HV-3"), 2400, 600, items=25),
+    S: PapierSection("Schriftlicher Ausdruck", ("SA-1",), 3600, 0),
+    P: PapierSection("Mündlicher Ausdruck", tuple(f"MA-{n}" for n in range(1, 8)), 2100, 0),
+}
 
 _WORD = re.compile(r"[A-Za-zÄÖÜäöüß0-9]+(?:[-'][A-Za-zÄÖÜäöüß0-9]+)*")
 
@@ -298,6 +341,17 @@ def check_task_rules(task: Task) -> tuple[list[str], list[str]]:
                             f"({len(g.options)} var)"
                         )
         if (
+            rule.fixed_options is not None
+            and isinstance(item, SingleChoiceItem)
+            and len(item.options) == len(rule.fixed_options)
+        ):
+            texts = tuple(o.text.strip() for o in item.options)
+            if texts != rule.fixed_options:
+                errors.append(
+                    f"item {item.id}: seçenekler sırayla "
+                    f"{' / '.join(rule.fixed_options)} olmalı ({' / '.join(texts)} var)"
+                )
+        if (
             rule.match_options is not None
             and isinstance(item, MatchItem)
             and len(item.options) != rule.match_options
@@ -313,6 +367,12 @@ def check_task_rules(task: Task) -> tuple[list[str], list[str]]:
             errors.append(
                 f"item {item.id}: {rule.categories} kategori olmalı ({len(item.categories)} var)"
             )
+
+    if rule.listen_count is not None and (task.timing.listen_count or 1) != rule.listen_count:
+        errors.append(
+            f"{task.task_type}: listen_count {rule.listen_count} olmalı "
+            f"(şu an {task.timing.listen_count or 1})"
+        )
 
     if rule.words is not None:
         lo, hi = rule.words

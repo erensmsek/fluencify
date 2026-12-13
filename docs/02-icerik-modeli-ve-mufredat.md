@@ -156,18 +156,18 @@ Kaynak: [research/01-testdaf-sinav-analizi.md](research/01-testdaf-sinav-analizi
 
 ## 4b. Kâğıt tabanlı TestDaF görev tipleri (14)
 
-Kaynak: [research/02-papierbasierter-testdaf-analizi.md](research/02-papierbasierter-testdaf-analizi.md). `exam_format: papier`. ⚠️ işaretli değerler P16-T01'de resmi Modelltest'lerden teyit edilecek. Kâğıt sürümde süre **bölüm başınadır** (görev başına değil); bkz. §8 `timing_scope`.
+Kaynak: [research/02-papierbasierter-testdaf-analizi.md](research/02-papierbasierter-testdaf-analizi.md). `exam_format: papier`. Bölüm süreleri, item ve dinleme sayıları P16-T01'de (2026-12-13) teyit edildi. Kalan ⚠️ işaretlerinin nedeni araştırma dokümanında yazıyor. Bölüm süreleri kodda: `PAPIER_SECTIONS` (`api/app/content/task_type_rules.py`). Kâğıt sürümde süre **bölüm başınadır** (görev başına değil); bkz. §8 `timing_scope`.
 
 | Kod | Bölüm | Görev | Item tipi | Item | Not |
 |---|---|---|---|---|---|
 | LV-1 | Leseverstehen (60 dk) | Kısa metinleri eşleştirme | `match` | 10 | |
-| LV-2 | Leseverstehen | Gazete metni, Multiple-Choice | `single_choice` (3 seçenek ⚠️) | 10 | |
-| LV-3 | Leseverstehen | Akademik metin, Ja / Nein / Text sagt dazu nichts | `single_choice` (3 sabit seçenek) | 10 | |
+| LV-2 | Leseverstehen | Gazete metni, Multiple-Choice | `single_choice` (3 seçenek ⚠️ PDF'ten teyit bekliyor) | 10 | |
+| LV-3 | Leseverstehen | Akademik metin, Ja / Nein / Text sagt dazu nichts | `single_choice` (3 sabit seçenek) | 10 | 50. dk'dan sonra 10 dk aktarma |
 | HV-1 | Hörverstehen (~40 dk) | Diyalog, kısa cevap | `short_answer` | 8 | 1× dinleme |
 | HV-2 | Hörverstehen | Röportaj, Richtig / Falsch | `single_choice` (2 seçenek) | 10 | 1× dinleme |
-| HV-3 | Hörverstehen | Ders/röportaj, kısa cevap | `short_answer` | 7 | **2×** dinleme |
+| HV-3 | Hörverstehen | Ders/röportaj, kısa cevap | `short_answer` | 7 | **2×** dinleme · sonunda 10 dk aktarma |
 | SA-1 | Schriftlicher Ausdruck (60 dk) | Grafik betimleme + argümantasyon | `open_text` | – | Kelime sınırı yok, gerçek sınavda el yazısı |
-| MA-1…7 | Mündlicher Ausdruck (~35 dk) | 7 konuşma görevi | `speech` | – | Görevler ve hazırlık/konuşma süreleri ⚠️ |
+| MA-1…7 | Mündlicher Ausdruck (~35 dk) | 7 konuşma görevi | `speech` | – | Hazırlık/konuşma süreleri ⚠️ (P16-T06'dan önce PDF'ten) |
 
 ## 5. Item tipleri
 
