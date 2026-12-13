@@ -1,0 +1,235 @@
+# Automatisch erzeugt aus content-inbox/mert/Mert – Kelime kartları – A1 Wohnen.md (app/cards/import_inbox.py)
+id: a1-wohnen
+title: Wohnen
+level: A1
+topics:
+- wohnen
+position: 20
+meta:
+  author: Mert Mirzaoğlu
+  review_status: format_reviewed
+  source: content-inbox/mert/Mert – Kelime kartları – A1 Wohnen.md
+sections:
+- title: Räume und Gebäude
+  tip_tr: '-zimmer ile biten bütün kelimeler "das"dır (das Schlafzimmer, das Wohnzimmer). Birleşik isimlerde
+    artikeli her zaman son kelime belirler. Bad''in çoğulunda umlaut var: die Bäder.'
+  cards:
+  - n: 1
+    word: Wohnung
+    article: die
+    plural: die Wohnungen
+    pos: Nomen
+    definition: mehrere Räume, in denen man lebt, oft in einem Haus mit vielen Wohnungen
+    example: Meine Wohnung hat drei Zimmer.
+    translation_tr: daire, ev
+  - n: 2
+    word: Haus
+    article: das
+    plural: die Häuser
+    pos: Nomen
+    definition: ein Gebäude, in dem Menschen wohnen
+    example: Das Haus hat einen kleinen Garten.
+    translation_tr: ev, bina
+  - n: 3
+    word: Zimmer
+    article: das
+    plural: die Zimmer
+    pos: Nomen
+    definition: ein Raum in einer Wohnung oder in einem Haus
+    example: Mein Zimmer ist klein, aber schön.
+    translation_tr: oda
+  - n: 4
+    word: Küche
+    article: die
+    plural: die Küchen
+    pos: Nomen
+    definition: der Raum, in dem man kocht
+    example: In der Küche steht ein großer Tisch.
+    translation_tr: mutfak
+  - n: 5
+    word: Bad
+    article: das
+    plural: die Bäder
+    pos: Nomen
+    definition: der Raum mit Dusche oder Badewanne und Waschbecken
+    example: Das Bad ist neben dem Schlafzimmer.
+    translation_tr: banyo
+  - n: 6
+    word: Schlafzimmer
+    article: das
+    plural: die Schlafzimmer
+    pos: Nomen
+    definition: der Raum, in dem man schläft
+    example: Im Schlafzimmer steht ein großes Bett.
+    translation_tr: yatak odası
+  - n: 7
+    word: Wohnzimmer
+    article: das
+    plural: die Wohnzimmer
+    pos: Nomen
+    definition: der Raum, in dem man sitzt, fernsieht oder Gäste trifft
+    example: Am Abend sehen wir im Wohnzimmer fern.
+    translation_tr: oturma odası
+  - n: 8
+    word: Balkon
+    article: der
+    plural: die Balkone
+    pos: Nomen
+    definition: ein kleiner Platz draußen an der Wohnung
+    example: Im Sommer frühstücke ich auf dem Balkon.
+    translation_tr: balkon
+- title: Möbel und Dinge
+  tip_tr: Tek heceli "der" kelimelerinin çoğu çoğulda umlaut ve -e alır (der Stuhl → die Stühle, der Schrank
+    → die Schränke). -er ile biten "das" kelimeleri çoğulda hiç değişmez (das Fenster → die Fenster, das
+    Zimmer → die Zimmer).
+  cards:
+  - n: 9
+    word: Tisch
+    article: der
+    plural: die Tische
+    pos: Nomen
+    definition: ein Möbelstück, an dem man isst oder arbeitet
+    example: Der Tisch steht in der Küche.
+    translation_tr: masa
+  - n: 10
+    word: Stuhl
+    article: der
+    plural: die Stühle
+    pos: Nomen
+    definition: ein Möbelstück, auf dem eine Person sitzt
+    example: Am Tisch stehen vier Stühle.
+    translation_tr: sandalye
+  - n: 11
+    word: Bett
+    article: das
+    plural: die Betten
+    pos: Nomen
+    definition: ein Möbelstück, in dem man schläft
+    example: Das Bett ist sehr bequem.
+    translation_tr: yatak
+  - n: 12
+    word: Schrank
+    article: der
+    plural: die Schränke
+    pos: Nomen
+    definition: ein großes Möbelstück für Kleidung oder Geschirr
+    example: Meine Kleidung ist im Schrank.
+    translation_tr: dolap
+  - n: 13
+    word: Sofa
+    article: das
+    plural: die Sofas
+    pos: Nomen
+    definition: ein bequemes Möbelstück, auf dem mehrere Personen sitzen
+    example: Wir sitzen auf dem Sofa und lesen.
+    translation_tr: kanepe
+  - n: 14
+    word: Lampe
+    article: die
+    plural: die Lampen
+    pos: Nomen
+    definition: ein Gegenstand, der Licht macht
+    example: Die Lampe über dem Tisch ist neu.
+    translation_tr: lamba
+  - n: 15
+    word: Fenster
+    article: das
+    plural: die Fenster
+    pos: Nomen
+    definition: eine Öffnung mit Glas in der Wand
+    example: Kannst du bitte das Fenster aufmachen?
+    translation_tr: pencere
+  - n: 16
+    word: Tür
+    article: die
+    plural: die Türen
+    pos: Nomen
+    definition: man öffnet sie, wenn man in einen Raum geht
+    example: Die Tür ist zu.
+    translation_tr: kapı
+- title: Menschen und Geld
+  tip_tr: 'Kadın için sona -in eklenir (der Nachbar → die Nachbarin). Miete hep ay üzerinden düşünülür:
+    "im Monat" = ayda.'
+  cards:
+  - n: 17
+    word: Miete
+    article: die
+    plural: die Mieten
+    pos: Nomen
+    definition: das Geld, das man jeden Monat für die Wohnung bezahlt
+    example: Die Miete kostet 600 Euro im Monat.
+    translation_tr: kira
+  - n: 18
+    word: Nachbar
+    article: der
+    plural: die Nachbarn
+    pos: Nomen
+    definition: 'eine Person, die im selben Haus oder nebenan wohnt (Frau: die Nachbarin)'
+    example: Mein Nachbar ist sehr nett.
+    translation_tr: komşu
+- title: Verben
+  tip_tr: 'umziehen ve aufräumen ayrılan fiillerdir. Ön ek (um-, auf-) cümlenin en sonuna gider: Ich ziehe
+    um. Ich räume auf. Ayrıca "wohnen" nerede oturduğunu söyler (Ich wohne in Berlin), "leben" ise genel
+    olarak yaşamak demektir.'
+  cards:
+  - n: 19
+    word: wohnen
+    article: null
+    plural: null
+    pos: Verb
+    definition: in einer Wohnung oder in einem Haus leben
+    example: Ich wohne in Berlin.
+    translation_tr: oturmak, yaşamak
+  - n: 20
+    word: mieten
+    article: null
+    plural: null
+    pos: Verb
+    definition: eine Wohnung benutzen und dafür jeden Monat Geld bezahlen
+    example: Wir mieten eine Wohnung im Zentrum.
+    translation_tr: kiralamak
+  - n: 21
+    word: umziehen
+    article: null
+    plural: null
+    pos: Verb (trennbar)
+    definition: in eine neue Wohnung gehen und dort leben
+    example: Nächste Woche ziehe ich um.
+    translation_tr: taşınmak
+  - n: 22
+    word: aufräumen
+    article: null
+    plural: null
+    pos: Verb (trennbar)
+    definition: Ordnung machen, alles an seinen Platz legen
+    example: Am Samstag räume ich mein Zimmer auf.
+    translation_tr: toplamak, düzenlemek
+- title: Adjektive
+  tip_tr: '"gemütlich" kelimesinin tam bir Türkçe karşılığı yok. Sıcak, huzurlu bir ev ortamını anlatır
+    ve Almanlar bu kelimeyi çok sever. Sıfat isimden önce gelirse ek alır: eine ruhige Straße, ein helles
+    Zimmer.'
+  cards:
+  - n: 23
+    word: hell
+    article: null
+    plural: null
+    pos: Adjektiv
+    definition: mit viel Licht
+    example: Das Wohnzimmer ist sehr hell.
+    translation_tr: aydınlık
+  - n: 24
+    word: ruhig
+    article: null
+    plural: null
+    pos: Adjektiv
+    definition: ohne Lärm, leise
+    example: Die Wohnung liegt in einer ruhigen Straße.
+    translation_tr: sakin
+  - n: 25
+    word: gemütlich
+    article: null
+    plural: null
+    pos: Adjektiv
+    definition: so schön und warm, dass man sich wohlfühlt
+    example: Unser Wohnzimmer ist sehr gemütlich.
+    translation_tr: rahat, sıcak (ortam)

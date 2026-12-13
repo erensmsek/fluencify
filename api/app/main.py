@@ -9,6 +9,7 @@ from starlette.types import Scope
 
 from app.attempts.router import router as attempts_router
 from app.auth.router import router as auth_router
+from app.cards.router import router as cards_router
 from app.classes.router import hausaufgaben_router, klassen_router
 from app.classes.router import router as lehrkraft_router
 from app.content.router import router as content_router
@@ -40,6 +41,7 @@ app.include_router(klassen_router)  # P08 (A4)
 app.include_router(hausaufgaben_router)  # P08 (A4)
 app.include_router(quiz_router)  # P12 (A4)
 app.include_router(quiz_live_router)  # P12 (A4)
+app.include_router(cards_router)
 
 
 class MediaFiles(StaticFiles):

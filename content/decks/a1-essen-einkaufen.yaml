@@ -1,0 +1,235 @@
+# Automatisch erzeugt aus content-inbox/mert/Mert – Kelime kartları – A1 Essen und Einkaufen.md (app/cards/import_inbox.py)
+id: a1-essen-einkaufen
+title: Essen und Einkaufen
+level: A1
+topics:
+- essen
+- einkaufen
+position: 10
+meta:
+  author: Mert Mirzaoğlu
+  review_status: format_reviewed
+  source: content-inbox/mert/Mert – Kelime kartları – A1 Essen und Einkaufen.md
+sections:
+- title: Lebensmittel
+  tip_tr: 'Milch, Fleisch, Gemüse, Obst ve Wasser sayılamaz, genelde çoğulları kullanılmaz. "Viel Obst"
+    denir, "ein Obst" denmez. Tek bir meyve için adını söyle: ein Apfel. -chen ile biten kelimeler her
+    zaman "das"dır ve çoğulda değişmez: das Brötchen → die Brötchen.'
+  cards:
+  - n: 1
+    word: Brot
+    article: das
+    plural: die Brote
+    pos: Nomen
+    definition: ein Lebensmittel aus Mehl, das man beim Bäcker kauft
+    example: Zum Frühstück esse ich Brot mit Käse.
+    translation_tr: ekmek
+  - n: 2
+    word: Brötchen
+    article: das
+    plural: die Brötchen
+    pos: Nomen
+    definition: ein kleines, rundes Brot
+    example: Am Sonntag hole ich frische Brötchen.
+    translation_tr: küçük ekmek
+  - n: 3
+    word: Käse
+    article: der
+    plural: die Käse
+    pos: Nomen
+    definition: ein Lebensmittel aus Milch
+    example: Der Käse aus Holland schmeckt gut.
+    translation_tr: peynir
+  - n: 4
+    word: Milch
+    article: die
+    plural: null
+    pos: Nomen
+    definition: ein weißes Getränk, zum Beispiel von der Kuh
+    example: Ich trinke Kaffee mit Milch.
+    translation_tr: süt
+  - n: 5
+    word: Ei
+    article: das
+    plural: die Eier
+    pos: Nomen
+    definition: Hühner legen es; man kann es kochen oder braten
+    example: Ich esse jeden Morgen ein Ei.
+    translation_tr: yumurta
+  - n: 6
+    word: Apfel
+    article: der
+    plural: die Äpfel
+    pos: Nomen
+    definition: eine runde Frucht, rot, grün oder gelb
+    example: Der Apfel ist süß.
+    translation_tr: elma
+  - n: 7
+    word: Kartoffel
+    article: die
+    plural: die Kartoffeln
+    pos: Nomen
+    definition: ein Gemüse, das in der Erde wächst
+    example: Heute gibt es Kartoffeln mit Fleisch.
+    translation_tr: patates
+  - n: 8
+    word: Fleisch
+    article: das
+    plural: null
+    pos: Nomen
+    definition: Essen von Tieren, zum Beispiel von Rind oder Huhn
+    example: Mein Bruder isst kein Fleisch.
+    translation_tr: et
+  - n: 9
+    word: Gemüse
+    article: das
+    plural: null
+    pos: Nomen
+    definition: Pflanzen, die man isst, zum Beispiel Karotten oder Zwiebeln
+    example: Gemüse ist gesund.
+    translation_tr: sebze
+  - n: 10
+    word: Obst
+    article: das
+    plural: null
+    pos: Nomen
+    definition: süße Früchte wie Äpfel, Bananen oder Orangen
+    example: Ich kaufe jeden Tag frisches Obst.
+    translation_tr: meyve
+  - n: 11
+    word: Wasser
+    article: das
+    plural: null
+    pos: Nomen
+    definition: ein Getränk ohne Farbe und ohne Geschmack
+    example: Ein Glas Wasser, bitte.
+    translation_tr: su
+- title: Mahlzeiten
+  tip_tr: 'Üç öğünün üçü de "das"dır. "Kahvaltıda" demek için "zum" kullanılır: zum Frühstück, zum Mittagessen,
+    zum Abendessen.'
+  cards:
+  - n: 12
+    word: Frühstück
+    article: das
+    plural: null
+    pos: Nomen
+    definition: das erste Essen am Morgen
+    example: Das Frühstück ist um acht Uhr.
+    translation_tr: kahvaltı
+  - n: 13
+    word: Mittagessen
+    article: das
+    plural: null
+    pos: Nomen
+    definition: das Essen in der Mitte des Tages
+    example: In der Mensa gibt es ein günstiges Mittagessen.
+    translation_tr: öğle yemeği
+  - n: 14
+    word: Abendessen
+    article: das
+    plural: null
+    pos: Nomen
+    definition: das Essen am Abend
+    example: Zum Abendessen koche ich Suppe.
+    translation_tr: akşam yemeği
+- title: Einkaufen
+  tip_tr: 'Miktar söylerken Türkçedeki gibi araya bir şey girmez: eine Flasche Wasser (bir şişe su), zwei
+    Kilo Äpfel (iki kilo elma). "Kilo" sayıdan sonra çoğul eki almaz. Fiyat sormak için: "Was kostet das?"
+    ya da "Wie viel kostet das?"'
+  cards:
+  - n: 15
+    word: Supermarkt
+    article: der
+    plural: die Supermärkte
+    pos: Nomen
+    definition: ein großes Geschäft für Lebensmittel und andere Dinge
+    example: Der Supermarkt ist bis 22 Uhr offen.
+    translation_tr: süpermarket
+  - n: 16
+    word: Kasse
+    article: die
+    plural: die Kassen
+    pos: Nomen
+    definition: dort bezahlt man im Geschäft
+    example: Bitte bezahlen Sie an der Kasse.
+    translation_tr: kasa
+  - n: 17
+    word: Preis
+    article: der
+    plural: die Preise
+    pos: Nomen
+    definition: so viel Geld kostet etwas
+    example: Der Preis ist zu hoch.
+    translation_tr: fiyat
+  - n: 18
+    word: Flasche
+    article: die
+    plural: die Flaschen
+    pos: Nomen
+    definition: ein Gefäß aus Glas oder Plastik für Getränke
+    example: Ich kaufe zwei Flaschen Wasser.
+    translation_tr: şişe
+  - n: 19
+    word: Kilo
+    article: das
+    plural: die Kilo
+    pos: Nomen
+    definition: 1000 Gramm
+    example: Ein Kilo Tomaten kostet drei Euro.
+    translation_tr: kilo
+- title: Verben
+  tip_tr: '"essen" düzensizdir: ich esse, du isst, er/sie isst. Bir kelime ailesi: kaufen (satın almak),
+    verkaufen (satmak), einkaufen (alışveriş yapmak).'
+  cards:
+  - n: 20
+    word: kaufen
+    article: null
+    plural: null
+    pos: Verb
+    definition: etwas für Geld bekommen
+    example: Ich kaufe Brot und Milch.
+    translation_tr: satın almak
+  - n: 21
+    word: kochen
+    article: null
+    plural: null
+    pos: Verb
+    definition: Essen warm machen und zubereiten
+    example: Mein Vater kocht heute Nudeln.
+    translation_tr: pişirmek, yemek yapmak
+  - n: 22
+    word: essen
+    article: null
+    plural: null
+    pos: Verb
+    definition: Essen in den Mund nehmen (du isst, er isst)
+    example: Was isst du gern?
+    translation_tr: yemek yemek
+  - n: 23
+    word: trinken
+    article: null
+    plural: null
+    pos: Verb
+    definition: ein Getränk zu sich nehmen
+    example: Ich trinke morgens Tee.
+    translation_tr: içmek
+  - n: 24
+    word: bezahlen
+    article: null
+    plural: null
+    pos: Verb
+    definition: Geld für etwas geben
+    example: Kann ich mit Karte bezahlen?
+    translation_tr: ödemek
+- title: Adjektive
+  tip_tr: '"lecker" günlük konuşma dilidir. Restoranda ya da resmî ortamda "Das schmeckt sehr gut." demek
+    daha kibar olur.'
+  cards:
+  - n: 25
+    word: lecker
+    article: null
+    plural: null
+    pos: Adjektiv
+    definition: schmeckt sehr gut
+    example: Die Suppe ist sehr lecker!
+    translation_tr: lezzetli

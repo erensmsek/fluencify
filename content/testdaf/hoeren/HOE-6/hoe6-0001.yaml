@@ -1,0 +1,98 @@
+id: hoe6-0001
+schema_version: 1
+task_type: HOE-6
+exam_format: digital
+skill: hoeren
+level: B1
+topics: [hochschule_alltag, reisen]
+title: "Ein Semester in Finnland"
+instructions: >-
+  Sie hören ein Interview aus dem Hochschulradio. Lesen Sie zuerst die Aufgaben. Hören Sie dann
+  das Interview und wählen Sie bei jeder Aufgabe die richtige Antwort.
+timing:
+  work_seconds: 300
+  preview_seconds: 60
+  review_seconds: 30
+  listen_count: 1
+stimulus:
+  - id: s1
+    kind: audio
+    title: "Campus Radio: Ein Semester in Finnland"
+    # Erzeugt mit tools/tts_generate.py aus content/media/_sources/hoe6-0001.yaml (P03-T08).
+    src: audio/hoe6-0001.mp3
+    transcript: |
+      Moderatorin: Hallo und willkommen bei „Campus Radio“. Heute ist Lukas bei mir im Studio. Lukas studiert Maschinenbau und war im letzten Wintersemester in Finnland, an einer Hochschule in Tampere. Hallo Lukas!
+      Lukas: Hallo, danke für die Einladung.
+      Moderatorin: Warum hast du dich eigentlich für Finnland entschieden? Viele Studierende gehen ja lieber nach Spanien oder Italien.
+      Lukas: Das stimmt. Am Anfang wollte ich auch nach Spanien. Aber dann hat mir ein Professor erzählt, dass die Hochschule in Tampere sehr moderne Labore hat. Und genau das war für mein Studium wichtig. Das Wetter war für mich nicht so wichtig.
+      Moderatorin: Und wie war das Wetter dann wirklich?
+      Lukas: Kalt und dunkel! Im Dezember war es nur ungefähr fünf Stunden am Tag hell. Das war am Anfang schwierig. Aber die Finnen haben eine gute Lösung: Sie gehen in die Sauna. Fast jedes Studentenwohnheim hat eine eigene Sauna, und man trifft dort viele Leute.
+      Moderatorin: Wie hast du denn mit den Leuten gesprochen? Kannst du Finnisch?
+      Lukas: Nein, leider nur ein paar Wörter, zum Beispiel „Kiitos“, das heißt „Danke“. Alle meine Kurse waren auf Englisch. Und die meisten Finnen sprechen sehr gut Englisch, auch im Supermarkt oder im Bus. Ich habe trotzdem einen Finnischkurs für Anfänger gemacht. Der war kostenlos, und ich fand die Sprache sehr interessant, aber auch sehr schwer.
+      Moderatorin: Was war denn an der Hochschule anders als hier?
+      Lukas: Vor allem die Prüfungen. Hier schreiben wir am Ende vom Semester eine große Klausur. In Finnland gab es in jedem Kurs viele kleine Aufgaben und Projekte. Man arbeitet oft in Gruppen. Das war am Anfang viel Arbeit, aber am Ende hatte ich weniger Stress, weil es keine große Prüfung gab.
+      Moderatorin: Und was war teuer, was war billig?
+      Lukas: Das Essen in der Mensa war sehr günstig, ein Mittagessen hat nur knapp drei Euro gekostet. Teuer war das Essen im Supermarkt, besonders Obst und Gemüse. Mein Zimmer im Wohnheim war dagegen nicht teurer als in Deutschland.
+      Moderatorin: Würdest du anderen Studierenden ein Semester in Finnland empfehlen?
+      Lukas: Auf jeden Fall! Aber man sollte warme Kleidung mitnehmen und sich früh bewerben. Die Plätze sind sehr beliebt und deshalb oft schnell weg.
+      Moderatorin: Vielen Dank, Lukas, und alles Gute!
+items:
+  - id: i1
+    type: single_choice
+    prompt: "Warum hat sich Lukas für Finnland entschieden?"
+    options:
+      - {id: a, text: "Weil er kaltes Wetter mag."}
+      - {id: b, text: "Weil die Hochschule moderne Labore hat."}
+      - {id: c, text: "Weil es in Spanien keine Plätze mehr gab."}
+      - {id: d, text: "Weil er Finnisch lernen wollte."}
+    answer: b
+    explanation: "„dass die Hochschule in Tampere sehr moderne Labore hat. Und genau das war für mein Studium wichtig.“"
+  - id: i2
+    type: single_choice
+    prompt: "Was erzählt Lukas über den Winter?"
+    options:
+      - {id: a, text: "Es war nur wenige Stunden am Tag hell."}
+      - {id: b, text: "Es war wärmer, als er gedacht hatte."}
+      - {id: c, text: "Er war im Winter oft allein."}
+      - {id: d, text: "Die Sauna im Wohnheim war sehr teuer."}
+    answer: a
+    explanation: "„Im Dezember war es nur ungefähr fünf Stunden am Tag hell.“"
+  - id: i3
+    type: single_choice
+    prompt: "Was sagt Lukas über die Sprache?"
+    options:
+      - {id: a, text: "Seine Kurse waren auf Finnisch."}
+      - {id: b, text: "Er spricht inzwischen gut Finnisch."}
+      - {id: c, text: "Er hat einen kostenlosen Finnischkurs besucht."}
+      - {id: d, text: "Die meisten Finnen sprechen kaum Englisch."}
+    answer: c
+    explanation: "„Ich habe trotzdem einen Finnischkurs für Anfänger gemacht. Der war kostenlos“"
+  - id: i4
+    type: single_choice
+    prompt: "Wie waren die Prüfungen in Finnland?"
+    options:
+      - {id: a, text: "Es gab eine große Klausur am Ende des Semesters."}
+      - {id: b, text: "Es gab viele kleine Aufgaben und Projekte."}
+      - {id: c, text: "Alle Prüfungen waren mündlich."}
+      - {id: d, text: "Gruppenarbeit war nicht erlaubt."}
+    answer: b
+    explanation: "„In Finnland gab es in jedem Kurs viele kleine Aufgaben und Projekte.“"
+  - id: i5
+    type: single_choice
+    prompt: "Was war in Finnland günstig?"
+    options:
+      - {id: a, text: "Das Essen in der Mensa."}
+      - {id: b, text: "Obst und Gemüse im Supermarkt."}
+      - {id: c, text: "Das Zimmer im Wohnheim im Vergleich zu Deutschland."}
+      - {id: d, text: "Die warme Kleidung."}
+    answer: a
+    explanation: "„Das Essen in der Mensa war sehr günstig“. Das Zimmer war „nicht teurer als in Deutschland“, also nicht günstiger."
+scoring:
+  mode: auto
+strategy_id: HOE-6
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-13

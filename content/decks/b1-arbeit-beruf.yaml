@@ -1,0 +1,222 @@
+# Automatisch erzeugt aus content-inbox/mert/Mert – Kelime kartları – B1 Arbeit und Beruf.md (app/cards/import_inbox.py)
+id: b1-arbeit-beruf
+title: Arbeit und Beruf
+level: B1
+topics:
+- arbeit
+position: 40
+meta:
+  author: Mert Mirzaoğlu
+  review_status: format_reviewed
+  source: content-inbox/mert/Mert – Kelime kartları – B1 Arbeit und Beruf.md
+sections:
+- title: Stellensuche
+  tip_tr: null
+  cards:
+  - n: 1
+    word: Beruf
+    article: der
+    plural: die Berufe
+    pos: Nomen
+    definition: die Arbeit, die man gelernt hat und mit der man Geld verdient
+    example: Was sind Sie von Beruf?
+    translation_tr: meslek
+  - n: 2
+    word: Stelle
+    article: die
+    plural: die Stellen
+    pos: Nomen
+    definition: ein Arbeitsplatz in einer Firma
+    example: Ich habe eine neue Stelle bei einer Bank.
+    translation_tr: iş, pozisyon
+  - n: 3
+    word: Bewerbung
+    article: die
+    plural: die Bewerbungen
+    pos: Nomen
+    definition: ein Brief mit Unterlagen, mit dem man sich um eine Stelle bemüht
+    example: Ich habe meine Bewerbung per E-Mail geschickt.
+    translation_tr: iş başvurusu
+  - n: 4
+    word: Lebenslauf
+    article: der
+    plural: die Lebensläufe
+    pos: Nomen
+    definition: eine Übersicht über die Ausbildung und Berufserfahrung einer Person
+    example: Bitte schicken Sie uns Ihren Lebenslauf.
+    translation_tr: özgeçmiş (CV)
+  - n: 5
+    word: Vorstellungsgespräch
+    article: das
+    plural: die Vorstellungsgespräche
+    pos: Nomen
+    definition: ein Gespräch mit der Firma, bevor man eine Stelle bekommt
+    example: Morgen habe ich ein Vorstellungsgespräch.
+    translation_tr: iş görüşmesi
+  - n: 6
+    word: Erfahrung
+    article: die
+    plural: die Erfahrungen
+    pos: Nomen
+    definition: Wissen, das man durch Arbeit oder Erlebnisse bekommen hat
+    example: Ich habe drei Jahre Erfahrung im Verkauf.
+    translation_tr: deneyim
+  - n: 7
+    word: Ausbildung
+    article: die
+    plural: die Ausbildungen
+    pos: Nomen
+    definition: eine Zeit, in der man einen Beruf lernt
+    example: Sie macht eine Ausbildung zur Krankenpflegerin.
+    translation_tr: mesleki eğitim
+  - n: 8
+    word: sich bewerben
+    article: null
+    plural: null
+    pos: Verb (reflexiv)
+    definition: um eine Stelle bitten (sich bei einer Firma um eine Stelle bewerben)
+    example: Ich bewerbe mich bei einer Softwarefirma.
+    translation_tr: başvurmak
+  - n: 9
+    word: einstellen
+    article: null
+    plural: null
+    pos: Verb (trennbar)
+    definition: jemandem eine Stelle geben
+    example: Die Firma stellt zehn neue Mitarbeiter ein.
+    translation_tr: işe almak
+- title: Am Arbeitsplatz
+  tip_tr: null
+  cards:
+  - n: 10
+    word: Arbeitgeber
+    article: der
+    plural: die Arbeitgeber
+    pos: Nomen
+    definition: eine Person oder Firma, die Menschen Arbeit gibt
+    example: Mein Arbeitgeber bezahlt mir das Busticket.
+    translation_tr: işveren
+  - n: 11
+    word: Kollege
+    article: der
+    plural: die Kollegen
+    pos: Nomen
+    definition: 'eine Person, mit der man zusammenarbeitet (Frau: die Kollegin)'
+    example: Meine Kollegen sind sehr hilfsbereit.
+    translation_tr: iş arkadaşı
+  - n: 12
+    word: Chef
+    article: der
+    plural: die Chefs
+    pos: Nomen
+    definition: 'die Person, die in einer Firma oder Abteilung entscheidet (Frau: die Chefin)'
+    example: Die Chefin hat heute viele Termine.
+    translation_tr: patron, şef
+  - n: 13
+    word: Firma
+    article: die
+    plural: die Firmen
+    pos: Nomen
+    definition: ein Unternehmen, das Produkte herstellt oder verkauft
+    example: Die Firma hat 200 Mitarbeiter.
+    translation_tr: firma, şirket
+  - n: 14
+    word: Kunde
+    article: der
+    plural: die Kunden
+    pos: Nomen
+    definition: 'eine Person, die etwas kauft oder einen Service bekommt (Frau: die Kundin)'
+    example: Der Kunde ist mit dem Service zufrieden.
+    translation_tr: müşteri
+  - n: 15
+    word: Besprechung
+    article: die
+    plural: die Besprechungen
+    pos: Nomen
+    definition: ein Treffen bei der Arbeit, bei dem man über Themen spricht
+    example: Die Besprechung beginnt um zehn Uhr.
+    translation_tr: toplantı
+  - n: 16
+    word: Termin
+    article: der
+    plural: die Termine
+    pos: Nomen
+    definition: eine feste Zeit für ein Treffen
+    example: Um 14 Uhr habe ich einen Termin beim Kunden.
+    translation_tr: randevu
+  - n: 17
+    word: zuständig
+    article: null
+    plural: null
+    pos: Adjektiv
+    definition: man hat die Aufgabe und die Verantwortung für etwas (zuständig für)
+    example: Frau Klein ist für die Bewerbungen zuständig.
+    translation_tr: sorumlu, yetkili
+- title: Vertrag, Zeit und Geld
+  tip_tr: '"der Kollege" ve "der Kunde" Nominativ dışında hep -n alır: Ich frage den Kollegen. Ich helfe
+    dem Kunden.'
+  cards:
+  - n: 18
+    word: Arbeitsvertrag
+    article: der
+    plural: die Arbeitsverträge
+    pos: Nomen
+    definition: ein Dokument mit den Regeln für eine Stelle, zum Beispiel Gehalt und Arbeitszeit
+    example: Lesen Sie den Arbeitsvertrag genau durch.
+    translation_tr: iş sözleşmesi
+  - n: 19
+    word: Gehalt
+    article: das
+    plural: die Gehälter
+    pos: Nomen
+    definition: das Geld, das man jeden Monat für seine Arbeit bekommt
+    example: Das Gehalt kommt am Monatsende.
+    translation_tr: maaş
+  - n: 20
+    word: verdienen
+    article: null
+    plural: null
+    pos: Verb
+    definition: Geld für seine Arbeit bekommen
+    example: Wie viel verdient man als Ingenieur?
+    translation_tr: kazanmak
+  - n: 21
+    word: Überstunde
+    article: die
+    plural: die Überstunden
+    pos: Nomen
+    definition: eine Stunde, die man mehr als normal arbeitet
+    example: Diese Woche habe ich fünf Überstunden gemacht.
+    translation_tr: fazla mesai
+  - n: 22
+    word: Vollzeit
+    article: die
+    plural: null
+    pos: Nomen
+    definition: man arbeitet die ganze Woche, etwa 40 Stunden
+    example: Meine Schwester arbeitet in Vollzeit.
+    translation_tr: tam zamanlı
+  - n: 23
+    word: Teilzeit
+    article: die
+    plural: null
+    pos: Nomen
+    definition: man arbeitet weniger Stunden als normal
+    example: Während des Studiums arbeite ich in Teilzeit.
+    translation_tr: yarı zamanlı
+  - n: 24
+    word: kündigen
+    article: null
+    plural: null
+    pos: Verb
+    definition: einen Arbeitsvertrag beenden
+    example: Er hat seine Stelle gekündigt.
+    translation_tr: istifa etmek, işten çıkarmak
+  - n: 25
+    word: selbstständig
+    article: null
+    plural: null
+    pos: Adjektiv
+    definition: man hat eine eigene Firma und keinen Chef
+    example: Mein Onkel ist seit fünf Jahren selbstständig.
+    translation_tr: serbest çalışan, kendi işinin sahibi

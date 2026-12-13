@@ -1,0 +1,135 @@
+id: hoe7-0001
+schema_version: 1
+task_type: HOE-7
+exam_format: digital
+skill: hoeren
+level: B1
+topics: [hochschule_alltag, essen]
+title: "Durchsage: Die Mensa wird renoviert"
+instructions: >-
+  Sie hören einen kurzen Text und lesen gleichzeitig mit. Vier Wörter im Text stimmen nicht mit
+  dem überein, was Sie hören. Klicken Sie diese vier Wörter an.
+timing:
+  work_seconds: 120
+  preview_seconds: 20
+  review_seconds: 20
+  listen_count: 1
+stimulus:
+  - id: s1
+    kind: audio
+    title: "Durchsage: Die Mensa wird renoviert"
+    # Erzeugt mit tools/tts_generate.py aus content/media/_sources/hoe7-0001.yaml (P03-T08).
+    src: audio/hoe7-0001.mp3
+    transcript: |
+      Sprecherin: Liebe Gäste, die Mensa am Campus Nord ist wegen Bauarbeiten vom ersten bis zum fünfzehnten März geschlossen. In dieser Zeit können Sie in der Cafeteria im Gebäude C essen. Dort gibt es jeden Tag zwei warme Gerichte, eines davon ist vegetarisch. Die Cafeteria ist von elf bis fünfzehn Uhr geöffnet. Bitte beachten Sie, dass Sie dort nur mit Ihrer Mensakarte bezahlen können, Bargeld wird nicht angenommen. Wer noch keine Karte hat, bekommt sie kostenlos an der Information im Erdgeschoss. Wir freuen uns, Sie nach den Bauarbeiten wieder in der renovierten Mensa begrüßen zu dürfen.
+items:
+  - id: i1
+    type: text_select
+    prompt: "Klicken Sie auf die vier Wörter, die anders gesprochen werden."
+    segments:
+      - {id: w1, text: "Liebe"}
+      - {id: w2, text: "Gäste,"}
+      - {id: w3, text: "die"}
+      - {id: w4, text: "Mensa"}
+      - {id: w5, text: "am"}
+      - {id: w6, text: "Campus"}
+      - {id: w7, text: "Nord"}
+      - {id: w8, text: "ist"}
+      - {id: w9, text: "wegen"}
+      - {id: w10, text: "Bauarbeiten"}
+      - {id: w11, text: "vom"}
+      - {id: w12, text: "ersten"}
+      - {id: w13, text: "bis"}
+      - {id: w14, text: "zum"}
+      - {id: w15, text: "zwanzigsten"}
+      - {id: w16, text: "März"}
+      - {id: w17, text: "geschlossen."}
+      - {id: w18, text: "In"}
+      - {id: w19, text: "dieser"}
+      - {id: w20, text: "Zeit"}
+      - {id: w21, text: "können"}
+      - {id: w22, text: "Sie"}
+      - {id: w23, text: "in"}
+      - {id: w24, text: "der"}
+      - {id: w25, text: "Cafeteria"}
+      - {id: w26, text: "im"}
+      - {id: w27, text: "Gebäude"}
+      - {id: w28, text: "C"}
+      - {id: w29, text: "essen."}
+      - {id: w30, text: "Dort"}
+      - {id: w31, text: "gibt"}
+      - {id: w32, text: "es"}
+      - {id: w33, text: "jeden"}
+      - {id: w34, text: "Tag"}
+      - {id: w35, text: "zwei"}
+      - {id: w36, text: "warme"}
+      - {id: w37, text: "Gerichte,"}
+      - {id: w38, text: "eines"}
+      - {id: w39, text: "davon"}
+      - {id: w40, text: "ist"}
+      - {id: w41, text: "vegan."}
+      - {id: w42, text: "Die"}
+      - {id: w43, text: "Cafeteria"}
+      - {id: w44, text: "ist"}
+      - {id: w45, text: "von"}
+      - {id: w46, text: "zwölf"}
+      - {id: w47, text: "bis"}
+      - {id: w48, text: "fünfzehn"}
+      - {id: w49, text: "Uhr"}
+      - {id: w50, text: "geöffnet."}
+      - {id: w51, text: "Bitte"}
+      - {id: w52, text: "beachten"}
+      - {id: w53, text: "Sie,"}
+      - {id: w54, text: "dass"}
+      - {id: w55, text: "Sie"}
+      - {id: w56, text: "dort"}
+      - {id: w57, text: "nur"}
+      - {id: w58, text: "mit"}
+      - {id: w59, text: "Ihrer"}
+      - {id: w60, text: "Mensakarte"}
+      - {id: w61, text: "bezahlen"}
+      - {id: w62, text: "können,"}
+      - {id: w63, text: "Bargeld"}
+      - {id: w64, text: "wird"}
+      - {id: w65, text: "nicht"}
+      - {id: w66, text: "angenommen."}
+      - {id: w67, text: "Wer"}
+      - {id: w68, text: "noch"}
+      - {id: w69, text: "keine"}
+      - {id: w70, text: "Karte"}
+      - {id: w71, text: "hat,"}
+      - {id: w72, text: "bekommt"}
+      - {id: w73, text: "sie"}
+      - {id: w74, text: "günstig"}
+      - {id: w75, text: "an"}
+      - {id: w76, text: "der"}
+      - {id: w77, text: "Information"}
+      - {id: w78, text: "im"}
+      - {id: w79, text: "Erdgeschoss."}
+      - {id: w80, text: "Wir"}
+      - {id: w81, text: "freuen"}
+      - {id: w82, text: "uns,"}
+      - {id: w83, text: "Sie"}
+      - {id: w84, text: "nach"}
+      - {id: w85, text: "den"}
+      - {id: w86, text: "Bauarbeiten"}
+      - {id: w87, text: "wieder"}
+      - {id: w88, text: "in"}
+      - {id: w89, text: "der"}
+      - {id: w90, text: "renovierten"}
+      - {id: w91, text: "Mensa"}
+      - {id: w92, text: "begrüßen"}
+      - {id: w93, text: "zu"}
+      - {id: w94, text: "dürfen."}
+    answer: [w15, w41, w46, w74]
+    explanation: >-
+      Gesprochen wird: „fünfzehnten“ statt „zwanzigsten“, „vegetarisch“ statt „vegan“, „elf“ statt „zwölf“, „kostenlos“ statt „günstig“.
+scoring:
+  mode: auto
+strategy_id: HOE-7
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-13

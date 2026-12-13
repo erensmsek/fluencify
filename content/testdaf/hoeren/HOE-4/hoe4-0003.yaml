@@ -1,0 +1,67 @@
+id: hoe4-0003
+schema_version: 1
+task_type: HOE-4
+exam_format: digital
+skill: hoeren
+level: C1
+topics: [bildung, gesellschaft, wirtschaft]
+title: "Master nur noch auf Englisch?"
+instructions: >-
+  Sie hören eine Diskussion in einer Kommission der Fakultät. Lesen Sie zuerst die Aussagen. Hören
+  Sie dann die Diskussion. Wer sagt das? Ordnen Sie jede Aussage einer Person zu. Eine Aussage
+  passt zu keiner Person: Wählen Sie dann „Niemand“.
+timing:
+  work_seconds: 360
+  preview_seconds: 60
+  review_seconds: 30
+  listen_count: 1
+stimulus:
+  - id: s1
+    kind: audio
+    title: "Studienkommission: Englisch als Lehrsprache"
+    # Erzeugt mit tools/tts_generate.py aus content/media/_sources/hoe4-0003.yaml (P03-T08).
+    src: audio/hoe4-0003.mp3
+    transcript: |
+      Herr Wagner: Wir sollen heute darüber beraten, ob der Masterstudiengang Wirtschaftsinformatik zum kommenden Wintersemester vollständig auf Englisch angeboten wird. Ich will meine Position offenlegen: Ich befürworte den Wechsel. Unsere Bewerberzahlen aus dem Ausland stagnieren seit Jahren, und das liegt nachweislich nicht an der Qualität unseres Angebots, sondern an der Sprachbarriere. Wer in Indien oder Brasilien einen Master sucht, filtert schlicht nach englischsprachigen Programmen.
+      Frau Yilmaz: Dass wir international sichtbarer werden müssen, bestreite ich gar nicht, Herr Wagner. Mich beschäftigt aber eine andere Frage: Wie gut ist eigentlich die Lehre, wenn weder die Lehrenden noch die Studierenden in ihrer Erstsprache sprechen? Es gibt Untersuchungen, die zeigen, dass in solchen Veranstaltungen weniger nachgefragt und oberflächlicher diskutiert wird. Bevor wir umstellen, bräuchten wir also verpflichtende Sprachfortbildungen für das Kollegium.
+      Herr Schulte: Aus Sicht der Studierenden möchte ich auf einen Punkt hinweisen, der in solchen Debatten oft untergeht. Viele internationale Studierende wollen nach dem Abschluss in Deutschland bleiben und arbeiten. Wenn sie zwei Jahre lang ausschließlich auf Englisch studieren, lernen sie kaum Deutsch. Ich kenne mehrere Absolventinnen, die fachlich hervorragend waren, dann aber im Vorstellungsgespräch an der Sprache gescheitert sind, weil in den Unternehmen nun einmal überwiegend Deutsch gesprochen wird.
+      Herr Wagner: Das spricht aber doch nicht gegen Englisch als Lehrsprache, sondern dafür, Deutschkurse fest ins Curriculum einzubauen.
+      Herr Schulte: Einverstanden, sofern sie mit Leistungspunkten honoriert werden. Freiwillige Kurse am Abend besucht neben einem anspruchsvollen Studium erfahrungsgemäß kaum jemand.
+      Frau Yilmaz: Ich könnte mir außerdem ein gemischtes Modell vorstellen: die Pflichtmodule auf Englisch, die Wahlmodule teilweise auf Deutsch. So würden die Studierenden schrittweise an die deutsche Fachsprache herangeführt.
+      Herr Schulte: Wenn ich noch etwas anregen darf: Pflichtpraktika in deutschen Unternehmen wären ein idealer Rahmen, um die Sprache im Berufsalltag anzuwenden. Und vergessen wir nicht, dass ein englischsprachiger Master auch für deutsche Studierende attraktiv sein kann, gerade wenn sie später im Ausland arbeiten möchten.
+      Herr Wagner: Völlig richtig, Herr Schulte. In den Beratungsgesprächen mit Bachelorabsolventen hören wir genau diesen Wunsch immer häufiger.
+      Frau Yilmaz: Dann sollten wir aber auch klären, wer die zusätzlichen Sprachkurse und Fortbildungen bezahlt. Ohne zusätzliche Mittel bleibt das alles ein frommer Wunsch.
+      Herr Wagner: Gut. Dann halte ich als Zwischenergebnis fest, dass wir die Umstellung grundsätzlich befürworten, sie aber an Bedingungen knüpfen. Ich bereite bis zur nächsten Sitzung eine Vorlage vor, auch mit einer Kostenschätzung.
+items:
+  - id: i1
+    type: category
+    prompt: "Wer sagt das?"
+    categories:
+      - {id: wagner, text: "Herr Wagner"}
+      - {id: yilmaz, text: "Frau Yilmaz"}
+      - {id: schulte, text: "Herr Schulte"}
+      - {id: niemand, text: "Niemand"}
+    statements:
+      - {id: a1, text: "Die Unterrichtssprache hält Interessierte aus dem Ausland von einer Bewerbung ab."}
+      - {id: a2, text: "Wird in einer Fremdsprache gelehrt, leidet die Tiefe der Diskussion."}
+      - {id: a3, text: "Zusatzkurse werden nur genutzt, wenn sie im Studium angerechnet werden."}
+      - {id: a4, text: "Deutsche Studierende haben an englischsprachigen Programmen kaum Interesse."}
+      - {id: a5, text: "Die deutsche Fachsprache sollte nach und nach eingeführt werden."}
+      - {id: a6, text: "Unternehmen könnten Gelegenheiten bieten, Deutsch im Arbeitsalltag zu üben."}
+    answer: {a1: wagner, a2: yilmaz, a3: schulte, a4: niemand, a5: yilmaz, a6: schulte}
+    explanation: >-
+      1: „das liegt nachweislich nicht an der Qualität unseres Angebots, sondern an der
+      Sprachbarriere“ 2: „weniger nachgefragt und oberflächlicher diskutiert“ 3: „sofern sie mit
+      Leistungspunkten honoriert werden“ 4: Niemand. Herr Schulte und Herr Wagner sagen das Gegenteil:
+      Ein englischsprachiger Master kann auch für deutsche Studierende attraktiv sein. 5: „So würden
+      die Studierenden schrittweise an die deutsche Fachsprache herangeführt“ 6: „Pflichtpraktika in
+      deutschen Unternehmen wären ein idealer Rahmen“
+scoring:
+  mode: auto
+strategy_id: HOE-4
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-13

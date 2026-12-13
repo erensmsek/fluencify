@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 
 const NAV = [
   { href: "/ueben", key: "ueben" },
+  { href: "/karteikarten", key: "karteikarten" },
   { href: "/pruefung", key: "pruefung" },
   { href: "/fortschritt", key: "fortschritt" },
   { href: "/profil", key: "profil" },
