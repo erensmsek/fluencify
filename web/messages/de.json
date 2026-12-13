@@ -854,5 +854,17 @@
         "grund": "{tage, plural, one {Noch # Tag bis zur Prüfung.} other {Noch # Tage bis zur Prüfung.}} Testen Sie sich unter echten Bedingungen."
       }
     }
+  },
+  "papier": {
+    "version": {
+      "titel": "Welche TestDaF-Version planen Sie?",
+      "text": "Aufgaben und Übersicht zeigen dann nur Formate, die zu Ihrer Prüfung passen. Allgemeine Übungen sehen Sie in beiden Versionen.",
+      "digital": "Digitaler TestDaF",
+      "digitalText": "Am Computer im Testzentrum, 4 Teile mit 23 Aufgabentypen.",
+      "papier": "Papierbasierter TestDaF",
+      "papierText": "Auf Papier, Lesen und Hören mit Zeit zum Übertragen auf den Antwortbogen.",
+      "gespeichert": "Gespeichert.",
+      "fehler": "Die Auswahl konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+    }
   }
 }

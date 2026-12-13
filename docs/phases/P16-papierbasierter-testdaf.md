@@ -27,7 +27,7 @@ Kâğıt sürümün item tipleri (`match`, `single_choice`, `short_answer`, `ope
   - **Dosyalar:** `docs/research/02-papierbasierter-testdaf-analizi.md`, `docs/02-icerik-modeli-ve-mufredat.md` §4b, `api/app/content/task_type_rules.py`
   - **Kabul:** Araştırma dokümanında "⚠️" işareti kalmaz (veya neden kaldığı yazılır). Kurallar için birim testleri geçer.
 
-- [ ] **P16-T02 – Profilde sürüm seçimi ve katalog filtresi**
+- [~] **P16-T02 – Profilde sürüm seçimi ve katalog filtresi**
   - **Ne:** `users` tablosuna `exam_format` alanı (`digital` | `papier`, varsayılan `digital`; Alembic migrasyonu). Profilde seçim ("Welche TestDaF-Version planen Sie?"). Görev kataloğu ve panel seçilen sürümün görevlerini gösterir. Sürümden bağımsız görevler (`exam_format: null`, ör. GEN-*) her iki seçimde de görünür.
   - **Kabul:** Sürüm değişince katalog anında değişir. Testler: migrasyon, API filtresi.
 
@@ -60,6 +60,12 @@ Kâğıt sürümün item tipleri (`match`, `single_choice`, `short_answer`, `ope
 ## Devir notları
 
 <!-- Her görev sonunda 1–3 satır: ne yapıldı, nerede, neye dikkat edilmeli. En yeni en üstte. -->
+
+### 2026-12-13 · ali · P16-T02 (profil kısmı, görev [~])
+
+- `users.exam_format` (`digital` | `papier`, varsayılan `digital`), migrasyon `0010_a7_exam_format.py`. `0010_a5_cards` main'de olduğu için tek head kalsın diye ona bağlı (P23 §4'teki `0009` yerine); eren birleştirirken sırayı düzeltebilir. `PATCH /api/auth/me` alanı kabul eder (null 422). Testler: `api/tests/test_papier_profile.py`.
+- Arayüz: `web/src/components/exam/papier-version-select.tsx` (tıklayınca kaydeder), profil sayfasına eklendi. Metinler `de.json` → `papier.version`. Ortak dosyalarda küçük ekler: `auth/models.py`, `auth/schemas.py`, `lib/api.ts`, `profile-view.tsx` (eren'e bildirildi).
+- Sonraki pencerede: T02 katalog filtresi (katalog ve panel `user.exam_format`'a göre; `exam_format: null` görevler her iki seçimde görünür) + API filtre testi. Bitince T02 → [x].
 
 ### 2026-12-13 · ali · P16-T01
 

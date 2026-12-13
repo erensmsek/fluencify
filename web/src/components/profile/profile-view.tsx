@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 
 import { Loading } from "@/components/common/loading";
+import { PapierVersionSelect } from "@/components/exam/papier-version-select";
 import { PageTitle } from "@/components/layout/page-title";
 import { Button } from "@/components/ui/button";
 import { useCurrentUser, useLogout } from "@/lib/auth";
@@ -50,6 +51,7 @@ export function ProfileView() {
           </div>
         </dl>
       </section>
+      <PapierVersionSelect user={user} />
       {/* key: kayıttan sonra sunucudaki değerlerle formu yeniden başlatır */}
       <GoalsForm key={user.id} user={user} />
       <div>

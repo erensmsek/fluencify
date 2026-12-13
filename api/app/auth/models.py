@@ -33,6 +33,10 @@ class User(Base):
     # P06-T07: bölüm bazında hedef ({"schreiben": 5}); yoksa genel target_tdn geçerli.
     target_tdn_by_skill: Mapped[dict[str, int] | None] = mapped_column(JSONB)
     self_level: Mapped[str | None] = mapped_column(String(2))  # öz değerlendirme A1–C1
+    # P16-T02: hazırlanılan TestDaF sürümü ("digital" | "papier"); katalog buna göre filtrelenir.
+    exam_format: Mapped[str] = mapped_column(
+        String(10), default="digital", server_default="digital"
+    )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     def is_locked(self, now: datetime) -> bool:
