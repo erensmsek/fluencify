@@ -8,6 +8,7 @@ import { Suspense, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/layout/logo";
+import { LehrkraftNavLink } from "@/app/(app)/lehrkraft/_components/lehrkraft-nav-link";
 import { useLogout } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
@@ -44,7 +45,13 @@ function NavLinks({ pathname, onNavigate }: { pathname: string; onNavigate: () =
 }
 
 function ActiveNavLinks({ onNavigate }: { onNavigate: () => void }) {
-  return <NavLinks pathname={usePathname()} onNavigate={onNavigate} />;
+  const pathname = usePathname();
+  return (
+    <>
+      <NavLinks pathname={pathname} onNavigate={onNavigate} />
+      <LehrkraftNavLink pathname={pathname} onNavigate={onNavigate} />
+    </>
+  );
 }
 
 export function AppHeader() {

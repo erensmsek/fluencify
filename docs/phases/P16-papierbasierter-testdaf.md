@@ -63,7 +63,7 @@ Kâğıt sürümün item tipleri (`match`, `single_choice`, `short_answer`, `ope
 
 ### 2026-12-13 · ali · P16-T02 (profil kısmı, görev [~])
 
-- `users.exam_format` (`digital` | `papier`, varsayılan `digital`), migrasyon `0010_a7_exam_format.py`. `0010_a5_cards` main'de olduğu için tek head kalsın diye ona bağlı (P23 §4'teki `0009` yerine); eren birleştirirken sırayı düzeltebilir. `PATCH /api/auth/me` alanı kabul eder (null 422). Testler: `api/tests/test_papier_profile.py`.
+- `users.exam_format` (`digital` | `papier`, varsayılan `digital`), migrasyon `0010_a7_exam_format.py`. eren'in istediği zincirde `0010_a4_quiz`'e bağlı (0009 → a5_cards → a4_classes → a4_assignments → a4_quiz → a7_exam_format). `PATCH /api/auth/me` alanı kabul eder (null 422). Testler: `api/tests/test_papier_profile.py`.
 - Arayüz: `web/src/components/exam/papier-version-select.tsx` (tıklayınca kaydeder), profil sayfasına eklendi. Metinler `de.json` → `papier.version`. Ortak dosyalarda küçük ekler: `auth/models.py`, `auth/schemas.py`, `lib/api.ts`, `profile-view.tsx` (eren'e bildirildi).
 - Sonraki pencerede: T02 katalog filtresi (katalog ve panel `user.exam_format`'a göre; `exam_format: null` görevler her iki seçimde görünür) + API filtre testi. Bitince T02 → [x].
 
