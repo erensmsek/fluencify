@@ -756,5 +756,20 @@
     "aufnahmeVerwenden": "Demo-Aufnahme senden",
     "dateiHochladen": "Audiodatei hochladen",
     "fehler": "Die Aufnahme konnte nicht geladen werden."
+  },
+  "lehrkraft": {
+    "nav": "Meine Klassen",
+    "eyebrow": "Lehrkraft",
+    "titel": "Meine Klassen",
+    "untertitel": "Willkommen, {name}. Hier verwalten Sie Ihre Klassen, Hausaufgaben und Ergebnisse.",
+    "leer": {
+      "titel": "Noch keine Klassen",
+      "text": "Sobald Sie eine Klasse anlegen, erscheint sie hier."
+    },
+    "keinZugriff": {
+      "titel": "Kein Zugriff",
+      "text": "Dieser Bereich ist nur für Lehrkräfte. Wenden Sie sich an Ihre Schule, wenn Sie ein Lehrkraft-Konto benötigen."
+    },
+    "fehler": "Der Lehrkraft-Bereich konnte nicht geladen werden. Bitte versuchen Sie es später erneut."
   }
 }

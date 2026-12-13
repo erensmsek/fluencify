@@ -17,7 +17,7 @@ P02 (görevler ve denemeler). Öğrenci ekranları için P03 ve P04'ün çalış
 
 ## Görevler
 
-- [ ] **P08-T01 – Lehrkraft rolü ve kayıt**
+- [x] **P08-T01 – Lehrkraft rolü ve kayıt**
   - **Ne:** Öğretmen hesabı oluşturma. Demo ve pilot için admin script'i veya davet kodu kullanılır (`tools/create_teacher.py`). Herkes kendini öğretmen olarak kaydedemez. Öğretmen menüsü: "Meine Klassen".
   - **Kabul:** Öğretmen hesabı ayrı bir menü görür. Öğrenci öğretmen uç noktalarına erişince 403 alır.
 
@@ -50,3 +50,12 @@ P02 (görevler ve denemeler). Öğrenci ekranları için P03 ve P04'ün çalış
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-13 · yigithan · P08-T01 bitti
+
+- **Rol:** `users.role` (`lernende`/`lehrkraft`/`admin`) ve `require_role` zaten vardı; migrasyon gerekmedi. Öğretmen erişimi `api/app/classes/deps.py` › `require_lehrkraft` (lehrkraft + admin). Kayıt formu her zaman `lernende` açar (formdaki `role` yok sayılır, test var).
+- **API:** `GET /api/lehrkraft/me` (öğretmen 200, öğrenci 403 `FORBIDDEN`, oturumsuz 401). Router `api/app/classes/router.py`, `main.py`'de tek `include_router` satırı.
+- **Öğretmen açma:** `docker compose exec api python -m app.classes.create_teacher --email frau.weber@example.de --name "Frau Weber"` (şifre gizli sorulur; etkileşimsiz: `--password-env DEGISKEN`). Var olan hesap yalnızca öğretmen yapılır; `--demote` geri alır. `tools/` A1'in klasörü olduğu için betik `api/app/classes/` altında (faz metnindeki `tools/create_teacher.py` yerine).
+- **Web:** `/lehrkraft` ("Meine Klassen": başlık + boş durum; öğrenciye "Kein Zugriff"), menü bağlantısı yalnızca öğretmende (`web/src/app/(app)/lehrkraft/_components/lehrkraft-nav-link.tsx`). `app-header.tsx`'te `ActiveNavLinks` bir fragment'e alındı (≈8 satır). Metinler `de.json` › `lehrkraft`.
+- **Testler:** `api/tests/test_lehrkraft.py` (10). Not: Next.js önceki sayfaları gizli olarak DOM'da tutuyor; Playwright ile `h1` sayarken yalnızca görünür olanlar sayılmalı.
+
