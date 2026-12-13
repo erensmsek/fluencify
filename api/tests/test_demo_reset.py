@@ -14,6 +14,20 @@ from app.core.db import SessionLocal, engine
 from app.core.security import verify_password
 from app.demo import reset
 
+
+def _alembic_head() -> str:
+    from pathlib import Path
+
+    from alembic.config import Config
+    from alembic.script import ScriptDirectory
+
+    api_dir = Path(__file__).resolve().parents[1]
+    cfg = Config(str(api_dir / "alembic.ini"))
+    # hangi klasörden çalışırsa çalışsın
+    cfg.set_main_option("script_location", str(api_dir / "alembic"))
+    return ScriptDirectory.from_config(cfg).get_current_head()
+
+
 PW_L = "lernende-test-1"
 PW_F = "fortgeschritten-test-1"
 
@@ -95,7 +109,8 @@ def test_full_reset_creates_clean_demo_state():
         assert fort.target_tdn == 4 and fort.exam_date > datetime.now(UTC).date()
         assert db.scalar(select(func.count()).select_from(TaskRow)) > 0
         version = db.scalar(text("SELECT version_num FROM alembic_version"))
-    assert version.startswith("0009")
+    # Sabit sürüm yerine en son migrasyon: sprintte her akış yeni bir 0010_* ekliyor (P23 §4).
+    assert version == _alembic_head()
     assert logs[-1].startswith("Fertig in")
 
 

@@ -15,6 +15,7 @@ from app.core.db import get_db
 from app.core.errors import register_error_handlers
 from app.demo.router import router as demo_router
 from app.exams.router import router as exams_router
+from app.placement.router import router as placement_router
 from app.progress.router import router as progress_router
 from app.submissions.router import router as submissions_router
 
@@ -31,6 +32,7 @@ app.include_router(submissions_router)
 app.include_router(exams_router)
 app.include_router(progress_router)
 app.include_router(demo_router)
+app.include_router(placement_router)
 
 
 class MediaFiles(StaticFiles):

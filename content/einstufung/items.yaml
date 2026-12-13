@@ -1,0 +1,631 @@
+# P18 – Einstufungstest: Madde bankası (P18-T02)
+#
+# Kaynak: Emir'in teslimi "Emir – Seviye testi – A1-C1" (content-inbox/emir/), 55 madde,
+# seviye başına 11 (S1–S55). Özgün maddeler; resmi testlerden (onSET, Goethe) kopya değil.
+# Yalnızca dilbilgisini tarar; sonuç bir yönlendirmedir, resmi seviye değildir.
+# Şema: api/app/placement/bank.py (PlacementBank). Test her blokta seviyenin maddelerinden
+# rastgele `block_size` tanesini seçer (seviye başına 11 madde → en az iki form).
+# Test sırasında doğru cevap istemciye gönderilmez. `explanation_tr` ileride sonuç ekranında
+# (yanlış cevapların açıklaması) kullanılabilir.
+
+schema_version: 1
+id: einstufung-v1
+block_size: 5
+start_level: A2
+meta:
+  authors: ["Emir"]
+  origin: content_team
+  review_status: draft
+  created_at: 2026-12-13
+
+items:
+  # ------------------------------------------------------------------ A1
+  - id: a1-s01
+    level: A1
+    skill: grammatik
+    prompt: "Woher ___ Sie?"
+    options:
+      - {id: a, text: "kommen"}
+      - {id: b, text: "kommt"}
+      - {id: c, text: "kommst"}
+      - {id: d, text: "komme"}
+    answer: a
+    explanation_tr: "Resmî \"Sie\" → kommen."
+  - id: a1-s02
+    level: A1
+    skill: grammatik
+    prompt: "Das ist ___ Tasche."
+    options:
+      - {id: a, text: "ein"}
+      - {id: b, text: "eine"}
+      - {id: c, text: "einen"}
+      - {id: d, text: "einem"}
+    answer: b
+    explanation_tr: "die Tasche dişil, Nominativ → eine."
+  - id: a1-s03
+    level: A1
+    skill: grammatik
+    prompt: "Ich ___ 20 Jahre alt."
+    options:
+      - {id: a, text: "habe"}
+      - {id: b, text: "hat"}
+      - {id: c, text: "bin"}
+      - {id: d, text: "ist"}
+    answer: c
+    explanation_tr: "Almancada yaş \"sein\" ile söylenir: Ich bin 20 Jahre alt."
+  - id: a1-s04
+    level: A1
+    skill: grammatik
+    prompt: "___ wohnst du? – In Hamburg."
+    options:
+      - {id: a, text: "Wo"}
+      - {id: b, text: "Wer"}
+      - {id: c, text: "Was"}
+      - {id: d, text: "Wann"}
+    answer: a
+    explanation_tr: "Cevap bir yer → Wo?"
+  - id: a1-s05
+    level: A1
+    skill: grammatik
+    prompt: "Wir haben ___ Hund."
+    options:
+      - {id: a, text: "kein"}
+      - {id: b, text: "keine"}
+      - {id: c, text: "keinen"}
+      - {id: d, text: "keiner"}
+    answer: c
+    explanation_tr: "der Hund eril, Akkusativ → keinen."
+  - id: a1-s06
+    level: A1
+    skill: grammatik
+    prompt: "Am Morgen ___ ich immer Kaffee."
+    options:
+      - {id: a, text: "trinkst"}
+      - {id: b, text: "trinkt"}
+      - {id: c, text: "trinken"}
+      - {id: d, text: "trinke"}
+    answer: d
+    explanation_tr: "\"ich\" → trinke (fiil 2. sırada, özne arkasında)."
+  - id: a1-s07
+    level: A1
+    skill: grammatik
+    prompt: "Der Kurs beginnt ___ 9 Uhr."
+    options:
+      - {id: a, text: "am"}
+      - {id: b, text: "im"}
+      - {id: c, text: "um"}
+      - {id: d, text: "in"}
+    answer: c
+    explanation_tr: "Saatlerle \"um\" kullanılır."
+  - id: a1-s08
+    level: A1
+    skill: grammatik
+    prompt: "Das sind ___ Kinder."
+    options:
+      - {id: a, text: "mein"}
+      - {id: b, text: "meine"}
+      - {id: c, text: "meinen"}
+      - {id: d, text: "meiner"}
+    answer: b
+    explanation_tr: "Çoğul, Nominativ → meine."
+  - id: a1-s09
+    level: A1
+    skill: grammatik
+    prompt: "___ du Deutsch sprechen?"
+    options:
+      - {id: a, text: "Kannst"}
+      - {id: b, text: "Kann"}
+      - {id: c, text: "Können"}
+      - {id: d, text: "Könnt"}
+    answer: a
+    explanation_tr: "\"du\" → kannst; mastar (sprechen) sonda."
+  - id: a1-s10
+    level: A1
+    skill: grammatik
+    prompt: "Ich komme ___ der Türkei."
+    options:
+      - {id: a, text: "von"}
+      - {id: b, text: "nach"}
+      - {id: c, text: "in"}
+      - {id: d, text: "aus"}
+    answer: d
+    explanation_tr: "Memleket/köken \"aus\" ile söylenir."
+  - id: a1-s11
+    level: A1
+    skill: grammatik
+    prompt: "Mein Vater ___ Lehrer."
+    options:
+      - {id: a, text: "sind"}
+      - {id: b, text: "bist"}
+      - {id: c, text: "ist"}
+      - {id: d, text: "seid"}
+    answer: c
+    explanation_tr: "\"Mein Vater\" = er → ist."
+  # ------------------------------------------------------------------ A2
+  - id: a2-s12
+    level: A2
+    skill: grammatik
+    prompt: "Gestern ___ ich lange im Büro geblieben."
+    options:
+      - {id: a, text: "habe"}
+      - {id: b, text: "bin"}
+      - {id: c, text: "hatte"}
+      - {id: d, text: "hat"}
+    answer: b
+    explanation_tr: "bleiben Perfekt'i \"sein\" ile kurar → bin geblieben."
+  - id: a2-s13
+    level: A2
+    skill: grammatik
+    prompt: "Ich helfe ___ Nachbarin."
+    options:
+      - {id: a, text: "der"}
+      - {id: b, text: "die"}
+      - {id: c, text: "den"}
+      - {id: d, text: "dem"}
+    answer: a
+    explanation_tr: "helfen Dativ ister; die Nachbarin → der."
+  - id: a2-s14
+    level: A2
+    skill: grammatik
+    prompt: "Er bleibt zu Hause, weil er krank ___."
+    options:
+      - {id: a, text: "ist"}
+      - {id: b, text: "sein"}
+      - {id: c, text: "bist"}
+      - {id: d, text: "seid"}
+    answer: a
+    explanation_tr: "weil-cümlesinde çekimli fiil sonda; er → ist."
+  - id: a2-s15
+    level: A2
+    skill: grammatik
+    prompt: "Mein Handy ist ___ als dein Handy."
+    options:
+      - {id: a, text: "neuer"}
+      - {id: b, text: "neu"}
+      - {id: c, text: "neuest"}
+      - {id: d, text: "am neuesten"}
+    answer: a
+    explanation_tr: "\"als\" ile karşılaştırma → Komparativ: neuer."
+  - id: a2-s16
+    level: A2
+    skill: grammatik
+    prompt: "Ich lege das Buch auf ___ Tisch."
+    options:
+      - {id: a, text: "dem"}
+      - {id: b, text: "der"}
+      - {id: c, text: "den"}
+      - {id: d, text: "das"}
+    answer: c
+    explanation_tr: "legen = hareket (Wohin?) → Akkusativ; der Tisch → den."
+  - id: a2-s17
+    level: A2
+    skill: grammatik
+    prompt: "Ich weiß nicht, ___ er heute kommt."
+    options:
+      - {id: a, text: "denn"}
+      - {id: b, text: "ob"}
+      - {id: c, text: "wenn"}
+      - {id: d, text: "weil"}
+    answer: b
+    explanation_tr: "Belirsizlik (gelip gelmeyeceği) → ob."
+  - id: a2-s18
+    level: A2
+    skill: grammatik
+    prompt: "Als Kind ___ ich kein Gemüse."
+    options:
+      - {id: a, text: "mag"}
+      - {id: b, text: "möchte"}
+      - {id: c, text: "gemocht"}
+      - {id: d, text: "mochte"}
+    answer: d
+    explanation_tr: "Geçmiş (\"Als Kind\") → mögen'in Präteritum'u: mochte."
+  - id: a2-s19
+    level: A2
+    skill: grammatik
+    prompt: "Wir treffen uns ___ Wochenende."
+    options:
+      - {id: a, text: "im"}
+      - {id: b, text: "um"}
+      - {id: c, text: "am"}
+      - {id: d, text: "an"}
+    answer: c
+    explanation_tr: "Günler ve \"Wochenende\" ile \"am\" kullanılır."
+  - id: a2-s20
+    level: A2
+    skill: grammatik
+    prompt: "Kannst du mir ___ Stift geben?"
+    options:
+      - {id: a, text: "dein"}
+      - {id: b, text: "deinen"}
+      - {id: c, text: "deinem"}
+      - {id: d, text: "deine"}
+    answer: b
+    explanation_tr: "der Stift eril, Akkusativ → deinen."
+  - id: a2-s21
+    level: A2
+    skill: grammatik
+    prompt: "Interessierst du dich ___ Fußball?"
+    options:
+      - {id: a, text: "auf"}
+      - {id: b, text: "über"}
+      - {id: c, text: "an"}
+      - {id: d, text: "für"}
+    answer: d
+    explanation_tr: "Sabit kalıp: sich interessieren für."
+  - id: a2-s22
+    level: A2
+    skill: grammatik
+    prompt: "Ich ___ mich jeden Morgen kalt."
+    options:
+      - {id: a, text: "wasche"}
+      - {id: b, text: "wascht"}
+      - {id: c, text: "wäschst"}
+      - {id: d, text: "waschen"}
+    answer: a
+    explanation_tr: "\"ich\" → wasche; dönüşlü fiil: sich waschen."
+  # ------------------------------------------------------------------ B1
+  - id: b1-s23
+    level: B1
+    skill: grammatik
+    prompt: "Das ist die Frau, ___ ich gestern geholfen habe."
+    options:
+      - {id: a, text: "die"}
+      - {id: b, text: "der"}
+      - {id: c, text: "den"}
+      - {id: d, text: "denen"}
+    answer: b
+    explanation_tr: "helfen Dativ ister; dişil tekil → der."
+  - id: b1-s24
+    level: B1
+    skill: grammatik
+    prompt: "Das Haus ___ 1990 gebaut."
+    options:
+      - {id: a, text: "wird"}
+      - {id: b, text: "wurde"}
+      - {id: c, text: "hat"}
+      - {id: d, text: "werden"}
+    answer: b
+    explanation_tr: "Geçmişte olmuş edilgen olay → Passiv Präteritum: wurde."
+  - id: b1-s25
+    level: B1
+    skill: grammatik
+    prompt: "Wenn ich reich ___, würde ich um die Welt reisen."
+    options:
+      - {id: a, text: "bin"}
+      - {id: b, text: "war"}
+      - {id: c, text: "werde"}
+      - {id: d, text: "wäre"}
+    answer: d
+    explanation_tr: "Gerçek olmayan koşul → Konjunktiv II: wäre."
+  - id: b1-s26
+    level: B1
+    skill: grammatik
+    prompt: "Ich freue mich schon ___ die Ferien nächsten Sommer."
+    options:
+      - {id: a, text: "auf"}
+      - {id: b, text: "über"}
+      - {id: c, text: "für"}
+      - {id: d, text: "an"}
+    answer: a
+    explanation_tr: "Gelecekteki bir şeye sevinmek → sich freuen auf."
+  - id: b1-s27
+    level: B1
+    skill: grammatik
+    prompt: "Als ich nach Hause ___, war niemand da."
+    options:
+      - {id: a, text: "kam"}
+      - {id: b, text: "komme"}
+      - {id: c, text: "kommen"}
+      - {id: d, text: "gekommen"}
+    answer: a
+    explanation_tr: "Geçmişte tek seferlik olay (als) → Präteritum: kam."
+  - id: b1-s28
+    level: B1
+    skill: grammatik
+    prompt: "Ich habe keine Lust, heute ___."
+    options:
+      - {id: a, text: "kochen"}
+      - {id: b, text: "gekocht"}
+      - {id: c, text: "zu kochen"}
+      - {id: d, text: "koche"}
+    answer: c
+    explanation_tr: "\"Lust haben\" + zu + mastar."
+  - id: b1-s29
+    level: B1
+    skill: grammatik
+    prompt: "___ ich Zeit habe, lese ich gern."
+    options:
+      - {id: a, text: "Als"}
+      - {id: b, text: "Wann"}
+      - {id: c, text: "Ob"}
+      - {id: d, text: "Wenn"}
+    answer: d
+    explanation_tr: "Tekrarlanan durum / koşul → wenn."
+  - id: b1-s30
+    level: B1
+    skill: grammatik
+    prompt: "Obwohl es regnet, ___ wir spazieren."
+    options:
+      - {id: a, text: "geht"}
+      - {id: b, text: "gegangen"}
+      - {id: c, text: "gehen"}
+      - {id: d, text: "ging"}
+    answer: c
+    explanation_tr: "Yan cümle başta → ana cümle fiille başlar; \"wir\" → gehen."
+  - id: b1-s31
+    level: B1
+    skill: grammatik
+    prompt: "Der Mann, ___ Auto vor der Tür steht, ist mein Nachbar."
+    options:
+      - {id: a, text: "der"}
+      - {id: b, text: "dem"}
+      - {id: c, text: "deren"}
+      - {id: d, text: "dessen"}
+    answer: d
+    explanation_tr: "Sahiplik (Genitiv), sahibi eril → dessen."
+  - id: b1-s32
+    level: B1
+    skill: grammatik
+    prompt: "Trotz ___ Regens haben wir Fußball gespielt."
+    options:
+      - {id: a, text: "dem"}
+      - {id: b, text: "der"}
+      - {id: c, text: "des"}
+      - {id: d, text: "den"}
+    answer: c
+    explanation_tr: "trotz + Genitiv; der Regen → des Regens."
+  - id: b1-s33
+    level: B1
+    skill: grammatik
+    prompt: "Sie sollten mehr Sport machen, ___ gesünder zu leben."
+    options:
+      - {id: a, text: "damit"}
+      - {id: b, text: "um"}
+      - {id: c, text: "für"}
+      - {id: d, text: "dass"}
+    answer: b
+    explanation_tr: "Aynı özne + amaç + zu-mastar → um … zu."
+  # ------------------------------------------------------------------ B2
+  - id: b2-s34
+    level: B2
+    skill: grammatik
+    prompt: "Es ist wichtig, dass die Daten regelmäßig ___."
+    options:
+      - {id: a, text: "gespeichert werden"}
+      - {id: b, text: "speichern werden"}
+      - {id: c, text: "gespeichert wird"}
+      - {id: d, text: "gespeichert worden"}
+    answer: a
+    explanation_tr: "Passiv Präsens, özne çoğul (die Daten) → gespeichert werden."
+  - id: b2-s35
+    level: B2
+    skill: grammatik
+    prompt: "___ der hohen Kosten wurde das Projekt gestoppt."
+    options:
+      - {id: a, text: "Obwohl"}
+      - {id: b, text: "Trotzdem"}
+      - {id: c, text: "Wegen"}
+      - {id: d, text: "Deshalb"}
+    answer: c
+    explanation_tr: "İsim grubu (Genitiv) önünde sebep edatı → wegen."
+  - id: b2-s36
+    level: B2
+    skill: grammatik
+    prompt: "Hätte ich das gewusst, ___ ich früher gekommen."
+    options:
+      - {id: a, text: "hätte"}
+      - {id: b, text: "würde"}
+      - {id: c, text: "wäre"}
+      - {id: d, text: "war"}
+    answer: c
+    explanation_tr: "Geçmişe dair gerçek olmayan durum; kommen \"sein\" ile → wäre gekommen."
+  - id: b2-s37
+    level: B2
+    skill: grammatik
+    prompt: "Er tut so, als ___ er alles verstanden."
+    options:
+      - {id: a, text: "hat"}
+      - {id: b, text: "hätte"}
+      - {id: c, text: "hatte"}
+      - {id: d, text: "haben"}
+    answer: b
+    explanation_tr: "\"als ob / als\" ile gerçek olmayan karşılaştırma → Konjunktiv II: hätte."
+  - id: b2-s38
+    level: B2
+    skill: grammatik
+    prompt: "Je länger man übt, ___ besser spricht man."
+    options:
+      - {id: a, text: "als"}
+      - {id: b, text: "dann"}
+      - {id: c, text: "wie"}
+      - {id: d, text: "desto"}
+    answer: d
+    explanation_tr: "Sabit kalıp: je + Komparativ …, desto + Komparativ."
+  - id: b2-s39
+    level: B2
+    skill: grammatik
+    prompt: "Die Studie, ___ Ergebnisse gestern veröffentlicht wurden, sorgt für Diskussionen."
+    options:
+      - {id: a, text: "dessen"}
+      - {id: b, text: "deren"}
+      - {id: c, text: "die"}
+      - {id: d, text: "denen"}
+    answer: b
+    explanation_tr: "Sahiplik (Genitiv), sahibi dişil (die Studie) → deren."
+  - id: b2-s40
+    level: B2
+    skill: grammatik
+    prompt: "Nachdem er das Studium ___, fand er sofort eine Stelle."
+    options:
+      - {id: a, text: "beendet hat"}
+      - {id: b, text: "beendete"}
+      - {id: c, text: "beendet hatte"}
+      - {id: d, text: "beendet"}
+    answer: c
+    explanation_tr: "nachdem + ana cümle Präteritum → yan cümle Plusquamperfekt: beendet hatte."
+  - id: b2-s41
+    level: B2
+    skill: grammatik
+    prompt: "Der Antrag muss bis Freitag ___ werden."
+    options:
+      - {id: a, text: "einreichen"}
+      - {id: b, text: "einzureichen"}
+      - {id: c, text: "eingereicht worden"}
+      - {id: d, text: "eingereicht"}
+    answer: d
+    explanation_tr: "Modal + Passiv: Partizip II + werden → eingereicht werden."
+  - id: b2-s42
+    level: B2
+    skill: grammatik
+    prompt: "Das Problem ist leicht ___ lösen."
+    options:
+      - {id: a, text: "um zu"}
+      - {id: b, text: "zu"}
+      - {id: c, text: "für"}
+      - {id: d, text: "beim"}
+    answer: b
+    explanation_tr: "sein + zu + mastar (= kann gelöst werden)."
+  - id: b2-s43
+    level: B2
+    skill: grammatik
+    prompt: "Entgegen allen Erwartungen hat sie die Prüfung bestanden, ___ sie wenig gelernt hatte."
+    options:
+      - {id: a, text: "obwohl"}
+      - {id: b, text: "trotzdem"}
+      - {id: c, text: "wegen"}
+      - {id: d, text: "deshalb"}
+    answer: a
+    explanation_tr: "\"Entgegen allen Erwartungen\" karşıtlığı açıklar; yan cümlede çekimli fiil sonda → obwohl. \"wegen\" bir edattır; ardından bu biçimde bir yan cümle gelmez."
+  - id: b2-s44
+    level: B2
+    skill: grammatik
+    prompt: "___ ich mich nur besser vorbereitet hätte!"
+    options:
+      - {id: a, text: "Falls"}
+      - {id: b, text: "Ob"}
+      - {id: c, text: "Als"}
+      - {id: d, text: "Wenn"}
+    answer: d
+    explanation_tr: "Gerçekleşmemiş dilek → Wenn … nur + Konjunktiv II."
+  # ------------------------------------------------------------------ C1
+  - id: c1-s45
+    level: C1
+    skill: grammatik
+    prompt: "___ der Tatsache, dass die Preise steigen, sparen viele Haushalte."
+    options:
+      - {id: a, text: "Angesichts"}
+      - {id: b, text: "Aufgrund dessen"}
+      - {id: c, text: "Trotzdem"}
+      - {id: d, text: "Infolgedessen"}
+    answer: a
+    explanation_tr: "angesichts + Genitiv (= bir durumu göz önünde bulundurarak)."
+  - id: c1-s46
+    level: C1
+    skill: grammatik
+    prompt: "Der Minister sagte, er ___ von dem Plan nichts gewusst."
+    options:
+      - {id: a, text: "hätten"}
+      - {id: b, text: "habt"}
+      - {id: c, text: "haben"}
+      - {id: d, text: "habe"}
+    answer: d
+    explanation_tr: "Dolaylı anlatım → Konjunktiv I, tekil 3. şahıs: er habe … gewusst."
+  - id: c1-s47
+    level: C1
+    skill: grammatik
+    prompt: "Die von der Regierung ___ Maßnahmen haben sich bewährt."
+    options:
+      - {id: a, text: "ergreifenden"}
+      - {id: b, text: "ergriffen"}
+      - {id: c, text: "ergriffenen"}
+      - {id: d, text: "ergreifen"}
+    answer: c
+    explanation_tr: "Edilgen anlamlı sıfat-fiil (Partizip II) + çoğul sıfat eki → ergriffenen."
+  - id: c1-s48
+    level: C1
+    skill: grammatik
+    prompt: "Es ist nicht auszuschließen, ___ sich die Lage weiter verschlechtert."
+    options:
+      - {id: a, text: "ob"}
+      - {id: b, text: "dass"}
+      - {id: c, text: "damit"}
+      - {id: d, text: "wenn"}
+    answer: b
+    explanation_tr: "\"ausschließen, dass …\" kalıbı → dass."
+  - id: c1-s49
+    level: C1
+    skill: grammatik
+    prompt: "___ genauerer Betrachtung zeigt sich ein anderes Bild."
+    options:
+      - {id: a, text: "Mit"}
+      - {id: b, text: "In"}
+      - {id: c, text: "Durch"}
+      - {id: d, text: "Bei"}
+    answer: d
+    explanation_tr: "Sabit kalıp: bei genauerer Betrachtung."
+  - id: c1-s50
+    level: C1
+    skill: grammatik
+    prompt: "Die Kosten belaufen sich ___ rund zwei Millionen Euro."
+    options:
+      - {id: a, text: "über"}
+      - {id: b, text: "auf"}
+      - {id: c, text: "an"}
+      - {id: d, text: "zu"}
+    answer: b
+    explanation_tr: "Sabit kalıp: sich belaufen auf + Akkusativ."
+  - id: c1-s51
+    level: C1
+    skill: grammatik
+    prompt: "Hätte die Behörde früher reagiert, ___ die Schäden vermieden werden können."
+    options:
+      - {id: a, text: "wären"}
+      - {id: b, text: "hätten"}
+      - {id: c, text: "hatten"}
+      - {id: d, text: "wurden"}
+    answer: b
+    explanation_tr: "Geçmişte gerçekleşmemiş olasılık, modal fiil ve Passiv: hätten + Partizip II (vermieden) + werden + können. Modal fiilin Perfekt'inde Ersatzinfinitiv (können) kullanılır; çoğul özne \"die Schäden\" → hätten."
+  - id: c1-s52
+    level: C1
+    skill: grammatik
+    prompt: "___ der gestiegenen Nachfrage wurden die Preise erhöht."
+    options:
+      - {id: a, text: "Weil"}
+      - {id: b, text: "Trotzdem"}
+      - {id: c, text: "Wegen"}
+      - {id: d, text: "Da"}
+    answer: c
+    explanation_tr: "İsim grubu önünde sebep → wegen + Genitiv. weil/da yan cümle bağlacıdır; trotzdem bir zarftır ve ardından bu biçimde bir isim grubu gelemez."
+  - id: c1-s53
+    level: C1
+    skill: grammatik
+    prompt: "Kaum ___ er angekommen, klingelte das Telefon."
+    options:
+      - {id: a, text: "war"}
+      - {id: b, text: "ist"}
+      - {id: c, text: "hatte"}
+      - {id: d, text: "wurde"}
+    answer: a
+    explanation_tr: "\"kaum\" + Plusquamperfekt; ankommen \"sein\" ile → war angekommen."
+  - id: c1-s54
+    level: C1
+    skill: grammatik
+    prompt: "Sie bestand darauf, ___ Ergebnisse noch einmal zu überprüfen."
+    options:
+      - {id: a, text: "die"}
+      - {id: b, text: "den"}
+      - {id: c, text: "dass die"}
+      - {id: d, text: "um die"}
+    answer: a
+    explanation_tr: "\"bestehen auf\" + zu-mastar; die Ergebnisse çoğul Akkusativ → die."
+  - id: c1-s55
+    level: C1
+    skill: grammatik
+    prompt: "Die Ergebnisse, ___ die Forscher seit Jahren gewartet hatten, wurden endlich veröffentlicht."
+    options:
+      - {id: a, text: "auf denen"}
+      - {id: b, text: "für die"}
+      - {id: c, text: "auf die"}
+      - {id: d, text: "auf der"}
+    answer: c
+    explanation_tr: "warten auf + Akkusativ; çoğul → auf die."
