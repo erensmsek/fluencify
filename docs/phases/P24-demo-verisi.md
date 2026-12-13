@@ -1,6 +1,6 @@
 # P24 – Demo hesaplarına sahte veri
 
-> 2026-12-13'te eklendi (Eren Şimşek). P15 UI cilasından sonra, 17.12 12:00 kod dondurmadan önce. Sorumlu: erenbag (akış A3, bkz. [P23](P23-demo-sprinti.md)).
+> 2026-12-13'te eklendi (Eren Şimşek). P15 UI cilasından sonra, 17.12 12:00 kod dondurmadan önce. Sorumlu: yigithan (akış A4, bkz. [P23](P23-demo-sprinti.md)).
 
 ## Amaç
 

@@ -32,7 +32,7 @@
 | P12 Canlı quiz ve oyunlaştırma | Demodan sonra | – | |
 | P13 Öğretmen modülü (genişletilmiş) | Demodan sonra | – | |
 | P14 Okul pilotu ve işletme | Demodan sonra | – | |
-| P15 Tasarım ve UI iyileştirme | Bekliyor (opsiyonel) | 0/6 | Zaman kalırsa 17.12 12:00'den önce, yoksa demodan sonra |
+| P15 Tasarım ve UI iyileştirme | Bekliyor (opsiyonel) | 0/6 | 13.12: vitrin cilası demoya çekildi (P23, erenbag, 16.12 akşam – 17.12 10:00) |
 | P17 Tasarım dili entegrasyonu (Figma) | Tamamlandı (kod) | 6/6 | T01–T06 bitti, `main`'de (PR #6; T06 = Figma'dan favicon). Açık: yeni ekranların Figma'ya eklenmesi, palet kontrastı kararı (P17 devir notları). Kurallar: `docs/tasarim-sistemi.md` |
 | P18 Seviye tespit testi (Einstufungstest) | Bekliyor | 0/6 | 2026-12-10'da eklendi (önceden P10-T05). Demo, zaman kalırsa P03'ten sonra |
 | P19 Kişisel çalışma planı (algoritma) | Bekliyor | 0/6 | 2026-12-10'da eklendi (önceden P10-T08). P18 ve P06'dan sonra |
@@ -40,7 +40,7 @@
 | P21 İçerik ekibi aktarımı | Devam ediyor | 0/8 | 2026-12-10'da eklendi. Ekip 16.12'ye kadar belge yüklüyor; aktarım P03–P06'dan sonra (en erken 17.12) |
 | P22 Konu anlatımları | Bekliyor | 0/8 | 2026-12-10'da eklendi. Demodan sonra, P21'den sonra ve P10'dan önce. `/erklaerungen` + alıştırmalardan bağlantılar. **13.12: vitrin sürümü demoya çekildi (P23, emir)** |
 | P23 Demo sprinti (14–17.12) | Başlıyor | – | 2026-12-13'te eklendi. 7 paralel akış, her kişi kendi dalında. Vitrin sürümleri: P08, P11, P12, P13-T04, P15, P16, P18, P20, P22. Son PR 16.12 18:00, kod dondurma 17.12 12:00 |
-| P24 Demo verisi | Bekliyor | 0/4 | 2026-12-13'te eklendi. 17.12 sabah (erenbag); her akış kendi `seed_demo`'sunu yazar |
+| P24 Demo verisi | Bekliyor | 0/4 | 2026-12-13'te eklendi. 17.12 sabah (yigithan); her akış kendi `seed_demo`'sunu yazar |
 | P16 Kâğıt tabanlı TestDaF | Bekliyor | 0/7 | Demodan sonra; şema alanları (`exam_format`, `listen_count`) P02-T01'de baştan eklenir |
 
 ## Şu an üzerinde çalışılan

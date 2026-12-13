@@ -14,8 +14,8 @@
 | **14.12 akşam** | **P08-T01 (Lehrkraft rolü) `main`'de** (yigithan). Ali Eren'in sunum modu ve Kahoot buna dayanır |
 | **15–16.12** | Akışlar çalışır. Her biten görev commit'lenir; akış bitince kendi dalına push + PR |
 | **16.12 18:00** | **Son PR.** eren PR'ları sırayla `main`'e alır |
-| **16.12 akşam** | P15 UI cilası (Ali Eren), `main` üzerinde |
-| **17.12 08:00–11:00** | P24 demo verisi (erenbag) |
+| **16.12 akşam – 17.12 10:00** | P15 UI cilası (erenbag), güncel `main` üzerinden |
+| **17.12 08:00–11:00** | P24 demo verisi (yigithan) |
 | **17.12 12:00** | **Kod dondurma.** Sonrası: prova, yedek video (P07-T06/T07) |
 
 ## 3. Akışlar (her satır bir kişi, aynı anda yürür)
@@ -26,11 +26,11 @@ Vitrin = gösterilecek kadar küçük ama gerçekten çalışan sürüm. Listede
 |---|---|---|---|
 | **A1 İçerik: Lesen + koordinasyon** | eren | ✅ P03-T07 Lesen içeriği + `lesen-sim-01` (13.12; format incelemesi) · P03-T09 strateji kartları (13) · P21 ekip içeriği aktarımı (16–17.12) · PR'ları `main`'e almak | `content/testdaf/lesen/`, `content/strategies/`, `tools/` |
 | **A2 İçerik: Hören + Sprechen** | kayra | P03-T08 Hören (HOE-1/4/6/7 × 2–3, Piper sesleri, **her sesi dinleyip onaylama**) · P05-T08 Sprechen (SPR-1/2/3 × 2–3) · P05-T01 süreler, P05-T02 tarayıcıda mikrofon testi | `content/testdaf/hoeren/`, `content/testdaf/sprechen/`, `content/media/`, `tools/prompts/HOE-*`, `SPR-*` |
-| **A3 İçerik: Schreiben + demo verisi** | erenbag | P04-T08 Schreiben (SCH-1/2 × 2–3, grafikler) · P04-T02/T05 kalibrasyon · **P24 demo verisi** (17.12 sabah) | `content/testdaf/schreiben/`, `content/calibration/`, `api/app/demo/` |
-| **A4 Öğretmen + Kahoot** | yigithan | **P08-T01** rol (14.12 akşam `main`'e) · P08-T02 sınıf + katılım kodu · P08-T03/T04 ödev · P08-T05 sonuç tablosu · **P12 vitrin:** T01 quiz tanımı (5–10 soru, mevcut sorulardan) · T02 canlı oturum (WebSocket) · T03 tahta ekranı · T04 telefon ekranı (PIN + takma ad, sıralama) | `api/app/classes/`, `api/app/quiz/`, `web/src/app/(app)/lehrkraft/`, `web/src/app/quiz/` |
+| **A3 İçerik: Schreiben + UI cilası** | erenbag | P04-T08 Schreiben (SCH-1/2 × 2–3, grafikler) · P04-T02/T05 kalibrasyon · **P15 cilası** (16.12 akşam – 17.12 10:00, en çok gösterilen 3–4 ekran) | `content/testdaf/schreiben/`, `content/calibration/`; cilada yalnızca seçilen ekranların stil dosyaları |
+| **A4 Öğretmen + Kahoot + demo verisi** | yigithan | **P08-T01** rol (14.12 akşam `main`'e) · P08-T02 sınıf + katılım kodu · P08-T03/T04 ödev · P08-T05 sonuç tablosu · **P12 vitrin:** T01 quiz tanımı (5–10 soru, mevcut sorulardan) · T02 canlı oturum (WebSocket) · T03 tahta ekranı · T04 telefon ekranı (PIN + takma ad, sıralama) · **P24 demo verisi** (17.12 08:00–11:00) | `api/app/classes/`, `api/app/quiz/`, `web/src/app/(app)/lehrkraft/`, `web/src/app/quiz/`, `api/app/demo/` |
 | **A5 Kartlar + Heute** | mert | **P11 vitrin:** T01 veri modeli + Mert'in 6 destesinin aktarımı (`content-inbox/mert/`) · T02 basit tekrar ("Gewusst / Nochmal") · T03 "Lernen" modu (kart çevirme) · **P20 vitrin:** bugün listesi basit kurallarla (P19 algoritması yok), `/dashboard`'da | `api/app/cards/`, `content/decks/`, `web/src/app/(app)/karteikarten/`, `web/src/components/heute/` |
 | **A6 Seviye testi + konu anlatımları** | emir | **P18 vitrin:** 15–20 soruluk test (Emir'in teslimindeki seviye soruları), `users.level`'a yazma, kayıttan sonra teklif · **P22 vitrin:** model + API + ekranlar + 3 interaktif anlatım (ör. Konnektoren, Passiv, Grafik beschreiben) + sonunda mini kontrol | `api/app/placement/`, `content/einstufung/`, `api/app/erklaerungen/`, `content/erklaerungen/`, `web/src/app/(app)/einstufung/`, `web/src/app/(app)/erklaerungen/` |
-| **A7 Kâğıt TestDaF + sunum modu + cila** | ali (Ali Eren) | **P16 vitrin:** T01 kurallar (LV) · T02 profilde "digital / papierbasiert" seçimi + katalog filtresi · T03 1–2 LV görevi · T04 kâğıt sınav modu (bölüm süresi, bölümde serbest gezinme) ile kısa LV seti · **P13-T04 sunum modu** ("Präsentieren") · **P15 cilası** (16.12 akşam, en çok gösterilen 3–4 ekran) | `content/papier/`, `web/src/components/exam/papier-*`, `web/src/components/present/` |
+| **A7 Kâğıt TestDaF + sunum modu** | ali (Ali Eren) | **P16 vitrin:** T01 kurallar (LV) · T02 profilde "digital / papierbasiert" seçimi + katalog filtresi · T03 1–2 LV görevi · T04 kâğıt sınav modu (bölüm süresi, bölümde serbest gezinme) ile kısa LV seti · **P13-T04 sunum modu** ("Präsentieren") | `content/papier/`, `web/src/components/exam/papier-*`, `web/src/components/present/` |
 
 Her akış ayrıca **P24 için kendi modülünün demo verisini** yazar: `api/app/<modül>/demo_data.py` içinde `seed_demo(db, users)` (bkz. P24-T02).
 
@@ -82,4 +82,5 @@ Kişinin elle yaptığı: Claude masaüstü uygulamasını kurmak ve giriş yapm
 
 ### 2026-12-13 · eren · Sprint planı
 
+- **13.12 değişiklik:** P15 UI cilası Ali Eren'den erenbag'a, P24 demo verisi erenbag'dan yigithan'a geçti (Eren Şimşek kararı). Her gün 3 Claude penceresi (09–14, 14–19, 19–24); ara PR 15.12 18:30.
 - Plan bu dosyada; kişiye özel başlangıç prompt'ları sohbette verildi (repoya konmadı). Vizyon listesi (§6) sunum slaytına girer.
