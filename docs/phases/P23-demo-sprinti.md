@@ -6,17 +6,52 @@
 
 17.12 12:00'deki kod dondurmaya kadar: demo çekirdeği gerçek içerikle dolu, vitrin sürümleri uçtan uca çalışıyor, demo hesapları dolu görünüyor (P24).
 
-## 2. Takvim
+## 2. Takvim ve Claude pencereleri
 
-| Zaman | Ne |
-|---|---|
-| **14.12 sabah** | Kurulum (Claude yapar, §5). İlk iş: herkes akışını STATUS.md'de değil **bu dosyadaki tabloda** görür, kendi faz dosyasındaki görevleri `[~]` yapar |
-| **14.12 akşam** | **P08-T01 (Lehrkraft rolü) `main`'de** (yigithan). Ali Eren'in sunum modu ve Kahoot buna dayanır |
-| **15–16.12** | Akışlar çalışır. Her biten görev commit'lenir; akış bitince kendi dalına push + PR |
-| **16.12 18:00** | **Son PR.** eren PR'ları sırayla `main`'e alır |
-| **16.12 akşam – 17.12 10:00** | P15 UI cilası (erenbag), güncel `main` üzerinden |
-| **17.12 08:00–11:00** | P24 demo verisi (yigithan) |
-| **17.12 12:00** | **Kod dondurma.** Sonrası: prova, yedek video (P07-T06/T07) |
+> **Claude kullanım limiti:** Ücretli planlarda Claude kullanımı yaklaşık **5 saatlik pencerelerle** sınırlı (ayrıca haftalık üst sınır var). Bu yüzden gün 3 pencereye bölündü ve her pencereye **tek, küçük bir iş** kondu. Takvim Pro planı varsayar.
+
+| Pencere | Saat | Commit |
+|---|---|---|
+| **P1** | 09:00 – 14:00 | 13:30 |
+| **P2** | 14:00 – 19:00 | 18:30 |
+| **P3** | 19:00 – 24:00 | 23:30 |
+
+**Pencere kuralları (herkes):**
+1. Her pencerede yalnızca aşağıdaki tablodaki o işi yaptır; iş büyükse parçala.
+2. Uygulamadaki kullanım göstergesi %80'i geçince Claude'a **"limit doluyor"** yaz. Claude testleri çalıştırır, çalışan noktada commit'ler (yarımsa mesajda `WIP`), faz dosyasının Devir notlarına "Sonraki pencerede: …" yazar.
+3. Yeni pencerede Claude önce `git status` ve o notu okur, oradan devam eder.
+4. Limit erken dolarsa pencerenin kalanında insan işleri yapılır: tarayıcıda kontrol, ses dinleme, mikrofon testi, metin okuma.
+5. 14.12 sabahı herkes kalan **haftalık** kullanımına bakar; azsa eren'e yazar.
+
+**Ortak saatler:**
+
+| Ne zaman | Ne | Sebep |
+|---|---|---|
+| Her gün 21:00 | Gruba tek satır: "bitti / takıldım" | Takılmayı aynı akşam fark etmek |
+| 14.12 13:00 | Kurulum bitmiş, http://localhost:3000 açılıyor | Öğleden sonra herkes göreve başlar |
+| **14.12 18:30** | **P08-T01 (Lehrkraft rolü) PR'ı** (yigithan) | Ali Eren'in sunum modu ve Kahoot buna dayanır; eren aynı akşam birleştirir |
+| **15.12 18:30** | **Ara PR** (o ana kadar bitenler) | Migrasyonlar erken `main`'e girer; eren P3'te birleştirir |
+| **16.12 18:00** | **Son PR** (+ kendi modülünün `seed_demo`'su) | eren akşam birleştirir; P24 sabah bunların üstüne kurulur |
+| 16.12 ~20:00 – 17.12 10:00 | P15 UI cilası (erenbag), güncel `main` üzerinden | Herkesin işi `main`'deyken cilalanır |
+| 17.12 08:00 – 11:00 | P24 demo verisi (yigithan) | Bütün `seed_demo`'lar `main`'de |
+| **17.12 12:00** | **Kod dondurma.** Sonrası: prova, yedek video (P07-T06/T07) | Son dakika değişikliği demoyu bozmasın |
+
+**Kişi × pencere tablosu:**
+
+| Zaman | eren (A1) | kayra (A2) | erenbag (A3) | yigithan (A4) | mert (A5) | emir (A6) | ali (A7) |
+|---|---|---|---|---|---|---|---|
+| 14.12 P1 | Strateji kartları 1–7 · Lesen format incelemesi | Kurulum | SCH-1 görevleri | P08-T01 rol | Kurulum | Kurulum · seviye belgesi 10:00'a kadar `content-inbox/emir/` | Kurulum |
+| 14.12 P2 | Kartlar 8–13 → PR | HOE-1, HOE-4 (senaryo + ses) | SCH-2 + grafikler | **P08-T01 → PR 18:30** | P11-T01 veri modeli | P18 model + sorular | P16-T01 + profil seçimi |
+| 14.12 P3 | P08-T01'i birleştir · kurulum yardımı | HOE-6, HOE-7 | Denetim (`check`) | P08-T02 sınıf + kod | 6 destenin aktarımı | P18 test ekranı | P16 katalog filtresi |
+| 15.12 P1 | P21 hazırlığı | Ses düzeltmeleri | Kalibrasyon koşusu | P08-T03/T04 ödev | P11-T02 tekrar | Seviye kaydı + öneri | P16-T03 LV görevleri |
+| 15.12 P2 | (akşam için sakla) | Hören → **ARA PR** | Kalibrasyon → **ARA PR** | P08-T05 → **ARA PR** | P11-T03 Lernen → **ARA PR** | P22 model + API → **ARA PR** | P16-T04 kâğıt mod → **ARA PR** |
+| 15.12 P3 | Ara PR'ları birleştir | SPR-1, SPR-2 | Kalibrasyon · cila ekran listesi | P12-T01 + T02 sunucu | P20 "Heute" | P22 ekran + anlatım 1 | P13-T04 sunum modu |
+| 16.12 P1 | P21 ekip içeriği | SPR-3 · mikrofon testi | Kalibrasyon düzeltme | P12-T02 + T03 tahta | P20 bitir + demo verisi | Anlatım 2–3 + mini kontrol | Sunum modu + demo verisi |
+| 16.12 P2 | P21 ekip içeriği | **SON PR 18:00** | **SON PR 18:00** (kısa tut) | P12-T04 telefon → **SON PR** | **SON PR 18:00** | Demo verisi → **SON PR** | **SON PR 18:00** |
+| 16.12 P3 | Son PR'ları birleştir | – | P15 UI cilası (~20:00) | – (Claude'u kullanma) | – | – | – |
+| 17.12 08–12 | Son birleştirmeler · **12:00 dondurma** | – | Cila → PR 10:00 | P24 demo verisi → PR 11:00 | – | – | – |
+
+**Yetişmezse ilk kesilecekler:** kayra: her tipten 2 görev · erenbag: SCH C1 sürümü, cilada 2 ekran · yigithan: P08-T05 basit liste, P12-T04 sıralama sona · mert: 3 deste, "Heute"de 2 kural · emir: 3. konu anlatımı · ali: tek LV görevi. Bir iş yetişmeyecekse 21:00 mesajında söylenir, sıradakine geçilir; yetişmeyen kısım sunumda vizyon olarak anlatılır.
 
 ## 3. Akışlar (her satır bir kişi, aynı anda yürür)
 
@@ -46,10 +81,18 @@ Her akış ayrıca **P24 için kendi modülünün demo verisini** yazar: `api/ap
 
 ## 5. Kurulum (her kişinin Claude'u yapar)
 
-Kişinin elle yaptığı: Claude masaüstü uygulamasını kurmak ve giriş yapmak, GitHub hesabı açmak (yoksa) ve eren'in gönderdiği **repo davetini kabul etmek**, istenirse kendi ücretsiz Groq anahtarını `.env`'e yapıştırmak. Gerisini (Git, GitHub CLI, Docker/Colima, Node, depo, dal, `.env`, `docker compose up`, migrasyon, seed, testler) kişiye özel başlangıç prompt'uyla Claude yapar; her kurulumdan önce kişiye sorar.
+Kişinin elle yaptığı: Claude masaüstü uygulamasını kurmak ve giriş yapmak, GitHub hesabı açmak (yoksa) ve eren'in gönderdiği **repo davetini kabul etmek**, gerekiyorsa kendi ücretsiz API anahtarlarını `.env`'e yapıştırmak (aşağıda). Gerisini (Git, GitHub CLI, Docker/Colima, Node, depo, dal, `.env`, `docker compose up`, migrasyon, seed, testler) kişiye özel başlangıç prompt'uyla Claude yapar; her kurulumdan önce kişiye sorar.
 
 - Repo: `https://github.com/erensmsek/fluencify` (özel).
-- `.env`: `cp .env.example .env`. Anahtarsız da çalışır (yazma/konuşma geri bildirimi `LLM_UNAVAILABLE` verir). İçerik üreten akışlar (A1–A3) için kendi Groq anahtarı: console.groq.com → API Keys (ücretsiz, kart gerekmez). **Anahtar asla commit'lenmez, sohbete yazılmaz**; kişi `.env` dosyasını kendisi düzenler.
+- `.env`: `cp .env.example .env`. Anahtarsız da çalışır (yazma/konuşma geri bildirimi `LLM_UNAVAILABLE` verir).
+- **API anahtarları kişiseldir.** Ücretsiz kotalar anahtar başına sayılır; ortak anahtar 7 kişinin kullanımını tek kotada toplar (Groq günlük kotası tek kişinin içerik üretiminde bile doldu). Bu yüzden **herkes kendi anahtarını alır, kimse `.env`'ini paylaşmaz.**
+  - Gerekli: **eren, kayra, erenbag, yigithan** (içerik denetimi, Schreiben/Sprechen geri bildirimi, kalibrasyon, `warm_cache`). Gerekmez: mert, emir, ali (kartlar, seviye testi, anlatımlar, kâğıt sınav yapay zekâ kullanmaz).
+  - `GROQ_API_KEY` (zorunlu): console.groq.com → API Keys → Create API Key. Ses tanıma (Whisper) da bu kotayı kullanır.
+  - `OPENROUTER_API_KEY` (yedek): openrouter.ai → Keys → Create Key.
+  - `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN` (yedek): dash.cloudflare.com → Workers AI (Account ID) ve profil → API Tokens → "Workers AI" şablonu.
+  - Groq kotası dolunca gateway sırayla yedeklere geçer (`LLM_PROVIDER_CHAIN=groq,groq_alt,cloudflare,openrouter,ollama`).
+  - **Anahtar asla commit'lenmez, sohbete veya mesaja yazılmaz**; kişi `.env` dosyasını kendisi düzenler. Claude `.env`'i okumaz, yalnızca alanların dolu/boş olduğunu ve etkin sağlayıcı adlarını kontrol eder.
+  - Demo bilgisayarındaki (eren) anahtarlar demoya saklanır; 17.12'de yanıtlar `warm_cache` ile önbelleğe alınır.
 - Kontrol: http://localhost:3000 açılıyor, kayıt olunabiliyor.
 - Windows'ta Docker Desktop (WSL 2), macOS'ta Colima veya Docker Desktop. Docker'sız çalışılmaz (veritabanı, LanguageTool, API konteynerde).
 
@@ -82,5 +125,5 @@ Kişinin elle yaptığı: Claude masaüstü uygulamasını kurmak ve giriş yapm
 
 ### 2026-12-13 · eren · Sprint planı
 
-- **13.12 değişiklik:** P15 UI cilası Ali Eren'den erenbag'a, P24 demo verisi erenbag'dan yigithan'a geçti (Eren Şimşek kararı). Her gün 3 Claude penceresi (09–14, 14–19, 19–24); ara PR 15.12 18:30.
+- **13.12 son hal (kesin):** P15 UI cilası Ali Eren'den erenbag'a, P24 demo verisi erenbag'dan yigithan'a geçti (Eren Şimşek kararı). Takvim Claude'un 5 saatlik kullanım pencerelerine göre yeniden kuruldu (§2). API anahtarları kişisel (§5). Kişiye özel prompt'lar ve tablo görseli WhatsApp grubunda.
 - Plan bu dosyada; kişiye özel başlangıç prompt'ları sohbette verildi (repoya konmadı). Vizyon listesi (§6) sunum slaytına girer.

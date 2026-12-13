@@ -82,3 +82,26 @@ Kullanıcı limitinin bittiğini, işi bıraktığını veya işi başka birine 
    - **Hazır prompt:** sonraki kişinin Claude'a olduğu gibi yapıştıracağı metin, kopyalanabilir bir kod bloğunda. Prompt, Claude'a CLAUDE.md → docs/README.md → STATUS.md → ilgili faz dosyası ve devir notlarını okumasını ve hangi görevle başlayacağını söyler.
 
 Devri **alan** kişinin Claude'u oturumun başında §1 ve §2'deki adımları uygular.
+
+## 7. Demo sprinti (14–17.12.2026) – geçerli plan
+
+Bu tarihler arasında [docs/phases/P23-demo-sprinti.md](docs/phases/P23-demo-sprinti.md) **her şeyden önce** okunur. Kim neyi, hangi pencerede yapıyor, hangi klasörlere dokunuyor orada yazar (§2 takvim, §3 akışlar, §4 çakışma kuralları, §5 kurulum ve anahtarlar).
+
+| Akış | Dal | İş |
+|---|---|---|
+| A1 | `eren` | Lesen içeriği, strateji kartları (P03-T09), P21 aktarımı, PR'ları `main`'e almak, STATUS.md |
+| A2 | `kayra` | Hören (P03-T08), Sprechen (P05-T08), P05-T01/T02 testleri |
+| A3 | `erenbag` | Schreiben (P04-T08), kalibrasyon (P04-T02/T05), **P15 UI cilası** |
+| A4 | `yigithan` | Öğretmen modülü (P08-T01…T05), canlı quiz vitrini (P12-T01…T04), **P24 demo verisi** |
+| A5 | `mert` | Kelime kartları vitrini (P11-T01…T03), "Heute" vitrini (P20) |
+| A6 | `emir` | Seviye testi vitrini (P18), konu anlatımları vitrini (P22) |
+| A7 | `ali` | Kâğıt TestDaF vitrini (P16-T01…T04), sunum modu (P13-T04) |
+
+Claude bu sprintte şunlara uyar:
+
+- **Yalnızca kişinin kendi akışı ve kendi klasörleri.** Başka akışın dosyası gerekiyorsa önce eren'e sorulur. STATUS.md'yi yalnızca eren günceller; diğerleri durumu kendi faz dosyasındaki `[ ]/[~]/[x]` ve Devir notlarıyla bildirir.
+- **5 saatlik kullanım penceresi:** Gün P1 09–14, P2 14–19, P3 19–24. Her pencerede P23 §2 tablosundaki tek iş yapılır. Kişi "limit doluyor" derse: testleri çalıştır, çalışan noktada commit'le (yarımsa `WIP`), faz dosyasının Devir notlarına "Sonraki pencerede: …" yaz. Yeni pencerede önce `git status` ve bu not okunur. Uzun çıktıların yalnızca sonu okunur.
+- **Teslimler:** P08-T01 PR'ı 14.12 18:30 · ara PR 15.12 18:30 · son PR 16.12 18:00 · P15 cilası 17.12 10:00 · P24 17.12 11:00 · **kod dondurma 17.12 12:00**.
+- **API anahtarları kişiseldir** (ücretsiz kotalar anahtar başına). Claude `.env`'i okumaz; yalnızca alanların dolu/boş olduğunu ve etkin sağlayıcı adlarını kontrol eder, boşsa nereden alınacağını anlatır (P23 §5). Kişi anahtarı kendisi yapıştırır.
+- **Migrasyon adı** `0010_<akış>_<konu>.py`, `down_revision = "0009_user_goals"`; zinciri birleştirirken eren sıraya koyar. `de.json`'da her akış kendi üst anahtarını kullanır.
+- Push yalnızca kişinin kendi dalına ve önce kişiye sorularak; `main`'e birleştirmeyi eren yapar.
