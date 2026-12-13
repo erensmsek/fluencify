@@ -1,0 +1,57 @@
+id: sch2-0001
+schema_version: 1
+task_type: SCH-2
+exam_format: digital
+skill: schreiben
+level: B1
+topics: [wohnen, hochschule_alltag]
+title: "Wie Studierende wohnen"
+instructions: >-
+  Lesen Sie den Text und sehen Sie sich die Grafik an. Fassen Sie die wichtigsten Informationen aus
+  Text und Grafik in einem zusammenhängenden Text zusammen. Schreiben Sie 100–150 Wörter.
+timing:
+  work_seconds: 1800
+stimulus:
+  - id: s1
+    kind: text
+    title: "Wohnen im Studium"
+    body: |
+      Wer ein Studium beginnt, muss sich schnell entscheiden: Wo und wie möchte ich wohnen? Für viele junge Menschen ist das die erste eigene Wohnung, für andere bleibt alles wie vorher, weil sie weiter bei ihren Eltern leben.
+
+      Am beliebtesten ist bei Studierenden die Wohngemeinschaft, kurz WG. In einer WG teilen sich zwei bis sechs Personen eine Wohnung. Jeder hat ein eigenes Zimmer, Küche und Bad benutzen alle zusammen. Das ist günstiger als eine eigene Wohnung, und man ist am Abend nicht allein. Allerdings gibt es in WGs auch Streit, zum Beispiel über das Putzen oder über laute Musik.
+
+      Eine zweite Möglichkeit ist das Studierendenwohnheim. Die Zimmer dort sind meistens klein, aber billig, und die Wohnheime liegen oft nah an der Hochschule. Das Problem: Es gibt viel zu wenige Plätze. In manchen Städten warten Studierende mehr als ein Jahr auf ein Zimmer.
+
+      Immer mehr Studierende wohnen inzwischen wieder bei ihren Eltern. Der wichtigste Grund sind die Mieten, die in vielen Universitätsstädten stark gestiegen sind. Wer bei den Eltern bleibt, spart viel Geld, hat aber oft einen langen Weg zur Hochschule und weniger Kontakt zu anderen Studierenden.
+
+      Manche Studierende leben auch mit ihrem Partner oder ihrer Partnerin zusammen. Diese Wohnform war früher häufiger, weil viele Paare sich eine Wohnung teilten, um Kosten zu sparen. Heute entscheiden sich junge Paare oft später für eine gemeinsame Wohnung, zum Beispiel erst nach dem Studium.
+
+      Eine eigene Wohnung allein können sich nur wenige leisten. Viele von ihnen arbeiten neben dem Studium oder bekommen Hilfe von der Familie. Fachleute erwarten, dass die Zahl der Studierenden, die bei ihren Eltern wohnen, in den nächsten Jahren weiter steigt, wenn nicht mehr bezahlbare Wohnungen gebaut werden.
+  - id: s2
+    kind: chart
+    title: "Wohnformen von Studierenden"
+    src: charts/sch2-0001.png
+    data:
+      - {Wohnform: WG, '2016': 31, '2026': 33}
+      - {Wohnform: Eltern, '2016': 20, '2026': 29}
+      - {Wohnform: Wohnheim, '2016': 12, '2026': 11}
+      - {Wohnform: allein, '2016': 17, '2026': 12}
+      - {Wohnform: Paar, '2016': 20, '2026': 15}
+    alt: 'Balkendiagramm: Wohnformen von Studierenden. WG: 2016 31 %, 2026 33 %; Eltern: 2016 20 %, 2026 29 %; Wohnheim: 2016 12 %, 2026 11 %; allein: 2016 17 %, 2026 12 %; Paar: 2016 20 %, 2026 15 %.'
+items:
+  - id: i1
+    type: open_text
+    prompt: "Ihr Text:"
+    min_words: 100
+    max_words: 150
+scoring:
+  mode: rubric_ai
+  rubric_id: SCH-2
+strategy_id: SCH-2
+meta:
+  origin: original
+  authors: ["Claude (Entwurf)", "Eren Bağ (Prüfung)"]
+  review_status: format_reviewed
+  reviewed_by: ["Eren Bağ"]
+  license: internal
+  created_at: 2026-12-14

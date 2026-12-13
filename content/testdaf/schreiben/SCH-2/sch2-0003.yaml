@@ -1,0 +1,55 @@
+id: sch2-0003
+schema_version: 1
+task_type: SCH-2
+exam_format: digital
+skill: schreiben
+level: C1
+topics: [bildung, gesellschaft]
+title: "Auslandsaufenthalte im Studium"
+instructions: >-
+  Lesen Sie den Text und sehen Sie sich die Grafik an. Fassen Sie die wichtigsten Informationen aus
+  Text und Grafik in einem zusammenhängenden Text zusammen. Schreiben Sie 100–150 Wörter.
+timing:
+  work_seconds: 1800
+stimulus:
+  - id: s1
+    kind: text
+    title: "Mobil, aber nicht in jedem Fach"
+    body: |
+      Ein Semester in Lyon, ein Praktikum in Seoul, eine Sommerschule in Kapstadt: Studienbezogene Auslandsaufenthalte gelten als Gewinn für die persönliche und berufliche Entwicklung. Wer im Ausland war, so die verbreitete Annahme, verbessert nicht nur seine Sprachkenntnisse, sondern lernt auch, sich in unbekannten Situationen zurechtzufinden. Arbeitgeber nennen diese Erfahrung in Befragungen regelmäßig als Pluspunkt bei Bewerbungen.
+
+      Dennoch verbringt nur eine Minderheit der Studierenden während des Studiums eine Zeit im Ausland, und die Unterschiede zwischen den Fächern sind beträchtlich. In Studiengängen mit internationaler Ausrichtung ist ein Auslandssemester häufig fester Bestandteil des Lehrplans. In anderen Fächern lässt sich ein Aufenthalt hingegen nur schwer in den eng getakteten Studienverlauf integrieren, etwa weil Prüfungsordnungen im Ausland erbrachte Leistungen nicht ohne Weiteres anerkennen.
+
+      Als größtes Hindernis nennen Studierende jedoch die Finanzierung. Stipendienprogramme decken in vielen Fällen nur einen Teil der Kosten, sodass Studierende aus Familien mit geringem Einkommen deutlich seltener ins Ausland gehen. Hinzu kommen Befürchtungen, durch den Aufenthalt das Studium zu verlängern oder einen Nebenjob zu verlieren.
+
+      Auffällig ist zudem, dass sich die Lage in manchen Fächern kaum verbessert hat. In der Medizin und im Lehramt erschweren staatlich geregelte Ausbildungsabschnitte, etwa Praxisphasen an Schulen oder Kliniken, einen längeren Aufenthalt im Ausland. Fachvertreterinnen und Fachvertreter fordern deshalb seit Jahren, solche Abschnitte flexibler zu gestalten und Leistungen aus dem Ausland verlässlicher anzuerkennen.
+
+      Hochschulen versuchen gegenzusteuern, indem sie sogenannte Mobilitätsfenster einrichten, also Semester, in denen keine Pflichtveranstaltungen stattfinden. Zudem gewinnen kürzere Formate an Bedeutung: Sommerschulen oder mehrwöchige Forschungsaufenthalte sind leichter zu organisieren und zu bezahlen. Kritiker geben allerdings zu bedenken, dass solche Kurzaufenthalte die intensive Erfahrung eines ganzen Semesters im Ausland kaum ersetzen können.
+  - id: s2
+    kind: chart
+    title: "Studierende mit Auslandsaufenthalt nach Fachgruppe"
+    src: charts/sch2-0003.png
+    data:
+      - {Fachgruppe: Sprache/Kultur, '2016': 41, '2026': 38}
+      - {Fachgruppe: Wirtschaft, '2016': 34, '2026': 36}
+      - {Fachgruppe: Medizin, '2016': 27, '2026': 24}
+      - {Fachgruppe: Technik, '2016': 18, '2026': 21}
+      - {Fachgruppe: Lehramt, '2016': 15, '2026': 13}
+    alt: 'Balkendiagramm: Studierende mit Auslandsaufenthalt nach Fachgruppe. Sprache/Kultur: 2016 41 %, 2026 38 %; Wirtschaft: 2016 34 %, 2026 36 %; Medizin: 2016 27 %, 2026 24 %; Technik: 2016 18 %, 2026 21 %; Lehramt: 2016 15 %, 2026 13 %.'
+items:
+  - id: i1
+    type: open_text
+    prompt: "Ihr Text:"
+    min_words: 100
+    max_words: 150
+scoring:
+  mode: rubric_ai
+  rubric_id: SCH-2
+strategy_id: SCH-2
+meta:
+  origin: original
+  authors: ["Claude (Entwurf)", "Eren Bağ (Prüfung)"]
+  review_status: format_reviewed
+  reviewed_by: ["Eren Bağ"]
+  license: internal
+  created_at: 2026-12-14
