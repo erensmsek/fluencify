@@ -11,6 +11,9 @@ Adımlar:
 3. Demo hesapları oluşturulur (e-posta ve şifreler .env'den):
    - `DEMO_LERNENDE_*`: boş hesap (ilk giriş akışı için).
    - `DEMO_FORTGESCHRITTEN_*`: 30 günlük geçmiş, iki simülasyon, hedef TDN 4 ve sınav tarihi.
+   - `DEMO_LEHRKRAFT_*` (P24): öğretmen "Frau Weber". Şifre boşsa atlanır (uyarı yazılır).
+4. Modül demo verileri (P24): her `app/<modül>/demo_data.py` içindeki `seed_demo(db, users)`
+   (bkz. `app/demo/seed.py`). Ör. sınıf + ödevler (P08), quiz + geçmiş oturum (P12).
 """
 
 from __future__ import annotations
@@ -32,6 +35,7 @@ from app.content.loader import load_content
 from app.content.seed import seed_bundle
 from app.core.config import Settings, get_settings
 from app.core.db import SessionLocal, engine
+from app.demo.seed import DemoUsers, seed_modules
 from app.progress.demo_data import add_demo_data
 
 API_DIR = Path(__file__).resolve().parents[2]
@@ -117,6 +121,21 @@ def create_accounts(db, settings: Settings, now: datetime | None = None) -> tupl
     return lernende, fort, results
 
 
+def create_teacher(db, settings: Settings) -> User | None:
+    """P24: öğretmen demo hesabı. Şifre ayarlı değilse None (öğretmen verisi atlanır)."""
+    if len(settings.demo_lehrkraft_password) < MIN_PASSWORD:
+        return None
+    from app.classes.create_teacher import ensure_teacher  # döngüsel içe aktarmayı önler
+
+    user, _ = ensure_teacher(
+        db,
+        settings.demo_lehrkraft_email.strip().lower(),
+        "Frau Weber",
+        settings.demo_lehrkraft_password,
+    )
+    return user
+
+
 def run(
     *,
     settings: Settings | None = None,
@@ -131,11 +150,11 @@ def run(
     started = time.monotonic()
 
     cache = [] if clear_cache else _save_cache(eng)
-    log("1/3 Datenbank wird zurückgesetzt …")
+    log("1/4 Datenbank wird zurückgesetzt …")
     reset_schema(eng, terminate_others=terminate_others)
     _restore_cache(eng, cache)
 
-    log("2/3 Inhalte werden geladen …")
+    log("2/4 Inhalte werden geladen …")
     bundle = load_content(Path(settings.content_dir), include_examples=True)
     for issue in bundle.errors:
         log(f"  Übersprungen: {issue}")
@@ -144,8 +163,23 @@ def run(
             db, bundle, include_drafts=settings.content_include_drafts, include_examples=True
         )
 
-        log("3/3 Demo-Konten werden angelegt …")
-        lernende, fort, results = create_accounts(db, settings)
+        log("3/4 Demo-Konten werden angelegt …")
+        now = datetime.now(UTC)
+        lernende, fort, results = create_accounts(db, settings, now=now)
+        lehrkraft = create_teacher(db, settings)
+        if lehrkraft is None:
+            log(
+                f"  Hinweis: DEMO_LEHRKRAFT_PASSWORD fehlt (mind. {MIN_PASSWORD} Zeichen) – "
+                "Lehrkraft-Konto, Klasse und Live-Quiz werden übersprungen."
+            )
+
+        log("4/4 Demo-Daten der Module …")
+        module_started = time.monotonic()
+        modules = seed_modules(
+            db,
+            DemoUsers(lernende=lernende, fortgeschritten=fort, lehrkraft=lehrkraft, now=now),
+            log=log,
+        )
         summary = {
             "seconds": round(time.monotonic() - started, 1),
             "content": stats,
@@ -153,12 +187,21 @@ def run(
             "lernende": lernende.email,
             "fortgeschritten": fort.email,
             "results": results,
+            "lehrkraft": lehrkraft.email if lehrkraft else None,
+            "module": modules,
+            "module_seconds": round(time.monotonic() - module_started, 2),
         }
+    if summary["lehrkraft"]:
+        log(f"Lehrkraft: {summary['lehrkraft']}")
+    for name, result in modules.items():
+        if result is not None:
+            log(f"  {name}: {result}")
     log(
         f"Fertig in {summary['seconds']} s. Konten: {summary['lernende']} (leer), "
         f"{summary['fortgeschritten']} ({results} Ergebnisse, 2 Simulationen). "
         f"KI-Cache behalten: {len(cache)} Einträge."
     )
+
     return summary
 
 

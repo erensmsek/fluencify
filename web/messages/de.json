@@ -854,5 +854,351 @@
         "grund": "{tage, plural, one {Noch # Tag bis zur Prüfung.} other {Noch # Tage bis zur Prüfung.}} Testen Sie sich unter echten Bedingungen."
       }
     }
+  },
+  "lehrkraft": {
+    "nav": "Meine Klassen",
+    "eyebrow": "Lehrkraft",
+    "titel": "Meine Klassen",
+    "untertitel": "Willkommen, {name}. Hier verwalten Sie Ihre Klassen, Hausaufgaben und Ergebnisse.",
+    "leer": {
+      "titel": "Noch keine Klassen",
+      "text": "Legen Sie oben Ihre erste Klasse an. Ihre Lernenden treten dann mit dem Beitrittscode bei."
+    },
+    "keinZugriff": {
+      "titel": "Kein Zugriff",
+      "text": "Dieser Bereich ist nur für Lehrkräfte. Wenden Sie sich an Ihre Schule, wenn Sie ein Lehrkraft-Konto benötigen."
+    },
+    "fehler": "Der Lehrkraft-Bereich konnte nicht geladen werden. Bitte versuchen Sie es später erneut.",
+    "nichtGefunden": {
+      "titel": "Klasse nicht gefunden",
+      "text": "Diese Klasse gibt es nicht oder sie wurde gelöscht."
+    },
+    "klassen": {
+      "liste": "Ihre Klassen",
+      "mitglieder": "{n, plural, =0 {keine Lernenden} one {# Lernende Person} other {# Lernende}}",
+      "code": "Code",
+      "neuName": "Neue Klasse",
+      "neuPlatzhalter": "z. B. TestDaF-Kurs B2",
+      "anlegen": "Klasse anlegen",
+      "anlegenFehler": "Die Klasse konnte nicht angelegt werden. Bitte versuchen Sie es erneut."
+    },
+    "klasse": {
+      "eyebrow": "Klasse",
+      "zurueck": "Alle Klassen",
+      "codeTitel": "Beitrittscode",
+      "codeText": "Ihre Lernenden geben diesen Code unter „Klasse beitreten“ ein oder öffnen den Link.",
+      "codeAria": "Beitrittscode: {code}",
+      "neuerCode": "Neuen Code erzeugen",
+      "neuerCodeHinweis": "Ein neuer Code macht den alten sofort ungültig. Wer schon beigetreten ist, bleibt in der Klasse.",
+      "mitgliederTitel": "Lernende ({n})",
+      "keineMitglieder": {
+        "titel": "Noch niemand beigetreten",
+        "text": "Teilen Sie den Beitrittscode oder den Link mit Ihren Lernenden."
+      },
+      "entfernen": "Entfernen",
+      "entfernenAria": "{name} aus der Klasse entfernen",
+      "wirklichEntfernen": "Wirklich entfernen",
+      "abbrechen": "Abbrechen"
+    },
+    "beitreten": {
+      "titel": "Klasse beitreten",
+      "text": "Geben Sie den sechsstelligen Code ein, den Sie von Ihrer Lehrkraft bekommen haben.",
+      "code": "Beitrittscode",
+      "absenden": "Beitreten",
+      "fehlermeldung": {
+        "ungueltig": "Dieser Code ist ungültig. Bitte prüfen Sie die Schreibweise.",
+        "schonMitglied": "Sie sind bereits Mitglied dieser Klasse.",
+        "eigeneKlasse": "Das ist Ihre eigene Klasse.",
+        "fehler": "Der Beitritt hat nicht geklappt. Bitte versuchen Sie es erneut."
+      },
+      "erfolg": {
+        "titel": "Willkommen in „{name}“!",
+        "text": "Sie sind jetzt Mitglied der Klasse von {lehrkraft}."
+      },
+      "zumDashboard": "Zur Übersicht",
+      "meineKlassen": "Ihre Klassen",
+      "zuDenHausaufgaben": "Zu den Hausaufgaben"
+    },
+    "navLernende": "Hausaufgaben",
+    "hausaufgaben": {
+      "titel": "Hausaufgaben",
+      "ladefehler": "Die Hausaufgaben konnten nicht geladen werden.",
+      "keine": "Noch keine Hausaufgaben für diese Klasse.",
+      "zuweisenTitel": "Als Hausaufgabe zuweisen",
+      "art": "Art",
+      "artAufgabe": "Aufgabe",
+      "artPruefungssatz": "Prüfungssimulation",
+      "aufgabe": "Aufgabe",
+      "pruefungssatz": "Prüfungssatz",
+      "bitteWaehlen": "Bitte wählen …",
+      "modusLabel": "Modus",
+      "modus": {
+        "practice": "Übungsmodus",
+        "exam": "Prüfungsmodus"
+      },
+      "fristLabel": "Abgabefrist (optional)",
+      "fristVergangen": "Die Abgabefrist muss in der Zukunft liegen.",
+      "titelLabel": "Titel (optional)",
+      "titelPlatzhalter": "Sonst wird der Titel der Aufgabe verwendet",
+      "zuweisen": "Als Hausaufgabe zuweisen",
+      "zuweisenFehler": "Die Hausaufgabe konnte nicht zugewiesen werden. Bitte versuchen Sie es erneut.",
+      "zugewiesen": "Hausaufgabe zugewiesen.",
+      "frist": "bis {datum}",
+      "ohneFrist": "ohne Frist",
+      "erledigtZahl": "{n}/{von} erledigt",
+      "erledigtAria": "{n} von {von} Lernenden haben die Hausaufgabe erledigt",
+      "loeschen": "Löschen",
+      "loeschenAria": "Hausaufgabe „{titel}“ löschen",
+      "wirklichLoeschen": "Wirklich löschen",
+      "abbrechen": "Abbrechen",
+      "status": {
+        "offen": "Offen",
+        "ueberfaellig": "Überfällig",
+        "erledigt": "Erledigt",
+        "verspaetet": "Verspätet abgegeben",
+        "in_bewertung": "In Bewertung",
+        "bewertung_fehler": "Bewertung fehlgeschlagen"
+      },
+      "ergebnisse": "Ergebnisse"
+    },
+    "meine": {
+      "titel": "Meine Hausaufgaben",
+      "untertitel": "Hausaufgaben aus Ihren Klassen. Sobald Sie eine Aufgabe abgeben, gilt sie als erledigt.",
+      "fehler": "Ihre Hausaufgaben konnten nicht geladen werden. Bitte versuchen Sie es später erneut.",
+      "keineKlasse": {
+        "titel": "Sie sind noch in keiner Klasse",
+        "text": "Mit dem Beitrittscode Ihrer Lehrkraft treten Sie einer Klasse bei."
+      },
+      "beitreten": "Klasse beitreten",
+      "offen": "Offen ({n})",
+      "erledigt": "Erledigt ({n})",
+      "nichtsOffen": "Keine offenen Hausaufgaben. Gut gemacht!",
+      "klassen": "Ihre Klassen",
+      "weitereKlasse": "Weiterer Klasse beitreten",
+      "starten": "Starten",
+      "nochmal": "Nochmal",
+      "kartenTitel": "Meine Hausaufgaben",
+      "alle": "Alle anzeigen",
+      "liveQuiz": {
+        "titel": "Live-Quiz beitreten",
+        "text": "Spielt deine Lehrkraft gerade ein Quiz an der Tafel? Mit der PIN von der Tafel bist du dabei.",
+        "beitreten": "Live-Quiz beitreten",
+        "laeuft": "Jetzt läuft ein Quiz – beitreten",
+        "laeuftText": "„{title}“{klasse, select, none {} other { · {klasse}}}",
+        "pin": "PIN {pin}"
+      },
+      "bewertungFehler": "Die KI-Einschätzung ist fehlgeschlagen. Öffne die Aufgabe, um sie erneut zu versuchen.",
+      "inBewertung": "Abgegeben – die KI-Einschätzung wird gerade erstellt."
+    },
+    "ergebnisse": {
+      "eyebrow": "Ergebnisse",
+      "zurKlasse": "Zur Klasse",
+      "nichtGefunden": "Diese Hausaufgabe gibt es nicht.",
+      "frist": "Abgabefrist: {datum}",
+      "ohneFrist": "Ohne Abgabefrist",
+      "erledigt": "Erledigt",
+      "durchschnitt": "Durchschnitt der Klasse",
+      "schwierigste": "Schwierigste Fragen",
+      "richtigQuote": "{rate} % richtig ({n}/{von})",
+      "tabelle": "Ergebnisse der Lernenden",
+      "keineLernenden": "In dieser Klasse sind noch keine Lernenden.",
+      "spalte": {
+        "name": "Name",
+        "status": "Status",
+        "ergebnis": "Ergebnis",
+        "abgegeben": "Abgegeben"
+      },
+      "punkte": "{n}/{von} Punkte",
+      "kiPunkte": "{n}/5",
+      "kiEinschaetzung": "KI-Einschätzung",
+      "detailFehler": "Die Antworten konnten nicht geladen werden.",
+      "nochNichts": "Noch nichts abgegeben.",
+      "nurLesen": "Nur zur Ansicht – Antworten und Bewertung können hier nicht geändert werden.",
+      "richtig": "richtig",
+      "falsch": "falsch",
+      "antwort": "Antwort",
+      "keineAntwort": "keine Antwort",
+      "loesung": "Lösung",
+      "kiAusstehend": "Die KI-Einschätzung ist noch nicht fertig.",
+      "kiLaeuft": "Abgegeben – die KI-Einschätzung wird gerade erstellt.",
+      "kiFehler": {
+        "LLM_UNAVAILABLE": "Die KI ist gerade nicht erreichbar (kein API-Schlüssel eingetragen oder das kostenlose Kontingent ist aufgebraucht).",
+        "STT_UNAVAILABLE": "Die Spracherkennung ist gerade nicht erreichbar.",
+        "NO_SPEECH": "In der Aufnahme wurde keine Sprache erkannt.",
+        "NOT_GERMAN": "Die Antwort ist nicht auf Deutsch.",
+        "TEXT_TOO_SHORT": "Der Text ist zu kurz für eine Einschätzung.",
+        "TEXT_EMPTY": "Die Abgabe ist leer.",
+        "AUDIO_INVALID": "Die Aufnahme konnte nicht gelesen werden.",
+        "LANGUAGETOOL_UNAVAILABLE": "Die Grammatikprüfung ist gerade nicht erreichbar.",
+        "sonst": "Die KI-Einschätzung ist fehlgeschlagen ({code})."
+      },
+      "kiFehlerHinweis": "Die Abgabe ist gespeichert. Die Einschätzung kann auf der Feedback-Seite der Aufgabe mit „Erneut versuchen“ nachgeholt werden."
+    },
+    "quizKarte": {
+      "titel": "Live-Quiz",
+      "text": "Quiz aus der Aufgabenbank erstellen und live mit der Klasse spielen."
+    },
+    "teilen": {
+      "kopieren": "Link kopieren",
+      "kopiert": "Kopiert",
+      "kopiertLang": "Kopiert – jetzt z. B. in WhatsApp oder Classroom einfügen.",
+      "nichtMoeglich": "Kopieren nicht möglich – Link markieren",
+      "einladungslink": "Einladungslink",
+      "einladungHinweis": "Wer den Link öffnet, landet mit fertig eingetragenem Code bei „Klasse beitreten“.",
+      "hausaufgabenTitel": "Mit Lernenden teilen",
+      "hausaufgabenLink": "Hausaufgaben-Link",
+      "hausaufgabenHinweis": "Neue Lernende treten über den Link der Klasse bei; wer schon dabei ist, kommt direkt zu den Hausaufgaben. Dort steht diese Aufgabe mit Frist.",
+      "hausaufgabeTeilen": "Hausaufgabe teilen"
+    }
+  },
+  "quiz": {
+    "liste": {
+      "titel": "Live-Quiz",
+      "untertitel": "Erstellen Sie ein Quiz aus vorhandenen Fragen und spielen Sie es live mit Ihrer Klasse.",
+      "fehler": "Die Quizze konnten nicht geladen werden.",
+      "leer": {
+        "titel": "Noch keine Quizze",
+        "text": "Wählen Sie unten 5–10 Fragen aus und legen Sie Ihr erstes Quiz an."
+      },
+      "meta": "{n, plural, one {# Frage} other {# Fragen}} · {s} Sekunden pro Frage"
+    },
+    "neu": {
+      "titel": "Neues Quiz",
+      "name": "Titel",
+      "namePlatzhalter": "z. B. Konnektoren – Wiederholung",
+      "sekunden": "Zeit pro Frage",
+      "sekundenWert": "{s} Sekunden",
+      "fragenWaehlen": "Fragen auswählen",
+      "filter": "Fertigkeit",
+      "alle": "Alle",
+      "auswahlLeer": "Noch keine Frage ausgewählt.",
+      "auswahlEmpfehlung": "{n} ausgewählt – empfohlen sind {min}–{max} Fragen.",
+      "auswahlOk": "{n} Fragen ausgewählt.",
+      "keineFragen": "Für diese Auswahl gibt es keine passenden Fragen.",
+      "anlegen": "Quiz anlegen",
+      "fehler": "Das Quiz konnte nicht angelegt werden. Bitte versuchen Sie es erneut."
+    },
+    "vorschau": {
+      "eyebrow": "Live-Quiz",
+      "zurueck": "Alle Quizze",
+      "nichtGefunden": "Dieses Quiz gibt es nicht.",
+      "meta": "{n, plural, one {# Frage} other {# Fragen}} · {s} Sekunden pro Frage",
+      "frage": "Frage {n}",
+      "richtig": "richtige Antwort",
+      "loeschen": "Quiz löschen",
+      "wirklichLoeschen": "Wirklich löschen",
+      "abbrechen": "Abbrechen",
+      "liveStarten": "Live starten",
+      "liveHinweis": "Die Tafelansicht öffnet sich im Vollbild. Ihre Lernenden machen mit dem Handy mit.",
+      "liveFehler": "Die Live-Runde konnte nicht gestartet werden. Bitte versuchen Sie es erneut.",
+      "runden": {
+        "titel": "Letzte Runden",
+        "datum": "{datum} · {n, plural, one {# Person} other {# Personen}}",
+        "rangliste": "Rangliste",
+        "fragen": "Richtig beantwortet pro Frage",
+        "richtigQuote": "{richtig} von {n}",
+        "platz": "Platz",
+        "name": "Name",
+        "punkte": "Punkte",
+        "richtig": "Richtig"
+      },
+      "fuerKlasse": "Für Klasse",
+      "ohneKlasse": "Ohne Klasse (nur PIN)",
+      "klasseHinweis": "Lernende dieser Klasse sehen das laufende Quiz in der App unter „Hausaufgaben“ und treten ohne PIN-Eingabe bei."
+    },
+    "live": {
+      "frageVon": "Frage {n} von {total}",
+      "sekunden": "{s, plural, one {# Sekunde} other {# Sekunden}}",
+      "verbinden": "Verbindung wird hergestellt …",
+      "wiederverbinden": "Verbindung unterbrochen – neuer Versuch …",
+      "beendet": {
+        "titel": "Das Quiz ist beendet.",
+        "text": "Danke fürs Mitmachen!"
+      },
+      "punkte": "{n, plural, one {# Punkt} other {# Punkte}}",
+      "platz": "Platz {n}",
+      "rangliste": "Rangliste",
+      "siegerehrung": "Siegerehrung"
+    },
+    "tafel": {
+      "beitretenAuf": "Mitmachen auf",
+      "pin": "Spiel-PIN",
+      "spieler": "{n, plural, =0 {Noch niemand dabei} one {# Person dabei} other {# Personen dabei}}",
+      "warten": "Warten auf Mitspielende …",
+      "starten": "Quiz starten",
+      "aufloesen": "Auflösen",
+      "zurRangliste": "Zur Rangliste",
+      "naechsteFrage": "Nächste Frage",
+      "zurSiegerehrung": "Zur Siegerehrung",
+      "beenden": "Quiz beenden",
+      "wirklichBeenden": "Wirklich beenden?",
+      "antworten": "{n} / {total} Antworten",
+      "richtig": "richtige Antwort",
+      "vollbild": "Vollbild",
+      "tastatur": "Leertaste oder → = weiter",
+      "zurueck": "Zurück zu den Quizzen",
+      "fehler": {
+        "pin": "Diese Live-Runde gibt es nicht mehr.",
+        "anmelden": "Bitte melden Sie sich als Lehrkraft an.",
+        "zugriff": "Diese Live-Runde gehört einer anderen Lehrkraft."
+      },
+      "aktionFehler": {
+        "NO_PLAYERS": "Es ist noch niemand beigetreten.",
+        "ALREADY_STARTED": "Das Quiz läuft bereits."
+      },
+      "qrScannen": "Mit dem Handy scannen",
+      "qrAlt": "QR-Code zum Mitmachen: {url}",
+      "nurLokal": "Auf dem Handy nicht erreichbar",
+      "zurueckUebersicht": "Zurück zur Übersicht",
+      "uebersicht": "Übersicht"
+    },
+    "spiel": {
+      "titel": "Live-Quiz",
+      "untertitel": "Gib die PIN von der Tafel ein.",
+      "pin": "Spiel-PIN",
+      "pinPlatzhalter": "123456",
+      "weiter": "Weiter",
+      "pinFalsch": "Zu dieser PIN läuft kein Quiz. Prüfe die Zahl an der Tafel.",
+      "name": "Dein Spielname",
+      "namePlatzhalter": "z. B. Lena",
+      "nameHinweis": "Dieser Name erscheint an der Tafel.",
+      "mitmachen": "Mitmachen",
+      "anderePin": "Andere PIN",
+      "dabei": "Du bist dabei, {name}!",
+      "warten": "Gleich geht's los. Schau zur Tafel.",
+      "antwortGesendet": "Antwort gesendet",
+      "wartenAufAndere": "Warte auf die anderen …",
+      "richtig": "Richtig!",
+      "falsch": "Leider falsch",
+      "keineAntwort": "Keine Antwort",
+      "plus": "+{n}",
+      "deinPlatz": "Platz {rank} von {total}",
+      "gesamt": "Gesamt: {n, plural, one {# Punkt} other {# Punkte}}",
+      "endstand": "Dein Endstand",
+      "fehler": {
+        "NICK_TAKEN": "Dieser Name ist schon vergeben. Wähle einen anderen.",
+        "NICK_REQUIRED": "Bitte gib einen Namen ein.",
+        "SESSION_FULL": "Das Quiz ist voll.",
+        "QUIZ_OVER": "Dieses Quiz ist schon vorbei.",
+        "NOT_OPEN": "Die Zeit für diese Frage ist abgelaufen.",
+        "ALREADY_ANSWERED": "Du hast schon geantwortet.",
+        "BAD_OPTION": "Diese Antwort gibt es nicht.",
+        "unbekannt": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+      },
+      "nochmal": "Neues Quiz beitreten",
+      "richtigeAntwort": "Richtige Antwort: {text}",
+      "zeit": "noch {s} s"
+    },
+    "laufend": {
+      "titel": "Laufendes Quiz",
+      "pin": "PIN",
+      "spieler": "{n, plural, =0 {noch niemand dabei} one {# Person dabei} other {# Personen dabei}}",
+      "klasse": "Klasse {name}",
+      "zurTafel": "Zur Tafel",
+      "beenden": "Sitzung beenden",
+      "wirklichBeenden": "Wirklich beenden?",
+      "abbrechen": "Abbrechen",
+      "fehler": "Die Sitzung konnte nicht beendet werden. Bitte versuchen Sie es erneut."
+    }
   }
 }

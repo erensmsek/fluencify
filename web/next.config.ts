@@ -5,7 +5,15 @@ import createNextIntlPlugin from "next-intl/plugin";
 // Böylece httpOnly çerez sorunsuz çalışır ve CORS gerekmez.
 const API_URL = process.env.API_URL ?? "http://localhost:8000";
 
+// Geliştirme sunucusu, localhost dışındaki adreslerden (telefon, tünel) gelen sayfa dosyalarını
+// engeller; o zaman düğmeler çalışmaz. Virgülle ayrılmış adresler: ALLOWED_DEV_ORIGINS=192.168.1.10,fluencify.smsekdev.com
+const allowedDevOrigins = (process.env.ALLOWED_DEV_ORIGINS ?? "")
+  .split(",")
+  .map((o) => o.trim())
+  .filter(Boolean);
+
 const nextConfig: NextConfig = {
+  allowedDevOrigins,
   // Docker'da ayrı klasör (.next-docker) kullanılır; yerelde çalışan `npm run build`
   // veya silinen `.next` klasörü konteynerdeki dev sunucusunu bozmasın diye.
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
