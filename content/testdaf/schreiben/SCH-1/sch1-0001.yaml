@@ -1,0 +1,40 @@
+id: sch1-0001
+schema_version: 1
+task_type: SCH-1
+exam_format: digital
+skill: schreiben
+level: B1
+topics: [hochschule_alltag, digitalisierung]
+title: "Anwesenheitspflicht in Vorlesungen?"
+instructions: >-
+  Auf der Lernplattform Ihrer Hochschule wird diskutiert, ob Studierende zu allen Vorlesungen
+  kommen müssen oder ob Aufzeichnungen der Vorlesungen genügen. Lesen Sie die Beiträge. Schreiben
+  Sie dann einen Text von mindestens 200 Wörtern. Gehen Sie dabei auf folgende Punkte ein:
+  Nennen Sie Vorteile und Nachteile einer Anwesenheitspflicht. Gehen Sie auf beide Beiträge ein.
+  Sagen Sie am Ende Ihre eigene Meinung und begründen Sie sie mit einem Beispiel.
+timing:
+  work_seconds: 1800
+stimulus:
+  - id: s1
+    kind: text
+    title: "Beiträge im Forum"
+    body: |
+      Lukas (Informatik, 2. Semester): „Ich arbeite zwei Tage pro Woche in einem Supermarkt. Wenn die Vorlesungen aufgezeichnet werden, kann ich sie abends ansehen und so oft anhalten, wie ich will. So lerne ich sogar besser als im vollen Hörsaal.“
+
+      Frau Prof. Demir (Biologie): „Im Hörsaal können die Studierenden sofort Fragen stellen und mit anderen diskutieren. Ich merke außerdem, dass viele Studierende, die nur Videos ansehen, am Ende des Semesters zu spät mit dem Lernen anfangen.“
+items:
+  - id: i1
+    type: open_text
+    prompt: "Ihr Text:"
+    min_words: 200
+scoring:
+  mode: rubric_ai
+  rubric_id: SCH-1
+strategy_id: SCH-1
+meta:
+  origin: original
+  authors: ["Claude (Entwurf)", "Eren Bağ (Prüfung)"]
+  review_status: format_reviewed
+  reviewed_by: ["Eren Bağ"]
+  license: internal
+  created_at: 2026-12-14

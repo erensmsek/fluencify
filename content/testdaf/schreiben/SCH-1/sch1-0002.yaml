@@ -1,0 +1,40 @@
+id: sch1-0002
+schema_version: 1
+task_type: SCH-1
+exam_format: digital
+skill: schreiben
+level: B2
+topics: [hochschule_alltag, umwelt]
+title: "Ein fleischfreier Tag in der Mensa"
+instructions: >-
+  Das Studierendenwerk Ihrer Hochschule überlegt, in allen Mensen einen Tag pro Woche nur
+  vegetarische Gerichte anzubieten. Auf der Lernplattform der Hochschule wird darüber diskutiert.
+  Lesen Sie die beiden Beiträge und schreiben Sie einen argumentativen Text von mindestens 200
+  Wörtern. Wägen Sie die Argumente für und gegen den Vorschlag ab und beziehen Sie beide Beiträge
+  ein. Formulieren Sie zum Schluss Ihre eigene Position und begründen Sie sie.
+timing:
+  work_seconds: 1800
+stimulus:
+  - id: s1
+    kind: text
+    title: "Beiträge auf der Lernplattform"
+    body: |
+      Mira (Umweltwissenschaften, 4. Semester): „Die Mensa kocht jeden Tag für mehrere Tausend Menschen. Ein einziger fleischfreier Tag würde schon spürbar weniger CO₂ verursachen. Außerdem lernen viele dabei Gerichte kennen, die sie sonst nie probieren würden.“
+
+      Jonas (Maschinenbau, 6. Semester): „Ich finde es nicht richtig, wenn die Mensa uns vorschreibt, was wir essen sollen. Wer Fleisch möchte, geht an diesem Tag eben zum Imbiss gegenüber. Dann hat die Umwelt nichts gewonnen, und die Mensa verliert Kundschaft.“
+items:
+  - id: i1
+    type: open_text
+    prompt: "Ihr Text:"
+    min_words: 200
+scoring:
+  mode: rubric_ai
+  rubric_id: SCH-1
+strategy_id: SCH-1
+meta:
+  origin: original
+  authors: ["Claude (Entwurf)", "Eren Bağ (Prüfung)"]
+  review_status: format_reviewed
+  reviewed_by: ["Eren Bağ"]
+  license: internal
+  created_at: 2026-12-14

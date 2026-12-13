@@ -70,7 +70,7 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
     - "Feedback melden" düğmesi (gerekçeyle birlikte kaydedilir).
   - **Kabul:** Örnek geri bildirimlerle görsel kontrol, mobilde okunaklı. Bildirim kaydı veritabanına düşüyor.
 
-- [ ] **P04-T08 – Schreiben içeriği**
+- [~] **P04-T08 – Schreiben içeriği**
   - **Ne:** SCH-1 ve SCH-2 için **3–4'er görev (B1 · B2 · C1)** (SCH-2: metin + grafik + veri; P03-T06 aracıyla). Her biri `format_reviewed`. Rubriğe göreve özgü beklentiler (ör. hangi görev noktaları) eklenir.
   - **Bağımlılık:** P03-T06, P04-T05.
   - **Kabul:** 6–8 görev doğrulamadan geçer, katalogda görünür ve geri bildirim üretir.
@@ -105,6 +105,13 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
 - **Karar (13.12, Eren Bağ):** varsayılan zincir `groq,groq_alt,cloudflare,openrouter,ollama` (`config.py`, `.env.example`, 03-mimari, 04 §2). **Herkes kendi `.env`'indeki `LLM_PROVIDER_CHAIN` satırını bu değere çekmeli** (`.env` varsayılanı ezer), sonra `docker compose up -d api worker`. **Dikkat (P04-T02 kalibrasyonu):** aynı metne Groq 120b 1–3, Cloudflare llama-3.3 hep 3 verdi; yedek model puanı kayabilir, kalibrasyonda iki model de ölçülmeli.
 
 <!-- En yeni en üstte. P04-T01: sağlayıcı limitleri ve seçilen modeller buraya. -->
+
+### 2026-12-14 · erenbag · P04-T08 (1/2): SCH-1 görevleri
+
+- `content/testdaf/schreiben/SCH-1/sch1-0001` (B1, Anwesenheitspflicht), `sch1-0002` (B2, fleischfreier Mensatag), `sch1-0003` (C1, KI-Werkzeuge bei Hausarbeiten). Özgün içerik; her görevde iki zıt forum/uzman görüşü (`stimulus` text) ve talimatta görev noktaları (pro/contra, iki görüşe değinme, gerekçeli kendi görüş). Görev noktaları talimatta olduğu için LLM'e `_task_context` ile gider; rubriğe ayrıca ekleme gerekmedi.
+- `generate_task.py check --promote` temiz (şema + LanguageTool; open_text'te çözüm testi yok) → `format_reviewed` (Eren Bağ). Katalog yalnızca `format_reviewed` ve üstünü yükler.
+- Gerçek değerlendirme: sch1-0001'e B1 örnek metni → 7 sn, Groq, puan 3, beş kriter + özet.
+- **Sonraki pencerede:** SCH-2 görevleri (B1/B2/C1, metin 250–300 kelime + `tools/chart_generate.py` grafiği), sonra hepsinin `check`'i. Not: 13.12 gecesi Cloudflare 429 verdi (günlük kota), çözüm testi yedeği o gün yoktu.
 
 **2026-12-10 · eren (Claude ile) · Devir: Eren Şimşek → Eren Bağ (`erenbag`)**
 
