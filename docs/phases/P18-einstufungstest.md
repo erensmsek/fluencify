@@ -25,7 +25,7 @@ Bu görev önce P10-T05 olarak planlanmıştı. 2026-12-10'da ayrı faza alınd�
 - [ ] **P18-T01 – Test tasarımı.** Seviye blokları: her seviye (A1, A2, B1, B2, C1) için 5–6 madde. Test A2'den başlar. Bir blokta ≥ %60 doğru → bir üst blok, < %40 → bir alt blok, arası → o seviyede durulur. En fazla 4 blok (≈ 24 madde, ≤ 15 dk). Her madde için beceri (Wortschatz/Grammatik/Lesen/Hören), seviye ve can-do etiketi (GER/CEFR). Kısa tasarım notu `docs/research/` altında. **Kabul:** Ekip tasarımı onayladı. Durma kuralı kâğıt üzerinde 5 örnek profille (A1 … C1) denenmiş.
 - [~] **P18-T02 – Madde bankası.** Seviye başına en az 10 madde (iki form için yedek), toplam ≥ 50. `content/einstufung/` altında ortak şemada ([02](../02-icerik-modeli-ve-mufredat.md)). Hören maddeleri kısa (≤ 30 sn) ve Piper ile seslendirilmiş. `tools/validate_content.py` geçiyor, maddeler insan incelemesinden geçmiş (`approved`). **Kabul:** Her seviye ve beceri için yeterli madde var. Seviye uygunluğu kelime sıklığı ve cümle uzunluğuyla kontrol edildi.
 - [x] **P18-T03 – Veri modeli ve API.** `placement_attempts` (kullanıcı, başlangıç/bitiş, durum) ve `placement_answers` tabloları; `users.level` ve `users.level_source` (`placement` / `manual`). Uçlar: `POST /api/placement` (başlat), `GET /api/placement/{id}/next` (sıradaki blok), `POST /api/placement/{id}/answers`, `POST /api/placement/{id}/finish`. Doğru cevaplar istemciye gönderilmez. Alembic migration. **Kabul:** Durma kuralı ve seviye hesabı birim testleriyle (5 profil) doğrulandı. Yarıda bırakılan test kaldığı yerden sürüyor.
-- [ ] **P18-T04 – Test ekranları.** Giriş ekranı (süre, ne ölçüldüğü, "Später machen"), test ekranı (ilerleme çubuğu, test sırasında doğru/yanlış gösterilmez, geri dönülmez), sonuç ekranı (seviye rozeti, beceri bazında kısa döküm, "Mit diesen Aufgaben beginnen" → seviyeye göre filtrelenmiş Üben). P17 tasarım diliyle; metinler `de.json`'da. Figma'ya da eklenir. **Kabul:** Masaüstü ve mobilde (375 px) uçtan uca tamamlanabiliyor. Klavyeyle kullanılabiliyor.
+- [~] **P18-T04 – Test ekranları.** Giriş ekranı (süre, ne ölçüldüğü, "Später machen"), test ekranı (ilerleme çubuğu, test sırasında doğru/yanlış gösterilmez, geri dönülmez), sonuç ekranı (seviye rozeti, beceri bazında kısa döküm, "Mit diesen Aufgaben beginnen" → seviyeye göre filtrelenmiş Üben). P17 tasarım diliyle; metinler `de.json`'da. Figma'ya da eklenir. **Kabul:** Masaüstü ve mobilde (375 px) uçtan uca tamamlanabiliyor. Klavyeyle kullanılabiliyor.
 - [ ] **P18-T05 – Akışa bağlama.** Kayıttan sonra test teklif edilir (zorunlu değil). Test yapılmadıysa panelde "Einstufungstest machen" kartı. Profilde sonuç, tarih ve "Test wiederholen" (en erken 7 gün sonra) ile "Niveau selbst wählen". Üben kataloğunun varsayılan seviye filtresi `users.level`'dan gelir (URL'deki filtre her zaman önceliklidir). **Kabul:** Yeni kullanıcı kayıt → test → sonuç → kendi seviyesindeki görevler akışını kesintisiz yaşıyor. Testi atlayan kullanıcı her şeyi eskisi gibi kullanabiliyor.
 - [ ] **P18-T06 – Kalibrasyon ve kontrol.** Seviyesi bilinen en az 8 kişi (ekip, öğretmenin tanıdığı öğrenciler) testi çözer. Sonuçlar bilinen seviyeyle karşılaştırılır; eşikler ve maddeler gerekirse düzeltilir. **Kabul:** Kişilerin ≥ %80'inde sonuç bilinen seviyeden en fazla bir seviye uzakta. Ortalama süre ≤ 15 dk. Karşılaştırma tablosu Devir notlarında (isimsiz).
 
@@ -38,6 +38,15 @@ Bu görev önce P10-T05 olarak planlanmıştı. 2026-12-10'da ayrı faza alınd�
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-13 · emir · P18-T04 test ekranları (vitrin)
+
+- **Sayfa:** `web/src/app/(app)/einstufung/` → `page.tsx`, `einstufung-view.tsx` (giriş → soru → sonuç, tek istemci bileşeni), `einstufung-core.ts` (+ `.test.ts`, saf yardımcılar). Metinler `de.json` → `einstufung`. Beceri adları mevcut `fertigkeiten` anahtarından.
+- **Akış:** Her cevap hemen `POST /answers` ile tek tek gider → geri dönülmez, doğru/yanlış gösterilmez, sayfa yenilenip "Test starten"e basılınca kaldığı sorudan sürer. Sonuçta "Mit diesen Aufgaben beginnen" → `/ueben?niveau=<seviye>`, "Später machen" → `/dashboard`.
+- **Denendi:** Masaüstü ve 375 px'te uçtan uca (kayıt → test → sonuç → A2 filtreli Üben), klavyeyle (Tab, ok tuşları, Enter), yenileme sonrası sürdürme. lint, tsc, `npm test` yeşil.
+- **Dikkat:** Durma kuralı gereği ilk blokta 2/5 (%40) doğru gelirse test 5 soruda biter; giriş metni bu yüzden "5 bis 20 Fragen" diyor. Yeni bir rota klasörü eklenince web konteyneri yeni sayfayı görmüyordu (Windows'ta dosya izleme): `docker compose restart web` gerekti.
+- **Eksik (`[~]` nedeni):** Figma'ya eklenmedi. Yarıda kalan testte giriş ekranı "Test fortsetzen" yerine yine "Test starten" diyor (işlev doğru).
+- **Sonraki pencerede (15.12 P1):** P18-T05 – `finish` içinde `users.level`/`level_source` yazımı, kayıttan sonra teste yönlendirme, panelde "Einstufungstest machen" kartı.
 
 ### 2026-12-13 · emir · P18-T03 veri modeli + API, P18-T02 madde bankası (vitrin)
 
