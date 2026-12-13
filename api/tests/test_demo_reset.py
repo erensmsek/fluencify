@@ -21,7 +21,11 @@ def _alembic_head() -> str:
     from alembic.config import Config
     from alembic.script import ScriptDirectory
 
-    cfg = Config(str(Path(__file__).resolve().parents[1] / "alembic.ini"))
+    api_dir = Path(__file__).resolve().parents[1]
+    cfg = Config(str(api_dir / "alembic.ini"))
+    cfg.set_main_option(
+        "script_location", str(api_dir / "alembic")
+    )  # hangi klasörden çalışırsa çalışsın
     return ScriptDirectory.from_config(cfg).get_current_head()
 
 

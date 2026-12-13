@@ -13,7 +13,7 @@ F-80, F-81, F-82.
 ## Görevler
 
 - [x] **P12-T01 – Quiz tanımı.** Öğretmen soru bankasından (seçmeli item tipleri: `single_choice`, `gap_select`, `category`) veya kart destesinden quiz oluşturur: soru listesi, soru başına süre (10–60 sn), puanlama (doğruluk + hız). **Kabul:** Quiz kaydediliyor ve önizleniyor.
-- [ ] **P12-T02 – Canlı oturum altyapısı.** FastAPI WebSocket. Oturum durumları: `lobby → question → reveal → leaderboard → … → podium`. 6 haneli PIN. Durum sunucuda tutulur (tek süreçte bellek içinde; ölçek gerekirse Redis pub/sub). Bağlantı koparsa yeniden katılım. **Kabul:** 30 sanal istemciyle yük testi; gecikme < 300 ms.
+- [x] **P12-T02 – Canlı oturum altyapısı.** FastAPI WebSocket. Oturum durumları: `lobby → question → reveal → leaderboard → … → podium`. 6 haneli PIN. Durum sunucuda tutulur (tek süreçte bellek içinde; ölçek gerekirse Redis pub/sub). Bağlantı koparsa yeniden katılım. **Kabul:** 30 sanal istemciyle yük testi; gecikme < 300 ms.
 - [ ] **P12-T03 – Öğretmen ekranı (tahta).** Büyük yazılı soru ve medya, geri sayım, cevap dağılımı grafiği, sıralama, sonraki soruya geçiş. Sunum modu düzeni (P13 ile ortak). **Kabul:** Projeksiyonda (1920×1080) okunaklı.
 - [ ] **P12-T04 – Öğrenci ekranı (telefon).** PIN + takma ad ile katılım (sınıf üyesiyse hesapla). Büyük cevap düğmeleri, anlık geri bildirim, kendi sırası. **Kabul:** 360 px telefonda rahat kullanım.
 - [ ] **P12-T05 – Quiz raporu.** Oturum sonunda öğretmene item bazında doğru oranı ve en zor sorular. Sonuçlar isteğe bağlı olarak sınıf sonuçlarına eklenir. **Kabul:** Rapor ekranı ve CSV dışa aktarma.
@@ -23,6 +23,21 @@ F-80, F-81, F-82.
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-13 · yigithan · P12-T02 bitti (canlı oturum sunucusu)
+
+- **Dosyalar:** `api/app/quiz/live.py` (oturum durumu, puan, zamanlayıcı, PIN kaydı), `api/app/quiz/live_router.py` (uç noktalar), `api/app/main.py`'de 2 router satırı.
+- **Uç noktalar:** `POST /api/lehrkraft/quiz/{id}/live` → `{pin, title, state, players}` (yalnızca quiz'in öğretmeni). `GET /api/quiz/live/{pin}` → PIN geçerli mi (herkese açık, yoksa 404 `QUIZ_PIN_INVALID`). `WS /api/quiz/live/{pin}/host` (oturum çereziyle; giriş yok 4401, başka kullanıcı 4403, PIN yok 4404). `WS /api/quiz/live/{pin}/play` (hesapsız, takma adla).
+- **Protokol (T03/T04 bunu kullanır):**
+  - Tahta → sunucu: `{"type": "start" | "next" | "end"}`. `next` her basışta bir adım: `lobby → question → reveal → leaderboard → (sonraki question) … → podium`.
+  - Telefon → sunucu: önce `{"type": "join", "nickname", "token"?}`, sonra `{"type": "answer", "option_id"}`.
+  - Sunucu → herkes: her değişiklikte `{"type": "state", …}` (tahta: oyuncular, soru, cevaplayan sayısı, reveal'da dağılım, sıralama ilk 5, podyum ilk 3; telefon: kendi puanı, sırası, cevapladı mı, reveal'da doğru/yanlış ve puan). Soru sırasında telefona doğru cevap **gönderilmez**. Ayrıca `joined` (token), `error` (`NICK_TAKEN`, `NICK_REQUIRED`, `SESSION_FULL`, `QUIZ_OVER`, `NOT_OPEN`, `ALREADY_ANSWERED`, `BAD_OPTION`, `NO_PLAYERS`, `ALREADY_STARTED`), `ended` (öğretmen bitirdi).
+- **Kurallar:** süre dolunca veya herkes cevaplayınca otomatik `reveal`. Puan: doğru cevap 500 + kalan süre oranı × 500. En çok 60 oyuncu. Telefon `token` saklar; bağlantı koparsa aynı token'la yeniden katılınca puan ve cevap korunur. Oturum bellekte tutulur (tek API süreci; 3 saat sonra silinir). Podyuma gelince sonuç `quiz_runs` tablosuna yazılır (sıralama + soru başına doğru oranı).
+- **Sınır (bilinçli):** API birden fazla süreçle (`--workers` > 1) çalışırsa oturumlar paylaşılmaz. Demo tek süreç, sorun yok. Ölçek gerekirse Redis pub/sub (faz planında yazıyor).
+- **Test kaydı:**
+  - *Claude, otomatik:* `api/tests/test_quiz_live.py` (11). Gerçek uvicorn sunucusu + gerçek WebSocket istemcileriyle: tam oyun (2 oyuncu, puan sırası, `quiz_runs` kaydı), takma ad çakışması ve token'la yeniden katılım, yetki (anonim 4401, öğrenci/başka öğretmen 4403), geçersiz PIN 4404, oyuncusuz başlatma hatası, süre dolunca otomatik reveal, öğretmen bitirince `ended`. **Yük testi:** 30 sanal istemci, p95 gecikme başlatma ≈ 12 ms, reveal ≈ 150 ms (< 300 ms, kabul ✓; bulut çalışma alanı, 2 çekirdek). Tüm API testleri + ruff geçti.
+  - *Yiğithan, gözle:* yok.
+  - *Hiç test edilmedi → Eren:* Docker'da (Next yönlendirmesi + gerçek telefonlar aynı Wi‑Fi'da) bağlantı; Docker'daki API'nin tek süreçle çalıştığı (`--workers` yok) kontrolü.
 
 ### 2026-12-13 · yigithan · P12-T01 bitti (quiz tanımı, vitrin)
 
