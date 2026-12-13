@@ -5,6 +5,7 @@
   },
   "nav": {
     "ueben": "Üben",
+    "karteikarten": "Karteikarten",
     "pruefung": "Prüfung",
     "fortschritt": "Fortschritt",
     "profil": "Profil",
@@ -756,5 +757,104 @@
     "aufnahmeVerwenden": "Demo-Aufnahme senden",
     "dateiHochladen": "Audiodatei hochladen",
     "fehler": "Die Aufnahme konnte nicht geladen werden."
+  },
+  "karteikarten": {
+    "titel": "Karteikarten",
+    "untertitel": "Wortschatz Schritt für Schritt: Karte ansehen, umdrehen, ehrlich bewerten.",
+    "fehler": "Die Kartenstapel konnten nicht geladen werden. Bitte laden Sie die Seite neu.",
+    "leer": "Noch keine Kartenstapel vorhanden.",
+    "nichtGefunden": "Dieser Kartenstapel wurde nicht gefunden.",
+    "zurueck": "Alle Kartenstapel",
+    "zumStapel": "Zum Stapel",
+    "karten": "{count, plural, one {# Karte} other {# Karten}}",
+    "stats": {
+      "neu": "neu",
+      "faellig": "fällig",
+      "gelernt": "gelernt"
+    },
+    "faelligHinweis": "{count, plural, one {# Karte ist heute fällig} other {# Karten sind heute fällig}}",
+    "fortschritt": "{learned} von {total} gelernt",
+    "wiederholen": "Wiederholen",
+    "lernen": "Lernen",
+    "wiederholenText": "Bewerten Sie jede Karte: „Gewusst“ oder „Nochmal“. Gewusste Karten kommen später wieder, alles andere gleich noch einmal.",
+    "lernenText": "In Ruhe durchblättern und umdrehen, ohne Bewertung.",
+    "wortliste": "Alle Wörter",
+    "tipp": "Tipp",
+    "tippSprache": "Tipp (auf Türkisch)",
+    "tuerkisch": "Türkisch",
+    "beispiel": "Beispiel",
+    "plural": "Plural",
+    "karte": {
+      "umdrehen": "Umdrehen",
+      "zurueckdrehen": "Zurück zur Vorderseite",
+      "hinweisVorne": "Wissen Sie die Bedeutung? Dann umdrehen.",
+      "vorderseite": "Vorderseite",
+      "rueckseite": "Rückseite"
+    },
+    "bewertung": {
+      "gewusst": "Gewusst",
+      "nochmal": "Nochmal",
+      "frage": "Wie gut wussten Sie es?",
+      "tastatur": "Tastatur: Leertaste = umdrehen, 1 = Nochmal, 2 = Gewusst"
+    },
+    "sitzung": {
+      "position": "Noch {count} in dieser Runde",
+      "fertigTitel": "Runde geschafft!",
+      "fertigText": "{known, plural, one {# Karte} other {# Karten}} gewusst, {again, plural, =0 {keine Wiederholung nötig} one {# Wiederholung} other {# Wiederholungen}}.",
+      "nichtsFaellig": "Für heute ist in diesem Stapel nichts fällig. Gut gemacht!",
+      "nochmalUeben": "Schwierige Wörter",
+      "weiterLernen": "Im Lernmodus weiterblättern",
+      "nochEineRunde": "Noch eine Runde",
+      "speicherFehler": "Ihre Bewertung konnte nicht gespeichert werden. Bitte versuchen Sie es noch einmal."
+    },
+    "lernmodus": {
+      "position": "Karte {current} von {total}",
+      "zurueck": "Vorherige Karte",
+      "weiter": "Nächste Karte",
+      "mischen": "Mischen",
+      "sortiert": "Reihenfolge",
+      "tastatur": "Tastatur: Leertaste = umdrehen, ← / → = blättern",
+      "ende": "Sie haben alle Karten angesehen.",
+      "jetztWiederholen": "Jetzt wiederholen"
+    }
+  },
+  "heute": {
+    "titel": "Heute für Sie",
+    "untertitel": "Ihre Vorschläge für heute",
+    "fehler": "Ihre Vorschläge für heute konnten nicht geladen werden.",
+    "starten": "Starten",
+    "minuten": "ca. {min} Min.",
+    "erledigt": "erledigt",
+    "serie": "{count, plural, one {# Tag in Folge} other {# Tage in Folge}}",
+    "eintrag": {
+      "kartenFaellig": {
+        "titel": "Karteikarten wiederholen: {deck}",
+        "grund": "{count, plural, one {# Karte ist heute fällig.} other {# Karten sind heute fällig.}} Kurz wiederholen hält die Wörter im Gedächtnis."
+      },
+      "kartenNeu": {
+        "titel": "Neue Wörter lernen: {deck}",
+        "grund": "Ein paar neue Karten am Tag reichen, um den Wortschatz für TestDaF aufzubauen."
+      },
+      "kartenErledigt": {
+        "titel": "Karteikarten für heute erledigt",
+        "grund": "{count, plural, one {Heute # Karte wiederholt.} other {Heute # Karten wiederholt.}}"
+      },
+      "schwacherTyp": {
+        "titel": "{typ} üben",
+        "grund": "Hier liegt Ihr Ergebnis bisher am niedrigsten ({prozent} %)."
+      },
+      "neueFertigkeit": {
+        "titel": "{fertigkeit} ausprobieren",
+        "grund": "In diesem Prüfungsteil haben Sie noch keine Aufgabe gemacht."
+      },
+      "ersteAufgabe": {
+        "titel": "Erste Leseaufgabe machen",
+        "grund": "Ein guter Start: eine kurze Aufgabe, damit wir Ihren Stand kennenlernen."
+      },
+      "simulation": {
+        "titel": "Prüfungssimulation machen",
+        "grund": "{tage, plural, one {Noch # Tag bis zur Prüfung.} other {Noch # Tage bis zur Prüfung.}} Testen Sie sich unter echten Bedingungen."
+      }
+    }
   }
 }
