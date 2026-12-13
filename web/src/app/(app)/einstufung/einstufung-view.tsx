@@ -265,7 +265,10 @@ function Result({ result }: { result: ResultOut }) {
           {t("ergebnis.beginnen")}
           <ArrowRight aria-hidden data-icon="inline-end" />
         </Link>
-        <Link href="/dashboard" className={buttonVariants({ variant: "outline", size: "lg" })}>
+        <Link href="/erklaerungen" className={buttonVariants({ variant: "outline", size: "lg" })}>
+          {t("ergebnis.erklaerungen")}
+        </Link>
+        <Link href="/dashboard" className={buttonVariants({ variant: "ghost", size: "lg" })}>
           {t("ergebnis.zurUebersicht")}
         </Link>
       </div>

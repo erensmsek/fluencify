@@ -23,7 +23,8 @@ SKIP_DIRS = {
     "lernpfad",
     "decks",
     "einstufung",
-}  # başka fazların dosyaları (einstufung: P18)
+    "erklaerungen",
+}  # başka fazların dosyaları (einstufung: P18, erklaerungen: P22)
 
 
 @dataclass

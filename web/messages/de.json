@@ -796,12 +796,65 @@
       "richtig": "{correct} von {total} richtig",
       "hinweis": "Der Test ist eine Orientierung, keine offizielle Einstufung.",
       "beginnen": "Mit diesen Aufgaben beginnen",
+      "erklaerungen": "Grammatik wiederholen",
       "zurUebersicht": "Zur Übersicht"
     },
     "fehler": {
       "titel": "Der Test konnte nicht geladen werden",
       "text": "Bitte versuchen Sie es noch einmal. Ihre bisherigen Antworten bleiben gespeichert.",
       "erneut": "Erneut versuchen"
+    }
+  },
+  "erklaerungen": {
+    "metaTitel": "Erklärungen",
+    "kategorie": {
+      "grammatik": "Grammatik",
+      "wortschatz": "Wortschatz",
+      "akademisch": "Akademische Sprache",
+      "pruefung": "Prüfungswissen"
+    },
+    "liste": {
+      "titel": "Erklärungen",
+      "untertitel": "Kurze Erklärungen zu Grammatik und akademischer Sprache, jeweils mit einer Mini-Kontrolle am Ende.",
+      "niveau": "Niveau",
+      "kategorie": "Bereich",
+      "alle": "Alle",
+      "suche": "Erklärungen durchsuchen",
+      "suchePlatzhalter": "Thema suchen, z. B. Passiv",
+      "anzahl": "{n, plural, one {# Erklärung} other {# Erklärungen}}",
+      "gelesen": "Gelesen",
+      "kontrolle": "Kontrolle: {correct}/{total}",
+      "leerTitel": "Keine Erklärung gefunden",
+      "leerText": "Versuchen Sie einen anderen Suchbegriff oder einen anderen Filter.",
+      "zuruecksetzen": "Filter zurücksetzen",
+      "ladefehler": "Die Erklärungen konnten nicht geladen werden."
+    },
+    "detail": {
+      "zurListe": "Alle Erklärungen",
+      "nichtGefunden": "Diese Erklärung gibt es nicht.",
+      "beispiel": "Beispiel",
+      "merke": "Merke",
+      "typischerFehler": "Typischer Fehler",
+      "falsch": "Falsch",
+      "richtig": "Richtig",
+      "tabelle": "Tabelle",
+      "jetztUeben": "Jetzt üben",
+      "jetztUebenText": "Wenden Sie das Thema gleich in einer Aufgabe an.",
+      "aufgabe": "Aufgabe {n}"
+    },
+    "check": {
+      "titel": "Mini-Kontrolle",
+      "untertitel": "{n} kurze Fragen: Haben Sie alles verstanden?",
+      "letztes": "Ihr letztes Ergebnis: {correct} von {total} richtig. Versuchen Sie es noch einmal.",
+      "frage": "Frage {n}",
+      "alleBeantworten": "Bitte beantworten Sie alle Fragen.",
+      "pruefen": "Antworten prüfen",
+      "richtig": "Richtig",
+      "falsch": "Leider falsch",
+      "zurueckZumTeil": "Diesen Teil noch einmal lesen",
+      "ergebnis": "{correct} von {total} richtig",
+      "nochmal": "Noch einmal",
+      "fehler": "Ihre Antworten konnten nicht geprüft werden. Bitte versuchen Sie es noch einmal."
     }
   }
 }
