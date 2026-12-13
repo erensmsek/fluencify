@@ -1,0 +1,224 @@
+# Automatisch erzeugt aus content-inbox/mert/Mert – Kelime kartları – B2 Hochschule und Studium.md (app/cards/import_inbox.py)
+id: b2-hochschule-studium
+title: Hochschule und Studium
+level: B2
+topics:
+- hochschule_alltag
+- bildung
+position: 50
+meta:
+  author: Mert Mirzaoğlu
+  review_status: format_reviewed
+  source: content-inbox/mert/Mert – Kelime kartları – B2 Hochschule und Studium.md
+sections:
+- title: Studium und Lehrveranstaltungen
+  tip_tr: null
+  cards:
+  - n: 1
+    word: Studiengang
+    article: der
+    plural: die Studiengänge
+    pos: Nomen
+    definition: ein Studium in einem bestimmten Fach mit einem festen Abschluss
+    example: Ich bin im Studiengang Maschinenbau eingeschrieben.
+    translation_tr: bölüm, program
+  - n: 2
+    word: Fachbereich
+    article: der
+    plural: die Fachbereiche
+    pos: Nomen
+    definition: ein Teil der Universität für ähnliche Fächer
+    example: Der Fachbereich Informatik liegt auf dem Nordcampus.
+    translation_tr: fakülte, bölüm
+  - n: 3
+    word: Semester
+    article: das
+    plural: die Semester
+    pos: Nomen
+    definition: ein halbes Studienjahr
+    example: Sie ist im dritten Semester.
+    translation_tr: dönem, yarıyıl
+  - n: 4
+    word: Vorlesung
+    article: die
+    plural: die Vorlesungen
+    pos: Nomen
+    definition: eine Lehrveranstaltung, in der eine Professorin oder ein Professor vor vielen Studierenden
+      spricht
+    example: Die Vorlesung findet im Hörsaal 3 statt.
+    translation_tr: ders (amfi dersi)
+  - n: 5
+    word: Seminar
+    article: das
+    plural: die Seminare
+    pos: Nomen
+    definition: eine Lehrveranstaltung in einer kleinen Gruppe, in der man diskutiert und Referate hält
+    example: Im Seminar diskutieren wir aktuelle Studien.
+    translation_tr: seminer
+  - n: 6
+    word: Hörsaal
+    article: der
+    plural: die Hörsäle
+    pos: Nomen
+    definition: ein großer Raum an der Universität für Vorlesungen
+    example: Der Hörsaal war bis auf den letzten Platz besetzt.
+    translation_tr: amfi
+  - n: 7
+    word: Sprechstunde
+    article: die
+    plural: die Sprechstunden
+    pos: Nomen
+    definition: eine feste Zeit, in der Studierende mit den Lehrenden sprechen können
+    example: Die Sprechstunde von Professor Weber ist dienstags.
+    translation_tr: görüşme saati
+  - n: 8
+    word: belegen
+    article: null
+    plural: null
+    pos: Verb
+    definition: einen Kurs für das Semester wählen und besuchen
+    example: Dieses Semester belege ich vier Seminare.
+    translation_tr: (ders) almak
+  - n: 9
+    word: verpflichtend
+    article: null
+    plural: null
+    pos: Adjektiv
+    definition: so, dass man es machen muss
+    example: Der Kurs ist für alle Studierenden verpflichtend.
+    translation_tr: zorunlu
+- title: Arbeiten und Prüfungen
+  tip_tr: null
+  cards:
+  - n: 10
+    word: Referat
+    article: das
+    plural: die Referate
+    pos: Nomen
+    definition: ein Vortrag, den Studierende im Seminar halten
+    example: Nächste Woche halte ich ein Referat über Klimapolitik.
+    translation_tr: sunum
+  - n: 11
+    word: Hausarbeit
+    article: die
+    plural: die Hausarbeiten
+    pos: Nomen
+    definition: eine schriftliche wissenschaftliche Arbeit, die man zu Hause schreibt
+    example: Die Hausarbeit soll etwa 15 Seiten lang sein.
+    translation_tr: dönem ödevi
+  - n: 12
+    word: Abschlussarbeit
+    article: die
+    plural: die Abschlussarbeiten
+    pos: Nomen
+    definition: die große schriftliche Arbeit am Ende des Studiums
+    example: Er schreibt seine Abschlussarbeit über erneuerbare Energien.
+    translation_tr: bitirme tezi
+  - n: 13
+    word: Quelle
+    article: die
+    plural: die Quellen
+    pos: Nomen
+    definition: ein Text, aus dem man Informationen nimmt und den man angeben muss
+    example: Geben Sie alle Quellen im Literaturverzeichnis an.
+    translation_tr: kaynak
+  - n: 14
+    word: Frist
+    article: die
+    plural: die Fristen
+    pos: Nomen
+    definition: ein Zeitpunkt, bis zu dem man etwas erledigen muss
+    example: Die Frist für die Anmeldung endet am 15. Januar.
+    translation_tr: son tarih, süre
+  - n: 15
+    word: abgeben
+    article: null
+    plural: null
+    pos: Verb (trennbar)
+    definition: eine fertige Arbeit den Lehrenden geben
+    example: Die Hausarbeit muss bis Ende März abgegeben werden.
+    translation_tr: teslim etmek
+  - n: 16
+    word: bestehen
+    article: null
+    plural: null
+    pos: Verb
+    definition: eine Prüfung mit Erfolg machen
+    example: Sie hat die Prüfung mit der Note 1,3 bestanden.
+    translation_tr: (sınavı) geçmek
+  - n: 17
+    word: durchfallen
+    article: null
+    plural: null
+    pos: Verb (trennbar)
+    definition: eine Prüfung nicht bestehen
+    example: Leider ist er in Statistik durchgefallen.
+    translation_tr: sınavda kalmak
+  - n: 18
+    word: Prüfungsamt
+    article: das
+    plural: die Prüfungsämter
+    pos: Nomen
+    definition: das Büro der Universität, das für Prüfungen und Noten zuständig ist
+    example: Die Anmeldung zur Prüfung erfolgt beim Prüfungsamt.
+    translation_tr: sınav ofisi
+- title: Rund um das Studium
+  tip_tr: '"durchfallen" Perfekt''te "sein" alır (Er ist durchgefallen), "bestehen" ise "haben" alır (Sie
+    hat bestanden). Dikkat: "belegen" kelimesi akademik metinlerde "kanıtlamak" anlamına da gelir.'
+  cards:
+  - n: 19
+    word: Zulassung
+    article: die
+    plural: die Zulassungen
+    pos: Nomen
+    definition: die Erlaubnis, an einer Hochschule zu studieren
+    example: Für die Zulassung braucht man oft einen Sprachnachweis wie den TestDaF.
+    translation_tr: kabul (üniversiteye)
+  - n: 20
+    word: sich einschreiben
+    article: null
+    plural: null
+    pos: Verb (trennbar, reflexiv)
+    definition: sich offiziell an einer Universität für ein Studium anmelden
+    example: Ich habe mich für Medizin eingeschrieben.
+    translation_tr: kayıt yaptırmak
+  - n: 21
+    word: Studiengebühren
+    article: die
+    plural: (nur Plural)
+    pos: Nomen
+    definition: Geld, das man für das Studium bezahlen muss
+    example: In den meisten Bundesländern gibt es keine Studiengebühren.
+    translation_tr: harç, öğrenim ücreti
+  - n: 22
+    word: Stipendium
+    article: das
+    plural: die Stipendien
+    pos: Nomen
+    definition: Geld, das Studierende für ihr Studium bekommen und meistens nicht zurückzahlen müssen
+    example: Sie hat ein Stipendium vom DAAD bekommen.
+    translation_tr: burs
+  - n: 23
+    word: Abschluss
+    article: der
+    plural: die Abschlüsse
+    pos: Nomen
+    definition: ein Zeugnis am Ende eines Studiums oder einer Ausbildung, zum Beispiel der Bachelor
+    example: Nach dem Abschluss möchte ich im Ausland arbeiten.
+    translation_tr: diploma, mezuniyet
+  - n: 24
+    word: Mensa
+    article: die
+    plural: die Mensen
+    pos: Nomen
+    definition: das Restaurant der Universität mit günstigem Essen
+    example: Mittags essen wir in der Mensa.
+    translation_tr: üniversite yemekhanesi
+  - n: 25
+    word: Wohnheim
+    article: das
+    plural: die Wohnheime
+    pos: Nomen
+    definition: ein Haus, in dem viele Studierende wohnen
+    example: Im Wohnheim ist die Miete günstig.
+    translation_tr: öğrenci yurdu
