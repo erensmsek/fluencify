@@ -1,0 +1,18 @@
+# Hören senaryosu (P03-T08, kayra). Üretmek için:
+#   docker compose --profile tools run --rm tools python tools/tts_generate.py content/media/_sources/hoe4-0002.yaml
+# 3 konuşmacı (1 kadın + 2 erkek): iyi kalitede yalnızca 3 ses var (kayra, 13.12). 4. seçenek "Niemand".
+id: hoe4-0002
+task: content/testdaf/hoeren/HOE-4/hoe4-0002.yaml
+stimulus: s1
+dialog: |
+  Clara (K): Okay, wir müssen heute im Mensa-Ausschuss eine Empfehlung abgeben. Das Studierendenwerk überlegt, an zwei Tagen pro Woche nur noch vegetarische Gerichte anzubieten. Ich sage gleich, wo ich stehe: Ich halte das für einen sinnvollen Schritt. Die Mensa kocht täglich für mehrere tausend Menschen, und Fleisch verursacht nun einmal deutlich mehr Treibhausgase als Gemüse. Wenn wir als Hochschule Klimaschutz ernst nehmen, müssen wir auch beim Essen anfangen.
+  Felix (E): Grundsätzlich bin ich nicht dagegen, Clara. Aber mich stört, dass man den Leuten etwas vorschreibt. Erwachsene Menschen sollten selbst entscheiden dürfen, was auf ihren Teller kommt. Ich fürchte außerdem, dass viele an diesen Tagen einfach zum Imbiss gegenüber gehen. Dann hat die Mensa weniger Einnahmen, und am Klima ändert sich gar nichts.
+  Niko (E): Den Einwand mit dem Imbiss höre ich oft. Aber an meiner früheren Hochschule in Freiburg gab es genau so ein Modell. Dort sind die Besucherzahlen am Anfang leicht gesunken, nach einem Semester aber wieder auf dem alten Stand gewesen. Entscheidend war, dass die vegetarischen Gerichte wirklich gut und abwechslungsreich waren. Ein langweiliger Nudelteller reicht eben nicht.
+  Clara (K): Und wie stellt man sicher, dass das Essen gut wird?
+  Niko (E): Ich arbeite inzwischen nebenbei hier in der Mensaküche, und ich kann euch sagen: Das Küchenteam müsste dafür geschult werden. Neue Rezepte zu entwickeln, kostet Zeit und Geld. Wenn das Studierendenwerk das nicht einplant, kommt am Ende genau dieser langweilige Nudelteller heraus, und dann ist die Idee schnell gescheitert.
+  Clara (K): Das wäre aber ein Argument, das Ganze gut vorzubereiten, und nicht, es abzulehnen.
+  Felix (E): Und wer kontrolliert eigentlich, ob das Essen am Ende wirklich klimafreundlicher ist? Wenn das Gemüse aus Südamerika eingeflogen wird, ist die Bilanz vielleicht gar nicht besser als bei Fleisch aus der Region.
+  Clara (K): Das ist ein berechtigter Punkt. Dann sollten wir in die Empfehlung schreiben, dass möglichst regionale und saisonale Zutaten verwendet werden.
+  Felix (E): Was wäre denn, wenn man es anders macht? Das vegetarische Gericht wird günstiger, das Fleischgericht etwas teurer. Dann gibt es einen Anreiz, aber kein Verbot.
+  Niko (E): Darauf könnte ich mich einlassen. Wichtig wäre mir nur, dass man nach einem Semester überprüft, ob sich das Essverhalten tatsächlich verändert hat. Und man sollte die Studierenden vorher fragen, welche Gerichte sie sich wünschen. Letztes Jahr gab es eine Umfrage zu den Öffnungszeiten, da haben über zweitausend Leute mitgemacht. Das Interesse ist also da.
+  Clara (K): Gut, ich fasse die Vorschläge zusammen und schicke euch bis morgen einen Entwurf für unsere Empfehlung.

@@ -1,0 +1,81 @@
+id: hoe1-0002
+schema_version: 1
+task_type: HOE-1
+exam_format: digital
+skill: hoeren
+level: B2
+topics: [hochschule_alltag, wohnen]
+title: "Ein Zimmer im Wohnheim"
+instructions: >-
+  Sie hören eine Informationsveranstaltung des Studierendenwerks. Lesen Sie zuerst die Übersicht.
+  Hören Sie dann den Text und ergänzen Sie die Übersicht in Stichworten.
+timing:
+  work_seconds: 300
+  preview_seconds: 45
+  review_seconds: 30
+  listen_count: 1
+stimulus:
+  - id: s1
+    kind: audio
+    title: "Infoveranstaltung: Wohnheimplätze"
+    # Erzeugt mit tools/tts_generate.py aus content/media/_sources/hoe1-0002.yaml (P03-T08).
+    src: audio/hoe1-0002.mp3
+    transcript: |
+      Frau Kessler: Guten Abend und vielen Dank, dass Sie so zahlreich gekommen sind. Mein Name ist Kessler, ich leite die Abteilung Wohnen beim Studierendenwerk. Da gerade zu Semesterbeginn viele von Ihnen dringend eine Unterkunft suchen, möchte ich Ihnen erklären, wie die Vergabe unserer Wohnheimplätze funktioniert und worauf Sie achten sollten.
+      Frau Kessler: Wir verwalten insgesamt elf Wohnheime mit rund dreitausend Plätzen. Das klingt nach viel, reicht aber bei Weitem nicht aus. Im Moment beträgt die durchschnittliche Wartezeit etwa drei Semester. Wer also erst jetzt einen Antrag stellt, sollte sich parallel unbedingt auf dem privaten Wohnungsmarkt umsehen.
+      Frau Kessler: Was die Kosten angeht: Ein Einzelzimmer in einer Wohngemeinschaft kostet bei uns im Durchschnitt 320 Euro im Monat. Darin sind Strom, Heizung und Internet bereits enthalten, sodass keine Nachzahlungen auf Sie zukommen. Bei Einzug verlangen wir außerdem eine Kaution in Höhe von zwei Monatsmieten, die Sie beim Auszug zurückerhalten.
+      Jonas: Darf ich kurz fragen, ob man sich ein bestimmtes Wohnheim aussuchen kann?
+      Frau Kessler: Sie können bis zu drei Wunschwohnheime angeben. Wir versuchen, diese Wünsche zu berücksichtigen, garantieren können wir es allerdings nicht. Je flexibler Sie sind, desto schneller bekommen Sie in der Regel ein Angebot.
+      Frau Kessler: Nun zum Ablauf. Den Antrag stellen Sie ausschließlich über unser Online-Portal. Entscheidend ist dabei, dass Sie eine Immatrikulationsbescheinigung hochladen. Ein Zulassungsbescheid allein genügt nicht, denn wir dürfen nur an eingeschriebene Studierende vermieten. Fehlt die Bescheinigung, bleibt Ihr Antrag liegen, und Sie rücken auf der Warteliste nicht nach oben.
+      Jonas: Und was passiert, wenn mir ein Zimmer angeboten wird?
+      Frau Kessler: Dann bekommen Sie eine E-Mail und haben fünf Werktage Zeit, um zuzusagen. Reagieren Sie in dieser Zeit nicht, geht das Angebot an die nächste Person auf der Liste, und Ihr Antrag wird gelöscht. Viele übersehen diese Mails, weil sie im Spam-Ordner landen. Schauen Sie dort also regelmäßig nach.
+      Jonas: Gibt es eigentlich auch Zimmer für Studierende mit Kind?
+      Frau Kessler: Ja, in zwei unserer Wohnheime gibt es kleine Familienwohnungen mit zwei Zimmern. Dafür führen wir eine eigene Warteliste, die meist deutlich kürzer ist. Wenn Sie mit Kind einziehen möchten, geben Sie das bitte gleich im Antrag an. Auch Studierende mit einer Behinderung werden bei der Vergabe bevorzugt berücksichtigt, sofern sie uns einen entsprechenden Nachweis vorlegen.
+      Frau Kessler: Ein letzter Hinweis: Wer ein Zimmer im Wohnheim hat, darf dort höchstens acht Semester wohnen. Danach müssen Sie ausziehen, damit auch Erstsemester eine Chance bekommen. Ausnahmen gibt es nur in begründeten Fällen, etwa bei einer Verlängerung des Studiums wegen Krankheit. Wenn Sie noch persönliche Fragen haben, kommen Sie gern im Anschluss zu mir nach vorn.
+items:
+  - id: i1
+    type: short_answer
+    prompt: "Durchschnittliche Wartezeit"
+    accepted: ["drei Semester", "3 Semester", "etwa drei Semester", "ca. 3 Semester", "ungefähr drei Semester"]
+    keywords_all: ["semester"]
+    keywords_any: ["drei", "3"]
+    max_words: 4
+    explanation: "„Im Moment beträgt die durchschnittliche Wartezeit etwa drei Semester.“"
+  - id: i2
+    type: short_answer
+    prompt: "Monatsmiete für ein WG-Zimmer (inkl. Nebenkosten)"
+    accepted: ["320 Euro", "320", "320 €", "dreihundertzwanzig Euro", "320 Euro im Monat"]
+    keywords_any: ["320", "dreihundertzwanzig"]
+    max_words: 4
+    explanation: "„Ein Einzelzimmer in einer Wohngemeinschaft kostet bei uns im Durchschnitt 320 Euro im Monat.“ Die Kaution (zwei Monatsmieten) ist keine Miete."
+  - id: i3
+    type: short_answer
+    prompt: "Im Online-Portal hochladen"
+    accepted: ["Immatrikulationsbescheinigung", "die Immatrikulationsbescheinigung", "Immatrikulationsnachweis", "Studienbescheinigung"]
+    keywords_any: ["immatrikulation", "immatrikulationsbescheinigung", "studienbescheinigung"]
+    max_words: 3
+    explanation: "„Entscheidend ist dabei, dass Sie eine Immatrikulationsbescheinigung hochladen. Ein Zulassungsbescheid allein genügt nicht.“"
+  - id: i4
+    type: short_answer
+    prompt: "Frist für die Zusage nach einem Angebot"
+    accepted: ["fünf Werktage", "5 Werktage", "innerhalb von fünf Werktagen", "innerhalb von 5 Werktagen", "fünf Tage", "5 Tage"]
+    keywords_any: ["fünf", "5"]
+    max_words: 5
+    explanation: "„haben fünf Werktage Zeit, um zuzusagen“"
+  - id: i5
+    type: short_answer
+    prompt: "Maximale Wohndauer im Wohnheim"
+    accepted: ["acht Semester", "8 Semester", "höchstens acht Semester", "höchstens 8 Semester", "maximal 8 Semester"]
+    keywords_all: ["semester"]
+    keywords_any: ["acht", "8"]
+    max_words: 4
+    explanation: "„darf dort höchstens acht Semester wohnen“"
+scoring:
+  mode: auto
+strategy_id: HOE-1
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-13

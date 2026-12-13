@@ -66,7 +66,7 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
   - **Bağımlılık:** P04-T01 (gateway).
   - **Kabul:** Görevlerin hepsi `format_reviewed` veya üstünde. Katalogda her Lesen ve GEN tipi en az 3 görevle ve en az 2 farklı seviyede görünüyor. Bir Lesen simülasyonu için gereken 7 görev hazır (`content/exam_sets/lesen-sim-01.yaml`).
 
-- [ ] **P03-T08 – Hören içeriği**
+- [~] **P03-T08 – Hören içeriği** (13.12, kayra)
   - **Ne:** HOE-1, HOE-4, HOE-6, HOE-7 için **3–4'er görev (B1 · B2 · C1)**: senaryo + TTS + sorular + transkript. Konuşma hızı ve bilgi sırası kontrol edilir.
   - **Bağımlılık:** P03-T05, P03-T07.
   - **Kabul:** Görevler `format_reviewed`. Her sesi bir ekip üyesi baştan sona dinleyip sorularla eşleştiğini onaylamış.
@@ -84,6 +84,12 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-13 · kayra · P03-T08 (HOE-1, HOE-4 bitti; HOE-6/7 sırada)
+
+- `content/testdaf/hoeren/HOE-1/` ve `HOE-4/`: her tipten B1/B2/C1 (6 görev), senaryolar `content/media/_sources/hoe*.yaml`, sesler `content/media/audio/hoe*.mp3`. Hepsi `check --promote` temiz, kayra baştan sona dinledi → `format_reviewed`.
+- **Ses kuralı:** yalnızca 1 kadın (kerstin-medium) + 2 erkek (thorsten-medium, pavoque-low) sesi kullanılır; ramona-low ve karlsson-low dinlemede "robotik / zor anlaşılır" bulundu. Bu yüzden HOE-4 3 konuşmacılı, 4. kategori **„Niemand“** (bir cümle kimseye ait değil). Piper tek başına "ab" kelimesini "App" gibi, "Dr." kısaltmasını harf harf okuyor: senaryoda kaçınılır ("Doktor" yazılır).
+- Sonraki pencerede: HOE-6 ve HOE-7 (aynı yol: YAML + senaryo → `tts_generate.py` → `check --promote` → kayra dinler).
 
 ### 2026-12-14 · eren · P03-T09 bitti (strateji kartları)
 

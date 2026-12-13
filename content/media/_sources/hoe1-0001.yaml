@@ -1,0 +1,17 @@
+# Hören senaryosu (P03-T08, kayra). Üretmek için:
+#   docker compose --profile tools run --rm tools python tools/tts_generate.py content/media/_sources/hoe1-0001.yaml
+id: hoe1-0001
+task: content/testdaf/hoeren/HOE-1/hoe1-0001.yaml
+stimulus: s1
+dialog: |
+  Herr Brandt (E): Hallo zusammen und herzlich willkommen beim Hochschulsport. Ich bin Thomas Brandt und ich organisiere hier die Sportkurse. Heute möchte ich Ihnen kurz erklären, wie Sie bei uns mitmachen können. Wir haben in diesem Semester über achtzig Kurse, vom Fußball über Yoga bis zum Klettern.
+  Herr Brandt (E): Zuerst die Anmeldung. Sie melden sich nur online an, also auf unserer Webseite. Die Anmeldung beginnt immer am ersten Montag im Semester um acht Uhr morgens. Bitte seien Sie pünktlich, denn beliebte Kurse wie Yoga oder Tanzen sind oft schon nach einer Stunde voll.
+  Herr Brandt (E): Jetzt zum Geld. Viele Kurse kosten nichts, zum Beispiel Laufen oder Volleyball. Für andere Kurse brauchen Sie eine Sportkarte. Die Sportkarte kostet für Studierende zwanzig Euro pro Semester. Damit können Sie so viele Kurse besuchen, wie Sie möchten. Für Mitarbeiterinnen und Mitarbeiter der Hochschule ist sie etwas teurer.
+  Studentin (K): Entschuldigung, wo bekomme ich die Sportkarte?
+  Herr Brandt (E): Die kaufen Sie auch online, direkt bei der Anmeldung. Zum ersten Kurs bringen Sie dann bitte Ihren Studierendenausweis mit. Die Trainerinnen und Trainer kontrollieren am Anfang, ob Sie wirklich an der Hochschule studieren. Ohne Ausweis dürfen Sie leider nicht mitmachen.
+  Herr Brandt (E): Noch ein Wort zu den Orten. Die meisten Kurse finden in der Sporthalle neben der Mensa statt. Dort gibt es auch Umkleiden und Duschen. Schließfächer haben wir auch, aber ein Schloss müssen Sie selbst mitbringen. Nur die Kletterkurse sind nicht auf dem Campus, sondern in einer Kletterhalle in der Stadt. Dorthin fährt der Bus Nummer vierzehn.
+  Studentin (K): Und was mache ich, wenn ich krank bin oder keine Zeit habe?
+  Herr Brandt (E): Dann stornieren Sie bitte Ihre Anmeldung, damit jemand anderes Ihren Platz bekommt. Das geht bis zwei Tage vor dem Kurs auf der Webseite. Wer dreimal fehlt, ohne sich abzumelden, darf für den Rest des Semesters nicht mehr mitmachen. Das klingt streng, aber die Wartelisten sind lang, und wir möchten fair sein.
+  Studentin (K): Muss ich schon Erfahrung haben, zum Beispiel beim Klettern?
+  Herr Brandt (E): Nein, gar nicht. Bei fast allen Sportarten gibt es Kurse für Anfänger und für Fortgeschrittene. Im Programm steht bei jedem Kurs ein Buchstabe: A heißt Anfänger, F heißt Fortgeschrittene. Wenn Sie nicht sicher sind, fragen Sie einfach die Trainerin oder den Trainer. Die meisten Kurse dauern neunzig Minuten und finden einmal pro Woche statt.
+  Herr Brandt (E): Zum Schluss noch ein Tipp: In der ersten Woche gibt es offene Probestunden. Da können Sie ohne Anmeldung vorbeikommen und schauen, welcher Kurs Ihnen gefällt. Den genauen Plan finden Sie morgen am Eingang der Sporthalle. Viel Spaß beim Sport!
