@@ -38,7 +38,9 @@
 | P19 Kişisel çalışma planı (algoritma) | Bekliyor | 0/6 | 2026-12-10'da eklendi (önceden P10-T08). P18 ve P06'dan sonra |
 | P20 Ana sayfa "Heute" | Bekliyor | 0/6 | 2026-12-10'da eklendi. P19'dan sonra; `/dashboard` ↔ `/fortschritt` düzeni P06 ile konuşulacak |
 | P21 İçerik ekibi aktarımı | Devam ediyor | 0/8 | 2026-12-10'da eklendi. Ekip 16.12'ye kadar belge yüklüyor; aktarım P03–P06'dan sonra (en erken 17.12) |
-| P22 Konu anlatımları | Bekliyor | 0/8 | 2026-12-10'da eklendi. Demodan sonra, P21'den sonra ve P10'dan önce. `/erklaerungen` + alıştırmalardan bağlantılar |
+| P22 Konu anlatımları | Bekliyor | 0/8 | 2026-12-10'da eklendi. Demodan sonra, P21'den sonra ve P10'dan önce. `/erklaerungen` + alıştırmalardan bağlantılar. **13.12: vitrin sürümü demoya çekildi (P23, emir)** |
+| P23 Demo sprinti (14–17.12) | Başlıyor | – | 2026-12-13'te eklendi. 7 paralel akış, her kişi kendi dalında. Vitrin sürümleri: P08, P11, P12, P13-T04, P15, P16, P18, P20, P22. Son PR 16.12 18:00, kod dondurma 17.12 12:00 |
+| P24 Demo verisi | Bekliyor | 0/4 | 2026-12-13'te eklendi. 17.12 sabah (erenbag); her akış kendi `seed_demo`'sunu yazar |
 | P16 Kâğıt tabanlı TestDaF | Bekliyor | 0/7 | Demodan sonra; şema alanları (`exam_format`, `listen_count`) P02-T01'de baştan eklenir |
 
 ## Şu an üzerinde çalışılan
@@ -46,6 +48,7 @@
 | Görev | Kim (= dal adı) | Başlangıç | Not |
 |---|---|---|---|
 | P03-T07 format incelemesi (21 Lesen görevi `auto_checked` → `format_reviewed`) | Eren Şimşek | 2026-12-13 | `content/testdaf/lesen/`. İnceleme bitmeden görevler katalogda görünmez (`seed --include-drafts` ile yerelde görülür). Kontrol listesi: docs/05 §3 |
+| P23 akışları A1–A7 (14–17.12) | eren, kayra, erenbag, yigithan, mert, emir, ali | 2026-12-14 | Kim neyi yapıyor ve hangi klasörlere dokunuyor: [P23 §3](phases/P23-demo-sprinti.md#3-akışlar-her-satır-bir-kişi-aynı-anda-yürür). Akış sahipleri bu tabloya yazmaz |
 | P07-T05 ekip serbest testi (30 dk/kişi) | ekip | 2026-12-12 | Kod denetimi ve düzeltmeler bitti (erenbag). Bulunan hatalar P07 devir notlarına |
 | P21-T03 (Mert'in GEN-MATCH alıştırmaları) format incelemesi | Eren Bağ | 2026-12-12 | 12 YAML `content/uebungen/wortschatz/GEN-MATCH/` PR #14 ile `main`'de (PR #10 kapatıldı), `auto_checked`; inceleme sonrası `format_reviewed` |
 | P04-T02 + P04-T05 (kalibrasyon) | erenbag (10.12'de eren'den geri devredildi) | 2026-12-08 | Kod `main`'de (PR #5); kalan: kalibrasyon seti (SA metinleri) ve ≥ %70 bant uyumu. Plan: P04 devir notları 09.12 ve 10.12 |
@@ -99,6 +102,7 @@
 
 | Tarih | Karar | Gerekçe |
 |---|---|---|
+| 2026-12-13 | **Demo sprinti (P23):** 7 kişi 14–17.12'de paralel çalışır; öğretmen modülü, canlı quiz, kâğıt TestDaF, kelime kartları, seviye testi, konu anlatımları ve "Heute" ana sayfası küçük "vitrin" sürümleriyle demoya çekildi, kalanı sunumda vizyon olarak anlatılır (P23 §6). Akış sahipleri STATUS.md'yi değiştirmez, PR'ları eren alır. | Ders sunumu (18.12) için geniş kapsam gösterilmeli; tam sürümler 4 günde yetişmez. Tek dosyada 7 kişinin çakışmasını önlemek. |
 | 2026-12-11 | **Kitaptan yalnızca kelime:** `uni-sicher.pdf`'den (P11-T08) yalnızca kelimeler alınır; alıştırma, cümle ve kutu metinleri alınmaz, kart açıklamaları ve örnekleri özgün. Uygulamada kaynakça gösterilmez, kaynak deste `meta`'sında iç kayıt. PDF commit edilmez. | Kelimeler tek başına telifli içerik sayılmaz; kitabın metinleri ve alıştırmaları kopyalanmaz (CLAUDE.md §3). |
 | 2026-12-11 | **LES-2'de sabit metin başı puanlanmaz:** metin başı görevin metin uyaranıdır, sıralanan 5 parça 5 puan eder. | Şema değişmeden P03-T01'deki açık soru kapandı; gerçek sınavdaki gibi başlangıç sabit, puan öğrenciye anlaşılır (ekrandaki 5 parça = 5 puan). |
 | 2026-12-10 | **Tek görevlik sınav modu:** `POST /api/attempts` `mode: "exam"` kabul eder; aynı görevde açık sınav denemesi varsa onu döndürür. Arayüzde `/aufgabe/<id>?modus=pruefung`. Sesin ilk çalınma anı `attempts.audio_played_at`'te; yenilemede ses baştan çalmaz, gerçek zamana göre kaldığı yerden sürer. | P03-T03 kabul kriteri (yenilemeye dayanıklı tek dinleme) sunucu kaydı gerektiriyor. P06'nın oturumlu sınavı (`exam_session_id`) bunun üstüne kurulur; sürdürme yalnızca oturumsuz denemeler için. |
