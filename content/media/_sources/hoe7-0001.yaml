@@ -1,0 +1,7 @@
+# Hören senaryosu (P03-T08, kayra). Üretmek için:
+#   docker compose --profile tools run --rm tools python tools/tts_generate.py content/media/_sources/hoe7-0001.yaml
+id: hoe7-0001
+task: content/testdaf/hoeren/HOE-7/hoe7-0001.yaml
+stimulus: s1
+dialog: |
+  Sprecherin (K): Liebe Gäste, die Mensa am Campus Nord ist wegen Bauarbeiten vom ersten bis zum fünfzehnten März geschlossen. In dieser Zeit können Sie in der Cafeteria im Gebäude C essen. Dort gibt es jeden Tag zwei warme Gerichte, eines davon ist vegetarisch. Die Cafeteria ist von elf bis fünfzehn Uhr geöffnet. Bitte beachten Sie, dass Sie dort nur mit Ihrer Mensakarte bezahlen können, Bargeld wird nicht angenommen. Wer noch keine Karte hat, bekommt sie kostenlos an der Information im Erdgeschoss. Wir freuen uns, Sie nach den Bauarbeiten wieder in der renovierten Mensa begrüßen zu dürfen.

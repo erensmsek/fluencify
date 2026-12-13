@@ -1,0 +1,19 @@
+# Hören senaryosu (P03-T08, kayra). Üretmek için:
+#   docker compose --profile tools run --rm tools python tools/tts_generate.py content/media/_sources/hoe6-0002.yaml
+id: hoe6-0002
+task: content/testdaf/hoeren/HOE-6/hoe6-0002.yaml
+stimulus: s1
+dialog: |
+  Moderatorin (K): Willkommen zurück bei „Campus aktuell“. Wo früher eine ungenutzte Rasenfläche hinter der Bibliothek lag, wachsen heute Tomaten, Kürbisse und Kräuter. Verantwortlich dafür ist die studentische Initiative „Campusgarten“. Ihr Gründer, Sebastian Krüger, ist heute bei mir. Herr Krüger, wie kam es zu der Idee?
+  Herr Krüger (E): Die Idee entstand eigentlich aus Frust. Ich wohne in einer kleinen Wohnung ohne Balkon und wollte unbedingt eigenes Gemüse anbauen. Dann habe ich gemerkt, dass es vielen in meinem Semester genauso geht. Also haben wir bei der Hochschulleitung angefragt, ob wir die Fläche hinter der Bibliothek nutzen dürfen.
+  Moderatorin (K): Und die Hochschule war sofort einverstanden?
+  Herr Krüger (E): Leider nicht. Die Verwaltung hatte vor allem Sorge, dass der Garten nach ein paar Monaten verwahrlost, wenn die Studierenden ihr Interesse verlieren. Wir mussten deshalb ein Konzept vorlegen, wer sich wann um die Beete kümmert, auch in den Semesterferien. Erst danach haben wir die Genehmigung bekommen, zunächst für zwei Jahre.
+  Moderatorin (K): Wie organisieren Sie das heute?
+  Herr Krüger (E): Wir sind inzwischen rund sechzig aktive Mitglieder. Jede Woche gibt es einen festen Gartentag, und für die Ferien haben wir einen Gießplan, in den sich alle eintragen. Besonders froh sind wir, dass sich auch einige Mitarbeitende der Hochschule angeschlossen haben. Gerade in den Ferien, wenn viele Studierende nach Hause fahren, sind sie eine große Hilfe.
+  Moderatorin (K): Was passiert mit der Ernte?
+  Herr Krüger (E): Ein Teil geht an die Mitglieder, das ist klar. Den größeren Teil geben wir aber an die Mensa, die daraus einmal im Monat ein „Campusgarten-Gericht“ kocht. Das ist für uns fast wichtiger als das Gemüse selbst, weil viele Studierende dadurch überhaupt erst auf uns aufmerksam werden.
+  Moderatorin (K): Gibt es auch Probleme?
+  Herr Krüger (E): Natürlich. Im ersten Sommer haben uns Schnecken fast den ganzen Salat weggefressen. Und Wasser ist ein Thema: Die Hochschule stellt uns zwar Wasser zur Verfügung, aber in heißen Sommern reicht das kaum. Deshalb sammeln wir jetzt Regenwasser vom Dach der Bibliothek in großen Tanks.
+  Moderatorin (K): Was planen Sie für die Zukunft?
+  Herr Krüger (E): Wir möchten den Garten stärker in die Lehre einbinden. Die Biologie hat schon Interesse gezeigt, dort Bodenproben für Seminare zu nehmen. Und wir träumen von einem kleinen Gewächshaus, damit wir auch im Winter etwas anbauen können. Dafür sammeln wir gerade Spenden.
+  Moderatorin (K): Herr Krüger, vielen Dank und viel Erfolg!

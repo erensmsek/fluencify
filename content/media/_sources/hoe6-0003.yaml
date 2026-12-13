@@ -1,0 +1,17 @@
+# Hören senaryosu (P03-T08, kayra). Üretmek için:
+#   docker compose --profile tools run --rm tools python tools/tts_generate.py content/media/_sources/hoe6-0003.yaml
+id: hoe6-0003
+task: content/testdaf/hoeren/HOE-6/hoe6-0003.yaml
+stimulus: s1
+dialog: |
+  Moderator (E): Guten Abend zu „Wissenschaft im Gespräch“. Seit Sprachmodelle in wenigen Sekunden ganze Essays verfassen, stehen Hochschulen vor einer grundlegenden Frage: Was ist eine Hausarbeit noch wert? Darüber spreche ich mit Professorin Miriam Lange, die an unserer Universität Bildungswissenschaften lehrt. Frau Lange, ist die klassische Hausarbeit am Ende?
+  Frau Lange (K): Am Ende sicher nicht, aber sie muss sich verändern. Die Hausarbeit hatte nie den Zweck, einen fehlerfreien Text abzuliefern. Es ging immer darum, dass Studierende lernen, eine Frage einzugrenzen, Quellen kritisch zu prüfen und ein Argument aufzubauen. Wenn ein Programm den Text schreibt, entfällt genau dieser Lernprozess. Das Problem ist also weniger der Betrug als der verpasste Lerneffekt.
+  Moderator (E): Viele Hochschulen setzen trotzdem auf Software, die maschinell erzeugte Texte erkennen soll. Halten Sie das für sinnvoll?
+  Frau Lange (K): Ehrlich gesagt nein. Diese Programme sind erstaunlich unzuverlässig. In einer Untersuchung an unserem Institut wurden Texte von Studierenden, die Deutsch als Fremdsprache schreiben, deutlich häufiger fälschlich als maschinell erzeugt markiert. Wer sich auf solche Werkzeuge verlässt, riskiert also, ausgerechnet diejenigen zu benachteiligen, die ohnehin mit größeren Hürden zu kämpfen haben.
+  Moderator (E): Was schlagen Sie stattdessen vor?
+  Frau Lange (K): Wir haben in meinen Seminaren den Schwerpunkt verlagert. Die Studierenden reichen nicht nur das Endprodukt ein, sondern auch ein Arbeitsprotokoll, in dem sie festhalten, wie ihre Fragestellung entstanden ist und welche Quellen sie verworfen haben. Am Ende steht außerdem ein kurzes Gespräch von etwa fünfzehn Minuten, in dem sie ihre Argumentation verteidigen. Wer den Text nicht selbst durchdacht hat, fällt dort sehr schnell auf.
+  Moderator (E): Das klingt nach erheblichem Mehraufwand für die Lehrenden.
+  Frau Lange (K): Zunächst schon. Im Gegenzug korrigiere ich allerdings weniger Seiten, weil die Arbeiten kürzer geworden sind. Unterm Strich ist der Aufwand vergleichbar, er verteilt sich nur anders über das Semester. Problematisch wird es eher bei Massenveranstaltungen mit mehreren hundert Teilnehmenden. Dort stößt das Modell zugegebenermaßen an seine Grenzen.
+  Moderator (E): Sollte man die Nutzung solcher Programme dann nicht einfach verbieten?
+  Frau Lange (K): Ein Verbot halte ich weder für durchsetzbar noch für wünschenswert. Im späteren Berufsleben werden unsere Absolventinnen und Absolventen selbstverständlich mit solchen Werkzeugen arbeiten. Es wäre doch absurd, wenn ausgerechnet die Hochschule so täte, als gäbe es sie nicht. Entscheidend ist, dass offengelegt wird, an welcher Stelle und wofür ein Programm genutzt wurde, ähnlich wie man eine Quelle angibt.
+  Moderator (E): Frau Lange, herzlichen Dank für das Gespräch.

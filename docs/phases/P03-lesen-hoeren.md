@@ -85,6 +85,13 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 
 <!-- En yeni en üstte -->
 
+### 2026-12-13 · kayra · P03-T08 (HOE-6, HOE-7 bitti)
+
+- `content/testdaf/hoeren/HOE-6/` (radyo röportajı, 5 single_choice) ve `HOE-7/` (tek konuşmacı, 4 değiştirilmiş kelime, text_select): her tipten B1/B2/C1 (6 görev). Hepsi `check --promote` temiz (çözüm testi tam), kayra dinledi → `format_reviewed`.
+- HOE-7'de kelime kimlikleri (`w1…wN`) konuşulan metnin `split()` sırasından gelir; metni değiştirirsen cevap kimliklerini de yeniden say. Çözüm testi "zwei/drei" gibi küçük sayı değişikliklerini kaçırıyordu, daha belirgin değişiklik seçildi.
+- Piper "schon im Februar"ı bozuk okudu, cümle ay adı olmadan yazıldı. HOE-1/4/6/7'nin hepsi hazır; P03-T08 15.12'deki son dinleme/düzeltmeden sonra [x] yapılacak.
+- Sonraki pencerede: istenirse son düzeltmeler, sonra P05-T08 (SPR-1/2/3) aynı ses kuralıyla.
+
 ### 2026-12-13 · kayra · P03-T08 (HOE-1, HOE-4 bitti; HOE-6/7 sırada)
 
 - `content/testdaf/hoeren/HOE-1/` ve `HOE-4/`: her tipten B1/B2/C1 (6 görev), senaryolar `content/media/_sources/hoe*.yaml`, sesler `content/media/audio/hoe*.mp3`. Hepsi `check --promote` temiz, kayra baştan sona dinledi → `format_reviewed`.
