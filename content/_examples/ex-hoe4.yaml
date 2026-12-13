@@ -1,0 +1,62 @@
+id: ex-hoe4
+schema_version: 1
+task_type: HOE-4
+exam_format: digital
+skill: hoeren
+level: B2
+topics: [hochschule_alltag, digitalisierung]
+title: "Vorlesungen aufzeichnen?"
+instructions: >-
+  Sie hören ein Gespräch von vier Studierenden. Lesen Sie zuerst die Aussagen. Hören Sie dann das
+  Gespräch. Wer sagt das? Ordnen Sie jede Aussage einer Person zu.
+timing:
+  work_seconds: 360
+  preview_seconds: 60
+  review_seconds: 30
+  listen_count: 1
+stimulus:
+  - id: s1
+    kind: audio
+    title: "Fachschaftssitzung: Vorlesungen aufzeichnen?"
+    # Erzeugt mit tools/tts_generate.py aus content/media/_sources/ex-hoe4.yaml (P03-T05).
+    src: audio/ex-hoe4.mp3
+    transcript: |
+      Jana: Also, unsere Fachschaft soll ja bis nächste Woche eine Stellungnahme schreiben: Sollen in Zukunft alle Vorlesungen aufgezeichnet und online gestellt werden? Ich fange einfach mal an. Ich finde die Idee gut, vor allem für Leute, die neben dem Studium arbeiten müssen. Ich selbst arbeite zweimal pro Woche in einem Café und verpasse dadurch regelmäßig eine Statistikvorlesung. Mit einer Aufzeichnung könnte ich den Stoff abends nachholen.
+      Mehmet: Das verstehe ich, Jana. Trotzdem habe ich Bedenken. Wenn alles online ist, kommt irgendwann kaum noch jemand in den Hörsaal. Und dann fehlt genau das, was ein Studium ausmacht: Man stellt spontan eine Frage, man diskutiert nach der Vorlesung mit anderen, man lernt Leute kennen. Im ersten Semester habe ich meine Lerngruppe in der Mensa nach einer Vorlesung gefunden. Das wäre online nie passiert.
+      Sophie: Ich glaube, Mehmet, das hängt sehr vom Fach ab. In großen Einführungsvorlesungen mit fünfhundert Leuten stellt sowieso fast niemand eine Frage. Da ist der Hörsaal eher anonym. Für mich ist das Wichtigste etwas anderes: Ich habe eine Hörbehinderung, und in vielen Räumen verstehe ich die Lehrenden schlecht. Bei einer Aufzeichnung kann ich Untertitel einschalten oder die Lautstärke anpassen. Das wäre für mich eine riesige Erleichterung.
+      Lukas: Das ist ein wichtiger Punkt, den ich gar nicht bedacht hatte. Ich sehe allerdings ein praktisches Problem. Viele Lehrende wollen nicht gefilmt werden, weil sie Angst haben, dass Ausschnitte aus dem Zusammenhang gerissen und im Internet verbreitet werden. Ein Kollege meines Vaters ist Dozent, und genau das ist ihm einmal passiert. Wenn wir eine Pflicht fordern, werden wir also auf viel Widerstand stoßen.
+      Jana: Dann fordern wir eben keine Pflicht, sondern ein Angebot. Wer aufzeichnen möchte, bekommt Unterstützung und Technik von der Hochschule.
+      Mehmet: Damit könnte ich leben, wenn die Aufzeichnungen erst nach der Vorlesung online gehen und nicht live übertragen werden. Sonst sitzt man doch lieber zu Hause.
+      Sophie: Und die Aufnahmen sollten nur für Studierende mit Login sichtbar sein. Das würde auch Lukas' Problem lösen.
+      Lukas: Stimmt, damit wären sicher mehr Lehrende einverstanden. Ich würde außerdem vorschlagen, dass wir erst einmal ein Semester lang testen, wie die Aufzeichnungen genutzt werden. Danach können wir mit echten Zahlen argumentieren und nicht nur mit Vermutungen.
+      Jana: Gut, dann schreibe ich einen ersten Entwurf mit diesen Punkten und schicke ihn euch bis Freitag.
+items:
+  - id: i1
+    type: category
+    prompt: "Wer sagt das?"
+    categories:
+      - {id: jana, text: "Jana"}
+      - {id: mehmet, text: "Mehmet"}
+      - {id: sophie, text: "Sophie"}
+      - {id: lukas, text: "Lukas"}
+    statements:
+      - {id: a1, text: "Wegen meines Jobs fehle ich oft in einer Vorlesung."}
+      - {id: a2, text: "Kontakte zu anderen entstehen oft direkt nach der Lehrveranstaltung."}
+      - {id: a3, text: "In sehr großen Vorlesungen ist der persönliche Austausch ohnehin gering."}
+      - {id: a4, text: "Lehrende fürchten, dass Teile der Aufnahmen im Netz missbraucht werden."}
+      - {id: a5, text: "Live-Übertragungen würden dazu führen, dass Studierende zu Hause bleiben."}
+      - {id: a6, text: "Bevor wir argumentieren, sollten wir Daten aus einer Testphase sammeln."}
+    answer: {a1: jana, a2: mehmet, a3: sophie, a4: lukas, a5: mehmet, a6: lukas}
+    explanation: >-
+      1: „verpasse dadurch regelmäßig eine Statistikvorlesung“ 2: „meine Lerngruppe in der Mensa
+      nach einer Vorlesung gefunden“ 3: „stellt sowieso fast niemand eine Frage“ 4: „Ausschnitte aus
+      dem Zusammenhang gerissen und im Internet verbreitet werden“ 5: „Sonst sitzt man doch lieber zu
+      Hause“ 6: „erst einmal ein Semester lang testen“
+scoring:
+  mode: auto
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-11

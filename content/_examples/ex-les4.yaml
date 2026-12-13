@@ -1,0 +1,60 @@
+id: ex-les4
+schema_version: 1
+task_type: LES-4
+exam_format: digital
+skill: lesen
+level: B2
+topics: [hochschule_alltag, gesellschaft]
+title: "Anwesenheitspflicht in Seminaren?"
+instructions: >-
+  Lesen Sie den Diskussionsbeitrag. Im Text sind vier Abschnitte markiert. Was macht die Autorin
+  in diesen Abschnitten? Wählen Sie für jeden Abschnitt die passende Sprachhandlung. Vier
+  Sprachhandlungen passen nicht.
+timing:
+  work_seconds: 360
+stimulus:
+  - id: s1
+    kind: text
+    title: "Beitrag im Forum des Studierendenrats"
+    body: |
+      In unserer Fakultät wird gerade diskutiert, ob in allen Seminaren wieder eine Anwesenheitspflicht gelten soll. Der Vorschlag kommt vom Fakultätsrat und soll bereits im nächsten Semester umgesetzt werden. Da die Entscheidung uns alle betrifft, möchte ich dazu meine Sicht schildern.
+
+      Zunächst muss man zugeben, dass die Befürworter in einem Punkt recht haben: Seminare leben von der Diskussion, und wenn nur die Hälfte der Gruppe erscheint, leidet die Qualität für alle. Trotzdem halte ich eine allgemeine Pflicht für den falschen Weg.
+
+      Viele von uns arbeiten neben dem Studium oder betreuen Angehörige. Für sie bedeutet eine starre Regel im schlimmsten Fall, dass sie ein Seminar abbrechen müssen, obwohl sie den Stoff zu Hause gründlich vorbereiten. Andere wiederum lernen besser mit Aufzeichnungen und Texten, die sie in ihrem eigenen Tempo bearbeiten können.
+
+      Häufig wird behauptet, ohne Pflicht würden die meisten Studierenden einfach fernbleiben. Die Zahlen des letzten Semesters zeigen jedoch etwas anderes: In den Seminaren ohne Anwesenheitskontrolle lag die durchschnittliche Teilnahme bei über achtzig Prozent.
+
+      Ich schlage deshalb vor, dass jede Lehrkraft gemeinsam mit ihrer Gruppe zu Beginn des Semesters vereinbart, wie viele Sitzungen man höchstens verpassen darf und wie man fehlende Inhalte nachholen kann.
+
+      Ob eine solche Lösung auf Dauer funktioniert, kann heute natürlich niemand sicher sagen. Einen Versuch wäre sie aber wert, und nach einem Semester könnten wir gemeinsam Bilanz ziehen.
+items:
+  - id: i1
+    type: match
+    prompt: "Welche Sprachhandlung passt zu den markierten Abschnitten?"
+    targets:
+      - {id: t1, text: "Zunächst muss man zugeben, dass die Befürworter in einem Punkt recht haben"}
+      - {id: t2, text: "Die Zahlen des letzten Semesters zeigen jedoch etwas anderes"}
+      - {id: t3, text: "Ich schlage deshalb vor, dass jede Lehrkraft gemeinsam mit ihrer Gruppe zu Beginn des Semesters vereinbart"}
+      - {id: t4, text: "Ob eine solche Lösung auf Dauer funktioniert, kann heute natürlich niemand sicher sagen."}
+    options:
+      - {id: einraeumen, text: "einen Gegenstandpunkt teilweise anerkennen"}
+      - {id: beispiel, text: "ein persönliches Erlebnis erzählen"}
+      - {id: widerlegen, text: "eine verbreitete Annahme mit Daten widerlegen"}
+      - {id: definieren, text: "einen Begriff definieren"}
+      - {id: vorschlag, text: "einen Lösungsvorschlag machen"}
+      - {id: zitieren, text: "eine Expertin zitieren"}
+      - {id: unsicher, text: "eine Unsicherheit einräumen"}
+      - {id: zusammenfassen, text: "die Diskussion zusammenfassen"}
+    answer: {t1: einraeumen, t2: widerlegen, t3: vorschlag, t4: unsicher}
+    explanation: >-
+      1: „muss man zugeben … recht haben“ = Gegenposition teilweise anerkennen. 2: Zahlen zeigen
+      „etwas anderes“ als die Behauptung. 3: „Ich schlage vor“. 4: „kann niemand sicher sagen“.
+scoring:
+  mode: auto
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-11

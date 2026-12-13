@@ -1,0 +1,64 @@
+id: les4-0002
+schema_version: 1
+task_type: LES-4
+exam_format: digital
+skill: lesen
+level: B2
+topics: [bildung, digitalisierung]
+title: "Prüfungen nur noch am Computer?"
+instructions: >-
+  Lesen Sie den Kommentar. Im Text sind vier Abschnitte markiert. Was macht die Autorin in diesen
+  Abschnitten? Wählen Sie für jeden Abschnitt die passende Sprachhandlung. Vier Sprachhandlungen
+  passen nicht.
+timing:
+  work_seconds: 360
+stimulus:
+  - id: s1
+    kind: text
+    title: "Kommentar im Newsletter der Fachschaft"
+    body: |
+      Ab dem kommenden Wintersemester sollen an unserer Fakultät alle schriftlichen Prüfungen nur noch am Computer stattfinden. So hat es der Fakultätsrat in seiner letzten Sitzung beschlossen. Als Vertreterin der Studierenden in diesem Gremium möchte ich erklären, warum ich dem Beschluss trotz mancher Bedenken zugestimmt habe.
+
+      Unter einer „E-Klausur“ versteht man dabei eine Prüfung, die in einem Raum der Hochschule unter Aufsicht an gesicherten Rechnern geschrieben wird. Es geht also nicht um Prüfungen zu Hause, wie viele zunächst befürchtet haben.
+
+      Für die Studierenden bringt das neue Verfahren klare Vorteile. Wer am Computer schreibt, kann Texte leichter überarbeiten, und niemand muss sich mehr Sorgen machen, ob die Prüfer die eigene Handschrift lesen können. Außerdem liegen die Ergebnisse deutlich schneller vor.
+
+      Allerdings darf man die Risiken nicht verschweigen. Fällt während der Prüfung das Netzwerk aus, kann das für alle Beteiligten großen Stress bedeuten. Dafür braucht es verbindliche Regeln, etwa eine automatische Verlängerung der Bearbeitungszeit.
+
+      Oft hört man, Studierende würden am Computer häufiger täuschen. Eine Auswertung der Universitäten, die E-Klausuren schon seit Jahren einsetzen, kommt jedoch zu dem Ergebnis, dass Täuschungsversuche dort nicht zugenommen haben.
+
+      Zugleich muss die Fakultät dafür sorgen, dass alle Studierenden vor der ersten echten Prüfung die Gelegenheit bekommen, das System in einer Probeklausur kennenzulernen. Besonders für Studierende, die wenig Erfahrung mit dem Tippen langer Texte haben, ist das wichtig.
+
+      Ich bin überzeugt, dass wir mit diesen Bedingungen eine gute Lösung gefunden haben. Wer Fragen oder Bedenken hat, kann sich jederzeit an die Fachschaft wenden.
+items:
+  - id: i1
+    type: match
+    prompt: "Welche Sprachhandlung passt zu den markierten Abschnitten?"
+    targets:
+      - {id: t1, text: "Unter einer „E-Klausur“ versteht man dabei eine Prüfung, die in einem Raum der Hochschule unter Aufsicht an gesicherten Rechnern geschrieben wird."}
+      - {id: t2, text: "Allerdings darf man die Risiken nicht verschweigen."}
+      - {id: t3, text: "Eine Auswertung der Universitäten, die E-Klausuren schon seit Jahren einsetzen, kommt jedoch zu dem Ergebnis"}
+      - {id: t4, text: "Zugleich muss die Fakultät dafür sorgen, dass alle Studierenden vor der ersten echten Prüfung die Gelegenheit bekommen"}
+    options:
+      - {id: definieren, text: "einen Begriff klären"}
+      - {id: nachteil, text: "auf mögliche Nachteile hinweisen"}
+      - {id: widerlegen, text: "ein Vorurteil mit Ergebnissen entkräften"}
+      - {id: forderung, text: "eine Bedingung formulieren"}
+      - {id: anekdote, text: "eine persönliche Geschichte erzählen"}
+      - {id: begruenden, text: "die eigene Entscheidung begründen"}
+      - {id: rueckzug, text: "die eigene Meinung zurücknehmen"}
+      - {id: vorteile, text: "Vorteile aufzählen"}
+    answer: {t1: definieren, t2: nachteil, t3: widerlegen, t4: forderung}
+    explanation: >-
+      1: „versteht man“ erklärt, was eine E-Klausur ist. 2: „die Risiken nicht verschweigen“ leitet
+      Nachteile ein. 3: Die Behauptung „häufiger täuschen“ wird durch eine Auswertung widerlegt. 4:
+      „muss … dafür sorgen“ = Bedingung, die erfüllt werden soll.
+scoring:
+  mode: auto
+strategy_id: LES-4
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-13

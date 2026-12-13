@@ -1,0 +1,60 @@
+id: les5-0002
+schema_version: 1
+task_type: LES-5
+exam_format: digital
+skill: lesen
+level: B2
+topics: [umwelt, technik]
+title: "Energie für das Wohnheim"
+instructions: >-
+  Lesen Sie den Text. Auf welche Technik bezieht sich die Aussage: auf die Solaranlage, auf die
+  Wärmepumpe, auf beide oder auf keine? Wählen Sie für jede Aussage eine Kategorie.
+timing:
+  work_seconds: 540
+stimulus:
+  - id: s1
+    kind: text
+    title: "Klimafreundlich wohnen: Was das Studierendenwerk plant"
+    body: |
+      Das Studierendenwerk möchte sein größtes Wohnheim mit rund 400 Zimmern bis 2030 klimaneutral betreiben. Derzeit werden dafür zwei Techniken geprüft, die sich gegenseitig ergänzen können: eine Solaranlage auf dem Dach und eine Wärmepumpe im Keller.
+
+      Die Solaranlage würde Strom aus Sonnenlicht erzeugen. Das große Flachdach des Gebäudes eignet sich dafür besonders gut. Nach ersten Berechnungen könnte die Anlage im Jahresdurchschnitt etwa ein Drittel des Strombedarfs decken. Im Sommer, wenn viele Bewohnerinnen und Bewohner verreist sind, entstünde allerdings mehr Strom, als im Haus verbraucht wird. Dieser Überschuss würde ins öffentliche Netz eingespeist und vergütet.
+
+      Die Wärmepumpe dagegen würde das Gebäude heizen und warmes Wasser bereitstellen. Sie entzieht der Umgebung – in diesem Fall dem Grundwasser – Wärme und bringt sie auf eine höhere Temperatur. Dafür benötigt sie selbst Strom, jedoch deutlich weniger Energie, als sie in Form von Wärme liefert. Voraussetzung ist, dass die alten Heizkörper teilweise durch größere ersetzt werden, was umfangreiche Bauarbeiten in den Zimmern bedeutet.
+
+      Beide Anlagen verursachen hohe Anschaffungskosten, für die das Studierendenwerk staatliche Fördermittel beantragen will. Auch im Betrieb gibt es Gemeinsamkeiten: Sie verursachen keine direkten Abgase und gelten als wartungsarm. Besonders sinnvoll ist die Kombination, weil die Solaranlage einen Teil des Stroms liefern kann, den die Wärmepumpe benötigt.
+
+      Unterschiedlich ist dagegen der Platzbedarf. Während die Solaranlage ausschließlich das Dach nutzt, das bisher ohnehin leer steht, benötigt die Wärmepumpe einen eigenen Technikraum. Dafür soll ein Teil des Kellers umgebaut werden, in dem sich bislang Abstellräume für Fahrräder befinden. Für diese ist ein neuer überdachter Stellplatz im Hof vorgesehen. Auch die Lebensdauer unterscheidet sich: Solarmodule halten nach Herstellerangaben etwa 25 bis 30 Jahre, eine Wärmepumpe muss meist schon nach rund 20 Jahren ersetzt werden.
+
+      Kritische Stimmen weisen darauf hin, dass während der Umbauphase einzelne Etagen für mehrere Wochen nicht bewohnt werden können. Eine Erhöhung der Mieten ist nach Angaben des Studierendenwerks jedoch ausgeschlossen. Über die endgültige Umsetzung soll im Frühjahr entschieden werden.
+items:
+  - id: i1
+    type: category
+    prompt: "Worauf bezieht sich die Aussage?"
+    categories:
+      - {id: solar, text: "Solaranlage"}
+      - {id: waerme, text: "Wärmepumpe"}
+      - {id: beide, text: "beide"}
+      - {id: keine, text: "keine"}
+    statements:
+      - {id: a1, text: "Sie erzeugt im Betrieb keine Abgase."}
+      - {id: a2, text: "Sie produziert in manchen Monaten mehr Energie, als das Wohnheim braucht."}
+      - {id: a3, text: "Sie nutzt Wärme aus dem Grundwasser."}
+      - {id: a4, text: "Sie benötigt eine große Fläche auf dem Gebäude."}
+      - {id: a5, text: "Für sie müssen Teile der Zimmer umgebaut werden."}
+      - {id: a6, text: "Sie führt zu höheren Mieten für die Bewohnerinnen und Bewohner."}
+      - {id: a7, text: "Für ihre Finanzierung sollen öffentliche Gelder beantragt werden."}
+    answer: {a1: beide, a2: solar, a3: waerme, a4: solar, a5: waerme, a6: keine, a7: beide}
+    explanation: >-
+      a2, a4: Absatz 2 (Überschuss im Sommer; großes Flachdach). a3, a5: Absatz 3 (Grundwasser;
+      größere Heizkörper in den Zimmern). a1, a7: Absatz 4 („keine direkten Abgase“; „Beide Anlagen …“,
+      Fördermittel). a6: Absatz 6 – eine Mieterhöhung ist „ausgeschlossen“.
+scoring:
+  mode: auto
+strategy_id: LES-5
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-13

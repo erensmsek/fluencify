@@ -80,6 +80,58 @@ cd web && npm install && npm run lint && npx tsc --noEmit   # frontend kontrolle
 - Docker'daki web'de bir değişiklik görünmüyorsa: `docker compose restart web`.
 - Proje harici bir diskteyse (`/Volumes/...`) ve Colima kullanıyorsanız, o diski Colima'ya bağlamanız gerekir (`~/.colima/default/colima.yaml` → `mounts`). Yoksa konteynerler klasörü boş görür.
 
+### Demo durumunu sıfırlama (P07-T02)
+
+Demodan önce tek komutla temiz durum (2–3 sn). **Veritabanındaki bütün hesapları ve sonuçları siler**; yapay zekâ önbelleği (`ai_cache`) korunur.
+
+1. `.env` → `DEMO_MODE=true`, `DEMO_LERNENDE_PASSWORD=…`, `DEMO_FORTGESCHRITTEN_PASSWORD=…` (en az 8 karakter; e-postalar isteğe bağlı, varsayılanlar `.env.example`'da). Sonra `docker compose up -d` (yeni ayarlar okunsun).
+2. Sıfırla:
+
+```bash
+docker compose exec api python -m app.demo.reset --yes                 # önbellek korunur
+docker compose exec api python -m app.demo.reset --yes --clear-cache   # önbellek de silinir
+```
+
+Sonuç: `demo.lernende@example.de` (boş hesap, "Lena") ve `demo.fortgeschritten@example.de` ("Deniz": 30 günlük geçmiş, 2 simülasyon, hedef TDN 4 + Schreiben TDN 5, sınava 30 gün). `DEMO_MODE=false` iken ya da `--yes` olmadan hiçbir şey silinmez.
+
+### Demo güvencesi: önbellek ve internetsiz demo (P07-T01)
+
+İnternet ya da kota sorunu olsa da demo çalışsın diye, demodaki yazma (`ex-sch2`) ve konuşma (`ex-spr2`) cevapları önceden yapay zekâdan geçirilip önbelleğe alınır. Hazır cevaplar: `content/demo/answers.yaml`.
+
+```bash
+docker compose exec api python -m app.demo.reset --yes      # isteğe bağlı: temiz demo (önbellek korunur)
+docker compose exec api python -m app.demo.warm_cache       # internet + API anahtarları gerekir, ~20 sn
+docker compose exec api python -m app.demo.warm_cache       # tekrar: "neu im Cache: 0" görünmeli
+```
+
+`DEMO_MODE=true` iken yazma ekranında **"Demo-Text einfügen"**, konuşma ekranında **"Demo-Aufnahme senden"** ve **"Audiodatei hochladen"** düğmeleri görünür. Hazır cevap birebir gönderildiği için yanıt önbellekten gelir; internet gerekmez. Mikrofonla yapılan yeni bir kayıt ya da değiştirilmiş bir metin önbellekte olmaz ve internet ister.
+
+### E2E smoke testleri (P07-T03)
+
+Demodaki 5 kritik akışı gerçek bir tarayıcıda (Chromium) dener:
+1. Kayıt, çıkış ve giriş
+2. LES-3 alıştırması
+3. Yazma gönderimi ve geri bildirim
+4. SPR-2 konuşma (sahte mikrofon)
+5. 2 görevli kısa simülasyon ve sonuç ekranı
+
+Yapay zekâ adımları (yazma, konuşma) tarayıcıda taklit edilir. Bu yüzden testler kota harcamaz ve internet istemez. Testler çalışan yığına karşı koşar.
+
+```bash
+docker compose up -d                                                   # yığın çalışıyor olmalı
+docker compose exec api python -m app.content.seed --include-examples  # örnek görevler + ex-kurz-sim
+cd web
+npm ci
+npx playwright install chromium     # yalnızca ilk sefer (~150 MB)
+npm run test:e2e                     # 5 test, ~20 sn
+```
+
+Başka bir adrese karşı çalıştırmak için `E2E_BASE_URL=http://... npm run test:e2e` kullanılır. Hata olursa ekran görüntüsü ve iz `web/test-results/` klasörüne, rapor `web/playwright-report/` klasörüne yazılır (`npx playwright show-report`). Her test `@e2e.example.com` uzantılı bir hesap açar. Bu hesapları silmek için:
+
+```bash
+docker compose exec db psql -U fluencify -d fluencify -c "DELETE FROM users WHERE email LIKE '%@e2e.example.com';"
+```
+
 ## Teknoloji
 
 Next.js · FastAPI · PostgreSQL · Docker Compose · LanguageTool · Whisper · Piper TTS · ücretsiz kotalı açık LLM'ler

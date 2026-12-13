@@ -1,0 +1,6 @@
+# Sprechen SPR-1: Gesprächspartnerin (P05-T06). Üretmek için: python tools/tts_generate.py content/media/_sources/ex-spr1.yaml
+id: ex-spr1
+task: content/_examples/ex-spr1.yaml
+stimulus: s1
+dialog: |
+  Lena (K): Hallo, hier ist Lena. Du, ich habe ein Problem. Nächste Woche schreibe ich meine Statistikklausur, und ich komme zu Hause überhaupt nicht zum Lernen. Unser neuer Mitbewohner hört jeden Abend laute Musik, und in der Küche sitzen ständig Leute. Ich habe schon zweimal mit ihm gesprochen, aber es hat nichts geändert. Was soll ich nur machen?

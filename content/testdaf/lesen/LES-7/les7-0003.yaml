@@ -1,0 +1,64 @@
+id: les7-0003
+schema_version: 1
+task_type: LES-7
+exam_format: digital
+skill: lesen
+level: C1
+topics: [forschung, gesellschaft]
+title: "Wie Wissenschaft die Öffentlichkeit erreicht"
+instructions: >-
+  Lesen Sie den Text und sehen Sie sich die Grafik an. Lesen Sie dann die Zusammenfassung. Drei Sätze
+  der Zusammenfassung enthalten Fehler. Markieren Sie genau diese drei Sätze.
+timing:
+  work_seconds: 420
+stimulus:
+  - id: s1
+    kind: text
+    title: "Vom Bildschirm ins Ohr: Wandel der Wissenschaftsvermittlung"
+    body: |
+      Woher beziehen Menschen ihr Wissen über Forschung? Eine repräsentative Befragung, die im Abstand von jeweils fünf Jahren wiederholt wurde, zeichnet ein deutliches Bild des Wandels. Gefragt wurde jeweils nach der wichtigsten Quelle für Informationen über Wissenschaft.
+
+      Das Fernsehen war 2014 mit weitem Abstand die bedeutendste Quelle, hat seither jedoch kontinuierlich an Bedeutung verloren. Inzwischen nennt es nur noch knapp ein Drittel der Befragten an erster Stelle, auch wenn es weiterhin knapp vorn liegt. Die Autorinnen der Studie betonen allerdings, dass Wissenschaftssendungen im Fernsehen nach wie vor ein hohes Vertrauen genießen.
+
+      Online-Zeitungen haben sich zunächst stark entwickelt, ihr Anteil ist zuletzt jedoch leicht zurückgegangen. Ein Grund dürfte sein, dass immer mehr Artikel nur noch gegen Bezahlung zugänglich sind.
+
+      Den stärksten Zuwachs verzeichnen die sozialen Medien, deren Anteil sich im Untersuchungszeitraum mehr als verdoppelt hat. Besonders unter Jüngeren sind kurze Erklärvideos beliebt. Die Forschenden sehen diese Entwicklung mit gemischten Gefühlen, da in den Netzwerken seriöse und fragwürdige Inhalte oft schwer zu unterscheiden sind.
+
+      Podcasts sind zwar insgesamt noch eine Randerscheinung, ihr Anteil ist aber von einem sehr niedrigen Ausgangsniveau aus stetig gestiegen. Hörerinnen und Hörer schätzen vor allem, dass Themen dort ausführlich und ohne Zeitdruck behandelt werden.
+
+      Die Studie empfiehlt Forschungseinrichtungen, ihre Kommunikation nicht auf einen Kanal zu beschränken, sondern unterschiedliche Zielgruppen auf jeweils passenden Wegen anzusprechen.
+  - id: s2
+    kind: chart
+    title: "Wichtigste Quelle für Informationen über Wissenschaft"
+    src: charts/les7-0003.png
+    alt: 'Liniendiagramm: Wichtigste Quelle für Informationen über Wissenschaft, Anteil in Prozent. Fernsehen: 2014 46, 2019 38, 2024 31; Online-Zeitungen: 21, 27, 24; soziale Medien: 8, 14, 18; Podcasts: 1, 4, 9.'
+    data:
+      - {Jahr: '2014', Fernsehen: 46, Online-Zeitungen: 21, soziale Medien: 8, Podcasts: 1}
+      - {Jahr: '2019', Fernsehen: 38, Online-Zeitungen: 27, soziale Medien: 14, Podcasts: 4}
+      - {Jahr: '2024', Fernsehen: 31, Online-Zeitungen: 24, soziale Medien: 18, Podcasts: 9}
+items:
+  - id: i1
+    type: text_select
+    prompt: "Zusammenfassung: Klicken Sie auf die drei fehlerhaften Sätze."
+    segments:
+      - {id: z1, text: "Die Befragung wurde 2014, 2019 und 2024 durchgeführt."}
+      - {id: z2, text: "Das Fernsehen hat in jedem Befragungszeitraum Anteile verloren."}
+      - {id: z3, text: "Mit dem Bedeutungsverlust des Fernsehens ist auch das Vertrauen in Wissenschaftssendungen deutlich gesunken."}
+      - {id: z4, text: "Seit 2019 ist der Anteil der Online-Zeitungen nicht mehr gestiegen."}
+      - {id: z5, text: "2024 waren die sozialen Medien die meistgenannte Informationsquelle."}
+      - {id: z6, text: "Die Forschenden begrüßen die wachsende Rolle der sozialen Medien uneingeschränkt."}
+      - {id: z7, text: "Podcasts haben ihren Anteil zwar gesteigert, spielen aber noch eine geringe Rolle."}
+    answer: [z3, z5, z6]
+    explanation: >-
+      z3: Laut Text genießen die Sendungen „nach wie vor ein hohes Vertrauen“. z5: 2024 liegt
+      das Fernsehen (31 %) vor Online-Zeitungen (24 %) und sozialen Medien (18 %). z6: Die Forschenden
+      sehen die Entwicklung „mit gemischten Gefühlen“.
+scoring:
+  mode: auto
+strategy_id: LES-7
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-13

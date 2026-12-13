@@ -36,7 +36,12 @@ def process_next_job() -> bool:
 
 def recover_stale_jobs() -> int:
     with SessionLocal() as db:
-        return queue.recover_stale_jobs(db)
+        n = queue.recover_stale_jobs(db)
+        # Ses dosyaları kalıcı değildir: işlenmeden kalanlar da silinir (P05-T03).
+        from app.submissions.speaking import purge_orphan_audio
+
+        purge_orphan_audio(db)
+        return n
 
 
 def main() -> None:

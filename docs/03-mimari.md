@@ -103,7 +103,7 @@ fluencify_code/
 
 | Tablo | Önemli alanlar |
 |---|---|
-| `users` | id (uuid), email (unique), password_hash, display_name, role (`lernende`/`lehrkraft`/`admin`), failed_logins, locked_until, target_tdn, exam_date, created_at |
+| `users` | id (uuid), email (unique), password_hash, display_name, role (`lernende`/`lehrkraft`/`admin`), failed_logins, locked_until, target_tdn, target_tdn_by_skill (jsonb, bölüm hedefi), exam_date, self_level (A1–C1), created_at |
 | `tasks` | id (text, içerikteki id), task_type, exam_format (`digital`/`papier`/null), skill, level, topics (text[]), title, content (jsonb, tüm YAML), review_status, is_example, active (silinen görev `false` olur), content_hash, updated_at |
 | `exam_sets` | id, kind, section, exam_format, title, task_ids (text[]), rules (jsonb), content, active, content_hash |
 | `strategy_cards` | id (görev tipi kodu, ör. LES-3), content (jsonb), active, content_hash |
@@ -143,7 +143,9 @@ queued ─► transcribing (yalnızca speaking) ─► analyzing ─► done
 | `POST /api/auth/register` · `POST /api/auth/login` · `POST /api/auth/logout` · `GET /api/auth/me` | JWT httpOnly cookie |
 | `GET /api/tasks?skill=&level=&task_type=&topic=` | Katalog (cevap anahtarı yok) |
 | `GET /api/tasks/{id}` | Görev; cevaplar ve açıklamalar **asla** gönderilmez |
-| `POST /api/attempts` `{task_id, mode}` | Deneme başlatır |
+| `POST /api/attempts` `{task_id, mode}` | Deneme başlatır. `mode: exam` iken aynı görevde açık sınav denemesi varsa onu döndürür (200), dinleme durumu korunur (P03-T03) |
+| `POST /api/attempts/{id}/audio/{stimulus_id}/played` | Sesin ilk çalınma anını `attempts.audio_played_at`'e yazar (bir kez, idempotent). Sınav modunda tek dinleme kuralı |
+| `GET /api/tasks/{id}/transcripts` | Ses/video transkriptleri (alıştırma modunda dinledikten sonra). Açık sınav denemesi varken 403 `TRANSCRIPT_LOCKED` |
 | `POST /api/attempts/{id}/submit` `{responses}` | Otomatik puanlar. Alıştırma modunda çözüm ve açıklamaları döner. |
 | `POST /api/submissions/writing` `{attempt_id, text}` | 202 + submission id |
 | `POST /api/submissions/speaking` (multipart: audio) | 202 + submission id (≤ 10 MB, ≤ 3 dk) |
@@ -156,7 +158,7 @@ queued ─► transcribing (yalnızca speaking) ─► analyzing ─► done
 | `GET /api/exam-sessions/{id}/result` | Ham puan, tahmini 0–20, TDN, çözümler |
 | `GET /api/progress/summary` | Panel verisi |
 | `GET /api/strategies/{task_type}` | Strateji kartı |
-| `GET /media/...` | Statik medya (ses, görsel) |
+| `GET /media/...` | Statik medya (ses, görsel, grafik): `content/media/` klasörü, Range destekli. Web `next.config.ts` ile aynı kökten iletir; görev API'si `src`'yi `/media/...` adresi olarak verir |
 
 **Süre kuralı sunucu tarafındadır:** Sınav modunda her görevin `current_deadline` değeri sunucuda tutulur. Süresi geçen cevap (5 sn tolerans) kabul edilmez ve oturum otomatik olarak sonraki göreve geçer. İstemcideki sayaç yalnızca gösterim içindir.
 
@@ -175,7 +177,7 @@ DATABASE_URL=postgresql+psycopg://fluencify:fluencify@db:5432/fluencify
 JWT_SECRET=change-me
 CONTENT_INCLUDE_DRAFTS=false
 LANGUAGETOOL_URL=http://languagetool:8010
-LLM_PROVIDER_CHAIN=groq,openrouter,cloudflare,ollama   # sırayla denenir
+LLM_PROVIDER_CHAIN=groq,groq_alt,cloudflare,openrouter,ollama   # sırayla denenir (P04-T09)
 GROQ_API_KEY=
 OPENROUTER_API_KEY=
 CLOUDFLARE_ACCOUNT_ID=

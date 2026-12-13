@@ -1,0 +1,134 @@
+id: ex-hoe7
+schema_version: 1
+task_type: HOE-7
+exam_format: digital
+skill: hoeren
+level: B1
+topics: [hochschule_alltag]
+title: "Neue Öffnungszeiten der Bibliothek"
+instructions: >-
+  Sie hören eine Durchsage und lesen gleichzeitig den Text. Vier Wörter im Text stimmen nicht mit
+  dem überein, was Sie hören. Klicken Sie diese vier Wörter an.
+timing:
+  work_seconds: 120
+  preview_seconds: 20
+  review_seconds: 20
+  listen_count: 1
+stimulus:
+  - id: s1
+    kind: audio
+    title: "Durchsage: Neue Öffnungszeiten der Bibliothek"
+    # Erzeugt mit tools/tts_generate.py aus content/media/_sources/ex-hoe7.yaml (P03-T05).
+    src: audio/ex-hoe7.mp3
+    transcript: |
+      Sprecherin: Die Universitätsbibliothek verlängert ab dem kommenden Montag ihre Öffnungszeiten. Während der Prüfungszeit ist das Hauptgebäude dann täglich von sieben Uhr morgens bis Mitternacht geöffnet, auch am Wochenende. Studierende können außerdem Gruppenräume für bis zu vier Stunden online reservieren. Wer einen Raum reserviert hat, ihn aber nicht nutzt, wird für zwei Wochen gesperrt. In den Lesesälen gilt weiterhin absolute Ruhe. Getränke in verschließbaren Flaschen sind erlaubt, Essen dagegen nicht. Die Bibliothek bittet alle Besucherinnen und Besucher, ihre Plätze nicht mit Taschen oder Büchern zu reservieren, wenn sie länger als eine halbe Stunde weg sind.
+items:
+  - id: i1
+    type: text_select
+    prompt: "Klicken Sie auf die vier Wörter, die anders gesprochen werden."
+    segments:
+      - {id: w1, text: "Die"}
+      - {id: w2, text: "Universitätsbibliothek"}
+      - {id: w3, text: "verlängert"}
+      - {id: w4, text: "ab"}
+      - {id: w5, text: "dem"}
+      - {id: w6, text: "kommenden"}
+      - {id: w7, text: "Mittwoch"}
+      - {id: w8, text: "ihre"}
+      - {id: w9, text: "Öffnungszeiten."}
+      - {id: w10, text: "Während"}
+      - {id: w11, text: "der"}
+      - {id: w12, text: "Prüfungszeit"}
+      - {id: w13, text: "ist"}
+      - {id: w14, text: "das"}
+      - {id: w15, text: "Hauptgebäude"}
+      - {id: w16, text: "dann"}
+      - {id: w17, text: "täglich"}
+      - {id: w18, text: "von"}
+      - {id: w19, text: "acht"}
+      - {id: w20, text: "Uhr"}
+      - {id: w21, text: "morgens"}
+      - {id: w22, text: "bis"}
+      - {id: w23, text: "Mitternacht"}
+      - {id: w24, text: "geöffnet,"}
+      - {id: w25, text: "auch"}
+      - {id: w26, text: "am"}
+      - {id: w27, text: "Wochenende."}
+      - {id: w28, text: "Studierende"}
+      - {id: w29, text: "können"}
+      - {id: w30, text: "außerdem"}
+      - {id: w31, text: "Gruppenräume"}
+      - {id: w32, text: "für"}
+      - {id: w33, text: "bis"}
+      - {id: w34, text: "zu"}
+      - {id: w35, text: "fünf"}
+      - {id: w36, text: "Stunden"}
+      - {id: w37, text: "online"}
+      - {id: w38, text: "reservieren."}
+      - {id: w39, text: "Wer"}
+      - {id: w40, text: "einen"}
+      - {id: w41, text: "Raum"}
+      - {id: w42, text: "reserviert"}
+      - {id: w43, text: "hat,"}
+      - {id: w44, text: "ihn"}
+      - {id: w45, text: "aber"}
+      - {id: w46, text: "nicht"}
+      - {id: w47, text: "nutzt,"}
+      - {id: w48, text: "wird"}
+      - {id: w49, text: "für"}
+      - {id: w50, text: "drei"}
+      - {id: w51, text: "Wochen"}
+      - {id: w52, text: "gesperrt."}
+      - {id: w53, text: "In"}
+      - {id: w54, text: "den"}
+      - {id: w55, text: "Lesesälen"}
+      - {id: w56, text: "gilt"}
+      - {id: w57, text: "weiterhin"}
+      - {id: w58, text: "absolute"}
+      - {id: w59, text: "Ruhe."}
+      - {id: w60, text: "Getränke"}
+      - {id: w61, text: "in"}
+      - {id: w62, text: "verschließbaren"}
+      - {id: w63, text: "Flaschen"}
+      - {id: w64, text: "sind"}
+      - {id: w65, text: "erlaubt,"}
+      - {id: w66, text: "Essen"}
+      - {id: w67, text: "dagegen"}
+      - {id: w68, text: "nicht."}
+      - {id: w69, text: "Die"}
+      - {id: w70, text: "Bibliothek"}
+      - {id: w71, text: "bittet"}
+      - {id: w72, text: "alle"}
+      - {id: w73, text: "Besucherinnen"}
+      - {id: w74, text: "und"}
+      - {id: w75, text: "Besucher,"}
+      - {id: w76, text: "ihre"}
+      - {id: w77, text: "Plätze"}
+      - {id: w78, text: "nicht"}
+      - {id: w79, text: "mit"}
+      - {id: w80, text: "Taschen"}
+      - {id: w81, text: "oder"}
+      - {id: w82, text: "Büchern"}
+      - {id: w83, text: "zu"}
+      - {id: w84, text: "reservieren,"}
+      - {id: w85, text: "wenn"}
+      - {id: w86, text: "sie"}
+      - {id: w87, text: "länger"}
+      - {id: w88, text: "als"}
+      - {id: w89, text: "eine"}
+      - {id: w90, text: "halbe"}
+      - {id: w91, text: "Stunde"}
+      - {id: w92, text: "weg"}
+      - {id: w93, text: "sind."}
+    answer: [w7, w19, w35, w50]
+    explanation: >-
+      Gesprochen wird: „ab dem kommenden Montag“, „von sieben Uhr morgens“, „für bis zu vier Stunden“
+      und „für zwei Wochen gesperrt“.
+scoring:
+  mode: auto
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-11

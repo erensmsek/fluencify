@@ -9,13 +9,15 @@ Worker döngüsü (`app/worker.py`) şunları çağırır:
    alanına göre işleyiciye (`HANDLERS`) gönderilir.
 
 İşleyici sözleşmesi: `handler(db, submission) -> Feedback`. İşleyici geri bildirimi oluşturur
-ama commit etmez; durum geçişlerini ve commit'i bu modül yapar. İşleyici `JobError(code)`
+ama commit etmez (istisna: konuşma işleyicisi transkripti ve `analyzing` geçişini ara adım
+olarak commit eder, ses dosyası o anda silinir; `app/submissions/speaking.py`); durum geçişlerini ve commit'i bu modül yapar. İşleyici `JobError(code)`
 fırlatırsa gönderim `failed` olur ve `error_code` yazılır. Metin hiçbir durumda değişmez.
 """
 
 from __future__ import annotations
 
 import logging
+import time
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 
@@ -57,7 +59,13 @@ def _writing(db: Session, submission: Submission) -> Feedback:
     return handle_writing(db, submission)
 
 
-HANDLERS: dict[str, Handler] = {"writing": _writing}
+def _speaking(db: Session, submission: Submission) -> Feedback:
+    from app.submissions.speaking import handle_speaking
+
+    return handle_speaking(db, submission)
+
+
+HANDLERS: dict[str, Handler] = {"writing": _writing, "speaking": _speaking}
 
 
 def _now() -> datetime:
@@ -125,14 +133,26 @@ def run_job(db: Session, sub: Submission, handlers: dict[str, Handler] | None = 
     if handler is None:
         _fail(db, sub, "UNKNOWN_KIND")
         return
+    started = time.monotonic()
+
+    def ms() -> int:
+        return int((time.monotonic() - started) * 1000)
+
     try:
         feedback = handler(db, sub)
     except JobError as exc:
-        log.info("Auftrag %s fehlgeschlagen: %s", sub.id, exc.code)
+        log.info(
+            "JOB event=failed id=%s kind=%s code=%s ms=%d try=%d",
+            sub.id,
+            sub.kind,
+            exc.code,
+            ms(),
+            sub.attempts_count,
+        )
         _fail(db, sub, exc.code)
         return
     except Exception:  # beklenmeyen hata worker'ı durdurmamalı
-        log.exception("Auftrag %s: unerwarteter Fehler", sub.id)
+        log.exception("JOB event=error id=%s kind=%s ms=%d", sub.id, sub.kind, ms())
         _fail(db, sub, "INTERNAL_ERROR")
         return
     feedback.submission_id = sub.id
@@ -142,6 +162,15 @@ def run_job(db: Session, sub: Submission, handlers: dict[str, Handler] | None = 
     sub.locked_at = None
     sub.finished_at = _now()
     db.commit()
+    log.info(
+        "JOB event=done id=%s kind=%s score=%s ms=%d cache=%s try=%d",
+        sub.id,
+        sub.kind,
+        feedback.score,
+        ms(),
+        "hit" if feedback.from_cache else "miss",
+        sub.attempts_count,
+    )
 
 
 def process_next_job(db: Session, handlers: dict[str, Handler] | None = None) -> bool:

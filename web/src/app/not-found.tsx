@@ -13,7 +13,7 @@ export default function NotFound() {
   const t = useTranslations("fehlerseite.nichtGefunden");
   return (
     <SimpleShell>
-      <StatusPanel badge={t("badge")} title={<span className="text-h1">{t("titel")}</span>} text={t("text")}>
+      <StatusPanel headingLevel="h1" badge={t("badge")} title={<span className="text-h1">{t("titel")}</span>} text={t("text")}>
         <Link href="/" className={buttonVariants({ size: "lg" })}>
           {t("start")}
         </Link>

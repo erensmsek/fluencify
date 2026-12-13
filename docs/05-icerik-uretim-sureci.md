@@ -27,12 +27,15 @@
 
 `review_status` değerleri: `draft` → `auto_checked` → `format_reviewed` → `approved`. Demoda en az `format_reviewed` içerik kullanılır.
 
+**Araç (P03-T07):** adım 2–3 `python3 tools/generate_task.py generate tools/briefs/<dosya>.yaml` ile; elle düzeltilen görevler `python3 tools/generate_task.py check <dosya> --promote` ile yeniden denetlenir. İstemler `tools/prompts/` altında. Ayrıntı: [P03 devir notları](phases/P03-lesen-hoeren.md#devir-notları).
+
 ## 3. Format inceleme kontrol listesi
 
 - [ ] Görev tipi gerçek sınavdaki gibi mi (talimat dili, item sayısı, seçenek sayısı, metin türü)?
 - [ ] Metin uzunluğu aralıkta mı? Konu alan bilgisi gerektirmeden anlaşılıyor mu?
 - [ ] Her sorunun **tek** savunulabilir doğru cevabı var mı? Çeldiriciler makul ama açıkça yanlış mı?
 - [ ] Cevap metinde mi? Açıklama (explanation) cevabın yerini gösteriyor mu?
+- [ ] **Hören:** `explanation` cevabın geçtiği yeri transkriptten **aynen** alıntılıyor mu („…“ içinde; kısaltma için „… …“)? Uygulama gönderimden sonra bu alıntıları transkriptte işaretler. Tek item'da birden çok ifade varsa (HOE-4) alıntının önüne ifade numarası yazılır: `1: „…“ 2: „…“`. HOE-7'de yazılı metin kayıtla kelime kelime aynıdır, yalnızca işaretlenecek kelimeler tek kelimeyle değiştirilir.
 - [ ] Soru, metni okumadan genel bilgiyle çözülebiliyor mu? (Çözülebiliyorsa düzelt.)
 - [ ] Hören: transkriptteki bilgi sırası soru sırasıyla uyumlu mu? Konuşmacılar ayırt edilebiliyor mu?
 - [ ] Schreiben/Sprechen: görev noktaları net mi? Süreye uygun mu? Rubrikte bu göreve özgü beklentiler yazılı mı?
@@ -41,24 +44,40 @@
 
 ## 4. Ses üretimi (Hören)
 
-- **Senaryo dosyası** (`content/media/_sources/hoe6-0001.yaml`): konuşmacılar (ses kimliği, rol), satırlar, duraklamalar.
+- **Senaryo dosyası** (`content/media/_sources/<id>.yaml`): konuşmacılar, satırlar, duraklamalar. İki yazım var. Kısa yazım içerik ekibi rehberindeki diyalog biçimidir; `(K)` kadın, `(E)` erkek sesi alır, sesler `tools/voices.yaml`'daki rollere sırayla atanır:
 
 ```yaml
-voices: {mod: de_DE-thorsten-medium, prof: de_DE-kerstin-low}   # P03-T05'te seçilecek
+id: hoe6-0001
+task: content/hoeren/hoe6-0001.yaml   # transkript bu görevin ses uyaranına yazılır
+dialog: |
+  Lena (K): Hallo Tom, hast du heute Abend Zeit?
+  Tom (E): Leider nicht, ich muss für die Prüfung lernen.
+```
+
+  Ayrıntılı yazım (ses ve duraklama satır satır seçilir; ses = `voices.yaml`'daki rol veya Piper ses kimliği):
+
+```yaml
+voices: {mod: erkek_1, prof: de_DE-kerstin-medium}
+names: {mod: Moderator, prof: Professorin}   # transkriptte görünen ad
 lines:
   - {speaker: mod, text: "Herzlich willkommen zu unserer Vorlesungsreihe ...", pause_after_ms: 400}
   - {speaker: prof, text: "Vielen Dank. Heute geht es um ..."}
 ```
 
+- Çalıştırma: `python tools/tts_generate.py content/media/_sources/<id>.yaml` (bağımlılıklar: `tools/requirements-tools.txt` + ffmpeg) veya Docker ile `docker compose --profile tools run --rm tools python tools/tts_generate.py content/media/_sources/<id>.yaml`. Sesler ilk çalıştırmada Hugging Face'ten (`rhasspy/piper-voices`) indirilir. Ses örnekleri: `--samples`.
+- **Tekrarlanabilirlik:** Piper modelindeki gürültü üreteçlerine sabit tohum eklenir ve her satır ayrı oturumda sentezlenir; aynı senaryo **aynı ortamda** aynı mp3'ü verir. ffmpeg sürümü farklı bir makinede baytlar değişebilir (ses aynı duyulur). Bu yüzden repoya girecek sesler **Docker `tools` servisiyle** üretilir. Senaryo değişmediyse mp3 yeniden üretilmez (`content/media/audio/tts-manifest.json`); değişen satırlar yeniden sentezlenir.
+
 - `tools/tts_generate.py` her satırı Piper ile sentezler, satırları birleştirip normalleştirir ve `content/media/audio/<id>.mp3` dosyasını üretir. Transkript görev dosyasına otomatik yazılır.
-- Hız: Piper'ın `length_scale` ayarıyla doğal hıza yakın (sınavdaki konuşma hızına benzer) bir değer seçilir.
+- Hız: Piper'ın `length_scale` ayarıyla doğal hıza yakın (sınavdaki konuşma hızına benzer) bir değer seçilir (varsayılan `tools/voices.yaml` › `ayarlar.length_scale`; senaryoda `length_scale:` ile değiştirilebilir, ör. A1–A2 için daha yavaş).
 - Kalite sınırı: TTS sesi doğal konuşmadan daha düzdür. İleride ekip üyelerinin kendi kayıtları veya daha doğal açık TTS modelleri değerlendirilebilir (P09).
 - Video görevleri (HOE-4, HOE-5; P09): kişi görselleri veya slaytlar ile ses, ffmpeg ile MP4'e birleştirilir.
 
 ## 5. Grafik üretimi (SCH-2, LES-7, SPR-4)
 
-- Veri `content/media/_sources/<id>.csv` dosyasında tutulur. `tools/chart_generate.py` matplotlib ile sınav tarzında sade bir grafik üretir (başlık, eksen etiketleri, kaynak satırı Almanca).
-- Grafik verisi görev dosyasına da yazılır (`stimulus.data`). LLM, SCH-2 değerlendirmesinde görsel yerine bu veriyi kullanır.
+- Veri `content/media/_sources/<id>.csv` dosyasında (Excel'den ";" ile kaydedilebilir, "12,5" ve "1.234" gibi Almanca sayılar olur), grafiğin tanımı `content/media/_sources/<id>.chart.yaml` dosyasındadır: tür (`bar`, `line`, `pie`), başlık, kategori sütunu (`x`), değer sütunları (`series`), eksen adı, birim ve kaynak satırı. Örnek: `ex-les7.chart.yaml`, `ex-sch2.chart.yaml`.
+- `tools/chart_generate.py` matplotlib ile sınav tarzında sade bir PNG üretir (`content/media/charts/<id>.png`): Almanca etiketler, ondalık virgül, "12 %" biçimi, kaynak satırı altta. Komut: `docker compose --profile tools run --rm tools python tools/chart_generate.py content/media/_sources/<id>.chart.yaml`.
+- Araç görevdeki grafik uyaranına `src`, `data` (satır listesi) ve yoksa `alt` (ekran okuyucu metni) yazar. LLM, SCH-2 değerlendirmesinde görsel yerine `data`yı kullanır. Uygulamada grafiğin altında "Daten als Tabelle anzeigen" ile aynı veri tablo olarak açılır.
+- Veriler kurgusaldır ve kaynak satırında "(fiktive Daten)" yazar; gerçek bir istatistikten alınırsa kaynağı tam yazılır ve kopyalama kuralı (§1) geçerlidir.
 
 ## 6. Strateji kartları
 

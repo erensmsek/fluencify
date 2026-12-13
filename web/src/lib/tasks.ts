@@ -86,7 +86,18 @@ export type TaskList = { items: TaskSummary[]; total: number; limit: number; off
 
 export type TaskPublic = Omit<TaskSummary, "last_attempt" | "work_seconds" | "is_example"> & {
   instructions: string;
-  timing: { work_seconds: number | null; prep_seconds: number | null; answer_seconds: number | null };
+  timing: {
+    work_seconds: number | null;
+    prep_seconds: number | null;
+    answer_seconds: number | null;
+    /** Hören: soruları okuma süresi (sınav modunda ses bundan sonra başlar) */
+    preview_seconds?: number | null;
+    /** Hören: ses bittikten sonra cevapları tamamlama süresi */
+    review_seconds?: number | null;
+    /** Sprechen (SPR-3): Lesetext bu kadar saniye görünür, sonra gizlenir */
+    stimulus_visible_seconds?: number | null;
+    listen_count?: number | null;
+  };
   stimulus: Stimulus[];
   items: Item[];
   strategy_id: string | null;
@@ -138,6 +149,20 @@ export type AttemptSummary = {
   submitted_at: string | null;
 };
 
+export type AttemptMode = "practice" | "exam";
+
+export type Attempt = {
+  id: string;
+  task_id: string;
+  mode: AttemptMode;
+  status: string;
+  started_at: string;
+  /** stimulus_id → ilk çalınma anı (ISO). Sınav modunda tek dinleme kuralı (P03-T03). */
+  audio_played_at: Record<string, string>;
+};
+
+export type Transcript = { stimulus_id: string; kind: string; transcript: string };
+
 export type TaskFilters = { skill?: string; level?: string; task_type?: string };
 
 function query(params: Record<string, string | undefined>) {
@@ -178,16 +203,83 @@ export function useRecentAttempts(limit = 5) {
   });
 }
 
-/** Deneme başlatır ve cevapları gönderir (iki istek, tek adım). */
+/** Ses/video transkriptleri (alıştırma modunda dinledikten sonra). Sınav sırasında 403 döner. */
+export function useTranscripts(taskId: string, enabled: boolean) {
+  return useQuery({
+    queryKey: ["transcripts", taskId],
+    queryFn: () =>
+      apiFetch<{ items: Transcript[] }>(`/api/tasks/${encodeURIComponent(taskId)}/transcripts`),
+    enabled,
+    retry: false,
+    staleTime: 30 * 60_000,
+  });
+}
+
+const examAttemptKey = (taskId: string) => ["attempt", "exam", taskId] as const;
+
+/**
+ * Sınav modu denemesi: açık deneme varsa sunucu onu döndürür (sayfa yenilendiğinde dinleme
+ * durumu korunur), yoksa yenisini başlatır.
+ */
+export function useExamAttempt(taskId: string, enabled: boolean) {
+  return useQuery({
+    queryKey: examAttemptKey(taskId),
+    queryFn: () =>
+      apiFetch<Attempt>("/api/attempts", {
+        method: "POST",
+        body: JSON.stringify({ task_id: taskId, mode: "exam" }),
+      }),
+    enabled,
+    staleTime: Number.POSITIVE_INFINITY,
+    gcTime: 0,
+    retry: false,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
+  });
+}
+
+/** Sesin çalmaya başladığını kaydeder; ilk zaman damgası korunur. */
+export function useMarkAudioPlayed(taskId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ attemptId, stimulusId }: { attemptId: string; stimulusId: string }) =>
+      apiFetch<Attempt>(
+        `/api/attempts/${attemptId}/audio/${encodeURIComponent(stimulusId)}/played`,
+        { method: "POST" },
+      ),
+    onSuccess: (attempt) => qc.setQueryData(examAttemptKey(taskId), attempt),
+  });
+}
+
+/** Yeni bir sınav modu denemesi için önbelleği temizler (ör. "Nochmal" sonrasında). */
+export function useResetExamAttempt(taskId: string) {
+  const qc = useQueryClient();
+  return () => qc.resetQueries({ queryKey: examAttemptKey(taskId) });
+}
+
+/**
+ * Cevapları gönderir. `attemptId` verilmezse önce alıştırma denemesi başlatılır (iki istek,
+ * tek adım); sınav modunda açık denemenin kimliği verilir.
+ */
 export function useSubmitTask(taskId: string) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async (responses: Record<string, unknown>) => {
-      const attempt = await apiFetch<{ id: string }>("/api/attempts", {
-        method: "POST",
-        body: JSON.stringify({ task_id: taskId, mode: "practice" }),
-      });
-      return apiFetch<AttemptResult>(`/api/attempts/${attempt.id}/submit`, {
+    mutationFn: async ({
+      responses,
+      attemptId,
+    }: {
+      responses: Record<string, unknown>;
+      attemptId?: string;
+    }) => {
+      const id =
+        attemptId ??
+        (
+          await apiFetch<{ id: string }>("/api/attempts", {
+            method: "POST",
+            body: JSON.stringify({ task_id: taskId, mode: "practice" }),
+          })
+        ).id;
+      return apiFetch<AttemptResult>(`/api/attempts/${id}/submit`, {
         method: "POST",
         body: JSON.stringify({ responses }),
       });

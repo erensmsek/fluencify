@@ -18,6 +18,7 @@ from app.content.schema import (
     ExamFormat,
     GapSelectItem,
     MatchItem,
+    OrderItem,
     SingleChoiceItem,
     Skill,
     StimulusKind,
@@ -223,7 +224,10 @@ def count_words(text: str) -> int:
 
 
 def _material_words(task: Task) -> int:
-    """Görevin okuma/dinleme materyalinin kelime sayısı (metin, transkript, boşluklu metin)."""
+    """Görevin okuma/dinleme materyalinin kelime sayısı.
+
+    Metin, transkript, boşluklu metin ve sıralanan parçalar (LES-2: sabit metin başı + 5 parça).
+    """
     total = 0
     for s in task.stimulus:
         if s.kind == StimulusKind.TEXT and s.body:
@@ -233,6 +237,8 @@ def _material_words(task: Task) -> int:
     for i in task.items:
         if isinstance(i, GapSelectItem):
             total += count_words(i.text)
+        elif isinstance(i, OrderItem):
+            total += sum(count_words(p.text) for p in i.parts)
     return total
 
 

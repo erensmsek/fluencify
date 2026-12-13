@@ -13,13 +13,17 @@ export function StatusPanel({
   text,
   children,
   className,
+  headingLevel = "h2",
 }: {
   badge?: ReactNode;
   title?: ReactNode;
   text?: ReactNode;
   children?: ReactNode;
   className?: string;
+  /** Sayfanın tek içeriği olduğunda (404, hata) "h1": her sayfada bir ana başlık olsun. */
+  headingLevel?: "h1" | "h2";
 }) {
+  const Heading = headingLevel;
   return (
     <div
       className={cn(
@@ -32,7 +36,7 @@ export function StatusPanel({
       {badge && <span className="rounded-full bg-marker-subtle px-3 py-[5px] text-xs font-semibold">{badge}</span>}
       {(title || text) && (
         <div className="flex max-w-md flex-col gap-2">
-          {title && <h2 className="font-heading text-2xl font-semibold tracking-[-0.4px]">{title}</h2>}
+          {title && <Heading className="font-heading text-2xl font-semibold tracking-[-0.4px]">{title}</Heading>}
           {text && <p className="text-muted-foreground">{text}</p>}
         </div>
       )}

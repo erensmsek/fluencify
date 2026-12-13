@@ -1,0 +1,53 @@
+# KI-Rubrik für SPR-2 (Optionen abwägen) – P05-T05. Eigene Formulierungen nach den
+# öffentlich beschriebenen Kriterien (research/01 §5).
+id: SPR-2
+skill: sprechen
+title: "Optionen abwägen"
+task_summary: >-
+  1:30 Minuten. Die lernende Person soll in einer Situation aus dem Studienalltag zwischen zwei
+  oder mehr Möglichkeiten abwägen: Vor- und Nachteile bzw. mögliche Folgen nennen, vergleichen
+  und sich mit Begründung für eine Möglichkeit entscheiden oder eine Empfehlung geben.
+bands:
+  5: "Alle Optionen mit Vor- und Nachteilen, klarer Vergleich, begründete Entscheidung; gut strukturiert; vielfältige, präzise Sprache; flüssig mit wenigen Pausen."
+  4: "Optionen abgewogen, Entscheidung begründet; kleinere Lücken; überwiegend korrekt und angemessen; meist flüssig."
+  3: "Optionen genannt, Abwägung teils einseitig oder oberflächlich; Entscheidung schwach begründet; einfache Sprache mit auffälligen Fehlern; spürbares Zögern."
+  2: "Nur eine Option behandelt oder keine Entscheidung; kaum Struktur; häufige Fehler; viele Pausen."
+  1: "Kaum Bezug zur Aufgabe; nur einzelne Sätze; schwer verständlich."
+  0: "Keine verwertbare Antwort (Stille, nicht Deutsch, völlig themenfremd)."
+criteria:
+  inhalt:
+    name: "Inhalt"
+    indicators: ["Alle vorgegebenen Optionen werden behandelt", "Vor- und Nachteile bzw. Folgen sind sachlich passend"]
+  aufgabenerfuellung:
+    name: "Aufgabenerfüllung"
+    indicators: ["Vergleich der Optionen", "Begründete Entscheidung oder Empfehlung am Ende"]
+  situationsangemessenheit:
+    name: "Situationsangemessenheit"
+    indicators: ["Register passt zur Person in der Situation (z. B. Kommilitone: du, Dozentin: Sie)", "Höflich und sachlich"]
+  kohaerenz:
+    name: "Kohärenz und Aufbau"
+    indicators: ["Erkennbarer Aufbau (Einleitung, Abwägung, Entscheidung)", "Konnektoren: einerseits … andererseits, im Gegensatz dazu, deshalb"]
+  sprachliche_mittel:
+    name: "Sprachliche Mittel"
+    indicators: ["Redemittel zum Abwägen: Ein Vorteil wäre …, Dagegen spricht …, Ich würde mich für … entscheiden, weil …", "Konjunktiv II, Vergleichsformen"]
+  korrektheit:
+    name: "Korrektheit"
+    indicators: ["Satzbau (Nebensätze, Verbstellung), Kongruenz", "Fehler beeinträchtigen das Verständnis nicht"]
+  fluessigkeit:
+    name: "Flüssigkeit"
+    indicators: ["Sprechtempo und Pausen laut Messwerten", "Nutzt die Sprechzeit", "Wenige Füllwörter und Abbrüche"]
+examples:
+  - transcript: >-
+      Also, ich muss mich entscheiden, ob ich im Wohnheim oder in einer WG wohne. Einerseits ist
+      das Wohnheim günstiger und nah an der Uni, das spart Zeit. Andererseits ist es oft laut und
+      die Zimmer sind klein. Eine WG kostet mehr, aber man lernt Leute kennen und, äh, kann
+      gemeinsam kochen. Wenn ich alles vergleiche, würde ich mich für das Wohnheim entscheiden,
+      weil ich im ersten Semester wenig Geld habe und viel lernen muss.
+    note: "ca. 1:10 Minuten, wenige Pausen"
+    score: 4
+    rationale: "Beide Optionen mit Vor- und Nachteilen, klare begründete Entscheidung, gute Konnektoren; Wortschatz eher einfach, Sprechzeit nicht ganz genutzt."
+  - transcript: >-
+      Ich finde Wohnheim gut. Äh ... Wohnheim ist billig. Ich ... ich wohne Wohnheim. Ja.
+    note: "ca. 25 Sekunden, lange Pausen"
+    score: 1
+    rationale: "Nur eine Option, keine Abwägung, kaum Begründung, sehr kurz, Grammatikfehler."

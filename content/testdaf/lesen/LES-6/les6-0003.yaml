@@ -1,0 +1,60 @@
+id: les6-0003
+schema_version: 1
+task_type: LES-6
+exam_format: digital
+skill: lesen
+level: C1
+topics: [umwelt, wirtschaft]
+title: "Eine Maut für die Innenstadt"
+instructions: >-
+  Lesen Sie den Text. Ordnen Sie jeder Aussage den passenden Begriff zu. Vier Begriffe passen nicht.
+timing:
+  work_seconds: 420
+stimulus:
+  - id: s1
+    kind: text
+    title: "Zahlen für die Einfahrt: Was eine City-Maut bewirken kann"
+    body: |
+      In mehreren europäischen Metropolen müssen Autofahrerinnen und Autofahrer eine Gebühr entrichten, wenn sie in die Innenstadt fahren. Auch hierzulande wird über eine solche City-Maut diskutiert, wobei die Folgen für verschiedene Gruppen höchst unterschiedlich ausfallen dürften.
+
+      Pendlerinnen und Pendler, die auf das Auto angewiesen sind, etwa weil ihr Wohnort schlecht an Bus und Bahn angebunden ist, träfe die Gebühr unmittelbar. Erfahrungen aus anderen Städten zeigen jedoch, dass sich die Fahrzeiten für diejenigen, die weiterhin mit dem Auto fahren, durch den geringeren Verkehr spürbar verkürzen.
+
+      Im Einzelhandel ist die Sorge groß, dass Kundschaft aus dem Umland ausbleibt und stattdessen in Einkaufszentren am Stadtrand abwandert. Ob sich diese Befürchtung bewahrheitet, ist umstritten: In einigen Städten belebten sich die Einkaufsstraßen sogar, weil sie für Fußgängerinnen und Fußgänger attraktiver wurden.
+
+      Für die Stadtverwaltung bedeuten die Einnahmen zusätzlichen finanziellen Spielraum, der in den Ausbau des öffentlichen Nahverkehrs fließen kann. Dem steht ein erheblicher Aufwand für die Einführung gegenüber: Kameras, Abrechnungssysteme und der Datenschutz verursachen Kosten, die in den ersten Jahren einen Großteil der Einnahmen aufzehren können.
+
+      Hinzu kommt eine soziale Frage, die in der Debatte häufig übersehen wird. Für Menschen mit geringem Einkommen kann eine tägliche Gebühr eine erhebliche Belastung darstellen, während sie für Wohlhabende kaum ins Gewicht fällt. Einige Städte haben deshalb Ermäßigungen eingeführt, etwa für Handwerksbetriebe oder Pflegedienste, die auf das Auto angewiesen sind. Solche Ausnahmen machen das System allerdings komplizierter und schmälern die Einnahmen.
+
+      Am eindeutigsten fällt die Bilanz für die Umwelt aus. Weniger Verkehr bedeutet weniger Abgase und Lärm in der Innenstadt. Kritiker geben allerdings zu bedenken, dass sich ein Teil des Verkehrs lediglich auf Umgehungsstraßen verlagert, wo die Belastung entsprechend zunimmt.
+items:
+  - id: i1
+    type: match
+    prompt: "Welcher Begriff passt zu der Aussage?"
+    targets:
+      - {id: t1, text: "Wer weiterhin mit dem Auto in die Stadt fährt, kommt schneller ans Ziel."}
+      - {id: t2, text: "Mögliche Kundinnen und Kunden könnten auf Geschäfte außerhalb der Stadt ausweichen."}
+      - {id: t3, text: "Die anfänglichen Investitionen könnten die zusätzlichen Mittel weitgehend aufbrauchen."}
+      - {id: t4, text: "Die Belastung wird in andere Gebiete verschoben."}
+    options:
+      - {id: vorteil_pendler, text: "Vorteil für Pendler"}
+      - {id: nachteil_pendler, text: "Nachteil für Pendler"}
+      - {id: vorteil_handel, text: "Vorteil für den Einzelhandel"}
+      - {id: nachteil_handel, text: "Nachteil für den Einzelhandel"}
+      - {id: vorteil_verwaltung, text: "Vorteil für die Stadtverwaltung"}
+      - {id: nachteil_verwaltung, text: "Nachteil für die Stadtverwaltung"}
+      - {id: vorteil_umwelt, text: "Vorteil für die Umwelt"}
+      - {id: nachteil_umwelt, text: "Nachteil für die Umwelt"}
+    answer: {t1: vorteil_pendler, t2: nachteil_handel, t3: nachteil_verwaltung, t4: nachteil_umwelt}
+    explanation: >-
+      1: Absatz 2, Fahrzeiten „verkürzen“ sich. 2: Absatz 3, Abwanderung in Einkaufszentren am
+      Stadtrand. 3: Absatz 4, Kosten „aufzehren“ einen Großteil der Einnahmen. 4: Absatz 6, Verkehr
+      verlagert sich auf Umgehungsstraßen.
+scoring:
+  mode: auto
+strategy_id: LES-6
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-13

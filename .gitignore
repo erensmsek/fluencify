@@ -36,3 +36,9 @@ models/            # yerel whisper / ollama model dosyaları
 .idea/
 .vscode/
 *.swp
+
+# TTS ses örnekleri (tools/tts_generate.py --samples), yalnızca dinlemek için
+tts-ornekler/
+
+# Telifli kaynak dosyalar (yalnızca yerelde, commit edilmez)
+docs/resources/

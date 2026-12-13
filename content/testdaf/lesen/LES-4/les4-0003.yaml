@@ -1,0 +1,65 @@
+id: les4-0003
+schema_version: 1
+task_type: LES-4
+exam_format: digital
+skill: lesen
+level: C1
+topics: [forschung, gesellschaft]
+title: "Wissenschaft in sozialen Medien"
+instructions: >-
+  Lesen Sie den Leserbrief. Im Text sind vier Abschnitte markiert. Was macht der Autor in diesen
+  Abschnitten? Wählen Sie für jeden Abschnitt die passende Sprachhandlung. Vier Sprachhandlungen
+  passen nicht.
+timing:
+  work_seconds: 360
+stimulus:
+  - id: s1
+    kind: text
+    title: "Leserbrief an ein Wissenschaftsmagazin"
+    body: |
+      Mit großem Interesse habe ich in Ihrer letzten Ausgabe den Beitrag gelesen, in dem gefordert wird, Forschende sollten ihre Ergebnisse künftig sehr viel stärker über soziale Medien verbreiten. Als Doktorand in der Klimaforschung bewege ich mich selbst täglich zwischen Labor und Online-Plattformen und möchte die Debatte um einige Gesichtspunkte ergänzen.
+
+      Zweifellos hat die Autorin recht, wenn sie darauf hinweist, dass ein Großteil der Bevölkerung wissenschaftliche Informationen heute nicht mehr aus Zeitungen, sondern aus Kurzvideos und Beiträgen in Netzwerken bezieht. Wer dort nicht präsent ist, überlässt das Feld anderen, die es mit den Fakten nicht immer genau nehmen.
+
+      Was in dem Beitrag jedoch zu kurz kommt, ist die Frage, wer diese Arbeit eigentlich leisten soll. Ein gut gemachtes Erklärvideo erfordert Tage an Vorbereitung. Diese Zeit wird bei Bewerbungen und Berufungsverfahren bislang kaum honoriert; entscheidend sind nach wie vor Veröffentlichungen in Fachzeitschriften.
+
+      Hinzu kommt ein Aspekt, den man nicht unterschätzen sollte: Wer sich zu umstrittenen Themen äußert, muss mit Anfeindungen rechnen. Eine Kollegin von mir hat nach einem Video über Hitzewellen wochenlang beleidigende Nachrichten erhalten und sich daraufhin vollständig aus den Netzwerken zurückgezogen.
+
+      Man könnte nun einwenden, Wissenschaftskommunikation sei ohnehin Aufgabe professioneller Pressestellen. Dieser Schluss greift meines Erachtens aber zu kurz, denn gerade die persönliche Stimme der Forschenden schafft das Vertrauen, das eine Pressemitteilung nicht erzeugen kann.
+
+      Sinnvoll wäre es daher, wenn Hochschulen Kommunikationsarbeit als Teil der wissenschaftlichen Leistung anerkennen, entsprechende Fortbildungen anbieten und ihre Mitarbeitenden bei Angriffen rechtlich wie organisatorisch unterstützen würden.
+
+      Unter diesen Voraussetzungen wären sicherlich deutlich mehr meiner Kolleginnen und Kollegen bereit, den Schritt in die sozialen Medien zu wagen.
+items:
+  - id: i1
+    type: match
+    prompt: "Welche Sprachhandlung passt zu den markierten Abschnitten?"
+    targets:
+      - {id: t1, text: "Zweifellos hat die Autorin recht, wenn sie darauf hinweist"}
+      - {id: t2, text: "Was in dem Beitrag jedoch zu kurz kommt, ist die Frage, wer diese Arbeit eigentlich leisten soll."}
+      - {id: t3, text: "Man könnte nun einwenden, Wissenschaftskommunikation sei ohnehin Aufgabe professioneller Pressestellen."}
+      - {id: t4, text: "Sinnvoll wäre es daher, wenn Hochschulen Kommunikationsarbeit als Teil der wissenschaftlichen Leistung anerkennen"}
+    options:
+      - {id: zustimmen, text: "einer Position der Autorin zustimmen"}
+      - {id: luecke, text: "auf einen vernachlässigten Punkt aufmerksam machen"}
+      - {id: einwand, text: "einen möglichen Einwand vorwegnehmen"}
+      - {id: empfehlung, text: "Maßnahmen empfehlen"}
+      - {id: daten, text: "Ergebnisse einer Umfrage anführen"}
+      - {id: begriff, text: "einen Fachbegriff erläutern"}
+      - {id: widerspruch, text: "der Autorin einen Widerspruch nachweisen"}
+      - {id: entschuldigen, text: "einen eigenen Fehler eingestehen"}
+    answer: {t1: zustimmen, t2: luecke, t3: einwand, t4: empfehlung}
+    explanation: >-
+      1: „Zweifellos hat die Autorin recht“ = Zustimmung. 2: „kommt jedoch zu kurz“ = ein Punkt, der
+      fehlt. 3: „Man könnte nun einwenden“ = möglicher Einwand, der anschließend zurückgewiesen wird.
+      4: „Sinnvoll wäre es daher, wenn …“ = Empfehlung konkreter Maßnahmen. Die Kollegin (Absatz 4)
+      ist nicht markiert.
+scoring:
+  mode: auto
+strategy_id: LES-4
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-13

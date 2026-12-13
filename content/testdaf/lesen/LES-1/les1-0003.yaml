@@ -1,0 +1,68 @@
+id: les1-0003
+schema_version: 1
+task_type: LES-1
+exam_format: digital
+skill: lesen
+level: C1
+topics: [forschung, digitalisierung]
+title: "Offene Forschungsdaten"
+instructions: >-
+  Lesen Sie den Text. Wählen Sie für jede Lücke das passende Wort. Klicken Sie dazu auf die Lücke
+  und wählen Sie eine Antwort aus.
+timing:
+  work_seconds: 240
+items:
+  - id: i1
+    type: gap_select
+    text: |
+      Lange Zeit galten Messreihen, Fragebögen und Laborprotokolle als Privatsache der Forschenden. Veröffentlicht wurden lediglich die Ergebnisse, während die zugrunde liegenden Rohdaten in Archiven oder auf Festplatten {{g1}}. Inzwischen findet jedoch ein Umdenken statt: Immer mehr Förderorganisationen verlangen, dass Daten aus öffentlich finanzierten Projekten frei zugänglich gemacht werden.
+
+      Die Befürworter verweisen vor allem auf die Überprüfbarkeit wissenschaftlicher Aussagen. Erst wenn andere Teams auf dieselben Daten {{g2}} können, lässt sich feststellen, ob eine Analyse methodisch einwandfrei ist. Zudem können Datensätze, die für eine bestimmte Fragestellung erhoben wurden, in ganz anderen Zusammenhängen erneut ausgewertet werden.
+
+      Gleichwohl ist die Öffnung mit erheblichem Aufwand verbunden. Daten müssen so aufbereitet und beschrieben werden, dass Außenstehende sie {{g3}} können. Bei personenbezogenen Angaben, etwa aus medizinischen Studien, muss außerdem sichergestellt sein, dass keine Rückschlüsse auf einzelne Teilnehmende {{g4}} sind. Viele Forschende beklagen, dass diese Arbeit bei der Bewertung wissenschaftlicher Leistungen bislang kaum {{g5}} findet.
+    gaps:
+      - id: g1
+        options:
+          - {id: a, text: "verzichteten"}
+          - {id: b, text: "verfügten"}
+          - {id: c, text: "verblieben"}
+          - {id: d, text: "verhielten"}
+      - id: g2
+        options:
+          - {id: a, text: "zugreifen"}
+          - {id: b, text: "eingreifen"}
+          - {id: c, text: "angreifen"}
+          - {id: d, text: "übergreifen"}
+      - id: g3
+        options:
+          - {id: a, text: "nachgeben"}
+          - {id: b, text: "nachholen"}
+          - {id: c, text: "nachlassen"}
+          - {id: d, text: "nachvollziehen"}
+      - id: g4
+        options:
+          - {id: a, text: "fähig"}
+          - {id: b, text: "möglich"}
+          - {id: c, text: "imstande"}
+          - {id: d, text: "befugt"}
+      - id: g5
+        options:
+          - {id: a, text: "Erkenntnis"}
+          - {id: b, text: "Anerkennung"}
+          - {id: c, text: "Bekenntnis"}
+          - {id: d, text: "Annahme"}
+    answer: {g1: c, g2: a, g3: d, g4: b, g5: b}
+    explanation: >-
+      1: „verbleiben“ = an einem Ort bleiben (die Daten blieben in Archiven). 2: „auf etwas
+      zugreifen“ = etwas abrufen und benutzen können. 3: „etwas nachvollziehen“ = etwas verstehen
+      und gedanklich prüfen. 4: Rückschlüsse „sind möglich“; „fähig“, „imstande“ und „befugt“
+      beziehen sich auf Personen. 5: „Anerkennung finden“ = gewürdigt werden.
+scoring:
+  mode: auto
+strategy_id: LES-1
+meta:
+  origin: ai_draft
+  authors: ["KI-Entwurf (groq_alt/openai/gpt-oss-20b)", "Claude (Überarbeitung)"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-13

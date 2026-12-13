@@ -1,0 +1,60 @@
+id: les6-0001
+schema_version: 1
+task_type: LES-6
+exam_format: digital
+skill: lesen
+level: B1
+topics: [arbeit, hochschule_alltag]
+title: "Nebenjobs im Studium"
+instructions: >-
+  Lesen Sie den Text. Ordnen Sie jeder Aussage den passenden Begriff zu. Vier Begriffe passen nicht.
+timing:
+  work_seconds: 420
+stimulus:
+  - id: s1
+    kind: text
+    title: "Arbeiten neben dem Studium: Wer gewinnt, wer verliert?"
+    body: |
+      Mehr als die Hälfte aller Studierenden in Deutschland hat einen Nebenjob. Viele arbeiten in Cafés, im Supermarkt oder als Hilfskraft an der Hochschule. Das hat Folgen nicht nur für die Studierenden selbst.
+
+      Für die Studierenden ist der wichtigste Vorteil natürlich das Geld. Mit einem Nebenjob können sie ihre Miete bezahlen und sind weniger abhängig. Außerdem lernen sie, wie die Arbeitswelt funktioniert. Das Problem: Wer mehr als zwanzig Stunden pro Woche arbeitet, hat oft zu wenig Zeit zum Lernen. Viele brauchen dann länger für ihr Studium.
+
+      Arbeitgeber finden in Studierenden flexible und motivierte Arbeitskräfte, die oft auch am Abend oder am Wochenende arbeiten können. Schwierig wird es aber in der Prüfungszeit, wenn viele Studierende gleichzeitig weniger arbeiten möchten. Dann fehlt plötzlich Personal.
+
+      Auch die Hochschulen sind betroffen. Studierende mit Nebenjob bringen manchmal praktische Erfahrungen in die Seminare mit, die für alle interessant sind. Gleichzeitig kommen sie seltener zu Veranstaltungen, und die Hochschulen müssen mehr Kurse am Abend anbieten.
+
+      Für die Arbeitgeber gibt es noch einen weiteren Vorteil: Manche Studierende bleiben nach dem Studium im Betrieb und arbeiten dort als feste Mitarbeitende. So finden die Firmen leichter neues Personal.
+
+      Für viele Eltern bedeutet der Nebenjob ihrer Kinder eine Entlastung, denn sie müssen weniger Geld überweisen. Manche Eltern machen sich aber Sorgen, dass ihre Kinder zu viel arbeiten und das Studium vergessen.
+items:
+  - id: i1
+    type: match
+    prompt: "Welcher Begriff passt zu der Aussage?"
+    targets:
+      - {id: t1, text: "Wer viel arbeitet, schließt das Studium oft später ab."}
+      - {id: t2, text: "In Prüfungsphasen gibt es zu wenige Mitarbeitende."}
+      - {id: t3, text: "Im Unterricht kann man von den Erfahrungen der Studierenden aus dem Beruf profitieren."}
+      - {id: t4, text: "Die Familie muss die Studierenden finanziell weniger unterstützen."}
+    options:
+      - {id: vorteil_stud, text: "Vorteil für Studierende"}
+      - {id: nachteil_stud, text: "Nachteil für Studierende"}
+      - {id: vorteil_ag, text: "Vorteil für Arbeitgeber"}
+      - {id: nachteil_ag, text: "Nachteil für Arbeitgeber"}
+      - {id: vorteil_hs, text: "Vorteil für Hochschulen"}
+      - {id: nachteil_hs, text: "Nachteil für Hochschulen"}
+      - {id: vorteil_eltern, text: "Vorteil für Eltern"}
+      - {id: nachteil_eltern, text: "Nachteil für Eltern"}
+    answer: {t1: nachteil_stud, t2: nachteil_ag, t3: vorteil_hs, t4: vorteil_eltern}
+    explanation: >-
+      1: Absatz 2, „Viele brauchen dann länger für ihr Studium.“ 2: Absatz 3, „Dann fehlt plötzlich
+      Personal.“ 3: Absatz 4, praktische Erfahrungen in den Seminaren. 4: Absatz 6, „Entlastung …
+      weniger Geld überweisen“.
+scoring:
+  mode: auto
+strategy_id: LES-6
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-13

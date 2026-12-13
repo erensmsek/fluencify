@@ -361,3 +361,25 @@ def test_signature_start_after_closing_formula():
     )
     assert writing_pipeline.signature_start("Kein Gruß hier") is not None
     assert writing_pipeline.signature_start("Ohne Formel") is None
+
+
+def test_real_gateway_with_all_providers_down_becomes_job_error():
+    """P04-T09: gerçek gateway, bütün sağlayıcılar 503 → LLM_UNAVAILABLE (metin gönderimde kalır)."""
+    import httpx
+
+    from app.ai.llm_gateway import LLMGateway, ProviderConfig
+    from app.core.config import Settings
+
+    providers = [
+        ProviderConfig(name=n, base_url=f"https://{n}.test/v1", api_key="k", model="m")
+        for n in ("groq", "openrouter")
+    ]
+    gw = LLMGateway(
+        providers,
+        settings=Settings(llm_max_retries=0, demo_mode=False),
+        transport=httpx.MockTransport(lambda r: httpx.Response(503)),
+        sleep=lambda s: None,
+    )
+    with pytest.raises(JobError) as exc_info:
+        evaluate_writing(_task(), GERMAN, llm=gw.complete_json, lt=_no_lt)
+    assert exc_info.value.code == "LLM_UNAVAILABLE"

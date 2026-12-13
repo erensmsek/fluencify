@@ -1,0 +1,48 @@
+# Akıcılık metrikleri için eşikler (P05-T04, 04 §5). Gerekçeler: docs/phases/P05-sprechen.md
+# Devir notları (2026-12-12). Kalibrasyonla (P05-T05, örnek kayıtlar) değiştirilebilir; kod
+# değişmez, yalnızca bu dosya.
+
+pauses:
+  short_seconds: 0.5   # bu süreden uzun sessizlik = duraklama
+  long_seconds: 1.5    # bu süreden uzun = uzun duraklama (planlama/arama)
+
+fillers:
+  # Her zaman dolgu sayılan sözcükler (küçük harf, noktalama olmadan). Uzatılmış yazımlar
+  # ("äähm", "hmm") ayrıca `patterns` ile yakalanır.
+  always: [äh, ähm, öh, öhm, eh, ehm, hm, hmm, mhm, em, ähem]
+  patterns: ["^ä+h+m*$", "^ö+h+m*$", "^e+h+m+$", "^h+m+$", "^m+h+m+$"]
+  # Gerçek bir sözcük de olabilen dolgular: yalnızca yanında (önce veya sonra) en az
+  # `context_pause_seconds` sessizlik varsa veya başka bir dolguya bitişikse sayılır.
+  # "Also, ich denke …" (bağlaç) sayılmaz; "also … äh" sayılır.
+  contextual: [also, sozusagen, quasi, halt, naja, genau]
+  context_pause_seconds: 0.3
+
+# "Flüssigkeit (Schätzung)" bandı. Her ölçüt 0, 1 veya 2 puan verir (toplam 0–8).
+band:
+  words_per_minute: [75, 110]          # ≥ 75 → 1, ≥ 110 → 2
+  long_pauses_per_minute: [3, 1]       # ≤ 3 → 1, ≤ 1 → 2 (az olan iyi)
+  fillers_per_minute: [8, 4]           # ≤ 8 → 1, ≤ 4 → 2 (az olan iyi)
+  speaking_time_ratio: [0.4, 0.7]      # ≥ 0,4 → 1, ≥ 0,7 → 2
+  hoch_from: 6                         # toplam ≥ 6 → hoch
+  mittel_from: 3                       # toplam ≥ 3 → mittel, altı niedrig
+  # Verilen sürenin bu kadarından azı kullanıldıysa band en fazla "niedrig" olur
+  # (çok kısa ama hızlı bir cevap akıcı sayılmaz).
+  cap_ratio_below: 0.3
+
+# Whisper sessizlikte bazen kalıp cümleler uydurur ("Vielen Dank.", altyazı kalıpları). Kaydın
+# sonunda, uzun bir sessizlikten sonra gelen ve tamamı bu listede olan ifade atılır. Ses
+# süresinden sonra başlayan kelimeler de atılır (geçersiz zaman damgası).
+hallucinations:
+  min_gap_seconds: 3.0
+  phrases:
+    - vielen dank
+    - danke
+    - danke schön
+    - danke fürs zuschauen
+    - vielen dank fürs zuschauen
+    - tschüss
+    - bis zum nächsten mal
+    - untertitel im auftrag des zdf
+    - untertitel im auftrag des zdf 2017
+    - untertitel der amara.org-community
+    - untertitelung des zdf für funk 2017

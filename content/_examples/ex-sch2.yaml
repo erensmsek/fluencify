@@ -1,0 +1,51 @@
+id: ex-sch2
+schema_version: 1
+task_type: SCH-2
+exam_format: digital
+skill: schreiben
+level: B2
+topics: [hochschule_alltag, arbeit]
+title: "Jobben neben dem Studium"
+instructions: >-
+  Lesen Sie den Text und sehen Sie sich die Grafik an. Fassen Sie die wichtigsten Informationen aus
+  Text und Grafik in einem zusammenhängenden Text zusammen. Schreiben Sie 100–150 Wörter.
+timing:
+  work_seconds: 1800
+stimulus:
+  - id: s1
+    kind: text
+    title: "Geld verdienen neben dem Hörsaal"
+    body: |
+      Für viele Studierende gehört ein Nebenjob selbstverständlich zum Alltag. Sie arbeiten in Cafés, geben Nachhilfe, unterstützen Forschungsprojekte als Hilfskräfte oder sammeln in Unternehmen erste Berufserfahrung. Die Gründe dafür sind unterschiedlich. Die meisten Befragten geben an, dass sie ohne zusätzliches Einkommen ihre Miete und ihre Lebenshaltungskosten nicht bezahlen könnten. Besonders in Großstädten sind die Mieten in den letzten Jahren deutlich gestiegen, während die Unterstützung durch Eltern oder staatliche Förderung nicht im gleichen Maß gewachsen ist.
+
+      Für andere steht nicht das Geld im Vordergrund. Sie möchten Kontakte knüpfen, ihren Lebenslauf verbessern oder ausprobieren, ob ein bestimmtes Berufsfeld zu ihnen passt. Gerade Studierende im Masterstudium nutzen Nebenjobs häufig gezielt, um den Übergang in den Beruf vorzubereiten. Manche arbeiten bereits in dem Unternehmen, in dem sie später ihre Abschlussarbeit schreiben, und erhalten danach dort eine feste Stelle. Für Arbeitgeber ist das ebenfalls attraktiv, weil sie zukünftige Fachkräfte schon während des Studiums kennenlernen.
+
+      Allerdings hat das Jobben auch Nachteile. Wer mehr als fünfzehn Stunden pro Woche arbeitet, braucht nach Angaben von Hochschulen im Durchschnitt länger für das Studium. Außerdem berichten viele Studierende von Stress, weil Prüfungstermine und Arbeitszeiten schwer zu vereinbaren sind. Einige Hochschulen reagieren darauf, indem sie mehr Lehrveranstaltungen am Abend oder online anbieten. Beratungsstellen empfehlen, die Arbeitszeit in Prüfungsphasen zu reduzieren und frühzeitig mit dem Arbeitgeber darüber zu sprechen.
+
+      Eine Ausnahme bildeten die Jahre der Pandemie. Weil Cafés, Restaurants und Veranstaltungen lange geschlossen waren, verloren viele Studierende ihre Jobs. Inzwischen hat sich der Arbeitsmarkt für Studierende jedoch erholt, und der Anteil derjenigen, die neben dem Studium arbeiten, ist sogar höher als zuvor.
+  - id: s2
+    kind: chart
+    title: "Studierende mit Nebenjob"
+    src: charts/ex-sch2.png
+    data:
+      - {Jahr: '2014', Bachelor: 58, Master: 64}
+      - {Jahr: '2017', Bachelor: 61, Master: 67}
+      - {Jahr: '2020', Bachelor: 49, Master: 55}
+      - {Jahr: '2023', Bachelor: 63, Master: 71}
+      - {Jahr: '2026', Bachelor: 68, Master: 74}
+    alt: 'Liniendiagramm: Studierende mit Nebenjob während der Vorlesungszeit. 2014: Bachelor 58 %, Master 64 %; 2017: Bachelor 61 %, Master 67 %; 2020: Bachelor 49 %, Master 55 %; 2023: Bachelor 63 %, Master 71 %; 2026: Bachelor 68 %, Master 74 %.'
+items:
+  - id: i1
+    type: open_text
+    prompt: "Ihr Text:"
+    min_words: 100
+    max_words: 150
+scoring:
+  mode: rubric_ai
+  rubric_id: SCH-2
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-12

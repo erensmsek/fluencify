@@ -208,7 +208,7 @@ function ScoreHeader({ feedback, taskType, notes }: { feedback: WritingFeedback;
   );
 }
 
-function ListCard({
+export function ListCard({
   title,
   items,
   icon,
@@ -334,7 +334,7 @@ function AnnotationDetail({ annotation: a, onClose }: { annotation: Annotation; 
 
 // ---------------------------------------------------------------------- Feedback melden
 
-function ReportFeedback({ submissionId, alreadyReported }: { submissionId: string; alreadyReported: boolean }) {
+export function ReportFeedback({ submissionId, alreadyReported }: { submissionId: string; alreadyReported: boolean }) {
   const t = useTranslations("schreiben.feedback.melden");
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState<ReportReason | null>(null);

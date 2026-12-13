@@ -1,0 +1,68 @@
+id: les1-0001
+schema_version: 1
+task_type: LES-1
+exam_format: digital
+skill: lesen
+level: B1
+topics: [hochschule_alltag, essen]
+title: "Ein neues Angebot in der Mensa"
+instructions: >-
+  Lesen Sie den Text. Wählen Sie für jede Lücke das passende Wort. Klicken Sie dazu auf die Lücke
+  und wählen Sie eine Antwort aus.
+timing:
+  work_seconds: 240
+items:
+  - id: i1
+    type: gap_select
+    text: |
+      Seit Beginn des Wintersemesters gibt es in der Mensa der Hochschule ein neues Angebot: Jeden Tag steht ein vegetarisches Gericht für nur 2,50 Euro auf dem Speiseplan. Die Idee {{g1}} von einer Gruppe Studierender, die im letzten Jahr Unterschriften dafür gesammelt hatte.
+
+      Das Angebot kommt gut an. Schon in der ersten Woche haben mehr als 600 Gäste das günstige Gericht {{g2}}. Besonders beliebt sind der Gemüseauflauf und das Linsencurry. Einige Studierende hatten allerdings Angst, dass die Portionen zu klein sind. Die Mensa hat deshalb reagiert: Wer noch Hunger hat, kann sich kostenlos eine zweite Portion Reis oder Kartoffeln {{g3}}.
+
+      Für die Küche ist das neue Gericht allerdings auch eine {{g4}}. Die Köchinnen und Köche müssen jeden Morgen viel mehr Gemüse schneiden und haben deshalb weniger Zeit für andere Arbeiten. Trotzdem ist der Leiter der Mensa zufrieden. Das große Interesse der letzten Wochen hat ihn {{g5}}, und er möchte das Angebot auch im nächsten Semester behalten. Später sollen außerdem mehr Produkte von Bauernhöfen aus der Region verwendet werden.
+    gaps:
+      - id: g1
+        options:
+          - {id: a, text: "besteht"}
+          - {id: b, text: "stammt"}
+          - {id: c, text: "handelt"}
+          - {id: d, text: "gehört"}
+      - id: g2
+        options:
+          - {id: a, text: "probiert"}
+          - {id: b, text: "gefragt"}
+          - {id: c, text: "gesucht"}
+          - {id: d, text: "getroffen"}
+      - id: g3
+        options:
+          - {id: a, text: "bringen"}
+          - {id: b, text: "geben"}
+          - {id: c, text: "holen"}
+          - {id: d, text: "legen"}
+      - id: g4
+        options:
+          - {id: a, text: "Herausforderung"}
+          - {id: b, text: "Erholung"}
+          - {id: c, text: "Belohnung"}
+          - {id: d, text: "Überraschung"}
+      - id: g5
+        options:
+          - {id: a, text: "gelangweilt"}
+          - {id: b, text: "enttäuscht"}
+          - {id: c, text: "verärgert"}
+          - {id: d, text: "beeindruckt"}
+    answer: {g1: b, g2: a, g3: c, g4: a, g5: d}
+    explanation: >-
+      1: Eine Idee „stammt von“ jemandem = sie kommt von dieser Person. 2: ein Gericht „probieren“ =
+      es zum ersten Mal essen. 3: „sich etwas holen“ = etwas nehmen und mitnehmen. 4: „Herausforderung“
+      = eine schwierige Aufgabe; der nächste Satz erklärt, warum (mehr Arbeit, weniger Zeit). 5: Der Leiter ist „zufrieden“ und will das Angebot behalten, also hat ihn das Interesse
+      positiv „beeindruckt“.
+scoring:
+  mode: auto
+strategy_id: LES-1
+meta:
+  origin: ai_draft
+  authors: ["KI-Entwurf (groq/openai/gpt-oss-120b)", "Claude (Überarbeitung)"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-13

@@ -1,0 +1,114 @@
+id: ex-les3
+schema_version: 1
+task_type: LES-3
+exam_format: digital
+skill: lesen
+level: C1
+topics: [digitalisierung, bildung, forschung]
+title: "Lernen mit dem Bildschirm"
+instructions: >-
+  Lesen Sie den Text und die Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Antwort.
+  Die Aufgaben folgen der Reihenfolge des Textes.
+timing:
+  work_seconds: 900
+stimulus:
+  - id: s1
+    kind: text
+    title: "Papier oder Bildschirm? Was die Leseforschung über digitales Lernen weiß"
+    body: |
+      Wer heute eine Hochschulbibliothek betritt, sieht kaum noch Studierende, die über dicke Bücher gebeugt sind. Stattdessen leuchten überall Laptops und Tablets. Fachartikel, Vorlesungsfolien und sogar ganze Lehrbücher werden inzwischen fast ausschließlich digital gelesen. Das ist bequem, spart Platz und schont häufig auch den Geldbeutel. Doch seit einigen Jahren beschäftigt sich die Leseforschung mit einer unbequemen Frage: Verstehen wir am Bildschirm eigentlich genauso viel wie auf Papier?
+
+      Eine Reihe von Studien deutet darauf hin, dass dies nicht immer der Fall ist. Besonders deutlich wird der Unterschied bei längeren und anspruchsvollen Sachtexten. Versuchspersonen, die solche Texte auf Papier lasen, konnten anschließend mehr Fragen zum Inhalt richtig beantworten als jene, die denselben Text auf einem Bildschirm gelesen hatten. Bei kurzen und erzählenden Texten fand man dagegen kaum Unterschiede. Die Forschenden sprechen deshalb nicht von einem generellen Nachteil digitaler Medien, sondern von einem Effekt, der von der Art des Textes abhängt. Auch das Alter der Versuchspersonen scheint kaum eine Rolle zu spielen: Selbst junge Erwachsene, die mit Smartphones aufgewachsen sind, verstehen komplexe Texte auf Papier im Durchschnitt etwas besser.
+
+      Bemerkenswert ist ein weiterer Befund: Wer am Bildschirm liest, schätzt das eigene Verständnis oft zu optimistisch ein. In mehreren Untersuchungen sollten die Teilnehmenden vor einem Test angeben, wie gut sie den Text ihrer Meinung nach verstanden hatten. Die digitalen Leserinnen und Leser waren dabei zuversichtlicher, schnitten im Test aber schlechter ab. Diese Fehleinschätzung kann im Studium Folgen haben, denn wer glaubt, einen Stoff bereits zu beherrschen, wiederholt ihn seltener.
+
+      Für die Ursachen gibt es verschiedene Erklärungen. Eine verbreitete Annahme lautet, dass der Bildschirm uns zu einem schnellen, überfliegenden Lesen verleitet. Im Alltag nutzen wir digitale Geräte vor allem für kurze Nachrichten, Meldungen und soziale Netzwerke. Diese Gewohnheit übertragen wir offenbar auch auf Texte, die eigentlich ein langsames und konzentriertes Lesen verlangen. Hinzu kommt, dass Benachrichtigungen und geöffnete Fenster ständig um unsere Aufmerksamkeit konkurrieren.
+
+      Eine zweite Erklärung betrifft die räumliche Orientierung im Text. Beim gedruckten Buch wissen wir oft noch Tage später, ob eine wichtige Stelle oben links auf einer Seite stand oder gegen Ende eines Kapitels. Diese körperliche Erfahrung des Blätterns hilft dem Gedächtnis offenbar dabei, Informationen zu ordnen. Beim Scrollen durch eine scheinbar endlose Seite fehlen solche Anhaltspunkte weitgehend.
+
+      Bedeutet das nun, dass Hochschulen zum Papier zurückkehren sollten? Die meisten Fachleute halten das weder für realistisch noch für sinnvoll. Digitale Texte bieten Vorteile, die ein Buch nicht hat: Sie lassen sich durchsuchen, mit anderen teilen und für Menschen mit Sehbehinderung vergrößern oder vorlesen. Außerdem zeigen neuere Studien, dass der Unterschied kleiner wird, wenn Studierende gezielt lernen, auch am Bildschirm aktiv zu lesen.
+
+      Was aktives Lesen bedeutet, lässt sich recht konkret beschreiben. Dazu gehört, vor der Lektüre ein Leseziel festzulegen, beim Lesen wichtige Stellen zu markieren und kurze Notizen am Rand zu machen. Ebenso hilfreich ist es, nach jedem Abschnitt kurz innezuhalten und den Inhalt in eigenen Worten zusammenzufassen. Viele Leseprogramme bieten inzwischen Funktionen dafür an, die jedoch nur selten genutzt werden.
+
+      Einige Hochschulen haben auf diese Erkenntnisse bereits reagiert. Sie bieten in den ersten Semestern kurze Workshops an, in denen Studierende verschiedene Lesestrategien ausprobieren und miteinander vergleichen. Die Rückmeldungen sind überwiegend positiv. Viele Teilnehmende berichten, dass sie zum ersten Mal bewusst darüber nachgedacht hätten, wie sie eigentlich lesen. Ob sich dadurch auch die Prüfungsergebnisse verbessern, wird derzeit in einer größeren Studie untersucht, deren Ergebnisse im kommenden Jahr erwartet werden.
+
+      Am Ende ist also weniger das Medium entscheidend als die Art, wie wir es nutzen. Wer einen schwierigen Text verstehen will, braucht Zeit und Ruhe, ganz gleich, ob die Buchstaben auf Papier gedruckt sind oder auf einem Display erscheinen.
+items:
+  - id: i1
+    type: single_choice
+    prompt: "Welche Frage untersucht die Leseforschung laut Absatz 1?"
+    options:
+      - {id: a, text: "Ob Studierende heute weniger lesen als früher."}
+      - {id: b, text: "Ob man am Bildschirm Texte genauso gut versteht wie auf Papier."}
+      - {id: c, text: "Warum digitale Lehrbücher günstiger sind."}
+      - {id: d, text: "Wie Hochschulbibliotheken Platz sparen können."}
+    answer: b
+    explanation: "Absatz 1, letzter Satz: „Verstehen wir am Bildschirm eigentlich genauso viel wie auf Papier?“"
+  - id: i2
+    type: single_choice
+    prompt: "Bei welchen Texten zeigen die Studien einen deutlichen Unterschied?"
+    options:
+      - {id: a, text: "Bei kurzen Erzählungen."}
+      - {id: b, text: "Bei allen Texten gleichermaßen."}
+      - {id: c, text: "Bei langen, anspruchsvollen Sachtexten."}
+      - {id: d, text: "Nur bei Texten in einer Fremdsprache."}
+    answer: c
+    explanation: "Absatz 2: „Besonders deutlich wird der Unterschied bei längeren und anspruchsvollen Sachtexten.“"
+  - id: i3
+    type: single_choice
+    prompt: "Was gilt laut Absatz 3 für Personen, die am Bildschirm lesen?"
+    options:
+      - {id: a, text: "Sie überschätzen häufig, wie gut sie den Text verstanden haben."}
+      - {id: b, text: "Sie sind vor einem Test besonders nervös."}
+      - {id: c, text: "Sie wiederholen den Stoff häufiger als andere."}
+      - {id: d, text: "Sie schneiden im Test besser ab, als sie erwartet hatten."}
+    answer: a
+    explanation: "Absatz 3: Die digitalen Leser „waren dabei zuversichtlicher, schnitten im Test aber schlechter ab“."
+  - id: i4
+    type: single_choice
+    prompt: "Welche Ursache nennt der Text in Absatz 4?"
+    options:
+      - {id: a, text: "Bildschirme ermüden die Augen schneller als Papier."}
+      - {id: b, text: "Wir übertragen unsere Gewohnheit, am Bildschirm schnell zu lesen, auf schwierige Texte."}
+      - {id: c, text: "Digitale Texte enthalten mehr Fehler als gedruckte."}
+      - {id: d, text: "Soziale Netzwerke sind für Studierende verboten."}
+    answer: b
+    explanation: "Absatz 4: „Diese Gewohnheit übertragen wir offenbar auch auf Texte, die eigentlich ein langsames und konzentriertes Lesen verlangen.“"
+  - id: i5
+    type: single_choice
+    prompt: "Warum hilft das gedruckte Buch laut Absatz 5 dem Gedächtnis?"
+    options:
+      - {id: a, text: "Weil gedruckte Bücher kürzer sind."}
+      - {id: b, text: "Weil man im Buch keine Notizen machen darf."}
+      - {id: c, text: "Weil man sich an den Ort einer Information auf der Seite erinnert."}
+      - {id: d, text: "Weil Bücher weniger Bilder enthalten."}
+    answer: c
+    explanation: "Absatz 5: Man weiß noch Tage später, „ob eine wichtige Stelle oben links auf einer Seite stand“."
+  - id: i6
+    type: single_choice
+    prompt: "Wie stehen die meisten Fachleute zu einer Rückkehr zum Papier?"
+    options:
+      - {id: a, text: "Sie halten sie für dringend notwendig."}
+      - {id: b, text: "Sie halten sie weder für realistisch noch für sinnvoll."}
+      - {id: c, text: "Sie fordern sie nur für Menschen mit Sehbehinderung."}
+      - {id: d, text: "Sie haben dazu noch keine Meinung."}
+    answer: b
+    explanation: "Absatz 6: „Die meisten Fachleute halten das weder für realistisch noch für sinnvoll.“"
+  - id: i7
+    type: single_choice
+    prompt: "Was gehört laut Text zum aktiven Lesen?"
+    options:
+      - {id: a, text: "Einen Text möglichst schnell zweimal hintereinander lesen."}
+      - {id: b, text: "Ausschließlich auf Papier lesen."}
+      - {id: c, text: "Alle Funktionen eines Leseprogramms gleichzeitig nutzen."}
+      - {id: d, text: "Nach jedem Abschnitt den Inhalt mit eigenen Worten zusammenfassen."}
+    answer: d
+    explanation: "Absatz 7: „… nach jedem Abschnitt kurz innezuhalten und den Inhalt in eigenen Worten zusammenzufassen.“"
+scoring:
+  mode: auto
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-11

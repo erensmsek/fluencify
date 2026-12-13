@@ -1,0 +1,62 @@
+id: les7-0001
+schema_version: 1
+task_type: LES-7
+exam_format: digital
+skill: lesen
+level: B1
+topics: [freizeit, alltag]
+title: "Was Studierende in ihrer Freizeit machen"
+instructions: >-
+  Lesen Sie den Text und sehen Sie sich die Grafik an. Lesen Sie dann die Zusammenfassung. Drei Sätze
+  der Zusammenfassung enthalten Fehler. Markieren Sie genau diese drei Sätze.
+timing:
+  work_seconds: 420
+stimulus:
+  - id: s1
+    kind: text
+    title: "Mehr Bildschirm, weniger Treffen"
+    body: |
+      Wie verbringen Studierende ihre Freizeit? Das wollte eine Hochschule wissen und hat 2019 und 2024 jeweils rund 1.800 Studierende befragt. Sie sollten angeben, wie viele Stunden pro Woche sie für verschiedene Freizeitaktivitäten nutzen.
+
+      Am meisten Zeit verbringen die Studierenden mit Medien und Internet, also zum Beispiel mit Serien, Videos und sozialen Netzwerken. 2024 waren es durchschnittlich 13 Stunden pro Woche, vier Stunden mehr als fünf Jahre vorher. Viele Befragte sagen, dass sie dafür kein schlechtes Gewissen haben, weil sie sich dabei gut entspannen können.
+
+      Weniger Zeit als früher haben die Studierenden für ihre Freunde. Statt acht Stunden treffen sie sich heute nur noch etwa sechs Stunden pro Woche. Als Grund nennen viele, dass sie mehr Zeit für ihren Nebenjob brauchen.
+
+      Beim Sport gibt es eine kleine Steigerung um eine Stunde. Besonders beliebt sind Laufen und Hochschulsport. Für ein Ehrenamt, zum Beispiel in einem Verein, nehmen sich die Studierenden weiterhin etwa zwei Stunden pro Woche Zeit.
+
+      Die Hochschule möchte nun mehr gemeinsame Freizeitangebote auf dem Campus schaffen, zum Beispiel Spieleabende und ein Sommerfest.
+  - id: s2
+    kind: chart
+    title: "Freizeit von Studierenden (Stunden pro Woche)"
+    src: charts/les7-0001.png
+    alt: 'Balkendiagramm: Freizeit von Studierenden in Stunden pro Woche. Sport: 2019 4, 2024 5; Freunde treffen: 2019 8, 2024 6; Medien und Internet: 2019 9, 2024 13; Ehrenamt: 2019 2, 2024 2.'
+    data:
+      - {Aktivität: Sport, '2019': 4, '2024': 5}
+      - {Aktivität: Freunde treffen, '2019': 8, '2024': 6}
+      - {Aktivität: Medien und Internet, '2019': 9, '2024': 13}
+      - {Aktivität: Ehrenamt, '2019': 2, '2024': 2}
+items:
+  - id: i1
+    type: text_select
+    prompt: "Zusammenfassung: Klicken Sie auf die drei fehlerhaften Sätze."
+    segments:
+      - {id: z1, text: "Eine Hochschule hat Studierende zweimal nach ihrer Freizeit gefragt."}
+      - {id: z2, text: "Für Medien und Internet nutzen die Studierenden heute die meiste Zeit."}
+      - {id: z3, text: "Die Studierenden treffen ihre Freunde heute öfter als 2019."}
+      - {id: z4, text: "Viele haben weniger Zeit für Freunde, weil sie mehr lernen müssen."}
+      - {id: z5, text: "Für Sport nehmen sich die Studierenden etwas mehr Zeit als früher."}
+      - {id: z6, text: "Für ein Ehrenamt verwenden sie heute doppelt so viel Zeit wie 2019."}
+      - {id: z7, text: "Die Hochschule plant mehr Freizeitangebote auf dem Campus."}
+    answer: [z3, z4, z6]
+    explanation: >-
+      z3: Die Zeit mit Freunden ist von 8 auf 6 Stunden gesunken. z4: Als Grund wird der Nebenjob
+      genannt, nicht das Lernen. z6: Laut Grafik bleibt das Ehrenamt bei 2 Stunden.
+scoring:
+  mode: auto
+strategy_id: LES-7
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-13

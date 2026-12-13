@@ -20,8 +20,12 @@ Davranış:
   bir kez "JSON'u düzelt" isteği gönderilir; yine geçersizse sıradaki sağlayıcı.
 - Önbellek (`ai_cache`): aynı girdi + aynı model için API çağrılmaz. `DEMO_MODE=true` ise
   modelden bağımsız olarak bu girdiye ait herhangi bir yanıt kullanılır.
+- Toplam süre bütçesi `LLM_DEADLINE_SECONDS` (varsayılan 60, P04-T09): bütçe dolunca yeni deneme
+  ya da sıradaki sağlayıcı başlatılmaz; her isteğin zaman aşımı kalan süreyle sınırlanır (en az
+  `MIN_REQUEST_SECONDS`). Böylece takılan bir sağlayıcı öğrenciyi dakikalarca bekletmez.
 - Hepsi başarısız olursa `LLMUnavailableError` (kod `LLM_UNAVAILABLE`).
-- Log: sağlayıcı, model, süre, token, önbellek. Mesaj içeriği (öğrenci metni) LOGLANMAZ.
+- Log: tek satır `anahtar=değer` (`event`, `task`, `provider`, `model`, `latency_ms`, `tokens`,
+  `cache`, `reason`). Mesaj içeriği (öğrenci metni) LOGLANMAZ.
 """
 
 from __future__ import annotations
@@ -49,6 +53,8 @@ log = logging.getLogger("app.ai.llm_gateway")
 DEFAULT_MODEL_MAP = Path(__file__).with_name("models.yaml")
 RETRYABLE_STATUS = {408, 409, 425, 429, 500, 502, 503, 504}
 MAX_RETRY_AFTER_SECONDS = 10.0
+# Bütçe azalsa da bir isteğe en az bu kadar süre tanınır (çok kısa zaman aşımı boşa istektir).
+MIN_REQUEST_SECONDS = 10.0
 
 Message = dict[str, str]
 
@@ -84,6 +90,8 @@ class ProviderConfig:
     json_mode: bool = True
     concurrency: int = 2
     models_by_task: dict[str, str] = field(default_factory=dict)
+    # Boşsa gönderilmez. Cloudflare'in varsayılanı (~256) uzun değerlendirmeyi yarıda keser.
+    max_tokens: int | None = None
 
     def model_for(self, task_kind: str) -> str:
         return self.models_by_task.get(task_kind, self.model)
@@ -150,6 +158,7 @@ def load_providers(settings: Settings | None = None) -> list[ProviderConfig]:
                 json_mode=bool(cfg.get("json_mode", True)),
                 concurrency=int(cfg.get("concurrency", 2)),
                 models_by_task=dict(cfg.get("models_by_task") or {}),
+                max_tokens=int(cfg["max_tokens"]) if cfg.get("max_tokens") else None,
             )
         )
     return result
@@ -158,6 +167,21 @@ def load_providers(settings: Settings | None = None) -> list[ProviderConfig]:
 # ---------------------------------------------------------------------------
 # Yardımcılar
 # ---------------------------------------------------------------------------
+
+
+def _error_body(raw: bytes) -> dict[str, Any]:
+    """OpenAI uyumlu hata gövdesinden `error` nesnesi (yoksa boş)."""
+    try:
+        err = json.loads(raw).get("error")
+    except (ValueError, AttributeError):
+        return {}
+    return err if isinstance(err, dict) else {}
+
+
+def _logsafe(text: str) -> str:
+    """`anahtar=değer` loglarında boşluksuz tek değer: "http 429" → "http_429"."""
+    return re.sub(r"\s+", "_", text.strip())[:120] or "-"
+
 
 _FENCE_RE = re.compile(r"^```(?:json)?\s*(.*?)\s*```$", re.DOTALL)
 _THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL)
@@ -233,11 +257,13 @@ class LLMGateway:
         cache: LLMCache | None = None,
         transport: httpx.BaseTransport | None = None,
         sleep: Callable[[float], None] = time.sleep,
+        clock: Callable[[], float] = time.monotonic,
     ) -> None:
         self.settings = settings or get_settings()
         self.providers = providers
         self.cache = cache
         self._sleep = sleep
+        self._clock = clock
         self._client = httpx.Client(timeout=self.settings.llm_timeout_seconds, transport=transport)
         self._semaphores = {
             p.name: threading.BoundedSemaphore(max(1, p.concurrency)) for p in providers
@@ -264,7 +290,9 @@ class LLMGateway:
 
     # --- HTTP ---------------------------------------------------------------
 
-    def _post(self, p: ProviderConfig, model: str, messages: list[Message]) -> tuple[str, dict]:
+    def _post(
+        self, p: ProviderConfig, model: str, messages: list[Message], timeout: float
+    ) -> tuple[str, dict]:
         body: dict[str, Any] = {
             "model": model,
             "messages": messages,
@@ -272,54 +300,97 @@ class LLMGateway:
         }
         if p.json_mode:
             body["response_format"] = {"type": "json_object"}
+        if p.max_tokens:
+            body["max_tokens"] = p.max_tokens
         headers = {"Content-Type": "application/json"}
         if p.api_key:
             headers["Authorization"] = f"Bearer {p.api_key}"
         if p.name == "openrouter":
             headers["X-Title"] = "Fluencify"
         try:
-            with self._semaphores[p.name]:
-                resp = self._client.post(
-                    f"{p.base_url}/chat/completions", json=body, headers=headers
-                )
+            with (
+                self._semaphores[p.name],
+                self._client.stream(
+                    "POST",
+                    f"{p.base_url}/chat/completions",
+                    json=body,
+                    headers=headers,
+                    timeout=timeout,
+                ) as resp,
+            ):
+                # httpx'in zaman aşımı "son veri parçasından beri" ölçer. OpenRouter yanıt
+                # hazırlanırken boşluk göndererek bağlantıyı canlı tutar; bu yüzden toplam süreyi
+                # parça parça biz denetliyoruz (P04-T09 ölçümü: 115 sn'lik yanıtlar görüldü).
+                started = self._clock()
+                chunks: list[bytes] = []
+                for chunk in resp.iter_bytes():
+                    chunks.append(chunk)
+                    if self._clock() - started > timeout:
+                        raise _ProviderError("timeout (gesamt)", retryable=True)
+                raw = b"".join(chunks)
         except httpx.TimeoutException:
             raise _ProviderError("timeout", retryable=True) from None
         except httpx.HTTPError as exc:
             raise _ProviderError(f"network: {type(exc).__name__}", retryable=True) from None
 
         if resp.status_code != 200:
+            error = _error_body(raw)
+            if resp.status_code == 400 and error.get("code") == "json_validate_failed":
+                # Groq JSON modunda geçersiz çıktıyı 400 ile reddeder ama metni geri verir:
+                # normal yanıt gibi doğrulamaya (ve gerekirse "JSON'u düzelt" adımına) gider.
+                failed = error.get("failed_generation")
+                if isinstance(failed, str) and failed.strip():
+                    return failed, {}
             retry_after = None
             if resp.status_code == 429:
                 try:
                     retry_after = float(resp.headers.get("retry-after", ""))
                 except ValueError:
                     retry_after = None
+            code = error.get("code") or error.get("type")
             raise _ProviderError(
-                f"http {resp.status_code}",
+                f"http {resp.status_code}" + (f" {code}" if isinstance(code, str) else ""),
                 retryable=resp.status_code in RETRYABLE_STATUS,
                 retry_after=retry_after,
             )
         try:
-            payload = resp.json()
+            payload = json.loads(raw)
             content = payload["choices"][0]["message"]["content"] or ""
         except (ValueError, KeyError, IndexError, TypeError):
             raise _ProviderError("unerwartetes Antwortformat", retryable=False) from None
         return content, payload.get("usage") or {}
 
+    def _remaining(self, deadline: float) -> float:
+        return deadline - self._clock()
+
+    def _request_timeout(self, deadline: float) -> float:
+        return min(
+            self.settings.llm_timeout_seconds, max(self._remaining(deadline), MIN_REQUEST_SECONDS)
+        )
+
     def _post_with_retry(
-        self, p: ProviderConfig, model: str, messages: list[Message]
+        self, p: ProviderConfig, model: str, messages: list[Message], deadline: float
     ) -> tuple[str, dict]:
         attempt = 0
         while True:
             try:
-                return self._post(p, model, messages)
+                return self._post(p, model, messages, self._request_timeout(deadline))
             except _ProviderError as exc:
                 if not exc.retryable or attempt >= self.settings.llm_max_retries:
                     raise
                 delay = self.settings.llm_backoff_seconds * (2**attempt)
                 if exc.retry_after is not None:
                     delay = max(delay, min(exc.retry_after, MAX_RETRY_AFTER_SECONDS))
-                log.info("LLM %s/%s: %s, neuer Versuch in %.1f s", p.name, model, exc.reason, delay)
+                if self._remaining(deadline) - delay < MIN_REQUEST_SECONDS:
+                    # Beklemeden sonra anlamlı bir istek için süre kalmıyor: sıradaki sağlayıcı.
+                    raise
+                log.info(
+                    "LLM event=retry provider=%s model=%s reason=%s delay_s=%.1f",
+                    p.name,
+                    model,
+                    _logsafe(exc.reason),
+                    delay,
+                )
                 self._sleep(delay)
                 attempt += 1
 
@@ -332,7 +403,7 @@ class LLMGateway:
         cached = self._cache_lookup(inp_hash, task_kind)
         if cached is not None:
             log.info(
-                "LLM task=%s provider=%s model=%s cache=hit",
+                "LLM event=done task=%s provider=%s model=%s latency_ms=0 cache=hit",
                 task_kind,
                 cached.provider,
                 cached.model,
@@ -341,16 +412,33 @@ class LLMGateway:
 
         full_messages = [*messages, _schema_instruction(schema)]
         failures: list[str] = []
+        begin = self._clock()
+        deadline = begin + self.settings.llm_deadline_seconds
         for p in self.providers:
             model = p.model_for(task_kind)
-            started = time.monotonic()
+            if failures and self._remaining(deadline) < MIN_REQUEST_SECONDS:
+                failures.append(f"{p.name}/{model}: übersprungen (Zeitbudget aufgebraucht)")
+                log.warning(
+                    "LLM event=skip task=%s provider=%s model=%s reason=deadline",
+                    task_kind,
+                    p.name,
+                    model,
+                )
+                continue
+            started = self._clock()
             usage: dict = {}
             try:
-                content, usage = self._post_with_retry(p, model, full_messages)
+                content, usage = self._post_with_retry(p, model, full_messages, deadline)
                 try:
                     data = _validate(content, schema)
                 except _InvalidOutputError as exc:
-                    log.info("LLM %s/%s: ungültige Ausgabe (%s), Korrektur", p.name, model, exc)
+                    log.info(
+                        "LLM event=repair task=%s provider=%s model=%s reason=%s",
+                        task_kind,
+                        p.name,
+                        model,
+                        _logsafe(str(exc)),
+                    )
                     repair = [
                         *full_messages,
                         {"role": "assistant", "content": content},
@@ -362,17 +450,24 @@ class LLMGateway:
                             ),
                         },
                     ]
-                    content, usage = self._post_with_retry(p, model, repair)
+                    content, usage = self._post_with_retry(p, model, repair, deadline)
                     data = _validate(content, schema)
             except (_ProviderError, _InvalidOutputError) as exc:
                 reason = exc.reason if isinstance(exc, _ProviderError) else str(exc)
                 failures.append(f"{p.name}/{model}: {reason}")
-                log.warning("LLM %s/%s fehlgeschlagen: %s", p.name, model, reason)
+                log.warning(
+                    "LLM event=fail task=%s provider=%s model=%s latency_ms=%d reason=%s",
+                    task_kind,
+                    p.name,
+                    model,
+                    int((self._clock() - started) * 1000),
+                    _logsafe(reason),
+                )
                 continue
 
-            latency_ms = int((time.monotonic() - started) * 1000)
+            latency_ms = int((self._clock() - started) * 1000)
             log.info(
-                "LLM task=%s provider=%s model=%s latency_ms=%d tokens=%s cache=miss",
+                "LLM event=done task=%s provider=%s model=%s latency_ms=%d tokens=%s cache=miss",
                 task_kind,
                 p.name,
                 model,
@@ -395,6 +490,12 @@ class LLMGateway:
 
         if not self.providers:
             failures.append("kein LLM-Anbieter konfiguriert (API-Schlüssel in .env?)")
+        log.error(
+            "LLM event=unavailable task=%s providers=%d total_ms=%d",
+            task_kind,
+            len(self.providers),
+            int((self._clock() - begin) * 1000),
+        )
         raise LLMUnavailableError("Kein LLM-Anbieter verfügbar.", failures)
 
 

@@ -18,6 +18,7 @@ from app.content.task_type_rules import check_task_rules
 
 SKIP_DIRS = {
     "media",
+    "demo",  # P07-T01: hazır demo cevapları (content/demo/answers.yaml), görev değil
     "rubrics",
     "lernpfad",
     "decks",

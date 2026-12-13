@@ -1,0 +1,7 @@
+# Hören senaryosu (P03-T04). Üretmek için: python tools/tts_generate.py content/media/_sources/ex-hoe7.yaml
+# Biçim: içerik ekibi rehberindeki gibi "İsim (K/E): metin". (K) kadın, (E) erkek sesi alır.
+id: ex-hoe7
+task: content/_examples/ex-hoe7.yaml
+stimulus: s1
+dialog: |
+  Sprecherin (K): Die Universitätsbibliothek verlängert ab dem kommenden Montag ihre Öffnungszeiten. Während der Prüfungszeit ist das Hauptgebäude dann täglich von sieben Uhr morgens bis Mitternacht geöffnet, auch am Wochenende. Studierende können außerdem Gruppenräume für bis zu vier Stunden online reservieren. Wer einen Raum reserviert hat, ihn aber nicht nutzt, wird für zwei Wochen gesperrt. In den Lesesälen gilt weiterhin absolute Ruhe. Getränke in verschließbaren Flaschen sind erlaubt, Essen dagegen nicht. Die Bibliothek bittet alle Besucherinnen und Besucher, ihre Plätze nicht mit Taschen oder Büchern zu reservieren, wenn sie länger als eine halbe Stunde weg sind.

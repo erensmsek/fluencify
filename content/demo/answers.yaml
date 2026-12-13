@@ -1,0 +1,12 @@
+# Demo (P07-T01): vorbereitete Antworten für das Demo-Szenario (docs/06-demo-plani.md §4).
+# - `python -m app.demo.warm_cache` schickt sie einmal durch KI und Spracherkennung (Cache).
+# - Im DEMO_MODE zeigen Schreiben- und Sprechen-Seiten einen Button, der genau diese Antwort
+#   einfügt bzw. hochlädt. Nur exakt gleiche Eingaben treffen den Cache.
+# Texte sind eigene Beispiele (keine offiziellen TestDaF-Materialien), mit absichtlichen Fehlern.
+answers:
+  - task_id: ex-sch2
+    kind: writing
+    text_file: ex-sch2.txt
+  - task_id: ex-spr2
+    kind: speaking
+    audio: media/audio/demo-spr2-antwort.mp3   # aus content/media/_sources/demo-spr2-antwort.yaml (Piper)
