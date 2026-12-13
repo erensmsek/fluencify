@@ -1,0 +1,70 @@
+id: les1-0002
+schema_version: 1
+task_type: LES-1
+exam_format: digital
+skill: lesen
+level: B2
+topics: [gesundheit, hochschule_alltag]
+title: "Lieber schlafen als die ganze Nacht lernen"
+instructions: >-
+  Lesen Sie den Text. Wählen Sie für jede Lücke das passende Wort. Klicken Sie dazu auf die Lücke
+  und wählen Sie eine Antwort aus.
+timing:
+  work_seconds: 240
+items:
+  - id: i1
+    type: gap_select
+    text: |
+      Wenn die Prüfungen näher rücken, verzichten viele Studierende auf Schlaf. Sie lernen bis tief in die Nacht, weil sie hoffen, auf diese Weise mehr Stoff {{g1}} zu können. Die Schlafforschung hält diese Strategie jedoch für wenig sinnvoll.
+
+      Im Schlaf verarbeitet das Gehirn nämlich die Informationen, die es tagsüber aufgenommen hat. Neue Inhalte werden dabei aus dem Kurzzeitgedächtnis in das Langzeitgedächtnis {{g2}}. Wer zu wenig schläft, unterbricht diesen Prozess und vergisst einen Teil dessen, was er am Abend zuvor gelernt hat.
+
+      Hinzu kommt, dass Müdigkeit die Konzentration deutlich {{g3}}. In mehreren Untersuchungen machten Versuchspersonen nach einer durchwachten Nacht mehr Flüchtigkeitsfehler als nach acht Stunden Schlaf, {{g4}} sie sich selbst als hellwach einschätzten.
+
+      Fachleute empfehlen deshalb, auch in der Prüfungsphase einen festen Rhythmus beizubehalten. Wer seinen Lernplan rechtzeitig {{g5}}, muss die letzte Nacht vor der Prüfung nicht am Schreibtisch verbringen, sondern kann ausgeruht in die Prüfung gehen.
+    gaps:
+      - id: g1
+        options:
+          - {id: a, text: "bewirken"}
+          - {id: b, text: "bewältigen"}
+          - {id: c, text: "beantragen"}
+          - {id: d, text: "bewerben"}
+      - id: g2
+        options:
+          - {id: a, text: "übersetzt"}
+          - {id: b, text: "überwiesen"}
+          - {id: c, text: "überzeugt"}
+          - {id: d, text: "übertragen"}
+      - id: g3
+        options:
+          - {id: a, text: "beeindruckt"}
+          - {id: b, text: "beeinträchtigt"}
+          - {id: c, text: "beabsichtigt"}
+          - {id: d, text: "beauftragt"}
+      - id: g4
+        options:
+          - {id: a, text: "damit"}
+          - {id: b, text: "falls"}
+          - {id: c, text: "obwohl"}
+          - {id: d, text: "sodass"}
+      - id: g5
+        options:
+          - {id: a, text: "aufstellt"}
+          - {id: b, text: "vorstellt"}
+          - {id: c, text: "einstellt"}
+          - {id: d, text: "darstellt"}
+    answer: {g1: b, g2: d, g3: b, g4: c, g5: a}
+    explanation: >-
+      1: „Stoff bewältigen“ = eine große Menge Lernstoff schaffen. 2: Informationen werden ins
+      Langzeitgedächtnis „übertragen“ (= gebracht). 3: „beeinträchtigen“ = negativ beeinflussen,
+      verschlechtern. 4: „obwohl“ zeigt einen Gegensatz: Sie machten mehr Fehler, hielten sich aber
+      für hellwach. 5: „einen Plan aufstellen“ = einen Plan machen.
+scoring:
+  mode: auto
+strategy_id: LES-1
+meta:
+  origin: ai_draft
+  authors: ["KI-Entwurf (groq/openai/gpt-oss-120b)", "Claude (Überarbeitung)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-13

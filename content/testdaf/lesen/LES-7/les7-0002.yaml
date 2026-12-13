@@ -1,0 +1,63 @@
+id: les7-0002
+schema_version: 1
+task_type: LES-7
+exam_format: digital
+skill: lesen
+level: B2
+topics: [hochschule_alltag, wirtschaft]
+title: "Wie Studierende ihr Studium finanzieren"
+instructions: >-
+  Lesen Sie den Text und sehen Sie sich die Grafik an. Lesen Sie dann die Zusammenfassung. Drei Sätze
+  der Zusammenfassung enthalten Fehler. Markieren Sie genau diese drei Sätze.
+timing:
+  work_seconds: 420
+stimulus:
+  - id: s1
+    kind: text
+    title: "Eltern und Nebenjob bleiben die wichtigsten Geldquellen"
+    body: |
+      Wovon leben Studierende? Eine aktuelle Sozialerhebung an einer großen Hochschule gibt darauf eine klare Antwort: Für die meisten sind die Eltern und der eigene Verdienst die wichtigsten Quellen. Da viele Befragte ihr Studium aus mehreren Quellen finanzieren, waren Mehrfachnennungen möglich.
+
+      Gut drei Viertel der Studierenden erhalten Geld von ihren Eltern. Dabei handelt es sich nicht immer um Überweisungen: Häufig übernehmen die Eltern direkt die Miete oder die Krankenversicherung. Fast zwei Drittel der Befragten verdienen zudem selbst Geld in einem Nebenjob. Wer jobbt, arbeitet nach eigenen Angaben im Durchschnitt rund zwölf Stunden pro Woche.
+
+      Deutlich seltener spielt die staatliche Förderung nach dem BAföG eine Rolle. Nur 14 Prozent der Studierenden beziehen sie. Die Verantwortlichen der Erhebung erklären den geringen Anteil unter anderem damit, dass viele Berechtigte aus Unsicherheit über die komplizierten Anträge gar keinen Antrag stellen.
+
+      Stipendien erhalten lediglich sechs Prozent, und nur eine kleine Minderheit von vier Prozent finanziert sich über einen Studienkredit. Viele Studierende scheuen die Verschuldung, die sie nach dem Abschluss zurückzahlen müssten.
+
+      Das Studierendenwerk will die Beratung zum BAföG nun ausbauen und bietet künftig wöchentliche Sprechstunden an, in denen man Hilfe beim Ausfüllen der Formulare bekommt.
+  - id: s2
+    kind: chart
+    title: "Finanzierungsquellen von Studierenden"
+    src: charts/les7-0002.png
+    alt: 'Balkendiagramm: Finanzierungsquellen von Studierenden, Anteil in Prozent, Mehrfachnennungen möglich. Eltern 78 %, Nebenjob 63 %, BAföG 14 %, Stipendium 6 %, Kredit 4 %.'
+    data:
+      - {Quelle: Eltern, Anteil der Studierenden: 78}
+      - {Quelle: Nebenjob, Anteil der Studierenden: 63}
+      - {Quelle: BAföG, Anteil der Studierenden: 14}
+      - {Quelle: Stipendium, Anteil der Studierenden: 6}
+      - {Quelle: Kredit, Anteil der Studierenden: 4}
+items:
+  - id: i1
+    type: text_select
+    prompt: "Zusammenfassung: Klicken Sie auf die drei fehlerhaften Sätze."
+    segments:
+      - {id: z1, text: "Die meisten Studierenden finanzieren sich aus mehr als einer Quelle."}
+      - {id: z2, text: "Mehr als drei Viertel der Befragten werden von ihren Eltern unterstützt."}
+      - {id: z3, text: "Die Unterstützung durch die Eltern erfolgt ausschließlich in Form von Überweisungen."}
+      - {id: z4, text: "Studierende mit Nebenjob arbeiten im Schnitt etwa zwölf Stunden pro Woche."}
+      - {id: z5, text: "Der niedrige BAföG-Anteil liegt vor allem daran, dass die Förderung zu gering ist."}
+      - {id: z6, text: "Ein Studienkredit ist häufiger als ein Stipendium."}
+      - {id: z7, text: "Das Studierendenwerk will künftig bei BAföG-Anträgen helfen."}
+    answer: [z3, z5, z6]
+    explanation: >-
+      z3: Häufig zahlen die Eltern direkt Miete oder Versicherung. z5: Als Grund wird die Unsicherheit
+      bei den komplizierten Anträgen genannt. z6: Laut Grafik Kredit 4 %, Stipendium 6 %.
+scoring:
+  mode: auto
+strategy_id: LES-7
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-13

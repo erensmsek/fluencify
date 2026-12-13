@@ -1,0 +1,129 @@
+id: les3-0002
+schema_version: 1
+task_type: LES-3
+exam_format: digital
+skill: lesen
+level: B2
+topics: [wirtschaft, gesellschaft]
+title: "Die Vier-Tage-Woche auf dem Prüfstand"
+instructions: >-
+  Lesen Sie den Text und die Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Antwort.
+  Die Aufgaben folgen der Reihenfolge des Textes.
+timing:
+  work_seconds: 900
+stimulus:
+  - id: s1
+    kind: text
+    title: "Vier Tage arbeiten, fünf Tage bezahlt? Was Pilotprojekte zeigen"
+    body: |
+      Kaum ein Thema wird in der Arbeitswelt derzeit so lebhaft diskutiert wie die Vier-Tage-Woche. Die Idee klingt verlockend: Beschäftigte arbeiten nur noch an vier Tagen, erhalten aber weiterhin ihr volles Gehalt. In mehreren europäischen Ländern haben Unternehmen das Modell in den vergangenen Jahren in Pilotprojekten erprobt. Inzwischen liegen erste Ergebnisse vor, die allerdings genauer betrachtet werden müssen, als es manche Schlagzeile vermuten lässt.
+
+      An einem der größeren Versuche nahmen rund sechzig Betriebe teil, von der kleinen Werbeagentur bis zum Maschinenbauer mit mehreren hundert Beschäftigten. Die Teilnahme war freiwillig. Ein halbes Jahr lang reduzierten die Firmen die Arbeitszeit um etwa zwanzig Prozent. Wissenschaftlerinnen und Wissenschaftler einer Hochschule begleiteten das Projekt: Sie befragten die Beschäftigten regelmäßig und werteten Kennzahlen wie Umsatz, Krankmeldungen und Kündigungen aus.
+
+      Wie die Arbeitszeit verkürzt wurde, durften die Betriebe selbst entscheiden. Die meisten gaben ihren Beschäftigten den Freitag frei. Andere ließen die Teams den freien Tag untereinander aufteilen, damit das Unternehmen an allen fünf Tagen erreichbar blieb. Einige wenige verkürzten stattdessen die tägliche Arbeitszeit. Voraussetzung für die Teilnahme war lediglich, dass die Löhne unverändert blieben und die Arbeitszeit spürbar sank. Begleitet wurde der Start von Workshops, in denen die Teams ihre Abläufe vorbereiten konnten.
+
+      Das auffälligste Ergebnis betrifft das Wohlbefinden. Die Teilnehmenden berichteten von weniger Stress, besserem Schlaf und mehr Zeit für Familie und Freunde. Auch die Zahl der Krankheitstage ging deutlich zurück. Bemerkenswert ist, dass die Produktivität in den meisten Betrieben nicht sank: Der Umsatz blieb im Durchschnitt stabil, in einigen Firmen stieg er sogar leicht. Viele Beschäftigte gaben an, sich an den vier Arbeitstagen besser konzentrieren zu können.
+
+      Wie ist das möglich? Die Forschenden erklären es vor allem mit einer veränderten Organisation der Arbeit. Viele Teams kürzten Besprechungen oder schafften sie ganz ab, legten feste Zeiten ohne E-Mails fest und überprüften, welche Aufgaben überhaupt notwendig waren. „Die kürzere Woche zwingt dazu, Zeitfresser zu erkennen“, sagt die Leiterin der Studie. Vieles, was vorher selbstverständlich gewesen sei, habe sich als überflüssig erwiesen.
+
+      Allerdings zeigen die Daten auch die Grenzen des Modells. In Bereichen, in denen Menschen zu bestimmten Zeiten anwesend sein müssen, etwa in der Pflege oder im Einzelhandel, ließ sich die Arbeit nicht einfach auf weniger Stunden verdichten. Hier mussten die Betriebe zusätzliches Personal einstellen, was die Kosten spürbar erhöhte. Einige dieser Unternehmen kehrten nach dem Versuch zur Fünf-Tage-Woche zurück.
+
+      Kritiker bemängeln außerdem, dass an den Pilotprojekten vor allem Firmen teilnahmen, die dem Modell von vornherein offen gegenüberstanden. Die Ergebnisse ließen sich daher nicht ohne Weiteres auf die gesamte Wirtschaft übertragen. Zudem sei ein halbes Jahr zu kurz, um langfristige Effekte zu beurteilen: Anfangs seien viele Beschäftigte besonders motiviert, doch dieser Effekt könne mit der Zeit nachlassen.
+
+      Die Forschenden räumen diese Einwände ein. Sie betonen jedoch, dass auch ein Jahr nach Beginn die große Mehrheit der Betriebe beim neuen Modell geblieben sei. Für viele Unternehmen spiele dabei ein weiterer Gesichtspunkt eine Rolle: In Zeiten des Fachkräftemangels sei die Vier-Tage-Woche ein starkes Argument, um neue Mitarbeiterinnen und Mitarbeiter zu gewinnen und erfahrene Kräfte zu halten.
+
+      Auch die Politik verfolgt die Debatte aufmerksam. Während Gewerkschaften die Vier-Tage-Woche als Antwort auf eine zunehmend belastende Arbeitswelt verstehen, warnen Arbeitgeberverbände davor, angesichts des Fachkräftemangels die Arbeitszeit insgesamt zu verringern. Eine gesetzliche Regelung, darin sind sich die meisten Fachleute einig, ist derzeit jedoch nicht zu erwarten.
+
+      Ob sich das Modell auf breiter Basis durchsetzt, hängt wohl weniger von der Zahl der Arbeitstage ab als von der Bereitschaft, Arbeit grundsätzlich neu zu organisieren. Eine einheitliche Lösung für alle Branchen, darin sind sich Befürworter und Kritiker einig, wird es kaum geben. Wahrscheinlicher sind unterschiedliche Modelle, die zu den jeweiligen Tätigkeiten passen.
+items:
+  - id: i1
+    type: single_choice
+    prompt: "Was erfährt man im ersten Absatz?"
+    options:
+      - {id: a, text: "Die Vier-Tage-Woche ist in mehreren Ländern bereits gesetzlich vorgeschrieben."}
+      - {id: b, text: "Die Ergebnisse der Pilotprojekte sind eindeutig positiv."}
+      - {id: c, text: "Die Ergebnisse der Versuche sollte man differenziert betrachten."}
+      - {id: d, text: "Bei der Vier-Tage-Woche verzichten die Beschäftigten auf einen Teil ihres Gehalts."}
+    answer: c
+    explanation: >-
+      „… die allerdings genauer betrachtet werden müssen, als es manche Schlagzeile vermuten lässt.“
+  - id: i2
+    type: single_choice
+    prompt: "Wie wurde der Versuch wissenschaftlich begleitet?"
+    options:
+      - {id: a, text: "Die Betriebe bewerteten ihre Ergebnisse am Ende selbst."}
+      - {id: b, text: "Forschende werteten Befragungen und Unternehmensdaten aus."}
+      - {id: c, text: "Die Forschenden arbeiteten ein halbes Jahr in den Firmen mit."}
+      - {id: d, text: "Es wurden nur große Unternehmen untersucht."}
+    answer: b
+    explanation: >-
+      „Sie befragten die Beschäftigten regelmäßig und werteten Kennzahlen wie Umsatz,
+      Krankmeldungen und Kündigungen aus.“
+  - id: i3
+    type: single_choice
+    prompt: "Was zeigte sich in den meisten Betrieben?"
+    options:
+      - {id: a, text: "Die Beschäftigten fühlten sich besser, und die Leistung blieb gleich."}
+      - {id: b, text: "Der Umsatz stieg stark, aber die Beschäftigten waren gestresster."}
+      - {id: c, text: "Die Zahl der Krankmeldungen nahm zu."}
+      - {id: d, text: "Die Beschäftigten arbeiteten an den vier Tagen deutlich länger."}
+    answer: a
+    explanation: >-
+      „weniger Stress, besserem Schlaf …“ und „dass die Produktivität in den meisten Betrieben
+      nicht sank“.
+  - id: i4
+    type: single_choice
+    prompt: "Womit erklären die Forschenden, dass die Produktivität stabil blieb?"
+    options:
+      - {id: a, text: "Mit höheren Löhnen für die Beschäftigten."}
+      - {id: b, text: "Mit dem Einsatz neuer Maschinen."}
+      - {id: c, text: "Mit zusätzlichen Arbeitsstunden am Wochenende."}
+      - {id: d, text: "Mit einer effizienteren Organisation der Arbeit."}
+    answer: d
+    explanation: >-
+      „Die Forschenden erklären es vor allem mit einer veränderten Organisation der Arbeit.“
+      (kürzere Besprechungen, Zeiten ohne E-Mails)
+  - id: i5
+    type: single_choice
+    prompt: "Was gilt laut Text für Bereiche wie die Pflege oder den Einzelhandel?"
+    options:
+      - {id: a, text: "Dort war das Modell besonders erfolgreich."}
+      - {id: b, text: "Dort führte das Modell zu höheren Kosten."}
+      - {id: c, text: "Dort nahm kein Betrieb am Versuch teil."}
+      - {id: d, text: "Dort wurde die Arbeitszeit stärker reduziert als anderswo."}
+    answer: b
+    explanation: >-
+      „Hier mussten die Betriebe zusätzliches Personal einstellen, was die Kosten spürbar erhöhte.“
+  - id: i6
+    type: single_choice
+    prompt: "Was kritisieren Skeptiker an den Pilotprojekten?"
+    options:
+      - {id: a, text: "Die teilnehmenden Firmen waren nicht repräsentativ für die Wirtschaft."}
+      - {id: b, text: "Die Beschäftigten wurden nicht nach ihrer Meinung gefragt."}
+      - {id: c, text: "Die Versuche dauerten zu lange."}
+      - {id: d, text: "Die Beschäftigten waren von Anfang an wenig motiviert."}
+    answer: a
+    explanation: >-
+      „… vor allem Firmen teilnahmen, die dem Modell von vornherein offen gegenüberstanden. Die
+      Ergebnisse ließen sich daher nicht ohne Weiteres auf die gesamte Wirtschaft übertragen.“
+  - id: i7
+    type: single_choice
+    prompt: "Welchen weiteren Vorteil sehen viele Unternehmen?"
+    options:
+      - {id: a, text: "Sie sparen Kosten für Büroräume."}
+      - {id: b, text: "Sie erhalten dafür staatliche Förderung."}
+      - {id: c, text: "Sie können leichter Fachkräfte gewinnen und halten."}
+      - {id: d, text: "Sie können die Löhne langfristig senken."}
+    answer: c
+    explanation: >-
+      „… ein starkes Argument, um neue Mitarbeiterinnen und Mitarbeiter zu gewinnen und erfahrene
+      Kräfte zu halten.“
+scoring:
+  mode: auto
+strategy_id: LES-3
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-13

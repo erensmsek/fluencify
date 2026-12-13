@@ -1,0 +1,41 @@
+id: les2-0001
+schema_version: 1
+task_type: LES-2
+exam_format: digital
+skill: lesen
+level: B1
+topics: [hochschule_alltag, wohnen]
+title: "Ein Zimmer in der neuen Stadt"
+instructions: >-
+  Der Anfang des Textes ist vorgegeben. Bringen Sie die fünf Abschnitte danach in die richtige
+  Reihenfolge.
+timing:
+  work_seconds: 300
+stimulus:
+  - id: s1
+    kind: text
+    title: "Endlich ein Zimmer"
+    body: >-
+      Als Lea im Oktober in eine neue Stadt zog, um dort ihr Studium zu beginnen, hatte sie noch keine Wohnung.
+items:
+  - id: i1
+    type: order
+    prompt: "Ordnen Sie die Abschnitte."
+    parts:
+          - {id: suche, text: "Deshalb suchte sie zuerst im Internet nach freien WG-Zimmern und schrieb an mehr als zwanzig Wohngemeinschaften."}
+          - {id: antworten, text: "Leider bekam sie nur drei Antworten, und zwei der Zimmer waren bei der Besichtigung viel kleiner als auf den Fotos."}
+          - {id: drittes, text: "Das dritte Zimmer lag dagegen in einer ruhigen Straße nahe der Universität und war hell und gemütlich."}
+          - {id: gespraech, text: "Bei diesem Termin sprach sie lange mit ihren möglichen Mitbewohnern, die ebenfalls studierten und sie sofort sympathisch fanden."}
+          - {id: einzug, text: "Schon zwei Tage später bekam sie die Zusage, und am Monatsende konnte sie einziehen."}
+    answer: [suche, antworten, drittes, gespraech, einzug]
+    explanation: >-
+      „Deshalb“ = weil sie keine Wohnung hatte → „nur drei Antworten“ auf ihre Nachrichten → „Das dritte Zimmer“ nach den zwei kleinen Zimmern → „Bei diesem Termin“ = Besichtigung des dritten Zimmers → „die Zusage“ und der Einzug am Ende.
+scoring:
+  mode: auto
+strategy_id: LES-2
+meta:
+  origin: ai_draft
+  authors: ["KI-Entwurf (groq/openai/gpt-oss-120b)", "Claude (Überarbeitung)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-13

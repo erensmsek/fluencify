@@ -27,6 +27,8 @@
 
 `review_status` değerleri: `draft` → `auto_checked` → `format_reviewed` → `approved`. Demoda en az `format_reviewed` içerik kullanılır.
 
+**Araç (P03-T07):** adım 2–3 `python3 tools/generate_task.py generate tools/briefs/<dosya>.yaml` ile; elle düzeltilen görevler `python3 tools/generate_task.py check <dosya> --promote` ile yeniden denetlenir. İstemler `tools/prompts/` altında. Ayrıntı: [P03 devir notları](phases/P03-lesen-hoeren.md#devir-notları).
+
 ## 3. Format inceleme kontrol listesi
 
 - [ ] Görev tipi gerçek sınavdaki gibi mi (talimat dili, item sayısı, seçenek sayısı, metin türü)?

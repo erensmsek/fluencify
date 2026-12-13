@@ -1,0 +1,17 @@
+# Grafik tanımı (P03-T06). PNG için:
+# python tools/chart_generate.py content/media/_sources/les7-0001.chart.yaml
+id: les7-0001
+task: content/testdaf/lesen/LES-7/les7-0001.yaml
+stimulus: s2
+type: bar
+title: "Freizeit von Studierenden (Stunden pro Woche)"
+x: Aktivität
+series: ["2019", "2024"]
+y_label: "Stunden pro Woche"
+unit: "h"
+source: "Quelle: Befragung von Studierenden, n = 1.800 (fiktive Daten)"
+data:
+  - {Aktivität: Sport, "2019": 4, "2024": 5}
+  - {Aktivität: Freunde treffen, "2019": 8, "2024": 6}
+  - {Aktivität: Medien und Internet, "2019": 9, "2024": 13}
+  - {Aktivität: Ehrenamt, "2019": 2, "2024": 2}

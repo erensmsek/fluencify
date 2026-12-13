@@ -1,0 +1,64 @@
+id: les4-0001
+schema_version: 1
+task_type: LES-4
+exam_format: digital
+skill: lesen
+level: B1
+topics: [hochschule_alltag]
+title: "Längere Öffnungszeiten für die Bibliothek?"
+instructions: >-
+  Lesen Sie den Forumsbeitrag. Im Text sind vier Abschnitte markiert. Was macht der Autor in diesen
+  Abschnitten? Wählen Sie für jeden Abschnitt die passende Sprachhandlung. Vier Sprachhandlungen
+  passen nicht.
+timing:
+  work_seconds: 360
+stimulus:
+  - id: s1
+    kind: text
+    title: "Beitrag im Forum der Hochschule"
+    body: |
+      Liebe Kommilitoninnen und Kommilitonen, ich möchte heute ein Thema ansprechen, das viele von uns betrifft: die Öffnungszeiten unserer Bibliothek. Im Moment ist sie von Montag bis Freitag bis 20 Uhr geöffnet, am Samstag nur bis 14 Uhr und am Sonntag gar nicht.
+
+      Letzten Monat wollte ich am Samstagnachmittag für eine Klausur lernen. Zu Hause war es zu laut, weil meine Mitbewohner Besuch hatten. Als ich zur Bibliothek kam, war sie schon geschlossen. So ging es auch mehreren Freundinnen von mir.
+
+      Viele Studierende arbeiten unter der Woche in Nebenjobs. Für sie ist das Wochenende die wichtigste Zeit zum Lernen. Gerade dann brauchen sie einen ruhigen Arbeitsplatz und Zugang zu den Büchern.
+
+      Natürlich verstehe ich, dass längere Öffnungszeiten Geld kosten, weil mehr Personal gebraucht wird. Die Bibliothek kann das sicher nicht ohne Hilfe bezahlen.
+
+      Deshalb schlage ich vor, dass die Bibliothek am Wochenende zunächst probeweise bis 20 Uhr öffnet und dafür Studierende als Aufsicht einstellt. Das wäre auch ein guter Nebenjob für uns.
+
+      An einer Nachbarhochschule gibt es so ein Modell schon seit zwei Jahren. Dort ist die Bibliothek am Wochenende fast immer voll.
+
+      Bitte schreibt hier, was ihr von dieser Idee haltet. Wenn viele zustimmen, gebe ich den Vorschlag an den Studierendenrat weiter.
+items:
+  - id: i1
+    type: match
+    prompt: "Welche Sprachhandlung passt zu den markierten Abschnitten?"
+    targets:
+      - {id: t1, text: "Letzten Monat wollte ich am Samstagnachmittag für eine Klausur lernen."}
+      - {id: t2, text: "Natürlich verstehe ich, dass längere Öffnungszeiten Geld kosten"}
+      - {id: t3, text: "Deshalb schlage ich vor, dass die Bibliothek am Wochenende zunächst probeweise bis 20 Uhr öffnet"}
+      - {id: t4, text: "Bitte schreibt hier, was ihr von dieser Idee haltet."}
+    options:
+      - {id: erlebnis, text: "von einer eigenen Erfahrung berichten"}
+      - {id: gegenargument, text: "ein Gegenargument anerkennen"}
+      - {id: vorschlag, text: "einen Vorschlag machen"}
+      - {id: aufforderung, text: "die Leser zu einer Reaktion auffordern"}
+      - {id: statistik, text: "eine Statistik nennen"}
+      - {id: kritik, text: "eine Person kritisieren"}
+      - {id: entschuldigung, text: "sich entschuldigen"}
+      - {id: definition, text: "einen Begriff erklären"}
+    answer: {t1: erlebnis, t2: gegenargument, t3: vorschlag, t4: aufforderung}
+    explanation: >-
+      1: Der Autor erzählt, was ihm „letzten Monat“ passiert ist. 2: „Natürlich verstehe ich“ = er
+      erkennt ein Argument der Gegenseite an (Kosten). 3: „schlage ich vor“. 4: „Bitte schreibt
+      hier“ = Aufforderung an die Leser.
+scoring:
+  mode: auto
+strategy_id: LES-4
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-13

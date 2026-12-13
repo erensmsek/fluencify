@@ -1,13 +1,14 @@
 # Durum Takibi (STATUS)
 
 > Bu dosya projenin canlı durumunu gösterir. Her görev başlangıcında ve bitişinde güncellenir (bkz. [README §5](README.md#5-devam-etme-protokolü)).
-> Son güncelleme: 2026-12-13 (erenbag: P07-T05 kod denetimi bitti; P04-T09 bitti)
+> Son güncelleme: 2026-12-13 (eren: P03-T07 bitti; 21 Lesen görevi `auto_checked`, format incelemesi açık)
 
 ## Genel durum
 
 - **Aktif hedef:** 18.12.2026 demosu (P01–P07; P08 zaman kalırsa).
 - **Kod durumu:** P01 ve P02 bitti: altyapı, kayıt/giriş, içerik şeması + doğrulayıcı + seed, görev kataloğu, 9 item tipiyle alıştırma ve otomatik puanlama. PR #1 ile `main` dalına alındı (2026-12-08). P04-T01 (LLM gateway, `ai_cache`) PR #3 ile `main`'e alındı (2026-12-08). P04-T06/T07, P17 (tasarım dili) ve içerik ekibi rehberi + P21 PR #6 ile `main`'e alındı (2026-12-10).
-- **Sıradaki adım (2026-12-12, eren → erenbag devri):** P03 düzenleri, P05 (T01–T07) ve P06 (T01–T06) PR #12 ile `main`'e alındı. Kod işleri erenbag'da, sırasıyla: (1) P06-T07 profil ve hedef; (2) P07 demo hazırlığı: T02 demo verisi ve sıfırlama (hazır parça: `app.progress.demo_data`) → T01 demo güvencesi (önbellek, yedek ses) → T03 Playwright smoke testleri → T05 hata temizliği; T04/T06/T07/T08 ekip ve insan işleri. (3) Kendi işi P04-T02/T05 kalibrasyonu (son tarih 15–16.12). (4) Zaman kalırsa P21 içerik aktarımı (en erken 17.12) ve P04-T09. Bekleyen insan kontrolleri: P05 T01 (süreler), T02 (4 tarayıcıda mikrofon), T05 (6 gerçek kayıtla kalibrasyon).
+- **Sıradaki adım (2026-12-13, erenbag → eren devri):** erenbag'ın işleri (P06-T07, P07-T01/T02/T03/T05 kod, P04-T09) PR #13–#17 ile `main`'de. eren sırasıyla: (1) ✅ P03-T07 içerik üretim aracı + Lesen içeriği + `lesen-sim-01` (format incelemesi açık); (2) P04-T08 Schreiben ve P05-T08 Sprechen içeriği; (3) 15.12 sabahı P08 kararı için durum özeti; (4) P03-T08 Hören, P03-T09 strateji kartları; (5) 17.12 P21 aktarımı, 12:00 kod dondurma. P04-T02/T05 kalibrasyonu ve GEN-MATCH incelemesi erenbag'da.
+- **Önceki adım (2026-12-12, eren → erenbag devri):** P03 düzenleri, P05 (T01–T07) ve P06 (T01–T06) PR #12 ile `main`'e alındı. Kod işleri erenbag'da, sırasıyla: (1) P06-T07 profil ve hedef; (2) P07 demo hazırlığı: T02 demo verisi ve sıfırlama (hazır parça: `app.progress.demo_data`) → T01 demo güvencesi (önbellek, yedek ses) → T03 Playwright smoke testleri → T05 hata temizliği; T04/T06/T07/T08 ekip ve insan işleri. (3) Kendi işi P04-T02/T05 kalibrasyonu (son tarih 15–16.12). (4) Zaman kalırsa P21 içerik aktarımı (en erken 17.12) ve P04-T09. Bekleyen insan kontrolleri: P05 T01 (süreler), T02 (4 tarayıcıda mikrofon), T05 (6 gerçek kayıtla kalibrasyon).
 - **Önceki adım (2026-12-11, yigithan → eren devri):** (1) ✅ `yigithan` incelendi, PR #11 ile `main`'e alındı (T03 AudioPlayer + T05 Piper TTS). (2) P03 kalan kod görevleri: T01/T02 Lesen düzenleri → T04 Hören düzenleri → T06 grafik. (3) erenbag'in P04 kalibrasyonu sürüyor.
 - **Önceki adım (2026-12-10, eren → yigithan ve erenbag devri):** (1) P04-T02 + P04-T05 kalibrasyonu (erenbag, son tarih 15–16.12); (2) P03 kod görevleri (yigithan): T03 ses oynatıcı → T05 Piper TTS → T01/T02/T04 düzenleri → T06 grafik. Demo için en büyük açık iş P03. (3) İçerik ekibi teslimlerinin aktarımı ayrı fazda: P21, P03–P06'dan sonra.
 - **İçerik ekibi (kod dışı, 10.12'de başladı):** Mert (Wortschatz), Emir (Grammatik + seviye testi), Ali Eren (Lesen + Schreiben), Kayra (Hören + Sprechen). Soru ve materyallerini Google Dokümanlar/Word/Markdown olarak Drive'daki "Fluencify İçerik → Teslim" klasörüne yüklüyorlar; biçim ve çapraz kontrol yok, herkes kendi bölümünü kontrol ediyor. Rehber: [icerik-ekibi-rehberi.md](icerik-ekibi-rehberi.md). Son teslim 16.12. Platforma aktarım: P21.
@@ -19,7 +20,7 @@
 | P00 Planlama | Tamamlandı | 6/6 | Ekip incelemesi bekleniyor |
 | P01 Temel altyapı | Tamamlandı | 8/8 | `main`'de (PR #1). Dal koruması atlandı (ekip kararı) |
 | P02 İçerik modeli ve alıştırma motoru | Tamamlandı | 9/9 | `main`'de (PR #1) |
-| P03 Lesen ve Hören | Devam ediyor | 6/9 | T03 ve T05 `main`'de (PR #11, 11.12). T01, T02, T04, T06 `main`'de (PR #12, 12.12). Kalan: içerik görevleri T07–T09 (11.12'de yigithan'dan geri devralındı). Ekip içeriğinin aktarımı P21'de |
+| P03 Lesen ve Hören | Devam ediyor | 7/9 | T07 bitti, eren dalında (13.12): `tools/generate_task.py` + 21 Lesen görevi + `lesen-sim-01`; format incelemesi açık. T03 ve T05 `main`'de (PR #11, 11.12). T01, T02, T04, T06 `main`'de (PR #12, 12.12). Kalan: içerik görevleri T07–T09 (11.12'de yigithan'dan geri devralındı). Ekip içeriğinin aktarımı P21'de |
 | P04 KI-Gateway ve Schreiben | Devam ediyor | 6/9 | T09 (sağlamlık, 20/20 ≤ 60 sn) bitti, erenbag'de (13.12). T01 `main`'de (PR #3); T03 ve T04 `main`'de (PR #4); T05 kodu `main`'de (PR #5), kalibrasyon T02 setini bekliyor. T06 ve T07 bitti, `main`'de (PR #6). Sırada T08 (Schreiben içeriği, P03-T06'ya bağlı) ve T09; T02 seti ekipten bekleniyor |
 | P05 Sprechen | Devam ediyor | 4/8 | `main`'de (PR #12). 12.12'de eren başladı: T04, T03, T07, T06 bitti (Groq 60 sn → 2 sn, yerel yedek çalışıyor). T05 kodu bitti (gerçek kayıtlarla kalibrasyon bekliyor). T01 akış tasarımı (süre teyidi demo seslerinden bekliyor), T02 kayıt bileşeni kodu bitti (4 tarayıcıda gerçek mikrofon testi bekliyor). Sırada T08 (içerik) |
 | P06 Sınav simülasyonu ve ilerleme | Tamamlandı | 7/7 | T07 (profil ve hedef) bitti, erenbag'de (12.12). T01–T06 `main`'de (PR #12). 12.12'de eren başladı: T01 (oturum backend), T02 (ExamShell), T03 (Lesen simülasyonu, şimdilik `ex-lesen-sim`), T04 (tahmini puan + sonuç ekranı), T05 (ilerleme API'si), T06 (`/fortschritt` paneli) bitti. Karar 10.12: ilerleme grafikleri `/fortschritt`'te, `/dashboard` sade kalır (P06-T06) |
@@ -44,6 +45,7 @@
 
 | Görev | Kim (= dal adı) | Başlangıç | Not |
 |---|---|---|---|
+| P03-T07 format incelemesi (21 Lesen görevi `auto_checked` → `format_reviewed`) | Eren Şimşek | 2026-12-13 | `content/testdaf/lesen/`. İnceleme bitmeden görevler katalogda görünmez (`seed --include-drafts` ile yerelde görülür). Kontrol listesi: docs/05 §3 |
 | P07-T05 ekip serbest testi (30 dk/kişi) | ekip | 2026-12-12 | Kod denetimi ve düzeltmeler bitti (erenbag). Bulunan hatalar P07 devir notlarına |
 | P21-T03 (Mert'in GEN-MATCH alıştırmaları) format incelemesi | Eren Bağ | 2026-12-12 | 12 YAML `content/uebungen/wortschatz/GEN-MATCH/` PR #14 ile `main`'de (PR #10 kapatıldı), `auto_checked`; inceleme sonrası `format_reviewed` |
 | P04-T02 + P04-T05 (kalibrasyon) | erenbag (10.12'de eren'den geri devredildi) | 2026-12-08 | Kod `main`'de (PR #5); kalan: kalibrasyon seti (SA metinleri) ve ≥ %70 bant uyumu. Plan: P04 devir notları 09.12 ve 10.12 |
@@ -52,6 +54,7 @@
 
 | Tarih | Görev | Kim | Not |
 |---|---|---|---|
+| 2026-12-13 | P03-T07 | eren | İçerik üretim aracı `tools/generate_task.py` (brief → LLM taslağı → şema/kural/LanguageTool/çözüm testi → `auto_checked`), istemler `tools/prompts/`, briefler `tools/briefs/lesen.yaml`. 21 Lesen görevi (LES-1…7 × B1/B2/C1) + 3 LES-7 grafiği + `lesen-sim-01` (7 × B2). Hepsi `auto_checked`; **format incelemesi açık**. GEN alıştırmaları P21'den gelecek. Ayrıntı: P03 devir notları |
 | 2026-12-13 | P04-T09 | erenbag | 60 sn süre bütçesi (toplam süre parça parça denetlenir), yapılandırılmış loglar, `python -m app.ai.benchmark`. Yeni varsayılan zincir `groq,groq_alt,cloudflare,openrouter,ollama`: 20/20 ≤ 60 sn (eski 12/20). **Herkes `.env`'deki `LLM_PROVIDER_CHAIN`'i güncellemeli.** Ayrıntı: P04 devir notları |
 | 2026-12-12 | P07-T05 (kod) | erenbag | 24 sayfa × 2 hesap × 2 genişlik denetimi. Düzeltilen: dashboard hata = boş durum gibi görünüyordu, `/fortschritt` mobil taşma, du/Sie tutarsızlığı (11 metin), 404/hata ekranlarında `h1`, `ex-les1` yönergesi. Ayrıntı: P07 devir notları |
 | 2026-12-12 | P07-T03 | erenbag | Playwright smoke testleri (`web/e2e/`, `npm run test:e2e`): kayıt/giriş, LES-3, yazma, SPR-2 (sahte mikrofon), kısa simülasyon. AI adımları tarayıcıda taklit. 5/5 yeşil, ~20 sn. Ayrıntı: P07 devir notları |

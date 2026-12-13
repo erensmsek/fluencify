@@ -285,7 +285,7 @@ def render(spec: ChartSpec, out: Path) -> None:
         if spec.y_label:
             ax.set_ylabel(spec.y_label)
         if n > 1:
-            ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, -0.1), ncol=n)
+            ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, -0.1), ncol=min(n, 3))
 
     fig.suptitle(spec.title, x=0.02, ha="left", fontsize=17, fontweight="bold")
     if spec.source:

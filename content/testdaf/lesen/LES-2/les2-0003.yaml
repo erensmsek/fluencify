@@ -1,0 +1,41 @@
+id: les2-0003
+schema_version: 1
+task_type: LES-2
+exam_format: digital
+skill: lesen
+level: C1
+topics: [naturwiss, forschung]
+title: "Ein glücklicher Zufall im Labor"
+instructions: >-
+  Der Anfang des Textes ist vorgegeben. Bringen Sie die fünf Abschnitte danach in die richtige
+  Reihenfolge.
+timing:
+  work_seconds: 300
+stimulus:
+  - id: s1
+    kind: text
+    title: "Bakterien gegen Plastik"
+    body: >-
+      Manche wissenschaftliche Entdeckung verdankt sich weniger einer gezielten Suche als einem glücklichen Zufall.
+items:
+  - id: i1
+    type: order
+    prompt: "Ordnen Sie die Abschnitte."
+    parts:
+          - {id: proben, text: "So untersuchte ein mikrobiologisches Forschungsteam eigentlich Bodenproben von einer Mülldeponie, um die dortige Artenvielfalt zu dokumentieren."}
+          - {id: beobachtung, text: "Dabei fiel einer Doktorandin auf, dass sich auf einem zufällig mitgenommenen Stück Plastikfolie dichte Bakterienkolonien gebildet hatten."}
+          - {id: versuche, text: "Diese Beobachtung ließ das Team nicht los, und in anschließenden Laborversuchen zeigte sich, dass einer der Stämme die Folie tatsächlich langsam zersetzte."}
+          - {id: pruefung, text: "Da ein derartiger Befund zunächst auf Skepsis stoßen würde, ließen die Forschenden ihre Ergebnisse vor der Veröffentlichung von zwei unabhängigen Laboren überprüfen."}
+          - {id: veroeffentlichung, text: "Erst nachdem beide den Abbau bestätigt hatten, reichte die Gruppe ihre Studie bei einer Fachzeitschrift ein, wo sie nach eingehender Begutachtung erschien."}
+    answer: [proben, beobachtung, versuche, pruefung, veroeffentlichung]
+    explanation: >-
+      „So“ leitet das Beispiel für den Zufall ein → „Dabei“ = bei der Untersuchung der Proben → „Diese Beobachtung“ = die Kolonien auf der Folie → „derartiger Befund“ = der Abbau der Folie → „Erst nachdem beide …“ = die zwei Labore.
+scoring:
+  mode: auto
+strategy_id: LES-2
+meta:
+  origin: ai_draft
+  authors: ["KI-Entwurf (groq_alt/openai/gpt-oss-20b)", "Claude (Überarbeitung)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-13

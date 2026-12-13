@@ -1,0 +1,61 @@
+id: les5-0001
+schema_version: 1
+task_type: LES-5
+exam_format: digital
+skill: lesen
+level: B1
+topics: [reisen, hochschule_alltag]
+title: "Zwei Wege ins Ausland"
+instructions: >-
+  Lesen Sie den Text. Auf welchen Weg bezieht sich die Aussage: auf das Austauschprogramm, auf das
+  selbst organisierte Auslandssemester, auf beide oder auf keinen? Wählen Sie für jede Aussage eine
+  Kategorie.
+timing:
+  work_seconds: 540
+stimulus:
+  - id: s1
+    kind: text
+    title: "Ein Semester im Ausland – aber wie?"
+    body: |
+      Viele Studierende möchten während ihres Studiums ein Semester im Ausland verbringen. Dafür gibt es zwei Möglichkeiten: Man nimmt an einem Austauschprogramm der eigenen Hochschule teil, oder man organisiert den Aufenthalt selbst.
+
+      Beim Austauschprogramm hat die eigene Hochschule einen Vertrag mit einer Partnerhochschule im Ausland. Das International Office hilft bei der Bewerbung und bei vielen Formularen. Ein großer Vorteil: An der Partnerhochschule muss man keine Studiengebühren bezahlen. Außerdem bekommen viele Teilnehmende ein monatliches Stipendium. Allerdings kann man nur an die Partnerhochschulen gehen, und die Plätze sind begrenzt. Wer gute Noten hat, hat bessere Chancen.
+
+      Wer sein Auslandssemester selbst organisiert, kann jede Hochschule der Welt wählen. Man schreibt direkt an die Hochschule im Ausland und kümmert sich selbst um alle Unterlagen. Das kostet viel Zeit. Oft muss man außerdem Studiengebühren bezahlen, die in manchen Ländern sehr hoch sind. Dafür ist man unabhängig von Auswahlverfahren der eigenen Hochschule.
+
+      In beiden Fällen sollte man mindestens ein Jahr vorher mit der Planung beginnen. Und in beiden Fällen ist es wichtig, vor der Abreise mit dem Prüfungsamt zu sprechen. Nur so weiß man sicher, welche Kurse aus dem Ausland später für das Studium zu Hause anerkannt werden.
+
+      Eine Wohnung im Ausland muss man übrigens bei beiden Wegen meistens selbst suchen. Manche Partnerhochschulen bieten zwar Zimmer im Wohnheim an, aber darauf sollte man sich nicht verlassen.
+
+      Welcher Weg der bessere ist, hängt also vom Wunschland, vom Geld und von den eigenen Noten ab. Viele Studierende sagen am Ende: Egal wie – die Zeit im Ausland hat sich gelohnt.
+items:
+  - id: i1
+    type: category
+    prompt: "Worauf bezieht sich die Aussage?"
+    categories:
+      - {id: austausch, text: "Austauschprogramm"}
+      - {id: selbst, text: "selbst organisiert"}
+      - {id: beide, text: "beide"}
+      - {id: keiner, text: "keiner"}
+    statements:
+      - {id: a1, text: "Man bezahlt an der Hochschule im Ausland keine Studiengebühren."}
+      - {id: a2, text: "Man kann die Hochschule im Ausland frei wählen."}
+      - {id: a3, text: "Man sollte früh mit der Planung anfangen."}
+      - {id: a4, text: "Die Hochschule im Ausland garantiert allen ein Zimmer."}
+      - {id: a5, text: "Die Noten spielen bei der Auswahl eine Rolle."}
+      - {id: a6, text: "Man muss vorher klären, welche Kurse anerkannt werden."}
+      - {id: a7, text: "Man muss sich allein um alle Dokumente kümmern."}
+    answer: {a1: austausch, a2: selbst, a3: beide, a4: keiner, a5: austausch, a6: beide, a7: selbst}
+    explanation: >-
+      a1, a5: Absatz 2 (keine Studiengebühren; bessere Chancen mit guten Noten). a2, a7: Absatz 3
+      („jede Hochschule der Welt“, „kümmert sich selbst um alle Unterlagen“). a3, a6: Absatz 4 („In
+      beiden Fällen …“). a4: Absatz 5 – darauf „sollte man sich nicht verlassen“.
+scoring:
+  mode: auto
+strategy_id: LES-5
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-13
