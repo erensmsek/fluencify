@@ -460,6 +460,7 @@
   },
   "schreiben": {
     "ihrText": "Ihr Text",
+    "zumSchreibfeld": "Zum Schreibfeld springen",
     "platzhalter": "Schreiben Sie hier Ihren Text … Trennen Sie Absätze mit einer Leerzeile.",
     "umlaute": "Sonderzeichen einfügen",
     "einfuegen": "{zeichen} einfügen",
