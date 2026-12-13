@@ -3,11 +3,12 @@
 // Öğretmen tahtası (P12-T03): projeksiyonda 1920×1080 okunaklı, tam ekran, menüsüz.
 // Akış: lobby (PIN + katılanlar) → soru (geri sayım) → çözüm (dağılım) → sıralama → … → podyum.
 // Tuşlar: Boşluk / → / PageDown = sonraki adım (sunum kumandası da PageDown gönderir).
-import { Check, Expand, Users } from "lucide-react";
+import { ArrowLeft, Check, Expand, TriangleAlert, Users } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { QRCodeSVG } from "qrcode.react";
+import { useCallback, useEffect, useState } from "react";
 
 import { Loading } from "@/components/common/loading";
 import { StatusPanel } from "@/components/common/status-panel";
@@ -22,10 +23,10 @@ import {
   optionStyle,
   type ServerMessage,
   useLiveSocket,
+  useOeffentlicheBasis,
   useSecondsLeft,
 } from "../_lib/live";
-
-const noop = () => () => {};
+import { type Basis, quizBeitrittUrl } from "../_lib/adresse";
 
 export function TafelView() {
   const t = useTranslations("quiz");
@@ -36,7 +37,7 @@ export function TafelView() {
   const [ended, setEnded] = useState(false);
   const [aktionFehler, setAktionFehler] = useState<string | null>(null);
   const [beendenFragen, setBeendenFragen] = useState(false);
-  const host = useSyncExternalStore(noop, () => window.location.host, () => "");
+  const basis = useOeffentlicheBasis();
 
   const onMessage = useCallback((msg: ServerMessage) => {
     if (msg.type === "state" && msg.role === "host") {
@@ -130,7 +131,19 @@ export function TafelView() {
     <div className="flex min-h-dvh flex-col bg-canvas">
       {/* Üst şerit */}
       <header className="flex items-center justify-between gap-6 border-b bg-surface px-[2.5vw] py-[1.2vh]">
-        <p className="truncate font-heading text-[clamp(1rem,1.4vw,1.75rem)] font-semibold">{view.title}</p>
+        <div className="flex min-w-0 items-center gap-3">
+          {/* Projektörde göze batmaz, klavye/dokunmatikle erişilir (tam ekranda da). */}
+          <Link
+            href={`/lehrkraft/quiz/${view.quiz_id}`}
+            aria-label={t("tafel.zurueckUebersicht")}
+            title={t("tafel.zurueckUebersicht")}
+            className="flex shrink-0 items-center gap-1 rounded-md px-1.5 py-1 text-sm text-muted-foreground opacity-60 outline-none hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <ArrowLeft aria-hidden className="size-4" />
+            <span className="hidden xl:inline">{t("tafel.uebersicht")}</span>
+          </Link>
+          <p className="truncate font-heading text-[clamp(1rem,1.4vw,1.75rem)] font-semibold">{view.title}</p>
+        </div>
         {q && state !== "podium" && (
           <p className="shrink-0 text-[clamp(1rem,1.4vw,1.75rem)] font-medium text-muted-foreground">
             {t("live.frageVon", { n: q.index + 1, total: q.total })}
@@ -163,7 +176,7 @@ export function TafelView() {
 
       {/* İçerik */}
       <main className="flex flex-1 flex-col px-[2.5vw] py-[3vh]">
-        {state === "lobby" && <Lobby view={view} host={host} />}
+        {state === "lobby" && <Lobby view={view} basis={basis} />}
         {(state === "question" || state === "reveal") && q && (
           <FrageTafel view={view} q={q} deadline={state === "question" ? deadline : null} />
         )}
@@ -222,23 +235,50 @@ function Rahmen({ children }: { children: React.ReactNode }) {
   return <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col justify-center px-4">{children}</div>;
 }
 
-function Lobby({ view, host }: { view: HostView; host: string }) {
+function Lobby({ view, basis }: { view: HostView; basis: Basis | null }) {
   const t = useTranslations("quiz");
+  const url = basis ? quizBeitrittUrl(basis.basis, view.pin) : null;
+  const adresse = basis ? `${basis.basis.replace(/^https?:\/\//, "")}/quiz` : "/quiz";
   return (
     <div className="flex flex-1 flex-col items-center gap-[4vh] text-center">
       <h1 className="sr-only">{view.title}</h1>
-      <div className="flex flex-col items-center gap-[1vh]">
-        <p className="text-[clamp(1.25rem,2vw,2.5rem)] text-muted-foreground">
-          {t("tafel.beitretenAuf")}{" "}
-          <span className="font-semibold text-foreground">{host ? `${host}/quiz` : "/quiz"}</span>
-        </p>
-        <p className="text-[clamp(1rem,1.5vw,1.75rem)] font-medium uppercase tracking-widest text-muted-foreground">
-          {t("tafel.pin")}
-        </p>
-        <p className="rounded-3xl bg-surface px-[4vw] py-[2vh] font-mono text-[clamp(4rem,11vw,12rem)] leading-none font-bold tracking-[0.12em] shadow-sm">
-          {view.pin}
-        </p>
+      <div className="flex flex-wrap items-center justify-center gap-x-[5vw] gap-y-[3vh]">
+        <div className="flex flex-col items-center gap-[1vh]">
+          <p className="text-[clamp(1.25rem,2vw,2.5rem)] text-muted-foreground">
+            {t("tafel.beitretenAuf")} <span className="font-semibold text-foreground">{adresse}</span>
+          </p>
+          <p className="text-[clamp(1rem,1.5vw,1.75rem)] font-medium uppercase tracking-widest text-muted-foreground">
+            {t("tafel.pin")}
+          </p>
+          <p className="rounded-3xl bg-surface px-[4vw] py-[2vh] font-mono text-[clamp(4rem,11vw,12rem)] leading-none font-bold tracking-[0.12em] shadow-sm">
+            {view.pin}
+          </p>
+        </div>
+        {url && (
+          <figure className="flex flex-col items-center gap-[1vh]">
+            {/* Tahtadan okunacak: beyaz zemin, siyah kod, etrafında boşluk, en az 240 px. */}
+            <div className="rounded-3xl bg-white p-[clamp(16px,1.6vw,32px)] shadow-sm" data-qr-url={url}>
+              <QRCodeSVG
+                value={url}
+                size={320}
+                level="M"
+                marginSize={2}
+                bgColor="#ffffff"
+                fgColor="#000000"
+                title={t("tafel.qrAlt", { url })}
+                className="h-[clamp(240px,30vh,420px)] w-[clamp(240px,30vh,420px)]"
+              />
+            </div>
+            <figcaption className="text-[clamp(1rem,1.5vw,1.75rem)] font-semibold">{t("tafel.qrScannen")}</figcaption>
+          </figure>
+        )}
       </div>
+      {basis?.nurLokal && (
+        <p role="note" className="flex max-w-[70vw] items-center gap-2 rounded-xl bg-warning-subtle px-4 py-2 text-base">
+          <TriangleAlert aria-hidden className="size-5 shrink-0" />
+          {t("tafel.nurLokal")}
+        </p>
+      )}
       <p className="flex items-center gap-3 text-[clamp(1.25rem,1.8vw,2.25rem)] font-semibold">
         <Users aria-hidden className="size-[1.2em]" />
         {t("tafel.spieler", { n: view.players.length })}

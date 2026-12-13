@@ -60,7 +60,7 @@ def test_teacher_demo_is_complete_and_deterministic():
     assert klasse["member_count"] == 9
 
     ha = {a["title"]: a for a in snap["ha"]}
-    assert len(ha) == 4
+    assert len(ha) == 5
     lesen = snap["ergebnisse"]["Lesen: Lernen in der Gruppe"]
     statuses = [z["status"] for z in lesen["rows"]]
     assert statuses.count("ueberfaellig") == 1 and statuses.count("verspaetet") == 1
@@ -68,6 +68,10 @@ def test_teacher_demo_is_complete_and_deterministic():
     schreiben = snap["ergebnisse"]["Schreiben: Jobben neben dem Studium"]
     ki = [z for z in schreiben["rows"] if z["status"] in ("erledigt", "verspaetet")]
     assert len(ki) == 6 and all(z["ki_score"] for z in ki)
+    sprechen = snap["ergebnisse"]["Sprechen: Wohnheim oder WG?"]
+    spoken = [z for z in sprechen["rows"] if z["status"] in ("erledigt", "verspaetet")]
+    assert len(spoken) == 5 and all(z["ki_score"] for z in spoken)
+    assert not [z for z in sprechen["rows"] if z["status"] in ("in_bewertung", "bewertung_fehler")]
     hoeren = ha["Hören: Lernen im Schlaf?"]
     assert hoeren["done_count"] == 5 and hoeren["member_count"] == 9
 
@@ -80,6 +84,11 @@ def test_teacher_demo_is_complete_and_deterministic():
     wuid = ki[0]["user_id"]
     wdetail = t.get(f"/api/lehrkraft/hausaufgaben/{sid}/ergebnisse/{wuid}").json()
     assert wdetail["submission"]["text"] and wdetail["submission"]["feedback"]["score"]
+    spid = ha["Sprechen: Wohnheim oder WG?"]["id"]
+    sdetail = t.get(f"/api/lehrkraft/hausaufgaben/{spid}/ergebnisse/{spoken[0]['user_id']}").json()
+    ssub = sdetail["submission"]
+    assert ssub["kind"] == "speaking" and ssub["transcript"] and ssub["feedback"]["summary"]
+    assert ssub["speech_metrics"]["word_count"] > 30 and ssub["speech_metrics"]["fluency_band"]
 
     # Quiz: biri oynanmış (Letzte Runden), biri yeni
     quizze = {q["title"]: q for q in snap["quizze"]}
@@ -94,6 +103,7 @@ def test_teacher_demo_is_complete_and_deterministic():
     mine = {a["title"]: a["status"] for a in d.get("/api/hausaufgaben").json()}
     assert mine["Hören: Lernen im Schlaf?"] == "offen"
     assert mine["Lesen: Lernen in der Gruppe"] == "erledigt"
+    assert mine["Sprechen: Wohnheim oder WG?"] == "erledigt"
     # Lena sınıfta değil (demoda kodla katılır)
     lena = _login("demo.lernende@example.de", PW_L)
     assert lena.get("/api/klassen").json() == []

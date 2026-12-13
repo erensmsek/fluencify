@@ -25,6 +25,13 @@ Demoda her ekran dolu ve gerçekçi görünsün. P07-T02 yalnızca alıştırma 
 
 <!-- En yeni en üstte -->
 
+### 2026-12-13 (gece) · yigithan · Sprechen demo verisi eklendi (Eren bulgusu 5)
+
+- Demo sınıfına 5. ödev: **"Sprechen: Wohnheim oder WG?"** (`ex-spr2`, 2 gün sonra). 5 öğrenci (Deniz dahil) için kayıtlı teslim: deneme (arayüzdeki gibi kapalı) + özgün transkript + gerçek `compute_metrics` ile hesaplanmış konuşma ölçüleri + KI-Einschätzung (3–5, kriter yorumları). Ses dosyası yok, LLM/STT çağrılmaz: anahtarsız demoda da sonuç tablosu ve ayrıntı (transkript, puan, özet) tam görünür.
+- Yazma demo denemeleri de arayüzdeki gibi `submitted` (önceden `started` idi; yeni bir yazma ödevinin teslimini eski ödevin sahiplenmesine yol açıyordu, P08 notu).
+- Deniz'in ödevleri artık: Lesen erledigt, Schreiben erledigt, **Sprechen erledigt**, Hören offen, Prüfungssimulation offen.
+- **Test kaydı:** *Claude, otomatik:* `test_demo_a4.py` (5 ödev; Sprechen'de 5 teslim, hepsi KI puanlı, ayrıntıda transkript ve ölçüler; Deniz'de "erledigt"). Bulut dev veritabanında gerçek `reset --yes` (2,2 sn) + Playwright: Sprechen sonuç tablosu ve Deniz'in transkripti görüldü. *Hiç test edilmedi → Eren:* Docker'da `reset --yes`.
+
 ### 2026-12-13 · yigithan · P24-T03 bitti, T01/T02'nin A4 kısmı bitti
 
 **Sonraki pencerede (yigithan):** önce `git status` ve PR #22 yorumları (`gh api repos/erensmsek/fluencify/issues/22/comments` ve `.../pulls/22/comments`) → Eren'in bulgularını düzelt. Sonra P21 dönüşümü (`content-inbox/<kişi>/` → YAML, docs/02 şeması, `review_status: auto_checked`) — Eren teslimleri `content-inbox/`'a koyunca. Açık iş yok, yarım kalan kod yok.

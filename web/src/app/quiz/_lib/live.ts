@@ -1,7 +1,9 @@
 "use client";
 
 // Canlı quiz istemcisi (P12-T03/T04). Protokol: api/app/quiz/live_router.py ve P12 Devir notları.
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+
+import { type Basis, oeffentlicheBasis } from "./adresse";
 
 export type LiveState = "lobby" | "question" | "reveal" | "leaderboard" | "podium";
 
@@ -23,6 +25,7 @@ export type HostView = {
   type: "state";
   role: "host";
   pin: string;
+  quiz_id: string;
   title: string;
   state: LiveState;
   players: { nickname: string; connected: boolean }[];
@@ -191,4 +194,15 @@ export const OPTION_STYLES = [
 
 export function optionStyle(i: number) {
   return OPTION_STYLES[i % OPTION_STYLES.length];
+}
+
+const keinAbo = () => () => {};
+
+/**
+ * Telefonların açacağı temel adres (QR, davet linkleri). NEXT_PUBLIC_QUIZ_BASE_URL varsa o,
+ * yoksa sayfanın adresi; ikincisi localhost ise `nurLokal` true (arayüz uyarır). Sunucuda null.
+ */
+export function useOeffentlicheBasis(): Basis | null {
+  const origin = useSyncExternalStore(keinAbo, () => window.location.origin, () => "");
+  return origin ? oeffentlicheBasis(process.env.NEXT_PUBLIC_QUIZ_BASE_URL, origin) : null;
 }

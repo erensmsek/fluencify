@@ -74,11 +74,46 @@ export function useQuizLoeschen() {
 export const QUIZ_SEKUNDEN = [10, 15, 20, 30, 45, 60] as const;
 export const EMPFOHLEN = { min: 5, max: 10, limit: 20 } as const;
 
-export type LiveSitzung = { pin: string; title: string; state: string; players: number };
+export type LiveSitzung = {
+  pin: string;
+  title: string;
+  state: string;
+  players: number;
+  quiz_id: string;
+  class_id: string | null;
+  class_name: string | null;
+  created_at: string;
+};
 
-/** P12-T03: canlı oturum aç (6 haneli PIN). */
+const LIVE_KEY = ["lehrkraft", "quiz-live"] as const;
+
+/** Öğretmenin açık canlı oturumları ("Zur Tafel"). Oturumlar bellekte, 15 sn'de bir tazelenir. */
+export function useLiveSitzungen() {
+  return useQuery({
+    queryKey: LIVE_KEY,
+    queryFn: () => apiFetch<LiveSitzung[]>("/api/lehrkraft/quiz-live"),
+    refetchInterval: 15_000,
+  });
+}
+
+/** P12-T03: canlı oturum aç (6 haneli PIN). Sınıf seçilirse o sınıfın öğrencileri /klassen'de görür. */
 export function useLiveStarten() {
+  const qc = useQueryClient();
   return useMutation({
-    mutationFn: (id: string) => apiFetch<LiveSitzung>(`/api/lehrkraft/quiz/${id}/live`, { method: "POST" }),
+    mutationFn: ({ quizId, classId }: { quizId: string; classId: string | null }) =>
+      apiFetch<LiveSitzung>(`/api/lehrkraft/quiz/${quizId}/live`, {
+        method: "POST",
+        body: JSON.stringify({ class_id: classId }),
+      }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: LIVE_KEY }),
+  });
+}
+
+/** Oturumu bitir (tahtadaki "Quiz beenden" ile aynı: herkese "beendet"). */
+export function useSitzungBeenden() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (pin: string) => apiFetch<void>(`/api/lehrkraft/quiz-live/${pin}`, { method: "DELETE" }),
+    onSettled: () => qc.invalidateQueries({ queryKey: LIVE_KEY }),
   });
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { Copy, RefreshCw } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -14,6 +14,8 @@ import { ApiError } from "@/lib/api";
 
 import { beitrittsLink, klassenApi, useKlasse, useKlasseMutation, type KlasseDetail } from "../_lib/lehrkraft";
 import { HausaufgabenLehrkraft } from "./hausaufgaben-lehrkraft";
+import { LaufendeQuizze } from "./laufende-quizze";
+import { LinkTeilen } from "./link-teilen";
 
 /** Sınıf ayrıntısı (P08-T02): katılım kodu, yeni kod, üye listesi. */
 export function KlasseDetailView() {
@@ -37,6 +39,7 @@ export function KlasseDetailView() {
     <div className="flex flex-col gap-6">
       <ZurueckLink />
       <PageTitle eyebrow={t("klasse.eyebrow")} title={data.name} />
+      <LaufendeQuizze classId={data.id} />
       <CodeKarte klasse={data} />
       <HausaufgabenLehrkraft classId={data.id} />
       <MitgliederListe klasse={data} />
@@ -56,18 +59,7 @@ function ZurueckLink() {
 function CodeKarte({ klasse }: { klasse: KlasseDetail }) {
   const t = useTranslations("lehrkraft");
   const newCode = useKlasseMutation(klassenApi.newCode);
-  const [kopiert, setKopiert] = useState(false);
   const link = beitrittsLink(klasse.join_code);
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(link);
-      setKopiert(true);
-      window.setTimeout(() => setKopiert(false), 2000);
-    } catch {
-      setKopiert(false);
-    }
-  }
 
   return (
     <section aria-labelledby="code-titel" className="flex flex-col gap-4 rounded-2xl border bg-surface p-5 md:p-7">
@@ -83,12 +75,8 @@ function CodeKarte({ klasse }: { klasse: KlasseDetail }) {
       >
         {klasse.join_code}
       </p>
-      <p className="text-sm break-all text-muted-foreground">{link}</p>
+      <LinkTeilen link={link} label={t("teilen.einladungslink")} hinweis={t("teilen.einladungHinweis")} />
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" onClick={copy}>
-          <Copy />
-          {kopiert ? t("klasse.kopiert") : t("klasse.linkKopieren")}
-        </Button>
         <Button variant="ghost" onClick={() => newCode.mutate(klasse.id)} disabled={newCode.isPending}>
           <RefreshCw />
           {t("klasse.neuerCode")}

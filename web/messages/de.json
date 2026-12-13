@@ -790,8 +790,6 @@
       "codeTitel": "Beitrittscode",
       "codeText": "Ihre Lernenden geben diesen Code unter „Klasse beitreten“ ein oder öffnen den Link.",
       "codeAria": "Beitrittscode: {code}",
-      "linkKopieren": "Link kopieren",
-      "kopiert": "Kopiert!",
       "neuerCode": "Neuen Code erzeugen",
       "neuerCodeHinweis": "Ein neuer Code macht den alten sofort ungültig. Wer schon beigetreten ist, bleibt in der Klasse.",
       "mitgliederTitel": "Lernende ({n})",
@@ -820,7 +818,8 @@
         "text": "Sie sind jetzt Mitglied der Klasse von {lehrkraft}."
       },
       "zumDashboard": "Zur Übersicht",
-      "meineKlassen": "Ihre Klassen"
+      "meineKlassen": "Ihre Klassen",
+      "zuDenHausaufgaben": "Zu den Hausaufgaben"
     },
     "navLernende": "Hausaufgaben",
     "hausaufgaben": {
@@ -858,7 +857,9 @@
         "offen": "Offen",
         "ueberfaellig": "Überfällig",
         "erledigt": "Erledigt",
-        "verspaetet": "Verspätet abgegeben"
+        "verspaetet": "Verspätet abgegeben",
+        "in_bewertung": "In Bewertung",
+        "bewertung_fehler": "Bewertung fehlgeschlagen"
       },
       "ergebnisse": "Ergebnisse"
     },
@@ -879,7 +880,17 @@
       "starten": "Starten",
       "nochmal": "Nochmal",
       "kartenTitel": "Meine Hausaufgaben",
-      "alle": "Alle anzeigen"
+      "alle": "Alle anzeigen",
+      "liveQuiz": {
+        "titel": "Live-Quiz beitreten",
+        "text": "Spielt deine Lehrkraft gerade ein Quiz an der Tafel? Mit der PIN von der Tafel bist du dabei.",
+        "beitreten": "Live-Quiz beitreten",
+        "laeuft": "Jetzt läuft ein Quiz – beitreten",
+        "laeuftText": "„{title}“{klasse, select, none {} other { · {klasse}}}",
+        "pin": "PIN {pin}"
+      },
+      "bewertungFehler": "Die KI-Einschätzung ist fehlgeschlagen. Öffne die Aufgabe, um sie erneut zu versuchen.",
+      "inBewertung": "Abgegeben – die KI-Einschätzung wird gerade erstellt."
     },
     "ergebnisse": {
       "eyebrow": "Ergebnisse",
@@ -910,11 +921,35 @@
       "antwort": "Antwort",
       "keineAntwort": "keine Antwort",
       "loesung": "Lösung",
-      "kiAusstehend": "Die KI-Einschätzung ist noch nicht fertig."
+      "kiAusstehend": "Die KI-Einschätzung ist noch nicht fertig.",
+      "kiLaeuft": "Abgegeben – die KI-Einschätzung wird gerade erstellt.",
+      "kiFehler": {
+        "LLM_UNAVAILABLE": "Die KI ist gerade nicht erreichbar (kein API-Schlüssel eingetragen oder das kostenlose Kontingent ist aufgebraucht).",
+        "STT_UNAVAILABLE": "Die Spracherkennung ist gerade nicht erreichbar.",
+        "NO_SPEECH": "In der Aufnahme wurde keine Sprache erkannt.",
+        "NOT_GERMAN": "Die Antwort ist nicht auf Deutsch.",
+        "TEXT_TOO_SHORT": "Der Text ist zu kurz für eine Einschätzung.",
+        "TEXT_EMPTY": "Die Abgabe ist leer.",
+        "AUDIO_INVALID": "Die Aufnahme konnte nicht gelesen werden.",
+        "LANGUAGETOOL_UNAVAILABLE": "Die Grammatikprüfung ist gerade nicht erreichbar.",
+        "sonst": "Die KI-Einschätzung ist fehlgeschlagen ({code})."
+      },
+      "kiFehlerHinweis": "Die Abgabe ist gespeichert. Die Einschätzung kann auf der Feedback-Seite der Aufgabe mit „Erneut versuchen“ nachgeholt werden."
     },
     "quizKarte": {
       "titel": "Live-Quiz",
       "text": "Quiz aus der Aufgabenbank erstellen und live mit der Klasse spielen."
+    },
+    "teilen": {
+      "kopieren": "Link kopieren",
+      "kopiert": "Kopiert",
+      "kopiertLang": "Kopiert – jetzt z. B. in WhatsApp oder Classroom einfügen.",
+      "nichtMoeglich": "Kopieren nicht möglich – Link markieren und kopieren",
+      "einladungslink": "Einladungslink",
+      "einladungHinweis": "Wer den Link öffnet, landet mit fertig eingetragenem Code bei „Klasse beitreten“.",
+      "hausaufgabenTitel": "Mit Lernenden teilen",
+      "hausaufgabenLink": "Hausaufgaben-Link",
+      "hausaufgabenHinweis": "Neue Lernende treten über den Link der Klasse bei; wer schon dabei ist, kommt direkt zu den Hausaufgaben. Dort steht diese Aufgabe mit Frist."
     }
   },
   "quiz": {
@@ -967,7 +1002,10 @@
         "name": "Name",
         "punkte": "Punkte",
         "richtig": "Richtig"
-      }
+      },
+      "fuerKlasse": "Für Klasse",
+      "ohneKlasse": "Ohne Klasse (nur PIN)",
+      "klasseHinweis": "Lernende dieser Klasse sehen das laufende Quiz in der App unter „Hausaufgaben“ und treten ohne PIN-Eingabe bei."
     },
     "live": {
       "frageVon": "Frage {n} von {total}",
@@ -1008,7 +1046,12 @@
       "aktionFehler": {
         "NO_PLAYERS": "Es ist noch niemand beigetreten.",
         "ALREADY_STARTED": "Das Quiz läuft bereits."
-      }
+      },
+      "qrScannen": "Mit dem Handy scannen",
+      "qrAlt": "QR-Code zum Mitmachen: {url}",
+      "nurLokal": "Auf dem Handy nicht erreichbar – öffnen Sie die Tafel über die IP-Adresse",
+      "zurueckUebersicht": "Zurück zur Übersicht",
+      "uebersicht": "Übersicht"
     },
     "spiel": {
       "titel": "Live-Quiz",
@@ -1046,6 +1089,17 @@
       "nochmal": "Neues Quiz beitreten",
       "richtigeAntwort": "Richtige Antwort: {text}",
       "zeit": "noch {s} s"
+    },
+    "laufend": {
+      "titel": "Laufendes Quiz",
+      "pin": "PIN",
+      "spieler": "{n, plural, =0 {noch niemand dabei} one {# Person dabei} other {# Personen dabei}}",
+      "klasse": "Klasse {name}",
+      "zurTafel": "Zur Tafel",
+      "beenden": "Sitzung beenden",
+      "wirklichBeenden": "Wirklich beenden?",
+      "abbrechen": "Abbrechen",
+      "fehler": "Die Sitzung konnte nicht beendet werden. Bitte versuchen Sie es erneut."
     }
   }
 }

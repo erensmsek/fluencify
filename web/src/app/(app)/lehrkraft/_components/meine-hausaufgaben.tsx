@@ -19,8 +19,10 @@ import {
   type MeineHausaufgabe,
 } from "../_lib/lehrkraft";
 import { HausaufgabeStatusBadge } from "./hausaufgabe-status";
+import { LiveQuizKarte } from "./live-quiz-karte";
 
-const OFFEN: MeineHausaufgabe["status"][] = ["ueberfaellig", "offen"];
+// Öğrencinin bir şey yapması gerekenler (başarısız değerlendirme de: yeniden denemeli)
+const OFFEN: MeineHausaufgabe["status"][] = ["ueberfaellig", "offen", "bewertung_fehler"];
 
 /** /klassen sayfası: ödevler + üyesi olunan sınıflar. */
 export function MeineKlassenView() {
@@ -37,6 +39,7 @@ export function MeineKlassenView() {
   return (
     <div className="flex flex-col gap-6">
       <PageTitle title={t("titel")} subtitle={t("untertitel")} />
+      <LiveQuizKarte />
       {klassen.data.length === 0 ? (
         <StatusPanel title={t("keineKlasse.titel")} text={t("keineKlasse.text")}>
           <Link href="/klassen/beitreten" className={buttonVariants()}>
@@ -106,6 +109,12 @@ function HausaufgabeZeile({ h }: { h: MeineHausaufgabe }) {
           {" · "}
           {frist ? th("frist", { datum: frist }) : th("ohneFrist")}
         </span>
+        {h.status === "in_bewertung" && <span className="text-sm text-muted-foreground">{t("inBewertung")}</span>}
+        {h.status === "bewertung_fehler" && (
+          <span role="status" className="text-sm text-error">
+            {t("bewertungFehler")}
+          </span>
+        )}
       </div>
       <Link
         href={hausaufgabeHref(h)}

@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiFetch, type Role } from "@/lib/api";
 import type { AttemptResult } from "@/lib/tasks";
 import type { Submission } from "@/lib/writing";
+import { klassenBeitrittUrl, oeffentlicheBasis } from "@/app/quiz/_lib/adresse";
 
 /** Öğretmen menüsü ve sayfaları bu rollere açıktır (API'de de aynı kural: classes/deps.py). */
 export const LEHRKRAFT_ROLES: readonly Role[] = ["lehrkraft", "admin"];
@@ -81,6 +82,17 @@ export const klassenApi = {
     apiFetch<void>(`/api/lehrkraft/klassen/${id}/mitglieder/${userId}`, { method: "DELETE" }),
 };
 
+export type OffenesQuiz = { pin: string; title: string; state: string; class_name: string | null };
+
+/** Öğrenci: kendi sınıflarındaki açık canlı quizler (PIN hazır katılım). 10 sn'de bir tazelenir. */
+export function useOffeneQuizze() {
+  return useQuery({
+    queryKey: ["klassen", "live-quiz"],
+    queryFn: () => apiFetch<OffenesQuiz[]>("/api/klassen/live-quiz"),
+    refetchInterval: 10_000,
+  });
+}
+
 export function useMeineKlassen(enabled = true) {
   return useQuery({
     queryKey: ["klassen", "meine"],
@@ -100,14 +112,21 @@ export function useKlasseBeitreten() {
 }
 
 /** Katılım bağlantısı: öğretmen paylaşır, öğrenci açınca kod hazır gelir. */
+/** Sınıf davet linki. Telefonların ulaştığı adresle (NEXT_PUBLIC_QUIZ_BASE_URL, yoksa sayfa adresi). */
 export function beitrittsLink(code: string): string {
   const origin = typeof window === "undefined" ? "" : window.location.origin;
-  return `${origin}/klassen/beitreten?code=${encodeURIComponent(code)}`;
+  return klassenBeitrittUrl(oeffentlicheBasis(process.env.NEXT_PUBLIC_QUIZ_BASE_URL, origin).basis, code);
 }
 
 // ----------------------------------------------------------------------------- ödevler (P08-T03/T04)
 
-export type HausaufgabeStatus = "offen" | "ueberfaellig" | "erledigt" | "verspaetet";
+export type HausaufgabeStatus =
+  | "offen"
+  | "ueberfaellig"
+  | "erledigt"
+  | "verspaetet"
+  | "in_bewertung" // yazma/konuşma: teslim edildi, KI değerlendirmesi sürüyor
+  | "bewertung_fehler"; // KI değerlendirmesi başarısız (ör. anahtar yok) → fehler_code
 export type HausaufgabeZiel = {
   kind: "task" | "exam_set";
   id: string;
@@ -137,6 +156,7 @@ export type MeineHausaufgabe = {
   due_at: string | null;
   status: HausaufgabeStatus;
   submitted_at: string | null;
+  fehler_code: string | null;
 };
 export type HausaufgabeIn = {
   task_id?: string;
@@ -209,6 +229,7 @@ export type ErgebnisZeile = {
   max_score: number | null;
   ki_score: number | null;
   percent: number | null;
+  fehler_code: string | null;
 };
 export type SchwierigesItem = { task_id: string; item_id: string; prompt: string; correct: number; total: number; rate: number };
 export type ErgebnisUebersicht = {

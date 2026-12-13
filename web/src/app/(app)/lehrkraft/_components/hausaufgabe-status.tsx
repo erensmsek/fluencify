@@ -11,6 +11,8 @@ const STYLE: Record<HausaufgabeStatus, string> = {
   ueberfaellig: "bg-error-subtle text-error",
   erledigt: "bg-success-subtle text-success",
   verspaetet: "bg-warning-subtle text-warning",
+  in_bewertung: "bg-marker-subtle text-foreground",
+  bewertung_fehler: "bg-error-subtle text-error",
 };
 
 export function HausaufgabeStatusBadge({ status }: { status: HausaufgabeStatus }) {

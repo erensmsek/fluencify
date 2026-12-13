@@ -16,13 +16,16 @@ import { ApiError } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 import {
+  beitrittsLink,
   formatDatum,
   useErgebnisDetail,
   useErgebnisse,
+  useKlasse,
   type ErgebnisZeile,
   type SchwierigesItem,
 } from "../_lib/lehrkraft";
 import { HausaufgabeStatusBadge } from "./hausaufgabe-status";
+import { LinkTeilen } from "./link-teilen";
 
 export function ErgebnisseView() {
   const t = useTranslations("lehrkraft.ergebnisse");
@@ -63,6 +66,7 @@ export function ErgebnisseView() {
           value={data.average_percent === null ? "–" : `${data.average_percent.toLocaleString("de-DE")} %`}
         />
       </div>
+      <HausaufgabeTeilen classId={a.class_id} />
       {data.hardest_items.length > 0 && <SchwierigeItems items={data.hardest_items} />}
       <section aria-labelledby="erg-tabelle" className="flex flex-col gap-3">
         <h2 id="erg-tabelle" className="text-h3">
@@ -134,8 +138,20 @@ function Kennzahl({ label, value }: { label: string; value: string }) {
   );
 }
 
+/** Hata kodunun okunur açıklaması (bilinmeyen kodlar için genel metin). */
+export function kiFehlerText(t: ReturnType<typeof useTranslations>, code: string | null): string {
+  const key = `kiFehler.${code ?? "sonst"}`;
+  return code && t.has(key) ? t(key) : t("kiFehler.sonst", { code: code ?? "–" });
+}
+
 function Ergebnis({ r }: { r: ErgebnisZeile }) {
   const t = useTranslations("lehrkraft.ergebnisse");
+  if (r.status === "in_bewertung" && r.ki_score === null) {
+    return <span className="text-muted-foreground">{t("kiLaeuft")}</span>;
+  }
+  if (r.status === "bewertung_fehler") {
+    return <span className="text-error">{kiFehlerText(t, r.fehler_code)}</span>;
+  }
   if (r.ki_score !== null) {
     return (
       <span className="inline-flex flex-wrap items-center gap-2">
@@ -231,7 +247,14 @@ function Detail({ assignmentId, userId }: { assignmentId: string; userId: string
               {data.submission.text ?? data.submission.transcript}
             </blockquote>
           )}
-          {!data.submission.feedback && <p className="text-sm text-muted-foreground">{t("kiAusstehend")}</p>}
+          {data.submission.status === "failed" ? (
+            <div role="status" className="flex flex-col gap-1 rounded-lg bg-error-subtle p-3 text-sm">
+              <p className="font-semibold text-error">{kiFehlerText(t, data.submission.error_code)}</p>
+              <p>{t("kiFehlerHinweis")}</p>
+            </div>
+          ) : (
+            !data.submission.feedback && <p className="text-sm text-muted-foreground">{t("kiLaeuft")}</p>
+          )}
         </div>
       )}
     </div>
@@ -243,4 +266,23 @@ function anzeige(v: unknown): string | null {
   if (v === null || v === undefined || v === "") return null;
   if (typeof v === "string" || typeof v === "number") return String(v);
   return JSON.stringify(v);
+}
+
+/** Ödevi öğrencilerle paylaş: sınıf davet linki (üyeler doğrudan ödev listesine yönlenir). */
+function HausaufgabeTeilen({ classId }: { classId: string }) {
+  const t = useTranslations("lehrkraft.teilen");
+  const { data } = useKlasse(classId);
+  if (!data) return null;
+  return (
+    <section aria-labelledby="ha-teilen" className="flex flex-col gap-3 rounded-2xl border bg-surface p-5">
+      <h2 id="ha-teilen" className="text-h3">
+        {t("hausaufgabenTitel")}
+      </h2>
+      <LinkTeilen
+        link={beitrittsLink(data.join_code)}
+        label={t("hausaufgabenLink")}
+        hinweis={t("hausaufgabenHinweis")}
+      />
+    </section>
+  );
 }

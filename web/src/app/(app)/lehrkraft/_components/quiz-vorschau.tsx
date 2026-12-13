@@ -15,6 +15,7 @@ import { ApiError } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 import { useQuiz, useQuizLoeschen } from "../_lib/quiz";
+import { LaufendeQuizze } from "./laufende-quizze";
 import { QuizLiveStarten } from "./quiz-live-starten";
 import { QuizRunden } from "./quiz-runden";
 
@@ -48,6 +49,7 @@ export function QuizVorschauView() {
         title={data.title}
         subtitle={t("meta", { n: data.question_count, s: data.question_seconds })}
       />
+      <LaufendeQuizze quizId={data.id} beenden />
       <QuizLiveStarten quizId={data.id} />
       <QuizRunden runs={data.runs ?? []} />
       <ol className="flex flex-col gap-3">

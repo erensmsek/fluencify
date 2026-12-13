@@ -216,9 +216,9 @@ function NameForm({
 }) {
   const t = useTranslations("quiz.spiel");
   const { data: user } = useCurrentUser();
-  // Girişli öğrenciye adının ilk kelimesi önerilir (P12-T04: "sınıf üyesiyse hesapla").
+  // Girişli öğrenciye görünen adı oyun adı olarak önerilir (en çok 20 karakter); misafir boş başlar.
   const [bearbeitet, setBearbeitet] = useState(false);
-  const wert = bearbeitet ? name : name || user?.display_name.split(" ")[0] || "";
+  const wert = bearbeitet ? name : name || user?.display_name.trim().slice(0, 20) || "";
 
   return (
     <form

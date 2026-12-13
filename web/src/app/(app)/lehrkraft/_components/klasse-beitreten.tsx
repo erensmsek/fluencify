@@ -39,9 +39,14 @@ export function KlasseBeitretenView() {
         title={t("erfolg.titel", { name: join.data.name })}
         text={t("erfolg.text", { lehrkraft: join.data.teacher_name })}
       >
-        <Link href="/dashboard" className={buttonVariants()}>
-          {t("zumDashboard")}
-        </Link>
+        <div className="flex flex-wrap justify-center gap-2">
+          <Link href="/klassen" className={buttonVariants()}>
+            {t("zuDenHausaufgaben")}
+          </Link>
+          <Link href="/dashboard" className={buttonVariants({ variant: "outline" })}>
+            {t("zumDashboard")}
+          </Link>
+        </div>
       </StatusPanel>
     );
   }
@@ -73,6 +78,11 @@ export function KlasseBeitretenView() {
           <p id={`${id}-fehler`} role="alert" className="text-sm text-error">
             {t(`fehlermeldung.${fehler}`)}
           </p>
+        )}
+        {fehler === "schonMitglied" && (
+          <Link href="/klassen" className={buttonVariants({ variant: "outline" })}>
+            {t("zuDenHausaufgaben")}
+          </Link>
         )}
         <Button type="submit" disabled={!code.trim() || join.isPending}>
           {t("absenden")}

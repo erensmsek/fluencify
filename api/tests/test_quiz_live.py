@@ -349,3 +349,98 @@ def test_load_30_clients_latency_under_300ms(teacher, server):
     p95 = {k: v[int(len(v) * 0.95) - 1] for k, v in lat.items()}
     print(f"\n30 istemci gecikme (ms) p95: start={p95['start']:.0f} reveal={p95['reveal']:.0f}")
     assert p95["start"] < 300 and p95["reveal"] < 300
+
+
+# --- Oturum yönetimi (Eren bulguları: "Zur Tafel", "Sitzung beenden", öğrenci girişi) -------
+
+
+def _klasse(teacher, name="Kurs A") -> dict:
+    res = teacher.post("/api/lehrkraft/klassen", json={"name": name})
+    assert res.status_code == 201, res.text
+    return res.json()
+
+
+def _live_for(teacher, class_id=None):
+    quiz = teacher.post(
+        "/api/lehrkraft/quiz",
+        json={"title": "Klassen-Quiz", "question_seconds": 20, "question_keys": KEYS},
+    ).json()
+    body = {"class_id": class_id} if class_id else None
+    res = teacher.post(f"/api/lehrkraft/quiz/{quiz['id']}/live", json=body)
+    return quiz, res
+
+
+def test_teacher_lists_only_own_sessions(db, teacher):
+    k = _klasse(teacher)
+    quiz, res = _live_for(teacher, k["id"])
+    assert res.status_code == 201
+    live_ = res.json()
+    assert live_["quiz_id"] == quiz["id"] and live_["class_name"] == "Kurs A"
+
+    mine = teacher.get("/api/lehrkraft/quiz-live").json()
+    assert [s["pin"] for s in mine] == [live_["pin"]]
+    assert mine[0]["quiz_id"] == quiz["id"] and mine[0]["class_id"] == k["id"]
+
+    ct.ensure_teacher(db, "mueller@example.de", "Herr Müller", PW)
+    other = TestClient(app)
+    other.post("/api/auth/login", json={"email": "mueller@example.de", "password": PW})
+    assert other.get("/api/lehrkraft/quiz-live").json() == []
+    assert other.delete(f"/api/lehrkraft/quiz-live/{live_['pin']}").status_code == 403
+    # Başka öğretmenin sınıfıyla başlatılamaz
+    _, bad = _live_for(other, k["id"])
+    assert bad.status_code == 403
+
+    student = TestClient(app)
+    login_as(student, "lena@example.de", "Lena")
+    assert student.get("/api/lehrkraft/quiz-live").status_code == 403
+    assert TestClient(app).get("/api/lehrkraft/quiz-live").status_code == 401
+
+
+def test_end_session_from_panel_closes_everyone(teacher, server):
+    import httpx
+
+    _, res = _live_for(teacher)
+    pin = res.json()["pin"]
+    base = server.replace("ws://", "http://")
+    with host_ws(server, pin, teacher) as host, play_ws(server, pin) as p1:
+        assert host.receive_json()["quiz_id"]  # tahta, quiz sayfasına dönüş için quiz_id alır
+        join(p1, "Lena")
+        r = httpx.delete(f"{base}/api/lehrkraft/quiz-live/{pin}", headers=_cookie(teacher))
+        assert r.status_code == 204, r.text
+        for ws in (p1, host):
+            assert until(ws, lambda m: m["type"] == "ended")["type"] == "ended"
+            with pytest.raises(ConnectionClosed) as exc:
+                ws.receive_json()
+            assert exc.value.rcvd.code == 4410
+    assert teacher.get("/api/lehrkraft/quiz-live").json() == []
+    assert teacher.delete(f"/api/lehrkraft/quiz-live/{pin}").status_code == 404
+
+
+def test_student_sees_only_open_sessions_of_own_classes(teacher):
+    k1, k2 = _klasse(teacher, "Kurs A"), _klasse(teacher, "Kurs B")
+    _, r1 = _live_for(teacher, k1["id"])
+    _, r2 = _live_for(teacher, k2["id"])
+    _, r3 = _live_for(teacher)  # sınıfsız: yalnızca PIN ile
+    pin1 = r1.json()["pin"]
+
+    student = TestClient(app)
+    login_as(student, "lena@example.de", "Lena")
+    assert student.get("/api/klassen/live-quiz").json() == []  # henüz sınıfta değil
+    assert student.post("/api/klassen/beitreten", json={"code": k1["join_code"]}).status_code in (
+        200,
+        201,
+    )
+    seen = student.get("/api/klassen/live-quiz").json()
+    assert [s["pin"] for s in seen] == [pin1]
+    assert seen[0] == {
+        "pin": pin1,
+        "title": "Klassen-Quiz",
+        "state": "lobby",
+        "class_name": "Kurs A",
+    }
+    assert r2.json()["pin"] not in str(seen) and r3.json()["pin"] not in str(seen)
+    assert TestClient(app).get("/api/klassen/live-quiz").status_code == 401
+
+    # Biten (podyum) oturum öğrenciye artık gösterilmez
+    live.registry.get(pin1).state = live.PODIUM
+    assert student.get("/api/klassen/live-quiz").json() == []

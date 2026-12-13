@@ -11,6 +11,8 @@ sabit `B2KURS` (demoda canlı katılım için). Sınıfta 8 kurgusal öğrenci +
    (kayıtlı geri bildirim, LLM çağrılmaz).
 3. Hören "Lernen im Schlaf?": 4 gün sonra → yarısı yaptı, Deniz'de "Offen".
 4. Prüfungssimulation (Lesen kısa): 10 gün sonra → henüz kimse (ödev listesinde çeşitlilik).
+5. Sprechen "Wohnheim oder WG?" (`ex-spr2`): 2 gün sonra → 5 kayıt (Deniz dahil) transkript,
+   konuşma ölçüleri ve KI-Einschätzung ile; anahtarsız demoda da tam görünür.
 
 Bütün adlar kurgusal, e-postalar example.de. Sabit tohum: her sıfırlamada aynı veri.
 """
@@ -23,6 +25,8 @@ from datetime import timedelta
 
 from sqlalchemy.orm import Session
 
+from app.ai.speaking_rubric import SPEAKING_CRITERIA
+from app.ai.speech_metrics import Word, compute_metrics
 from app.attempts.models import Attempt
 from app.attempts.router import grade_attempt
 from app.attempts.scoring import solution_for
@@ -32,7 +36,7 @@ from app.content.models import ExamSetRow, TaskRow
 from app.content.schema import Task
 from app.core.security import hash_password
 from app.demo.seed import DemoUsers
-from app.submissions.models import Feedback, Submission
+from app.submissions.models import Feedback, SpeechMetricsRow, Submission
 
 SEED = 24
 CLASS_NAME = "TestDaF-Kurs B2"
@@ -91,6 +95,40 @@ WRITING = [
 ]
 
 
+# Özgün örnek konuşma transkriptleri (SPR-2 "Wohnheim oder WG?"), farklı seviyelerde.
+SPEAKING = [
+    (
+        4,
+        "Also Jonas, ich verstehe, dass du unsicher bist. Das Wohnheim ist natürlich billiger, "
+        "nur zweihundertachtzig Euro, und du bist sofort am Campus. Gerade im ersten Semester "
+        "lernst du dort schnell andere Studierende kennen. Die WG in der Innenstadt kostet mehr "
+        "und du brauchst zwanzig Minuten mit der Straßenbahn. Dafür wohnst du mit Berufstätigen "
+        "zusammen, da ist es vielleicht ruhiger. An deiner Stelle würde ich trotzdem das Wohnheim "
+        "nehmen, weil du Geld sparst und am Anfang Kontakte wichtig sind.",
+        "Situation und Rolle gut getroffen, Vor- und Nachteile klar abgewogen, flüssig gesprochen.",
+    ),
+    (
+        3,
+        "Ja also äh das Wohnheim ist billig und nah an der Uni. Die WG ist teuer, äh "
+        "dreihundertneunzig Euro. Aber in der Stadt gibt es mehr Cafés und so. Ich glaube "
+        "das Wohnheim ist besser für dich, weil du kannst zu Fuß gehen und du sparst Geld. "
+        "Aber im Wohnheim ist es manchmal laut.",
+        "Die wichtigsten Punkte sind da, die Begründung bleibt kurz. Achten Sie auf die "
+        "Wortstellung nach „weil“.",
+    ),
+    (
+        5,
+        "Hm, gute Frage, Jonas. Wenn ich die beiden Angebote vergleiche, spricht beim Wohnheim "
+        "vor allem der Preis dafür, außerdem sparst du dir den Weg zur Uni. Andererseits darf man "
+        "nicht unterschätzen, dass man in einer WG mit Berufstätigen eher Ruhe zum Lernen hat und "
+        "nebenbei die Stadt richtig kennenlernt. Trotzdem würde ich dir zum Wohnheim raten: Im "
+        "ersten Semester ist es Gold wert, Kommilitonen direkt vor der Tür zu haben, und die "
+        "gesparten hundertzehn Euro im Monat kannst du gut gebrauchen.",
+        "Sehr differenzierte Abwägung mit treffenden Redemitteln; Empfehlung überzeugend begründet.",
+    ),
+]
+
+
 def _pick_task(db: Session, preferred: list[str]) -> TaskRow | None:
     for tid in preferred:
         row = db.get(TaskRow, tid)
@@ -143,12 +181,17 @@ def _auto_attempt(db, user, row: TaskRow, assignment: Assignment, ability, diffi
 
 def _writing(db, user, row: TaskRow, assignment: Assignment, sample, end, rng):
     score, text, summary = sample
+    # Arayüzdeki gibi: deneme /submit ile kapatılır, sonra gönderim oluşur.
     attempt = Attempt(
         user_id=user.id,
         task_id=row.id,
         mode=assignment.mode,
         assignment_id=assignment.id,
         started_at=end - timedelta(minutes=rng.randint(22, 30)),
+        status="submitted",
+        submitted_at=end,
+        raw_score=0,
+        max_score=0,
     )
     db.add(attempt)
     db.flush()
@@ -164,6 +207,54 @@ def _writing(db, user, row: TaskRow, assignment: Assignment, sample, end, rng):
     db.flush()
     db.add(
         Feedback(submission_id=sub.id, score=score, criteria={}, summary=summary, provider="demo")
+    )
+
+
+def _speaking(db, user, row: TaskRow, assignment: Assignment, sample, end, rng):
+    """Kayıtlı konuşma teslimi: deneme (arayüzdeki gibi /submit ile kapalı) + transkript +
+    gerçek fonksiyonla hesaplanmış konuşma ölçüleri + KI geri bildirimi. Ses dosyası yok."""
+    score, transcript, summary = sample
+    attempt = Attempt(
+        user_id=user.id,
+        task_id=row.id,
+        mode=assignment.mode,
+        assignment_id=assignment.id,
+        started_at=end - timedelta(minutes=rng.randint(3, 6)),
+        status="submitted",
+        submitted_at=end,
+        raw_score=0,
+        max_score=0,
+    )
+    db.add(attempt)
+    db.flush()
+    words, t = [], 0.6
+    for w in transcript.split():
+        dur = 0.18 + 0.045 * len(w)
+        words.append(Word(w, round(t, 2), round(t + dur, 2), 0.93))
+        t += dur + (rng.uniform(0.6, 1.1) if w.endswith((".", ",")) else rng.uniform(0.05, 0.2))
+    answer_seconds = Task.model_validate(row.content).timing.answer_seconds or 90
+    metrics = compute_metrics(words, answer_seconds)
+    sub = Submission(
+        attempt_id=attempt.id,
+        kind="speaking",
+        transcript=transcript,
+        duration_sec=round(t, 1),
+        status="done",
+        created_at=end + timedelta(seconds=5),
+        finished_at=end + timedelta(seconds=40),
+    )
+    db.add(sub)
+    db.flush()
+    sm = SpeechMetricsRow.from_metrics(sub.id, metrics)
+    sm.details = {
+        **sm.details,
+        "stt": {"provider": "demo", "model": "demo", "ms": 0},
+        "words": [[w.text, w.start, w.end] for w in words],
+    }
+    db.add(sm)
+    crit = {k: {"score": score, "comment": summary} for k in SPEAKING_CRITERIA}
+    db.add(
+        Feedback(submission_id=sub.id, score=score, criteria=crit, summary=summary, provider="demo")
     )
 
 
@@ -196,6 +287,7 @@ def seed_demo(db: Session, users: DemoUsers) -> dict | None:
     schreiben = _pick_task(db, ["ex-sch2"])
     hoeren = _pick_task(db, ["ex-hoe6", "ex-hoe7"])
     sim = db.get(ExamSetRow, "ex-kurz-sim")
+    sprechen = _pick_task(db, ["ex-spr2", "ex-spr3"])
 
     def assignment(title, *, task=None, exam_set=None, mode="practice", start_days, due_days):
         a = Assignment(
@@ -246,6 +338,20 @@ def seed_demo(db: Session, users: DemoUsers) -> dict | None:
         for u, ability in [s for s in students if s[0] is not deniz][:5]:
             end = now - timedelta(days=rng.randint(0, 2), hours=rng.randint(1, 9))
             _auto_attempt(db, u, hoeren, a, ability, difficulty, end, rng)
+            made += 1
+
+    # 5) Sprechen: kayıtlı transkript + ölçüler + KI-Einschätzung; 5 öğrenci (Deniz dahil).
+    if sprechen:
+        a = assignment("Sprechen: Wohnheim oder WG?", task=sprechen, start_days=5, due_days=2)
+        speakers = [s for s in students if s[0] is deniz] + [
+            s for s in students if s[0] is not deniz and s[1] >= 0.55
+        ][:4]
+        for u, ability in speakers:
+            sample = (
+                SPEAKING[2] if ability >= 0.8 else SPEAKING[0] if ability >= 0.65 else SPEAKING[1]
+            )
+            end = now - timedelta(days=rng.randint(0, 3), hours=rng.randint(1, 9))
+            _speaking(db, u, sprechen, a, sample, end, rng)
             made += 1
 
     # 4) Prüfungssimulation: yeni verildi, henüz kimse başlamadı.

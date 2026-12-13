@@ -83,6 +83,10 @@ class LiveSession:
     questions: list[dict]
     seconds: int
     on_finish: Callable[[LiveSession], None] | None = None
+    # İsteğe bağlı sınıf: o sınıfın öğrencileri açık oturumu uygulamada görür (/klassen).
+    class_id: uuid.UUID | None = None
+    class_name: str | None = None
+    created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
     state: str = LOBBY
     index: int = -1
     question_started: float = 0.0  # time.monotonic()
@@ -239,6 +243,7 @@ class LiveSession:
             "type": "state",
             "role": "host",
             "pin": self.pin,
+            "quiz_id": str(self.quiz_id),
             "title": self.title,
             "state": self.state,
             "players": [
@@ -359,6 +364,40 @@ class Registry:
         s = self.sessions.pop(pin, None)
         if s:
             s.stop()
+
+    def of_teacher(self, teacher_id: uuid.UUID) -> list[LiveSession]:
+        self.cleanup()
+        return sorted(
+            (s for s in self.sessions.values() if s.teacher_id == teacher_id),
+            key=lambda s: s.created_at,
+            reverse=True,
+        )
+
+    def open_for_classes(self, class_ids: set[uuid.UUID]) -> list[LiveSession]:
+        """Öğrenci için: kendi sınıflarına bağlı, henüz bitmemiş (podyum öncesi) oturumlar."""
+        self.cleanup()
+        return sorted(
+            (s for s in self.sessions.values() if s.class_id in class_ids and s.state != PODIUM),
+            key=lambda s: s.created_at,
+            reverse=True,
+        )
+
+
+ENDED_CODE = 4410  # oturum öğretmen tarafından bitirildi
+
+
+async def end_session(session: LiveSession, registry_: Registry) -> None:
+    """Herkese "ended" gönderir, bağlantıları 4410 ile kapatır, oturumu siler.
+
+    Tahtadaki "Quiz beenden" ve öğretmen panelindeki "Sitzung beenden" aynı yolu kullanır;
+    istemciler 4410'da yeniden bağlanmayı denemez.
+    """
+    socks = [s for p in session.players.values() for s in p.sockets] + list(session.hosts)
+    for sock in socks:
+        await _safe_send(sock, json.dumps({"type": "ended"}))
+        with contextlib.suppress(Exception):  # zaten kapanmış olabilir
+            await sock.close(code=ENDED_CODE)
+    registry_.remove(session.pin)
 
 
 registry = Registry()

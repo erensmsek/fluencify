@@ -245,6 +245,7 @@ def assignment_results(
                 max_score=c.max_score if c and c.ki_score is None else None,
                 ki_score=c.ki_score if c else None,
                 percent=hausaufgaben.percent_of(c),
+                fehler_code=c.fehler_code if c else None,
             )
         )
     scored = [r.percent for r in rows if r.percent is not None]
@@ -349,6 +350,7 @@ def my_assignments(
                 due_at=a.due_at,
                 status=hausaufgaben.status_for(a, done),
                 submitted_at=done.submitted_at if done else None,
+                fehler_code=done.fehler_code if done else None,
             )
         )
     return out

@@ -28,12 +28,19 @@ from app.classes.models import Assignment, ClassMember, SchoolClass
 from app.content.models import ExamSetRow, TaskRow
 from app.core.errors import AppError
 from app.exams.models import ExamSession
-from app.submissions.models import STATUS_DONE, Feedback, Submission
+from app.submissions.models import STATUS_DONE, STATUS_FAILED, Feedback, Submission
 
 STATUS_OFFEN = "offen"
 STATUS_UEBERFAELLIG = "ueberfaellig"
 STATUS_ERLEDIGT = "erledigt"
 STATUS_VERSPAETET = "verspaetet"
+# Yazma/konuşma: teslim edildi ama KI değerlendirmesi sürüyor / başarısız (ör. anahtar yok)
+STATUS_IN_BEWERTUNG = "in_bewertung"
+STATUS_BEWERTUNG_FEHLER = "bewertung_fehler"
+
+BEWERTUNG_LAEUFT = "laeuft"
+BEWERTUNG_FEHLER = "fehler"
+BEWERTUNG_FERTIG = "fertig"
 
 
 @dataclass
@@ -45,6 +52,9 @@ class Completion:
     exam_session_id: uuid.UUID | None = None
     submission_id: uuid.UUID | None = None
     ki_score: int | None = None  # yazma/konuşma: 0–5, arayüzde "KI-Einschätzung"
+    # Yazma/konuşma: en son gönderimin değerlendirme durumu (laeuft | fehler | fertig)
+    bewertung: str | None = None
+    fehler_code: str | None = None  # ör. LLM_UNAVAILABLE, STT_UNAVAILABLE, NO_SPEECH
 
 
 def _now() -> datetime:
@@ -151,17 +161,37 @@ def _task_completion(
         .limit(1)
     ).first()
 
-    if attempt is None and sub_row is None:
+    # Kanıtlar: (a) ödeve uyan en erken gönderim, (b) en erken teslim edilmiş deneme. Yazma/
+    # konuşma ekranı denemeyi önce /submit ile kapatır, sonra gönderimi oluşturur
+    # (web/src/lib/writing.ts, speaking.ts): denemenin gönderimi varsa ölçü gönderimdir, puansız
+    # deneme "Erledigt" sayılmaz. Birden fazla kanıt varsa en erkeni seçilir; böylece daha önce
+    # tamamlanmış bir ödev, başka bir ödev için yapılan yeni denemeyi sahiplenmez.
+    candidates: list[tuple[datetime, Submission | None, Attempt]] = []
+    if sub_row is not None:
+        candidates.append((sub_row[0].created_at, sub_row[0], sub_row[1]))
+    if attempt is not None:
+        own = db.scalars(
+            select(Submission)
+            .where(Submission.attempt_id == attempt.id)
+            .order_by(Submission.created_at)
+            .limit(1)
+        ).first()
+        when = min(attempt.submitted_at, own.created_at) if own else attempt.submitted_at
+        candidates.append((when, own, attempt))
+    if not candidates:
         return None
-    if sub_row is not None and (attempt is None or sub_row[0].created_at < attempt.submitted_at):
-        sub, attempt = sub_row
+    submitted, sub, attempt = min(candidates, key=lambda c: c[0])
+    if sub is not None:
+        bewertung, fehler_code, score = _bewertung(db, attempt.id)
         completion = Completion(
-            sub.created_at,
+            submitted,
             None,
             attempt.max_score,
             attempt_id=attempt.id,
             submission_id=sub.id,
-            ki_score=_latest_ki_score(db, sub.attempt_id),
+            ki_score=score,
+            bewertung=bewertung,
+            fehler_code=fehler_code,
         )
     else:
         completion = Completion(
@@ -173,21 +203,42 @@ def _task_completion(
     return completion
 
 
-def _latest_ki_score(db: Session, attempt_id: uuid.UUID) -> int | None:
-    """Denemenin en son tamamlanan gönderiminin KI puanı (0–5); yoksa None."""
-    return db.scalar(
+def _bewertung(db: Session, attempt_id: uuid.UUID) -> tuple[str, str | None, int | None]:
+    """Denemenin en son gönderimine göre (durum, hata kodu, KI puanı).
+
+    - en son gönderim kuyrukta/işleniyor → "laeuft" (önceden bitmiş bir puan varsa yine gösterilir)
+    - en son gönderim başarısız → "fehler" + kod (worker kendiliğinden tekrar denemez;
+      öğrenci geri bildirim ekranında "Erneut versuchen" der)
+    - tamamlandı → "fertig" + puan
+    """
+    latest = db.scalars(
+        select(Submission)
+        .where(Submission.attempt_id == attempt_id)
+        .order_by(Submission.created_at.desc())
+        .limit(1)
+    ).first()
+    score = db.scalar(
         select(Feedback.score)
         .join(Submission, Submission.id == Feedback.submission_id)
         .where(Submission.attempt_id == attempt_id, Submission.status == STATUS_DONE)
         .order_by(Submission.created_at.desc())
         .limit(1)
     )
+    if latest is None or latest.status == STATUS_DONE:
+        return BEWERTUNG_FERTIG, None, score
+    if latest.status == STATUS_FAILED:
+        return BEWERTUNG_FEHLER, latest.error_code, score
+    return BEWERTUNG_LAEUFT, None, score
 
 
 def status_for(a: Assignment, completion: Completion | None, now: datetime | None = None) -> str:
     now = now or _now()
     if completion is None:
         return STATUS_UEBERFAELLIG if a.due_at is not None and a.due_at < now else STATUS_OFFEN
+    if completion.bewertung == BEWERTUNG_LAEUFT:
+        return STATUS_IN_BEWERTUNG
+    if completion.bewertung == BEWERTUNG_FEHLER:
+        return STATUS_BEWERTUNG_FEHLER
     if a.due_at is not None and completion.submitted_at > a.due_at:
         return STATUS_VERSPAETET
     return STATUS_ERLEDIGT

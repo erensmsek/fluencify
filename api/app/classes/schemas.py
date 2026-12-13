@@ -64,7 +64,9 @@ class MyClassOut(BaseModel):
 # ----------------------------------------------------------------------------- ödevler (P08-T03)
 
 AssignmentMode = Literal["practice", "exam"]
-AssignmentStatus = Literal["offen", "ueberfaellig", "erledigt", "verspaetet"]
+AssignmentStatus = Literal[
+    "offen", "ueberfaellig", "erledigt", "verspaetet", "in_bewertung", "bewertung_fehler"
+]
 
 
 class AssignmentIn(BaseModel):
@@ -106,6 +108,7 @@ class StudentAssignmentOut(BaseModel):
     due_at: datetime | None
     status: AssignmentStatus
     submitted_at: datetime | None
+    fehler_code: str | None = None
 
 
 # ----------------------------------------------------------------------------- sonuçlar (P08-T05)
@@ -120,6 +123,7 @@ class ErgebnisZeile(BaseModel):
     max_score: int | None = None
     ki_score: int | None = None  # yazma/konuşma 0–5 → arayüzde "KI-Einschätzung"
     percent: float | None = None
+    fehler_code: str | None = None  # status "bewertung_fehler" ise neden (ör. LLM_UNAVAILABLE)
 
 
 class SchwierigesItem(BaseModel):

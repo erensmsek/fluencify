@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 import { klassenApi, useKlassen, useKlasseMutation, useLehrkraftMe, type Klasse } from "../_lib/lehrkraft";
+import { LaufendeQuizze } from "./laufende-quizze";
 
 /** "Meine Klassen" (P08-T01/T02): sınıf listesi ve yeni sınıf formu. */
 export function LehrkraftView() {
@@ -28,6 +29,7 @@ export function LehrkraftView() {
   return (
     <div className="flex flex-col gap-6">
       <PageTitle eyebrow={t("eyebrow")} title={t("titel")} subtitle={t("untertitel", { name: data.me.display_name })} />
+      <LaufendeQuizze />
       <QuizHinweis />
       <NeueKlasseForm />
       <KlassenListe />
