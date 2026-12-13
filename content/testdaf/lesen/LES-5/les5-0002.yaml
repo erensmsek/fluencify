@@ -37,24 +37,24 @@ items:
       - {id: beide, text: "beide"}
       - {id: keine, text: "keine"}
     statements:
-      - {id: a1, text: "Sie produziert in manchen Monaten mehr Energie, als das Wohnheim braucht."}
-      - {id: a2, text: "Für sie müssen Teile der Zimmer umgebaut werden."}
-      - {id: a3, text: "Für ihre Finanzierung sollen öffentliche Gelder beantragt werden."}
-      - {id: a4, text: "Sie führt zu höheren Mieten für die Bewohnerinnen und Bewohner."}
-      - {id: a5, text: "Sie nutzt Wärme aus dem Grundwasser."}
-      - {id: a6, text: "Sie erzeugt im Betrieb keine Abgase."}
-      - {id: a7, text: "Sie benötigt eine große Fläche auf dem Gebäude."}
-    answer: {a1: solar, a2: waerme, a3: beide, a4: keine, a5: waerme, a6: beide, a7: solar}
+      - {id: a1, text: "Sie erzeugt im Betrieb keine Abgase."}
+      - {id: a2, text: "Sie produziert in manchen Monaten mehr Energie, als das Wohnheim braucht."}
+      - {id: a3, text: "Sie nutzt Wärme aus dem Grundwasser."}
+      - {id: a4, text: "Sie benötigt eine große Fläche auf dem Gebäude."}
+      - {id: a5, text: "Für sie müssen Teile der Zimmer umgebaut werden."}
+      - {id: a6, text: "Sie führt zu höheren Mieten für die Bewohnerinnen und Bewohner."}
+      - {id: a7, text: "Für ihre Finanzierung sollen öffentliche Gelder beantragt werden."}
+    answer: {a1: beide, a2: solar, a3: waerme, a4: solar, a5: waerme, a6: keine, a7: beide}
     explanation: >-
-      a1, a7: Absatz 2 (Überschuss im Sommer; großes Flachdach). a2, a5: Absatz 3 (größere Heizkörper
-      in den Zimmern; Grundwasser). a3, a6: Absatz 4 („Beide Anlagen …“, „keine direkten Abgase“). a4:
-      Absatz 5 – eine Mieterhöhung ist „ausgeschlossen“.
+      a2, a4: Absatz 2 (Überschuss im Sommer; großes Flachdach). a3, a5: Absatz 3 (Grundwasser;
+      größere Heizkörper in den Zimmern). a1, a7: Absatz 4 („keine direkten Abgase“; „Beide Anlagen …“,
+      Fördermittel). a6: Absatz 6 – eine Mieterhöhung ist „ausgeschlossen“.
 scoring:
   mode: auto
 strategy_id: LES-5
 meta:
   origin: ai_draft
   authors: ["Claude (KI-Entwurf)"]
-  review_status: auto_checked
+  review_status: format_reviewed
   license: internal
   created_at: 2026-12-13

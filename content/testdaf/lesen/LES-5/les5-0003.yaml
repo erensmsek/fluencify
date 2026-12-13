@@ -38,18 +38,18 @@ items:
       - {id: beide, text: "beide"}
       - {id: keines, text: "keines"}
     statements:
-      - {id: a1, text: "Die Zuteilung zu den Gruppen wird nicht von den Forschenden gesteuert, sondern dem Zufall überlassen."}
-      - {id: a2, text: "Sie eignet sich auch für Fragestellungen, bei denen ein Eingriff ethisch nicht vertretbar wäre."}
-      - {id: a3, text: "Ein unabhängiges Gremium muss der Untersuchung zustimmen."}
-      - {id: a4, text: "Nach Ansicht von Fachleuten ist sie der anderen Methode in jeder Hinsicht überlegen."}
-      - {id: a5, text: "Ihre Ergebnisse können durch weitere Einflussgrößen verzerrt sein."}
-      - {id: a6, text: "Die Teilnehmenden müssen ihr Einverständnis schriftlich erklären."}
-      - {id: a7, text: "Ihre Durchführung ist mit hohen Kosten verbunden."}
-    answer: {a1: rct, a2: beob, a3: beide, a4: keines, a5: beob, a6: beide, a7: rct}
+      - {id: a1, text: "Ihre Durchführung ist mit hohen Kosten verbunden."}
+      - {id: a2, text: "Nach Ansicht von Fachleuten ist sie der anderen Methode in jeder Hinsicht überlegen."}
+      - {id: a3, text: "Die Teilnehmenden müssen ihr Einverständnis schriftlich erklären."}
+      - {id: a4, text: "Ihre Ergebnisse können durch weitere Einflussgrößen verzerrt sein."}
+      - {id: a5, text: "Die Zuteilung zu den Gruppen wird nicht von den Forschenden gesteuert, sondern dem Zufall überlassen."}
+      - {id: a6, text: "Sie eignet sich auch für Fragestellungen, bei denen ein Eingriff ethisch nicht vertretbar wäre."}
+      - {id: a7, text: "Ein unabhängiges Gremium muss der Untersuchung zustimmen."}
+    answer: {a1: rct, a2: keines, a3: beide, a4: beob, a5: rct, a6: beob, a7: beide}
     explanation: >-
-      a1, a7: Absatz 2 („nach dem Zufallsprinzip“; „aufwendig und teuer“). a2, a5: Absatz 3 (kein
-      Eingriff, z. B. beim Rauchen; Sport und Ernährung als konkurrierende Faktoren). a3, a6: Absatz 4
-      (Ethikkommission; schriftliche Einwilligung bei beiden). a4: Absatz 5 – Fachleute widersprechen
+      a1, a5: Absatz 2 („aufwendig und teuer“; „nach dem Zufallsprinzip“). a4, a6: Absatz 3 (Sport und
+      Ernährung als konkurrierende Faktoren; kein Eingriff, z. B. beim Rauchen). a3, a7: Absatz 4
+      (schriftliche Einwilligung; Ethikkommission bei beiden). a2: Absatz 6 – Fachleute widersprechen
       dieser Behauptung.
 scoring:
   mode: auto
@@ -57,6 +57,6 @@ strategy_id: LES-5
 meta:
   origin: ai_draft
   authors: ["Claude (KI-Entwurf)"]
-  review_status: auto_checked
+  review_status: format_reviewed
   license: internal
   created_at: 2026-12-13

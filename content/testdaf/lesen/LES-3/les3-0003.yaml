@@ -24,7 +24,7 @@ stimulus:
 
       In den folgenden Jahren geriet dieser vermeintliche Vorteil allerdings ins Wanken. Größere Untersuchungen mit mehreren tausend Teilnehmenden konnten die ursprünglichen Befunde häufig nicht bestätigen. Fachleute wiesen zudem darauf hin, dass sich die verglichenen Gruppen oft auch in anderen Merkmalen unterschieden hatten, etwa in ihrem Bildungsstand oder ihrem sozialen Umfeld. Solche Unterschiede könnten die gemessenen Effekte ebenso gut erklären wie die Zweisprachigkeit selbst.
 
-      Etwas solider ist die Datenlage beim Thema Alter. Mehrere Studien deuten darauf hin, dass bei mehrsprachigen Menschen die Symptome einer Demenz im Durchschnitt einige Jahre später auftreten. Die Krankheit selbst verhindert Mehrsprachigkeit nach heutigem Kenntnisstand nicht. Vermutet wird vielmehr, dass das Gehirn durch die jahrelange Beanspruchung eine Art Reserve aufbaut, mit der es beginnende Schäden länger ausgleichen kann.
+      Etwas solider ist die Datenlage beim Thema Alter. Mehrere Studien deuten darauf hin, dass bei mehrsprachigen Menschen die Symptome einer Demenz im Durchschnitt einige Jahre später auftreten. Verhindern kann Mehrsprachigkeit die Krankheit selbst nach heutigem Kenntnisstand jedoch nicht. Vermutet wird vielmehr, dass das Gehirn durch die jahrelange Beanspruchung eine Art Reserve aufbaut, mit der es beginnende Schäden länger ausgleichen kann.
 
       Ob dies auch für Menschen gilt, die erst im Erwachsenenalter eine Sprache lernen, ist weitaus weniger klar. Die meisten Untersuchungen beziehen sich auf Personen, die von Kindheit an mehrere Sprachen täglich verwenden. Erste Studien mit älteren Kursteilnehmenden zeigen zwar Verbesserungen bei Aufmerksamkeit und Gedächtnis. Ähnliche Fortschritte beobachtet man allerdings auch bei anderen anspruchsvollen Tätigkeiten, etwa beim Erlernen eines Musikinstruments.
 
@@ -83,7 +83,7 @@ items:
     answer: c
     explanation: >-
       „… dass bei mehrsprachigen Menschen die Symptome einer Demenz im Durchschnitt einige Jahre
-      später auftreten. Die Krankheit selbst verhindert Mehrsprachigkeit … nicht.“
+      später auftreten.“ Die Krankheit selbst verhindert sie aber nicht.
   - id: i5
     type: single_choice
     prompt: "Was schränkt die Aussagekraft der Forschung für Erwachsene ein, die eine Sprache neu lernen?"
@@ -126,6 +126,6 @@ strategy_id: LES-3
 meta:
   origin: ai_draft
   authors: ["Claude (KI-Entwurf)"]
-  review_status: auto_checked
+  review_status: format_reviewed
   license: internal
   created_at: 2026-12-13

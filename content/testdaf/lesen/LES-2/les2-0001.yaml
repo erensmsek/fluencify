@@ -36,6 +36,6 @@ strategy_id: LES-2
 meta:
   origin: ai_draft
   authors: ["KI-Entwurf (groq/openai/gpt-oss-120b)", "Claude (Überarbeitung)"]
-  review_status: auto_checked
+  review_status: format_reviewed
   license: internal
   created_at: 2026-12-13
