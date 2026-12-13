@@ -88,6 +88,7 @@ Kişinin elle yaptığı: Claude masaüstü uygulamasını kurmak ve giriş yapm
 
 - Repo: `https://github.com/erensmsek/fluencify` (özel).
 - `.env`: `cp .env.example .env`. Anahtarsız da çalışır (yazma/konuşma geri bildirimi `LLM_UNAVAILABLE` verir).
+- **Telefondan veya alan adından test:** Next geliştirme sunucusu `localhost` dışındaki adreslerden gelen sayfa dosyalarını engeller (sayfa açılır, düğmeler çalışmaz). `.env`'e `ALLOWED_DEV_ORIGINS=<IP veya alan adı>` yazıp `docker compose up -d` yap. Mikrofon ve "Link kopieren" yalnızca HTTPS veya `localhost`'ta çalışır; telefonda deneyeceksen Cloudflare Tunnel gibi HTTPS bir adres gerekir. Eren demo/test sırasında `fluencify.smsekdev.com` adresini kendi Mac'inden açar; site yalnızca o zamanlarda açıktır.
 - **API anahtarları kişiseldir.** Ücretsiz kotalar anahtar başına sayılır; ortak anahtar 7 kişinin kullanımını tek kotada toplar (Groq günlük kotası tek kişinin içerik üretiminde bile doldu). Bu yüzden **herkes kendi anahtarını alır, kimse `.env`'ini paylaşmaz.**
   - Gerekli: **eren, kayra, erenbag, yigithan** (içerik denetimi, Schreiben/Sprechen geri bildirimi, kalibrasyon, `warm_cache`). Gerekmez: mert, emir, ali (kartlar, seviye testi, anlatımlar, kâğıt sınav yapay zekâ kullanmaz).
   - `GROQ_API_KEY` (zorunlu): console.groq.com → API Keys → Create API Key. Ses tanıma (Whisper) da bu kotayı kullanır.

@@ -1,0 +1,80 @@
+id: hoe1-0001
+schema_version: 1
+task_type: HOE-1
+exam_format: digital
+skill: hoeren
+level: B1
+topics: [hochschule_alltag, freizeit]
+title: "Sportkurse an der Hochschule"
+instructions: >-
+  Sie hören eine Informationsveranstaltung des Hochschulsports. Lesen Sie zuerst die Übersicht.
+  Hören Sie dann den Text und ergänzen Sie die Übersicht in Stichworten.
+timing:
+  work_seconds: 300
+  preview_seconds: 45
+  review_seconds: 30
+  listen_count: 1
+stimulus:
+  - id: s1
+    kind: audio
+    title: "Infoveranstaltung: Hochschulsport"
+    # Erzeugt mit tools/tts_generate.py aus content/media/_sources/hoe1-0001.yaml (P03-T08).
+    src: audio/hoe1-0001.mp3
+    transcript: |
+      Herr Brandt: Hallo zusammen und herzlich willkommen beim Hochschulsport. Ich bin Thomas Brandt und ich organisiere hier die Sportkurse. Heute möchte ich Ihnen kurz erklären, wie Sie bei uns mitmachen können. Wir haben in diesem Semester über achtzig Kurse, vom Fußball über Yoga bis zum Klettern.
+      Herr Brandt: Zuerst die Anmeldung. Sie melden sich nur online an, also auf unserer Webseite. Die Anmeldung beginnt immer am ersten Montag im Semester um acht Uhr morgens. Bitte seien Sie pünktlich, denn beliebte Kurse wie Yoga oder Tanzen sind oft schon nach einer Stunde voll.
+      Herr Brandt: Jetzt zum Geld. Viele Kurse kosten nichts, zum Beispiel Laufen oder Volleyball. Für andere Kurse brauchen Sie eine Sportkarte. Die Sportkarte kostet für Studierende zwanzig Euro pro Semester. Damit können Sie so viele Kurse besuchen, wie Sie möchten. Für Mitarbeiterinnen und Mitarbeiter der Hochschule ist sie etwas teurer.
+      Studentin: Entschuldigung, wo bekomme ich die Sportkarte?
+      Herr Brandt: Die kaufen Sie auch online, direkt bei der Anmeldung. Zum ersten Kurs bringen Sie dann bitte Ihren Studierendenausweis mit. Die Trainerinnen und Trainer kontrollieren am Anfang, ob Sie wirklich an der Hochschule studieren. Ohne Ausweis dürfen Sie leider nicht mitmachen.
+      Herr Brandt: Noch ein Wort zu den Orten. Die meisten Kurse finden in der Sporthalle neben der Mensa statt. Dort gibt es auch Umkleiden und Duschen. Schließfächer haben wir auch, aber ein Schloss müssen Sie selbst mitbringen. Nur die Kletterkurse sind nicht auf dem Campus, sondern in einer Kletterhalle in der Stadt. Dorthin fährt der Bus Nummer vierzehn.
+      Studentin: Und was mache ich, wenn ich krank bin oder keine Zeit habe?
+      Herr Brandt: Dann stornieren Sie bitte Ihre Anmeldung, damit jemand anderes Ihren Platz bekommt. Das geht bis zwei Tage vor dem Kurs auf der Webseite. Wer dreimal fehlt, ohne sich abzumelden, darf für den Rest des Semesters nicht mehr mitmachen. Das klingt streng, aber die Wartelisten sind lang, und wir möchten fair sein.
+      Studentin: Muss ich schon Erfahrung haben, zum Beispiel beim Klettern?
+      Herr Brandt: Nein, gar nicht. Bei fast allen Sportarten gibt es Kurse für Anfänger und für Fortgeschrittene. Im Programm steht bei jedem Kurs ein Buchstabe: A heißt Anfänger, F heißt Fortgeschrittene. Wenn Sie nicht sicher sind, fragen Sie einfach die Trainerin oder den Trainer. Die meisten Kurse dauern neunzig Minuten und finden einmal pro Woche statt.
+      Herr Brandt: Zum Schluss noch ein Tipp: In der ersten Woche gibt es offene Probestunden. Da können Sie ohne Anmeldung vorbeikommen und schauen, welcher Kurs Ihnen gefällt. Den genauen Plan finden Sie morgen am Eingang der Sporthalle. Viel Spaß beim Sport!
+items:
+  - id: i1
+    type: short_answer
+    prompt: "Beginn der Anmeldung"
+    accepted: ["erster Montag im Semester", "am ersten Montag im Semester", "erster Montag", "Montag, 8 Uhr", "erster Montag um 8 Uhr", "erster Montag im Semester um 8 Uhr"]
+    keywords_any: ["montag"]
+    max_words: 7
+    explanation: "„Die Anmeldung beginnt immer am ersten Montag im Semester um acht Uhr morgens.“"
+  - id: i2
+    type: short_answer
+    prompt: "Preis der Sportkarte für Studierende"
+    accepted: ["20 Euro", "zwanzig Euro", "20 €", "20 Euro pro Semester", "zwanzig Euro pro Semester", "20"]
+    keywords_any: ["20", "zwanzig"]
+    max_words: 4
+    explanation: "„Die Sportkarte kostet für Studierende zwanzig Euro pro Semester.“"
+  - id: i3
+    type: short_answer
+    prompt: "Zum ersten Kurs mitbringen"
+    accepted: ["Studierendenausweis", "den Studierendenausweis", "Studentenausweis", "Ausweis"]
+    keywords_any: ["ausweis", "studierendenausweis", "studentenausweis"]
+    max_words: 3
+    explanation: "„Zum ersten Kurs bringen Sie dann bitte Ihren Studierendenausweis mit.“"
+  - id: i4
+    type: short_answer
+    prompt: "Ort der Kletterkurse"
+    accepted: ["Kletterhalle in der Stadt", "in einer Kletterhalle", "Kletterhalle", "in der Stadt", "Kletterhalle (Stadt)"]
+    keywords_any: ["kletterhalle", "stadt"]
+    max_words: 5
+    explanation: "„Nur die Kletterkurse sind nicht auf dem Campus, sondern in einer Kletterhalle in der Stadt.“"
+  - id: i5
+    type: short_answer
+    prompt: "Stornierung möglich bis"
+    accepted: ["zwei Tage vor dem Kurs", "2 Tage vor dem Kurs", "zwei Tage vorher", "2 Tage vorher", "zwei Tage vor Kursbeginn"]
+    keywords_all: ["tage"]
+    keywords_any: ["zwei", "2"]
+    max_words: 5
+    explanation: "„Das geht bis zwei Tage vor dem Kurs auf der Webseite.“"
+scoring:
+  mode: auto
+strategy_id: HOE-1
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-13

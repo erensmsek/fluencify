@@ -56,6 +56,9 @@ class Settings(BaseSettings):
     demo_lernende_password: str = ""
     demo_fortgeschritten_email: str = "demo.fortgeschritten@example.de"
     demo_fortgeschritten_password: str = ""
+    # P24: öğretmen demo hesabı ("Frau Weber"). Şifre boşsa öğretmen ve sınıf verisi atlanır.
+    demo_lehrkraft_email: str = "demo.lehrkraft@example.de"
+    demo_lehrkraft_password: str = ""
 
     # --- Konuşma: STT ve yükleme (P05-T03, 04 §5) ---
     # Sıra: soldan sağa. groq → GROQ_API_KEY gerekir; local → STT_LOCAL_URL (stt-local servisi).

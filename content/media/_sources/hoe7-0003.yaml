@@ -1,0 +1,7 @@
+# Hören senaryosu (P03-T08, kayra). Üretmek için:
+#   docker compose --profile tools run --rm tools python tools/tts_generate.py content/media/_sources/hoe7-0003.yaml
+id: hoe7-0003
+task: content/testdaf/hoeren/HOE-7/hoe7-0003.yaml
+stimulus: s1
+dialog: |
+  Sprecherin (K): Wie schlafen Vögel, die tagelang ohne Pause über das Meer fliegen? Lange konnte die Forschung darauf keine überzeugende Antwort geben. Erst mithilfe winziger Messgeräte, die man Fregattvögeln am Kopf befestigte, ließ sich nachweisen, dass die Tiere tatsächlich im Flug schlafen. Erstaunlich war vor allem die Dauer: Während sie an Land etwa zwölf Stunden täglich ruhen, kamen sie in der Luft auf weniger als eine Stunde. Häufig schlief dabei nur eine Gehirnhälfte, während die andere die Umgebung beobachtete. Wie die Vögel diesen extremen Schlafmangel ohne erkennbare Folgen verkraften, ist bislang ungeklärt.

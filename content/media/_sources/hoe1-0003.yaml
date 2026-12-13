@@ -1,0 +1,17 @@
+# Hören senaryosu (P03-T08, kayra). Üretmek için:
+#   docker compose --profile tools run --rm tools python tools/tts_generate.py content/media/_sources/hoe1-0003.yaml
+id: hoe1-0003
+task: content/testdaf/hoeren/HOE-1/hoe1-0003.yaml
+stimulus: s1
+dialog: |
+  Dr. Hartmann (K): Schönen guten Tag. Ich bin Doktor Hartmann vom Institut für Psychologie und möchte Ihnen heute unser aktuelles Forschungsprojekt vorstellen, für das wir noch Teilnehmende suchen. Wir untersuchen, wie sich die Nutzung von Bildschirmgeräten am Abend auf die Schlafqualität von Studierenden auswirkt. Die bisherige Forschungslage dazu ist nämlich erstaunlich widersprüchlich.
+  Dr. Hartmann (K): Zum Aufbau der Studie: Sie erstreckt sich über insgesamt vier Wochen. In den ersten beiden Wochen verhalten Sie sich ganz wie gewohnt, damit wir einen Ausgangswert erheben können. In der zweiten Hälfte bitten wir Sie dann, nach einundzwanzig Uhr auf Smartphone, Laptop und Fernseher zu verzichten. Uns ist bewusst, dass das gerade während des Semesters eine erhebliche Umstellung bedeutet.
+  Dr. Hartmann (K): Gemessen wird der Schlaf nicht etwa im Labor, sondern bei Ihnen zu Hause. Sie erhalten von uns ein Armband, das Bewegungen und Herzfrequenz aufzeichnet. Ergänzend füllen Sie jeden Morgen einen kurzen Fragebogen aus, der höchstens fünf Minuten in Anspruch nimmt.
+  Teilnehmer (E): Muss man das Armband auch tagsüber tragen?
+  Dr. Hartmann (K): Idealerweise ja, denn so können wir zusätzlich erkennen, wie aktiv Sie tagsüber sind und ob Sie Mittagsschlaf halten. Beim Duschen oder Schwimmen legen Sie es selbstverständlich zur Seite. Der Akku hält ungefähr eine Woche, das Ladekabel bekommen Sie ebenfalls von uns. Nach Ende der Studie geben Sie das Gerät einfach im Institut zurück.
+  Teilnehmer (E): Gibt es denn Voraussetzungen, die man erfüllen muss?
+  Dr. Hartmann (K): Ja, einige. Sie sollten zwischen achtzehn und dreißig Jahre alt sein. Ausschließen müssen wir leider alle, die im Schichtdienst arbeiten, denn ein unregelmäßiger Tagesrhythmus würde die Ergebnisse verfälschen. Eine bekannte Schlafstörung ist dagegen kein Ausschlussgrund, wir erfassen sie lediglich im Vorgespräch.
+  Teilnehmer (E): Und wie sieht es mit einer Vergütung aus?
+  Dr. Hartmann (K): Für die vollständige Teilnahme zahlen wir eine Aufwandsentschädigung von sechzig Euro. Psychologiestudierende können sich alternativ Versuchspersonenstunden anrechnen lassen, die sie ja für ihr Studium nachweisen müssen. Beides zu kombinieren, ist allerdings nicht möglich.
+  Dr. Hartmann (K): Lassen Sie mich noch kurz auf den Datenschutz eingehen, da hier erfahrungsgemäß die meisten Bedenken bestehen. Sämtliche Daten werden pseudonymisiert, das heißt, wir arbeiten nicht mit Ihrem Namen, sondern mit einem Code. Die Liste, die Code und Person verbindet, liegt ausschließlich bei unserer Ethikbeauftragten und wird nach Abschluss der Auswertung vernichtet. Sie können Ihre Teilnahme zudem jederzeit ohne Angabe von Gründen beenden.
+  Dr. Hartmann (K): Falls Sie Interesse haben, tragen Sie sich bitte in die Liste ein, die gleich herumgeht. Wir melden uns dann innerhalb einer Woche bei Ihnen, um einen Termin für das Vorgespräch zu vereinbaren. Vielen Dank für Ihre Aufmerksamkeit.

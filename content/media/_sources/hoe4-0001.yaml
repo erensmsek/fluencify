@@ -1,0 +1,17 @@
+# Hören senaryosu (P03-T08, kayra). Üretmek için:
+#   docker compose --profile tools run --rm tools python tools/tts_generate.py content/media/_sources/hoe4-0001.yaml
+# 3 konuşmacı (1 kadın + 2 erkek): iyi kalitede yalnızca 3 ses var (kayra, 13.12). 4. seçenek "Niemand".
+id: hoe4-0001
+task: content/testdaf/hoeren/HOE-4/hoe4-0001.yaml
+stimulus: s1
+dialog: |
+  Lea (K): Hallo, schön, dass ihr Zeit habt. Unsere Hochschulzeitung macht eine Umfrage zum Thema Wohnen im ersten Semester, und ich soll ein paar Meinungen sammeln. Ich fange mit mir an: Ich wohne noch bei meinen Eltern. Das ist billig, denn ich muss keine Miete zahlen. Aber ich fahre jeden Tag fast eine Stunde mit dem Zug zur Uni, und das ist anstrengend. Abends bin ich oft zu müde zum Lernen.
+  Tim (E): Bei mir ist das ganz anders. Ich wohne in einer WG mit drei anderen Studenten. Am Anfang hatte ich Angst, dass es Streit gibt, zum Beispiel wegen der Küche. Aber wir haben einen Putzplan gemacht, und das funktioniert super. Und ich bin nie allein. Wenn ich eine Frage zur Uni habe, kann ich einfach meine Mitbewohner fragen.
+  Jan (E): Ich wohne im Studentenwohnheim, direkt neben dem Campus. Ich brauche nur fünf Minuten zu Fuß bis zum Hörsaal. Das ist praktisch, vor allem im Winter. Das Zimmer ist nicht groß, und die Wände sind dünn. Manchmal feiern die Nachbarn bis zwei Uhr nachts, dann kann ich nicht schlafen. Aber es gibt viele Partys und Veranstaltungen, da lernt man schnell Leute kennen.
+  Lea (K): Und wie teuer ist das bei euch?
+  Tim (E): Mein Zimmer kostet dreihundertachtzig Euro im Monat. Das ist nicht wenig, aber meine Eltern helfen mir, und ich bekomme ein kleines Stipendium. Neben dem Studium arbeiten muss ich zum Glück nicht.
+  Jan (E): Im Wohnheim zahle ich nur zweihundertneunzig Euro, und Strom und Internet sind schon dabei. Das ist für mich das Beste am Wohnheim.
+  Lea (K): Und was würdet ihr Erstsemestern empfehlen?
+  Tim (E): Ganz klar eine WG. Man spart Geld und hat sofort Freunde. Und schaut euch ein Zimmer immer an, bevor ihr unterschreibt. Ein Freund von mir hat ein Zimmer nur nach Fotos genommen. Am Ende war es viel kleiner und dunkler als gedacht.
+  Jan (E): Und meldet euch für das Wohnheim an, auch wenn ihr noch nicht sicher seid. Die Warteliste ist lang. Absagen könnt ihr immer noch.
+  Lea (K): Ich glaube, ich ziehe im nächsten Semester aus. Die lange Fahrt kostet mich einfach zu viel Zeit. Am liebsten würde ich in eine WG ziehen, so wie Tim. Danke euch, das hilft mir sehr für meinen Artikel!
