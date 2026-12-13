@@ -10,6 +10,8 @@ from starlette.types import Scope
 from app.attempts.router import router as attempts_router
 from app.auth.router import router as auth_router
 from app.cards.router import router as cards_router
+from app.classes.router import hausaufgaben_router, klassen_router
+from app.classes.router import router as lehrkraft_router
 from app.content.router import router as content_router
 from app.core.config import get_settings
 from app.core.db import get_db
@@ -17,6 +19,8 @@ from app.core.errors import register_error_handlers
 from app.demo.router import router as demo_router
 from app.exams.router import router as exams_router
 from app.progress.router import router as progress_router
+from app.quiz.live_router import router as quiz_live_router
+from app.quiz.router import router as quiz_router
 from app.submissions.router import router as submissions_router
 
 app = FastAPI(
@@ -32,6 +36,11 @@ app.include_router(submissions_router)
 app.include_router(exams_router)
 app.include_router(progress_router)
 app.include_router(demo_router)
+app.include_router(lehrkraft_router)  # P08 (A4)
+app.include_router(klassen_router)  # P08 (A4)
+app.include_router(hausaufgaben_router)  # P08 (A4)
+app.include_router(quiz_router)  # P12 (A4)
+app.include_router(quiz_live_router)  # P12 (A4)
 app.include_router(cards_router)
 
 
