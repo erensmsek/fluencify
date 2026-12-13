@@ -21,7 +21,7 @@ P02 (görevler ve denemeler). Öğrenci ekranları için P03 ve P04'ün çalış
   - **Ne:** Öğretmen hesabı oluşturma. Demo ve pilot için admin script'i veya davet kodu kullanılır (`tools/create_teacher.py`). Herkes kendini öğretmen olarak kaydedemez. Öğretmen menüsü: "Meine Klassen".
   - **Kabul:** Öğretmen hesabı ayrı bir menü görür. Öğrenci öğretmen uç noktalarına erişince 403 alır.
 
-- [ ] **P08-T02 – Sınıflar ve katılım**
+- [x] **P08-T02 – Sınıflar ve katılım**
   - **Ne:** `classes`, `class_members` tabloları. Öğretmen: sınıf oluştur, adlandır, 6 karakterlik katılım kodu üret ve yenile, üyeleri listele ve çıkar. Öğrenci: "Klasse beitreten" → kod gir.
   - **Kabul:** Testler: geçersiz kod, aynı sınıfa ikinci katılım, başka öğretmenin sınıfına erişim (403).
 
@@ -51,6 +51,21 @@ P02 (görevler ve denemeler). Öğrenci ekranları için P03 ve P04'ün çalış
 
 <!-- En yeni en üstte -->
 
+### 2026-12-13 · yigithan · P08-T02 bitti
+
+- **Veri:** `classes` (öğretmen, ad, 6 karakterlik benzersiz `join_code`) ve `class_members` (sınıf + kullanıcı birincil anahtar). Migrasyon `0010_a4_classes.py` (`down_revision = "0009_user_goals"`). Modeller `api/app/classes/models.py`, `app/models.py`'ye tek satır eklendi.
+- **Kod:** Karıştırılan karakterler yok (`0/O`, `1/I/L`), alfabe `ABCDEFGHJKMNPQRSTUVWXYZ23456789`. Girişte büyük/küçük harf, boşluk ve tire önemsiz. Yeni kod eskisini hemen geçersiz kılar, üyeler kalır.
+- **Öğretmen API'si** (`/api/lehrkraft/klassen…`): listele, oluştur, ayrıntı (üyelerle), yeniden adlandır (PATCH), yeni kod (`POST …/code`), üye çıkar (`DELETE …/mitglieder/{user_id}`), sınıfı sil. Başka öğretmenin sınıfı 403, olmayan sınıf 404.
+- **Öğrenci API'si** (`/api/klassen`): kendi sınıfları (kod gösterilmez), `POST /api/klassen/beitreten {code}`. Hatalar: `CLASS_CODE_INVALID` (404), `ALREADY_MEMBER` (409), `OWN_CLASS` (409).
+- **Web:** `/lehrkraft` sınıf listesi + "Neue Klasse" formu; `/lehrkraft/klassen/[id]` büyük katılım kodu, "Link kopieren", "Neuen Code erzeugen", üye listesi (iki adımlı "Entfernen"). Öğrenci: `/klassen/beitreten` (`?code=` ile kod hazır gelir; öğretmen bağlantıyı paylaşır). Metinler `de.json` › `lehrkraft` (`klassen`, `klasse`, `beitreten`).
+- **Eren'e sorulacak:** Öğrenci sayfası için yeni bir klasör açıldı: `web/src/app/(app)/klassen/beitreten/` (yalnızca `page.tsx`, bileşen `lehrkraft/_components/`). P23 listemde yok ama kimseyle çakışmıyor. Öğrencinin bu sayfaya menüden girişi yok; öğretmenin paylaştığı bağlantıyla açılıyor (T04'te "Meine Hausaufgaben" ile birlikte düşünülecek).
+- **Ortak teste dokunuldu:** `api/tests/test_demo_reset.py` sürümü `0009` diye sabit bekliyordu; her 0010 migrasyonu onu kırıyordu. Artık "en son migrasyon"u bekliyor (Alembic head). P24 bende olduğu için düzelttim.
+- **Test kaydı:**
+  - *Claude, otomatik:* `api/tests/test_klassen.py` (12: geçersiz kod, ikinci katılım, başka öğretmenin sınıfı 403, öğrenci → öğretmen uç noktası 403, yeni kod eskisini geçersiz kılar, ad/üye/silme), pytest tamamı + ruff, web lint/tsc/`npm test`. Playwright: öğretmen sınıf açar → öğrenci (360 px) bağlantıyla katılır → ikinci katılım ve geçersiz kod hata mesajı → öğretmen üyeyi görür → yeni kod → üye çıkarılır → öğrenci sınıf sayfasında "Kein Zugriff"; konsol temiz → geçti.
+  - *Yiğithan, gözle:* yapılmadı.
+  - *Hiç test edilmedi → Eren:* Docker'da `alembic upgrade head` (0010), `next build` (bulutta Google Fonts engelli, derleme CI'da), gerçek tarayıcıda "Link kopieren" (pano izni; localhost dışında HTTPS gerekir), Safari/Firefox.
+
+
 ### 2026-12-13 · yigithan · P08-T01 bitti
 
 - **Rol:** `users.role` (`lernende`/`lehrkraft`/`admin`) ve `require_role` zaten vardı; migrasyon gerekmedi. Öğretmen erişimi `api/app/classes/deps.py` › `require_lehrkraft` (lehrkraft + admin). Kayıt formu her zaman `lernende` açar (formdaki `role` yok sayılır, test var).
@@ -58,4 +73,8 @@ P02 (görevler ve denemeler). Öğrenci ekranları için P03 ve P04'ün çalış
 - **Öğretmen açma:** `docker compose exec api python -m app.classes.create_teacher --email frau.weber@example.de --name "Frau Weber"` (şifre gizli sorulur; etkileşimsiz: `--password-env DEGISKEN`). Var olan hesap yalnızca öğretmen yapılır; `--demote` geri alır. `tools/` A1'in klasörü olduğu için betik `api/app/classes/` altında (faz metnindeki `tools/create_teacher.py` yerine).
 - **Web:** `/lehrkraft` ("Meine Klassen": başlık + boş durum; öğrenciye "Kein Zugriff"), menü bağlantısı yalnızca öğretmende (`web/src/app/(app)/lehrkraft/_components/lehrkraft-nav-link.tsx`). `app-header.tsx`'te `ActiveNavLinks` bir fragment'e alındı (≈8 satır). Metinler `de.json` › `lehrkraft`.
 - **Testler:** `api/tests/test_lehrkraft.py` (10). Not: Next.js önceki sayfaları gizli olarak DOM'da tutuyor; Playwright ile `h1` sayarken yalnızca görünür olanlar sayılmalı.
+- **Test kaydı:**
+  - *Claude, otomatik (bulut, Docker'sız, yerel Postgres):* pytest tamamı + ruff, web lint/tsc/`npm test`, Playwright ile öğretmen ve öğrenci hesabı, 1280 px ve 360 px (menü, `/lehrkraft`, "Kein Zugriff", taşma, konsol) → geçti.
+  - *Yiğithan, gözle:* ekran görüntüleri gönderildi, açık bir onay verilmedi ("hızlı ilerle" kararı).
+  - *Hiç test edilmedi → Eren:* Docker'da `create_teacher` (etkileşimli şifre sorusu, `docker compose exec -it api …`), `next build`.
 

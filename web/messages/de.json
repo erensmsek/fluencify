@@ -764,12 +764,63 @@
     "untertitel": "Willkommen, {name}. Hier verwalten Sie Ihre Klassen, Hausaufgaben und Ergebnisse.",
     "leer": {
       "titel": "Noch keine Klassen",
-      "text": "Sobald Sie eine Klasse anlegen, erscheint sie hier."
+      "text": "Legen Sie oben Ihre erste Klasse an. Ihre Lernenden treten dann mit dem Beitrittscode bei."
     },
     "keinZugriff": {
       "titel": "Kein Zugriff",
       "text": "Dieser Bereich ist nur für Lehrkräfte. Wenden Sie sich an Ihre Schule, wenn Sie ein Lehrkraft-Konto benötigen."
     },
-    "fehler": "Der Lehrkraft-Bereich konnte nicht geladen werden. Bitte versuchen Sie es später erneut."
+    "fehler": "Der Lehrkraft-Bereich konnte nicht geladen werden. Bitte versuchen Sie es später erneut.",
+    "nichtGefunden": {
+      "titel": "Klasse nicht gefunden",
+      "text": "Diese Klasse gibt es nicht oder sie wurde gelöscht."
+    },
+    "klassen": {
+      "liste": "Ihre Klassen",
+      "mitglieder": "{n, plural, =0 {keine Lernenden} one {# Lernende Person} other {# Lernende}}",
+      "code": "Code",
+      "neuName": "Neue Klasse",
+      "neuPlatzhalter": "z. B. TestDaF-Kurs B2",
+      "anlegen": "Klasse anlegen",
+      "anlegenFehler": "Die Klasse konnte nicht angelegt werden. Bitte versuchen Sie es erneut."
+    },
+    "klasse": {
+      "eyebrow": "Klasse",
+      "zurueck": "Alle Klassen",
+      "codeTitel": "Beitrittscode",
+      "codeText": "Ihre Lernenden geben diesen Code unter „Klasse beitreten“ ein oder öffnen den Link.",
+      "codeAria": "Beitrittscode: {code}",
+      "linkKopieren": "Link kopieren",
+      "kopiert": "Kopiert!",
+      "neuerCode": "Neuen Code erzeugen",
+      "neuerCodeHinweis": "Ein neuer Code macht den alten sofort ungültig. Wer schon beigetreten ist, bleibt in der Klasse.",
+      "mitgliederTitel": "Lernende ({n})",
+      "keineMitglieder": {
+        "titel": "Noch niemand beigetreten",
+        "text": "Teilen Sie den Beitrittscode oder den Link mit Ihren Lernenden."
+      },
+      "entfernen": "Entfernen",
+      "entfernenAria": "{name} aus der Klasse entfernen",
+      "wirklichEntfernen": "Wirklich entfernen",
+      "abbrechen": "Abbrechen"
+    },
+    "beitreten": {
+      "titel": "Klasse beitreten",
+      "text": "Geben Sie den sechsstelligen Code ein, den Sie von Ihrer Lehrkraft bekommen haben.",
+      "code": "Beitrittscode",
+      "absenden": "Beitreten",
+      "fehlermeldung": {
+        "ungueltig": "Dieser Code ist ungültig. Bitte prüfen Sie die Schreibweise.",
+        "schonMitglied": "Sie sind bereits Mitglied dieser Klasse.",
+        "eigeneKlasse": "Das ist Ihre eigene Klasse.",
+        "fehler": "Der Beitritt hat nicht geklappt. Bitte versuchen Sie es erneut."
+      },
+      "erfolg": {
+        "titel": "Willkommen in „{name}“!",
+        "text": "Sie sind jetzt Mitglied der Klasse von {lehrkraft}."
+      },
+      "zumDashboard": "Zur Übersicht",
+      "meineKlassen": "Ihre Klassen"
+    }
   }
 }
