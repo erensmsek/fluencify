@@ -1,0 +1,74 @@
+schema_version: 1
+id: indirekte-fragen
+title: 'Indirekte Fragen: höflich fragen'
+level: B1
+category: grammatik
+summary: Höfliche Fragen beginnen oft mit Können Sie mir sagen, … Danach folgt ein Fragewort oder ob, und das Verb
+  steht am Ende.
+topics:
+- indirekte fragen
+- ob
+- nebensatz
+- höflichkeit
+related_tasks: []
+blocks:
+- type: hinweis_tr
+  text: 'Kibar sorularda doğrudan soru yerine dolaylı soru kullanılır: Können Sie mir sagen, … / Wissen Sie, … /
+    Ich möchte wissen, … Arkasından soru kelimesi (wo, wann, wie …) ya da evet/hayır sorusu için "ob" gelir; çekimli
+    fiil sona gider. Ayrılabilen fiil yan cümlede birleşik yazılır: wann der Zug abfährt.'
+- type: example
+  text: Können Sie mir sagen, wo der Bahnhof ist?
+  highlight: []
+  note: 'Dolaylı soru: soru kelimesi + özne + fiil sonda.'
+- type: example
+  text: Wissen Sie, wann der Zug nach Bonn abfährt?
+  highlight: []
+  note: abfahren yan cümlede birleşik olarak sona gider.
+- type: example
+  text: Ich möchte wissen, ob das Museum geöffnet ist.
+  highlight: []
+  note: Evet/hayır sorusu → ob; çekimli fiil (ist) sonda.
+check:
+- id: e24-1
+  prompt: Welcher Satz hat die richtige Wortstellung?
+  options:
+  - id: a
+    text: Weißt du, die Fahrkarte wie viel kostet?
+  - id: b
+    text: Weißt du, wie viel die Fahrkarte kostet?
+  - id: c
+    text: Weißt du, wie viel kostet die Fahrkarte?
+  answer: b
+  explanation: '"wie viel" birlikte başta; fiil (kostet) sonda.'
+  block: 0
+- id: e24-2
+  prompt: Welcher Satz hat die richtige Wortstellung?
+  options:
+  - id: a
+    text: Könnten Sie mir erklären, wie man kommt zum Flughafen?
+  - id: b
+    text: Könnten Sie mir erklären, man wie zum Flughafen kommt?
+  - id: c
+    text: Könnten Sie mir erklären, wie man zum Flughafen kommt?
+  answer: c
+  explanation: Özne (man) soru kelimesinden hemen sonra, fiil sonda.
+  block: 0
+- id: e24-3
+  prompt: Welcher Satz hat die richtige Wortstellung?
+  options:
+  - id: a
+    text: Ich frage mich, der Bus warum Verspätung hat.
+  - id: b
+    text: Ich frage mich, warum der Bus Verspätung hat.
+  - id: c
+    text: Ich frage mich, warum der Bus hat Verspätung.
+  answer: b
+  explanation: warum + özne + nesne + fiil sonda.
+  block: 0
+meta:
+  authors:
+  - Emir
+  origin: content_team
+  review_status: draft
+  created_at: '2026-12-13'
+  source: content-inbox/emir/Emir - Dilbilgisi - B1_3.docx · Alıştırma 24

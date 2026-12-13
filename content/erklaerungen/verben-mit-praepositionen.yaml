@@ -1,0 +1,97 @@
+schema_version: 1
+id: verben-mit-praepositionen
+title: Verben mit Präpositionen
+level: B1
+category: grammatik
+summary: Viele Verben haben eine feste Präposition, zum Beispiel warten auf oder teilnehmen an. Lernen Sie sie immer
+  zusammen.
+topics:
+- verben mit präpositionen
+- präpositionaladverbien
+- woran
+- daran
+related_tasks: []
+blocks:
+- type: hinweis_tr
+  text: 'Bazı fiiller sabit bir edatla kullanılır ve edatla birlikte ezberlenmelidir: warten auf (+Akk), sich kümmern
+    um (+Akk), teilnehmen an (+Dat), denken an (+Akk), antworten auf (+Akk), sich erinnern an (+Akk), Angst haben
+    vor (+Dat). Şeyler için soru wo(r)- + edat (Woran?), gönderme da(r)- + edat (daran) ile yapılır.'
+- type: example
+  text: Ich warte schon seit einer Stunde auf den Chef.
+  highlight:
+  - auf
+  note: 'Sabit kalıp: warten auf + Akkusativ.'
+- type: example
+  text: Wer kümmert sich um die neuen Kollegen?
+  highlight:
+  - um
+  note: 'Sabit kalıp: sich kümmern um + Akkusativ.'
+- type: example
+  text: Morgen nehme ich an einem Workshop teil.
+  highlight:
+  - an
+  note: 'Sabit kalıp: teilnehmen an + Dativ.'
+check:
+- id: e23-1
+  prompt: ___ denkst du gerade? – An das Meeting morgen.
+  options:
+  - id: a
+    text: Wovon
+  - id: b
+    text: Woran
+  - id: c
+    text: Worauf
+  - id: d
+    text: Worüber
+  answer: b
+  explanation: 'denken an → şey için soru: Woran?'
+  block: 0
+- id: e23-2
+  prompt: Hast du schon auf die E-Mail geantwortet? – Nein, ich antworte später ___.
+  options:
+  - id: a
+    text: daran
+  - id: b
+    text: dafür
+  - id: c
+    text: davon
+  - id: d
+    text: darauf
+  answer: d
+  explanation: 'antworten auf → "die E-Mail"a gönderme: darauf.'
+  block: 0
+- id: e23-3
+  prompt: Erinnerst du dich noch ___ Frau Keller?
+  options:
+  - id: a
+    text: an
+  - id: b
+    text: über
+  - id: c
+    text: von
+  - id: d
+    text: auf
+  answer: a
+  explanation: 'Sabit kalıp: sich erinnern an + Akkusativ.'
+  block: 0
+- id: e23-4
+  prompt: Er hat Angst ___ der Präsentation.
+  options:
+  - id: a
+    text: für
+  - id: b
+    text: über
+  - id: c
+    text: vor
+  - id: d
+    text: von
+  answer: c
+  explanation: 'Sabit kalıp: Angst haben vor + Dativ.'
+  block: 0
+meta:
+  authors:
+  - Emir
+  origin: content_team
+  review_status: draft
+  created_at: '2026-12-13'
+  source: content-inbox/emir/Emir - Dilbilgisi - B1_3.docx · Alıştırma 23

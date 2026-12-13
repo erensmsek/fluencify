@@ -1,0 +1,81 @@
+schema_version: 1
+id: praesens-regelmaessige-verben
+title: 'Präsens: regelmäßige Verben'
+level: A1
+category: grammatik
+summary: 'Regelmäßige Verben bekommen im Präsens feste Endungen: ich -e, du -st, er/sie/es -t, wir -en, ihr -t,
+  sie/Sie -en.'
+topics:
+- präsens
+- konjugation
+- verbendungen
+related_tasks: []
+blocks:
+- type: hinweis_tr
+  text: 'Düzenli fiillerin Präsens ekleri: ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en. Zaman ifadesi
+    cümlenin başına gelse de fiil, öznesine göre çekilir (Jetzt wohne ich …).'
+- type: example
+  text: Ich heiße Can und ich komme aus der Türkei.
+  highlight:
+  - heiße
+  note: '"ich" → -e eki: ich heiße.'
+- type: example
+  text: Ich heiße Can und ich komme aus der Türkei.
+  highlight:
+  - komme
+  note: '"ich" → ich komme.'
+- type: example
+  text: Jetzt wohne ich in Berlin.
+  highlight:
+  - wohne
+  note: Cümle "Jetzt" ile başlasa da özne yine "ich" → wohne.
+check:
+- id: e2-1
+  prompt: Ich ___ Informatik.
+  options:
+  - id: a
+    text: studieren
+  - id: b
+    text: studiert
+  - id: c
+    text: studierst
+  - id: d
+    text: studiere
+  answer: d
+  explanation: '"ich" → ich studiere.'
+  block: 0
+- id: e2-2
+  prompt: Meine Freundin Sara ___ auch in Berlin.
+  options:
+  - id: a
+    text: wohnen
+  - id: b
+    text: wohnt
+  - id: c
+    text: wohnst
+  - id: d
+    text: wohne
+  answer: b
+  explanation: '"Sara" = sie (tekil) → -t eki: wohnt.'
+  block: 0
+- id: e2-3
+  prompt: Am Wochenende ___ wir oft Tennis.
+  options:
+  - id: a
+    text: spielen
+  - id: b
+    text: spielt
+  - id: c
+    text: spiele
+  - id: d
+    text: spielst
+  answer: a
+  explanation: '"wir" → -en eki: spielen.'
+  block: 0
+meta:
+  authors:
+  - Emir
+  origin: content_team
+  review_status: draft
+  created_at: '2026-12-13'
+  source: content-inbox/emir/Emir - Dilbilgisi - A1_3.docx · Alıştırma 2

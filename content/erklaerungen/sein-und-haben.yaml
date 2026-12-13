@@ -1,0 +1,82 @@
+schema_version: 1
+id: sein-und-haben
+title: sein und haben
+level: A1
+category: grammatik
+summary: Die Verben sein und haben brauchen Sie in fast jedem Satz. Hier sehen Sie alle Formen im Präsens.
+topics:
+- sein
+- haben
+- präsens
+- konjugation
+related_tasks: []
+blocks:
+- type: hinweis_tr
+  text: sein → ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind. haben → ich habe, du hast, er/sie/es
+    hat, wir haben, ihr habt, sie/Sie haben. Yaş, meslek ve durum "sein" ile söylenir (Ich bin müde.), sahip olmak
+    "haben" ile (Ich habe ein Auto.).
+- type: example
+  text: Ich bin Studentin an der Universität Köln.
+  highlight:
+  - bin
+  note: Özne "ich" → sein fiili "bin" olur.
+- type: example
+  text: Mein Bruder hat zwei Katzen.
+  highlight:
+  - hat
+  note: '"Mein Bruder" = er → haben fiili "hat" olur.'
+- type: example
+  text: Seid ihr heute müde?
+  highlight:
+  - Seid
+  note: '"müde sein" kalıbı; özne "ihr" → "seid".'
+check:
+- id: e1-1
+  prompt: Wir ___ heute keine Zeit.
+  options:
+  - id: a
+    text: sind
+  - id: b
+    text: habt
+  - id: c
+    text: hat
+  - id: d
+    text: haben
+  answer: d
+  explanation: '"Zeit haben" kalıbı; özne "wir" → "haben".'
+  block: 0
+- id: e1-2
+  prompt: Du ___ sehr nett.
+  options:
+  - id: a
+    text: hast
+  - id: b
+    text: bist
+  - id: c
+    text: ist
+  - id: d
+    text: seid
+  answer: b
+  explanation: Sıfatla birlikte "sein" kullanılır; "du" → "bist".
+  block: 0
+- id: e1-3
+  prompt: Herr und Frau Weber, ___ Sie ein Auto?
+  options:
+  - id: a
+    text: sind
+  - id: b
+    text: hat
+  - id: c
+    text: haben
+  - id: d
+    text: habt
+  answer: c
+  explanation: Resmî hitap "Sie" çoğul gibi çekilir → "haben".
+  block: 0
+meta:
+  authors:
+  - Emir
+  origin: content_team
+  review_status: draft
+  created_at: '2026-12-13'
+  source: content-inbox/emir/Emir - Dilbilgisi - A1_3.docx · Alıştırma 1

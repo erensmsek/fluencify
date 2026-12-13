@@ -1,0 +1,72 @@
+schema_version: 1
+id: satzstellung-hauptsatz
+title: Satzstellung im Hauptsatz und in Fragen
+level: A1
+category: grammatik
+summary: Im Aussagesatz steht das konjugierte Verb auf Position 2. In W-Fragen steht das Fragewort vorne, in Ja/Nein-Fragen
+  das Verb.
+topics:
+- satzstellung
+- verbposition
+- fragen
+- trennbare verben
+related_tasks: []
+blocks:
+- type: hinweis_tr
+  text: Düz cümlede çekimli fiil her zaman 2. sıradadır. Zaman ifadesi başa gelirse özne fiilin arkasına geçer.
+    W-sorusunda soru kelimesi başta, fiil 2. sırada; evet/hayır sorusunda fiil en baştadır. Ayrılabilen fiillerde
+    ön ek cümlenin sonuna gider (fernsehen → … sehe … fern).
+- type: example
+  text: Am Abend sehe ich fern.
+  highlight: []
+  note: Zaman ifadesi başta → fiil 2. sırada, özne fiilden sonra; "fern" sonda.
+- type: example
+  text: Ich stehe um sieben Uhr auf.
+  highlight: []
+  note: aufstehen ayrılabilen fiil → "auf" cümlenin sonuna gider.
+- type: example
+  text: Wann beginnt der Kurs?
+  highlight: []
+  note: 'W-sorusu: soru kelimesi + fiil + özne.'
+check:
+- id: e3-1
+  prompt: Welcher Satz hat die richtige Wortstellung?
+  options:
+  - id: a
+    text: Rufst mich du an?
+  - id: b
+    text: Rufst du mich an?
+  - id: c
+    text: Rufst du an mich?
+  answer: b
+  explanation: Evet/hayır sorusunda fiil başta; anrufen → "an" sonda.
+  block: 0
+- id: e3-2
+  prompt: Welcher Satz hat die richtige Wortstellung?
+  options:
+  - id: a
+    text: Heute kocht Pasta meine Mutter.
+  - id: b
+    text: Heute meine Mutter kocht Pasta.
+  - id: c
+    text: Heute kocht meine Mutter Pasta.
+  answer: c
+  explanation: '"Heute" başta → fiil 2. sırada, özne ("meine Mutter") fiilden sonra.'
+  block: 0
+- id: e3-3
+  prompt: Welcher Satz hat die richtige Wortstellung?
+  options:
+  - id: a
+    text: Woher deine Freundin kommt?
+  - id: b
+    text: Woher kommt deine Freundin?
+  answer: b
+  explanation: 'W-sorusu: Woher + fiil + özne.'
+  block: 0
+meta:
+  authors:
+  - Emir
+  origin: content_team
+  review_status: draft
+  created_at: '2026-12-13'
+  source: content-inbox/emir/Emir - Dilbilgisi - A1_3.docx · Alıştırma 3

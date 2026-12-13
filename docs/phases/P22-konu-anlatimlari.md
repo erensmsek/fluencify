@@ -107,6 +107,14 @@ Her anlatım kısa ve görseldir: kural, tablo, vurgulu örnekler, "Merke" kutus
 
 <!-- En yeni en üstte -->
 
+### 2026-12-13 · emir · P22-T07: Emir'in Dilbilgisi A1/A2/B1 belgeleri aktarıldı
+
+- **Kaynak:** `content-inbox/emir/Emir - Dilbilgisi - A1_3/A2_3/B1_3.docx` (24 alıştırma, her birinde Türkçe "Konu anlatımı" ve 6–7 madde). Her alıştırma bir anlatım oldu: A1 8, A2 8, B1 8 (toplam 25 anlatım, B2'de `grafik-beschreiben`). `meta.source` hangi alıştırmadan geldiğini gösterir.
+- **Dönüştürme kuralı:** Türkçe konu anlatımı aynen yeni `hinweis_tr` bloğunda ("Kurz erklärt auf Türkisch" kutusu). Maddelerin ilk yarısı doğru cevabı vurgulanmış örnek (Türkçe açıklama not olarak), ikinci yarısı mini kontrol (cevaplar sayfada önceden görünmesin diye). Hata bulma → `fehler` blokları ve "Welcher Teil ist falsch?"; sıralama → "Welcher Satz hat die richtige Wortstellung?" (yanlış şıklar parçaların yer değiştirmesiyle üretildi); gruplama → tablo ve "Wohin gehört …?".
+- **Birleştirilenler:** Alıştırma 18 (Passiv) ve 22 (Konnektoren) aynı konudaki elle yazılmış `passiv` ve `konnektoren` anlatımlarına eklendi (bir konu tek yerde). Mini kontrol en fazla 8 soru.
+- **Kendim yazdıklarım (Emir'in onayı gerekli):** her anlatımın Almanca başlığı ve 1–2 cümlelik Almanca özeti, sıralama sorularının yanlış şıkları. Almanca kural metni yok; anlatım Türkçe kutu + örneklerden oluşuyor (T02'deki "sade Almanca" hedefi için sonra eklenebilir).
+- **Dönüştürme betiği** repoya eklenmedi (tek seferlik, `tools/` eren'in klasörü). Belge değişirse YAML'lar elle güncellenir.
+
 ### 2026-12-13 · emir · P22 vitrin: model, API, ekranlar, 3 anlatım, mini kontrol
 
 - **İçerik:** `content/erklaerungen/<id>.yaml` – `konnektoren` (B1, akademisch), `passiv` (B1, grammatik), `grafik-beschreiben` (B2, akademisch). Özgün Almanca, "Sie", `review_status: draft` (eren'in format/doğruluk incelemesi bekleniyor). Konu listesi (`_index.yaml`, T01) yazılmadı; liste dosyalardan üretiliyor.

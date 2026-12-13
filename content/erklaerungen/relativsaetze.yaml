@@ -1,0 +1,81 @@
+schema_version: 1
+id: relativsaetze
+title: Relativsätze
+level: B1
+category: grammatik
+summary: Das Relativpronomen bekommt Genus und Numerus vom Nomen und den Kasus von seiner Rolle im Relativsatz.
+topics:
+- relativsatz
+- relativpronomen
+- nebensatz
+related_tasks: []
+blocks:
+- type: hinweis_tr
+  text: 'İlgi zamiri (Relativpronomen) cinsiyetini ve sayısını ait olduğu isimden, halini ise yan cümledeki görevinden
+    alır. Nominativ: der/die/das/die · Akkusativ: den/die/das/die · Dativ: dem/der/dem/denen. Edat varsa edat zamirin
+    önüne gelir (mit dem, in der). Yan cümlede çekimli fiil sondadır.'
+- type: example
+  text: Das ist der Professor, der Statistik unterrichtet.
+  highlight:
+  - ', der'
+  note: 'der Professor yan cümlenin öznesi → Nominativ: der.'
+- type: example
+  text: Die Vorlesung, die ich am Montag besuche, ist immer sehr voll.
+  highlight:
+  - die
+  note: 'die Vorlesung, "besuchen"in nesnesi → Akkusativ (dişil): die.'
+- type: example
+  text: Der Kommilitone, mit dem ich lerne, kommt aus Graz.
+  highlight:
+  - dem
+  note: mit + Dativ; der Kommilitone eril → dem.
+check:
+- id: e17-1
+  prompt: Die Studierenden, ___ der Professor eine E-Mail geschrieben hat, haben einen neuen Termin bekommen.
+  options:
+  - id: a
+    text: die
+  - id: b
+    text: denen
+  - id: c
+    text: den
+  - id: d
+    text: der
+  answer: b
+  explanation: '"jemandem schreiben" → Dativ; çoğul → denen.'
+  block: 0
+- id: e17-2
+  prompt: Das Buch, ___ du mir empfohlen hast, war sehr hilfreich.
+  options:
+  - id: a
+    text: der
+  - id: b
+    text: dem
+  - id: c
+    text: die
+  - id: d
+    text: das
+  answer: d
+  explanation: 'das Buch, "empfehlen"in nesnesi → Akkusativ (nötr): das.'
+  block: 0
+- id: e17-3
+  prompt: Die Bibliothek, in ___ ich oft arbeite, schließt um 22 Uhr.
+  options:
+  - id: a
+    text: die
+  - id: b
+    text: der
+  - id: c
+    text: den
+  - id: d
+    text: dem
+  answer: b
+  explanation: in + Dativ (Wo?); die Bibliothek dişil → der.
+  block: 0
+meta:
+  authors:
+  - Emir
+  origin: content_team
+  review_status: draft
+  created_at: '2026-12-13'
+  source: content-inbox/emir/Emir - Dilbilgisi - B1_3.docx · Alıştırma 17

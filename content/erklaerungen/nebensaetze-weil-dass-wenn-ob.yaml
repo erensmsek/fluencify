@@ -1,0 +1,76 @@
+schema_version: 1
+id: nebensaetze-weil-dass-wenn-ob
+title: Nebensätze mit weil, dass, wenn und ob
+level: A2
+category: grammatik
+summary: Im Nebensatz steht das konjugierte Verb am Ende. Steht der Nebensatz vorne, beginnt der Hauptsatz mit dem
+  Verb.
+topics:
+- nebensatz
+- weil
+- dass
+- wenn
+- ob
+- satzstellung
+related_tasks: []
+blocks:
+- type: hinweis_tr
+  text: 'weil, dass, wenn, ob ile başlayan yan cümlede çekimli fiil en sona gider: …, weil ich krank bin. Modal
+    fiil varsa en sonda modal fiil durur: …, weil er die Prüfung bestehen will. Yan cümle başa gelirse ana cümle
+    fiille başlar: Wenn es regnet, fahre ich mit dem Bus.'
+- type: example
+  text: Ich bleibe heute zu Hause, weil ich krank bin.
+  highlight: []
+  note: weil → çekimli fiil (bin) sonda.
+- type: example
+  text: Ich glaube, dass der Test schwer ist.
+  highlight: []
+  note: dass → çekimli fiil (ist) sonda.
+- type: example
+  text: Wenn es regnet, fahre ich mit dem Bus.
+  highlight: []
+  note: Yan cümle başta → ana cümle fiille (fahre) başlar.
+check:
+- id: e12-1
+  prompt: Welcher Satz hat die richtige Wortstellung?
+  options:
+  - id: a
+    text: Sie fragt, du ob Zeit hast.
+  - id: b
+    text: Sie fragt, ob du Zeit hast.
+  - id: c
+    text: Sie fragt, ob du hast Zeit.
+  answer: b
+  explanation: ob (-ip -ipmediği) → çekimli fiil (hast) sonda.
+  block: 0
+- id: e12-2
+  prompt: Welcher Satz hat die richtige Wortstellung?
+  options:
+  - id: a
+    text: Er lernt viel, weil er die Prüfung will bestehen.
+  - id: b
+    text: Er lernt viel, er weil die Prüfung bestehen will.
+  - id: c
+    text: Er lernt viel, weil er die Prüfung bestehen will.
+  answer: c
+  explanation: Yan cümlede modal fiil (will) mastardan sonra, en sonda.
+  block: 0
+- id: e12-3
+  prompt: Welcher Satz hat die richtige Wortstellung?
+  options:
+  - id: a
+    text: Weil keine Zeit ich habe, kann ich nicht kommen.
+  - id: b
+    text: Weil ich keine Zeit habe, kann ich nicht kommen.
+  - id: c
+    text: Weil ich keine Zeit habe, kann ich kommen nicht.
+  answer: b
+  explanation: Yan cümle başta → ana cümle "kann" ile başlar; mastar "kommen" sonda.
+  block: 0
+meta:
+  authors:
+  - Emir
+  origin: content_team
+  review_status: draft
+  created_at: '2026-12-13'
+  source: content-inbox/emir/Emir - Dilbilgisi - A2_3.docx · Alıştırma 12

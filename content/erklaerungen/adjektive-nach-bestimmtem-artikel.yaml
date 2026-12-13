@@ -1,0 +1,81 @@
+schema_version: 1
+id: adjektive-nach-bestimmtem-artikel
+title: Adjektive nach der, die, das
+level: A2
+category: grammatik
+summary: 'Nach dem bestimmten Artikel hat das Adjektiv nur zwei Endungen: -e oder -en.'
+topics:
+- adjektivdeklination
+- adjektive
+- bestimmter artikel
+related_tasks: []
+blocks:
+- type: hinweis_tr
+  text: 'Belirli artikelden (der, die, das) sonra sıfat iki ek alır: -e veya -en. Nominativ tekil → -e (der rote
+    Pullover, die rote Jacke, das rote Kleid). Akkusativ: eril → -en (den roten Pullover), dişil ve nötr → -e. Çoğul
+    ve Dativ → her zaman -en (die roten Schuhe, mit dem roten Schal).'
+- type: example
+  text: Der blaue Pullover kostet 30 Euro.
+  highlight:
+  - blaue
+  note: 'der + eril Nominativ → -e: der blaue Pullover.'
+- type: example
+  text: Ich nehme den schwarzen Mantel.
+  highlight:
+  - schwarzen
+  note: den + eril Akkusativ → -en.
+- type: example
+  text: Die neuen Schuhe gefallen mir sehr.
+  highlight:
+  - neuen
+  note: 'Çoğul → -en: die neuen Schuhe.'
+check:
+- id: e16-1
+  prompt: Wie findest du das ___ Kleid?
+  options:
+  - id: a
+    text: grüne
+  - id: b
+    text: grünen
+  - id: c
+    text: grüner
+  - id: d
+    text: grünes
+  answer: a
+  explanation: das + nötr Akkusativ → -e.
+  block: 0
+- id: e16-2
+  prompt: Ich suche eine Hose zu der ___ Jacke.
+  options:
+  - id: a
+    text: braune
+  - id: b
+    text: braunen
+  - id: c
+    text: brauner
+  - id: d
+    text: braun
+  answer: b
+  explanation: 'zu + Dativ → -en: zu der braunen Jacke.'
+  block: 0
+- id: e16-3
+  prompt: Die ___ Bluse ist leider zu klein.
+  options:
+  - id: a
+    text: weißen
+  - id: b
+    text: weiß
+  - id: c
+    text: weiße
+  - id: d
+    text: weißes
+  answer: c
+  explanation: die + dişil Nominativ → -e.
+  block: 0
+meta:
+  authors:
+  - Emir
+  origin: content_team
+  review_status: draft
+  created_at: '2026-12-13'
+  source: content-inbox/emir/Emir - Dilbilgisi - A2_3.docx · Alıştırma 16

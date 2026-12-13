@@ -1,0 +1,99 @@
+schema_version: 1
+id: perfekt
+title: Perfekt mit haben oder sein
+level: A2
+category: grammatik
+summary: Das Perfekt bilden Sie mit haben oder sein und dem Partizip II am Satzende. Verben der Bewegung und der
+  Veränderung stehen mit sein.
+topics:
+- perfekt
+- partizip ii
+- vergangenheit
+- haben
+- sein
+related_tasks: []
+blocks:
+- type: hinweis_tr
+  text: 'Perfekt = haben/sein + Partizip II (fiil sonda). Yer değiştirme (gehen, fahren, fliegen, kommen), durum
+    değişikliği (aufstehen, einschlafen) ve bleiben, sein, passieren "sein" ile; diğer fiillerin çoğu "haben" ile
+    kurulur. Güçlü fiillerin (starke Verben) Partizip II''si -en ile biter: trinken → getrunken. Karma fiiller (gemischte
+    Verben) ise -t alır: bringen → gebracht, denken → gedacht, kennen → gekannt.'
+- type: example
+  text: Letzten Sommer sind wir nach Spanien geflogen.
+  highlight:
+  - sind
+  note: fliegen yer değiştirme fiili → sein; özne "wir" → sind.
+- type: example
+  text: Ich habe im Hotel sehr gut geschlafen.
+  highlight:
+  - habe
+  note: schlafen yer değiştirmez → haben; "ich" → habe.
+- type: example
+  text: Am Sonntag sind meine Eltern im Hotel geblieben.
+  highlight:
+  - sind
+  note: bleiben her zaman "sein" ile; özne çoğul → sind.
+check:
+- id: e9-1
+  prompt: Was ___ du in Madrid gesehen?
+  options:
+  - id: a
+    text: bist
+  - id: b
+    text: hat
+  - id: c
+    text: hast
+  - id: d
+    text: ist
+  answer: c
+  explanation: sehen → haben; "du" → hast.
+  block: 0
+- id: e9-2
+  prompt: Der Zug ___ pünktlich angekommen.
+  options:
+  - id: a
+    text: hat
+  - id: b
+    text: ist
+  - id: c
+    text: haben
+  - id: d
+    text: sind
+  answer: b
+  explanation: ankommen yer değiştirme → sein; özne tekil → ist.
+  block: 0
+- id: e9-3
+  prompt: Wann ___ ihr heute aufgestanden?
+  options:
+  - id: a
+    text: seid
+  - id: b
+    text: habt
+  - id: c
+    text: sind
+  - id: d
+    text: hat
+  answer: a
+  explanation: aufstehen durum değişikliği → sein; "ihr" → seid.
+  block: 0
+- id: e9-4
+  prompt: Ich habe am Bahnhof einen Kaffee ___.
+  options:
+  - id: a
+    text: getrinkt
+  - id: b
+    text: trinkt
+  - id: c
+    text: getrunken
+  - id: d
+    text: getrinken
+  answer: c
+  explanation: 'trinken düzensiz fiil → Partizip II: getrunken.'
+  block: 0
+meta:
+  authors:
+  - Emir
+  origin: content_team
+  review_status: draft
+  created_at: '2026-12-13'
+  source: content-inbox/emir/Emir - Dilbilgisi - A2_3.docx · Alıştırma 9

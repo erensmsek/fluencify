@@ -1,96 +1,232 @@
 schema_version: 1
 id: konnektoren
-title: "Konnektoren: Sätze logisch verbinden"
+title: 'Konnektoren: Sätze logisch verbinden'
 level: B1
 category: akademisch
-summary: "Mit Konnektoren zeigen Sie, wie zwei Gedanken zusammenhängen: Grund, Gegensatz, Folge oder Bedingung. Achten Sie dabei auf die Stellung des Verbs."
-topics: [konnektoren, nebensatz, satzbau, weil, obwohl, deshalb, trotzdem]
-related_tasks: [ex-gap-select, les1-0001]
+summary: 'Mit Konnektoren zeigen Sie, wie zwei Gedanken zusammenhängen: Grund, Gegensatz, Folge oder Bedingung.
+  Achten Sie dabei auf die Stellung des Verbs.'
+topics:
+- deshalb
+- konnektoren
+- nebensatz
+- obwohl
+- satzbau
+- satzstellung
+- trotzdem
+- weil
+related_tasks:
+- ex-gap-select
+- les1-0001
 blocks:
-  - type: text
-    text: "Ein Text wirkt erst dann klar, wenn die Leserin oder der Leser versteht, **wie** die Sätze zusammenhängen. Dafür gibt es Konnektoren. Sie unterscheiden sich nicht nur in der Bedeutung, sondern auch darin, **wo das Verb steht**."
-  - type: table
-    caption: "Drei Gruppen von Konnektoren"
-    header: ["Gruppe", "Beispiele", "Stellung des Verbs"]
-    rows:
-      - ["Konjunktionen (Position 0)", "und, aber, oder, denn, sondern", "Verb auf Position 2, wie im Hauptsatz"]
-      - ["Subjunktionen (Nebensatz)", "weil, obwohl, dass, wenn, damit", "Verb am Ende des Satzes"]
-      - ["Adverbien (Position 1)", "deshalb, trotzdem, außerdem, dagegen", "Verb direkt danach, dann das Subjekt"]
-  - type: example
-    text: "Viele Studierende arbeiten neben dem Studium, weil die Mieten stark gestiegen sind."
-    highlight: ["weil", "sind"]
-    note: "weil leitet einen Nebensatz ein: Das konjugierte Verb steht am Ende."
-  - type: example
-    text: "Die Mieten sind stark gestiegen. Deshalb arbeiten viele Studierende neben dem Studium."
-    highlight: ["Deshalb arbeiten"]
-    note: "deshalb steht auf Position 1, das Verb folgt sofort."
-  - type: example
-    text: "Die Bibliothek ist bis Mitternacht geöffnet, denn viele lernen abends."
-    highlight: ["denn viele lernen"]
-    note: "denn ändert die Wortstellung nicht."
-  - type: table
-    caption: "Was drückt der Konnektor aus?"
-    header: ["Bedeutung", "Nebensatz", "Adverb"]
-    rows:
-      - ["Grund", "weil, da", "deshalb, daher"]
-      - ["Gegensatz / Einschränkung", "obwohl", "trotzdem, dennoch"]
-      - ["Folge", "sodass", "folglich, also"]
-      - ["Bedingung", "wenn, falls", "sonst"]
-  - type: merke
-    title: "Merke"
-    text: "weil + Grund im Nebensatz, deshalb + Folge im Hauptsatz. Beide verbinden dieselben Gedanken, aber aus verschiedenen Richtungen."
-  - type: fehler
-    wrong: "Ich lerne heute in der Bibliothek, weil ist es zu Hause zu laut."
-    right: "Ich lerne heute in der Bibliothek, weil es zu Hause zu laut ist."
-    note: "Nach weil steht das Verb am Ende."
-  - type: fehler
-    wrong: "Es regnet. Trotzdem wir gehen spazieren."
-    right: "Es regnet. Trotzdem gehen wir spazieren."
-    note: "trotzdem besetzt Position 1, danach kommt sofort das Verb."
-  - type: text
-    text: "**Tipp für den TestDaF:** In Lese- und Hörtexten zeigen Konnektoren oft die Antwort an. Nach **aber**, **jedoch** oder **dagegen** kommt häufig die eigentliche Meinung der Person."
+- type: hinweis_tr
+  text: 'Cümleyi başlatan bağlayıcılara göre üç düzen ayırt edilir. (1) Position 0: aber, denn, und, oder, sondern
+    pozisyon sayılmaz; ardından normal V2 düzeni gelir. Özne başta olmak zorunda değildir: …, aber heute arbeite
+    ich. (2) Zarf (Adverb): deshalb, trotzdem, dann baştaysa 1. pozisyonu doldurur; çekimli fiil hemen ardından
+    gelir: Deshalb bleibe ich zu Hause. Ortada da bulunabilir: Ich bleibe deshalb zu Hause. (3) Yan cümle bağlacı
+    (Subjunktion): weil, obwohl, dass, wenn ile çekimli fiil sona gider: …, weil ich krank bin.'
+- type: text
+  text: Ein Text wirkt erst dann klar, wenn die Leserin oder der Leser versteht, **wie** die Sätze zusammenhängen.
+    Dafür gibt es Konnektoren. Sie unterscheiden sich nicht nur in der Bedeutung, sondern auch darin, **wo das Verb
+    steht**.
+- type: table
+  caption: Drei Gruppen von Konnektoren
+  header:
+  - Gruppe
+  - Beispiele
+  - Stellung des Verbs
+  rows:
+  - - Konjunktionen (Position 0)
+    - und, aber, oder, denn, sondern
+    - Verb auf Position 2, wie im Hauptsatz
+  - - Subjunktionen (Nebensatz)
+    - weil, obwohl, dass, wenn, damit
+    - Verb am Ende des Satzes
+  - - Adverbien (Position 1)
+    - deshalb, trotzdem, außerdem, dagegen
+    - Verb direkt danach, dann das Subjekt
+- type: example
+  text: Viele Studierende arbeiten neben dem Studium, weil die Mieten stark gestiegen sind.
+  highlight:
+  - weil
+  - sind
+  note: 'weil leitet einen Nebensatz ein: Das konjugierte Verb steht am Ende.'
+- type: example
+  text: Die Mieten sind stark gestiegen. Deshalb arbeiten viele Studierende neben dem Studium.
+  highlight:
+  - Deshalb arbeiten
+  note: deshalb steht auf Position 1, das Verb folgt sofort.
+- type: example
+  text: Die Bibliothek ist bis Mitternacht geöffnet, denn viele lernen abends.
+  highlight:
+  - denn viele lernen
+  note: denn ändert die Wortstellung nicht.
+- type: table
+  caption: Was drückt der Konnektor aus?
+  header:
+  - Bedeutung
+  - Nebensatz
+  - Adverb
+  rows:
+  - - Grund
+    - weil, da
+    - deshalb, daher
+  - - Gegensatz / Einschränkung
+    - obwohl
+    - trotzdem, dennoch
+  - - Folge
+    - sodass
+    - folglich, also
+  - - Bedingung
+    - wenn, falls
+    - sonst
+- type: merke
+  title: Merke
+  text: weil + Grund im Nebensatz, deshalb + Folge im Hauptsatz. Beide verbinden dieselben Gedanken, aber aus verschiedenen
+    Richtungen.
+- type: fehler
+  wrong: Ich lerne heute in der Bibliothek, weil ist es zu Hause zu laut.
+  right: Ich lerne heute in der Bibliothek, weil es zu Hause zu laut ist.
+  note: Nach weil steht das Verb am Ende.
+- type: fehler
+  wrong: Es regnet. Trotzdem wir gehen spazieren.
+  right: Es regnet. Trotzdem gehen wir spazieren.
+  note: trotzdem besetzt Position 1, danach kommt sofort das Verb.
+- type: text
+  text: '**Tipp für den TestDaF:** In Lese- und Hörtexten zeigen Konnektoren oft die Antwort an. Nach **aber**,
+    **jedoch** oder **dagegen** kommt häufig die eigentliche Meinung der Person.'
+- type: table
+  caption: null
+  header:
+  - Wort
+  - Gruppe
+  rows:
+  - - aber
+    - Position 0 (normale V2-Stellung)
+  - - denn
+    - Position 0 (normale V2-Stellung)
+  - - sondern
+    - Position 0 (normale V2-Stellung)
+  - - deshalb
+    - Verb direkt danach
+- type: hinweis_tr
+  text: aber, denn, sondern pozisyon saymaz; sonraki cümlede çekimli fiil 2. pozisyondadır (…, aber heute arbeite
+    ich). deshalb, trotzdem, dann baştaysa fiil hemen ardından gelir (Trotzdem gehe ich). Ortada da kullanılabilir
+    (Ich gehe trotzdem). weil ve obwohl yan cümle kurar; çekimli fiil sona gider (…, obwohl es regnet).
 check:
-  - id: k1
-    prompt: "Der Kurs fällt aus, ___ die Dozentin krank ist."
-    options:
-      - {id: a, text: "deshalb"}
-      - {id: b, text: "weil"}
-      - {id: c, text: "trotzdem"}
-      - {id: d, text: "denn"}
-    answer: b
-    explanation: "Das Verb (ist) steht am Ende. Das passt nur zu einer Subjunktion wie weil."
-    block: 1
-  - id: k2
-    prompt: "Welcher Satz ist richtig?"
-    options:
-      - {id: a, text: "Die Prüfung war schwer. Trotzdem ich habe bestanden."}
-      - {id: b, text: "Die Prüfung war schwer. Trotzdem habe ich bestanden."}
-      - {id: c, text: "Die Prüfung war schwer, trotzdem ich bestanden habe."}
-    answer: b
-    explanation: "trotzdem steht auf Position 1; das konjugierte Verb (habe) folgt direkt."
-    block: 8
-  - id: k3
-    prompt: "Die Mensa ist günstig. ___ essen dort viele Studierende."
-    options:
-      - {id: a, text: "Deshalb"}
-      - {id: b, text: "Obwohl"}
-      - {id: c, text: "Weil"}
-      - {id: d, text: "Denn"}
-    answer: a
-    explanation: "Gesucht ist eine Folge, und das Verb (essen) steht direkt danach: deshalb."
-    block: 5
-  - id: k4
-    prompt: "___ es draußen kalt war, saßen wir auf der Terrasse."
-    options:
-      - {id: a, text: "Weil"}
-      - {id: b, text: "Deshalb"}
-      - {id: c, text: "Obwohl"}
-      - {id: d, text: "Sodass"}
-    answer: c
-    explanation: "Kälte und Terrasse passen eigentlich nicht zusammen: Das ist ein Gegensatz, also obwohl."
-    block: 5
+- id: k1
+  prompt: Der Kurs fällt aus, ___ die Dozentin krank ist.
+  options:
+  - id: a
+    text: deshalb
+  - id: b
+    text: weil
+  - id: c
+    text: trotzdem
+  - id: d
+    text: denn
+  answer: b
+  explanation: Das Verb (ist) steht am Ende. Das passt nur zu einer Subjunktion wie weil.
+  block: 2
+- id: k2
+  prompt: Welcher Satz ist richtig?
+  options:
+  - id: a
+    text: Die Prüfung war schwer. Trotzdem ich habe bestanden.
+  - id: b
+    text: Die Prüfung war schwer. Trotzdem habe ich bestanden.
+  - id: c
+    text: Die Prüfung war schwer, trotzdem ich bestanden habe.
+  answer: b
+  explanation: trotzdem steht auf Position 1; das konjugierte Verb (habe) folgt direkt.
+  block: 9
+- id: k3
+  prompt: Die Mensa ist günstig. ___ essen dort viele Studierende.
+  options:
+  - id: a
+    text: Deshalb
+  - id: b
+    text: Obwohl
+  - id: c
+    text: Weil
+  - id: d
+    text: Denn
+  answer: a
+  explanation: 'Gesucht ist eine Folge, und das Verb (essen) steht direkt danach: deshalb.'
+  block: 6
+- id: k4
+  prompt: ___ es draußen kalt war, saßen wir auf der Terrasse.
+  options:
+  - id: a
+    text: Weil
+  - id: b
+    text: Deshalb
+  - id: c
+    text: Obwohl
+  - id: d
+    text: Sodass
+  answer: c
+  explanation: 'Kälte und Terrasse passen eigentlich nicht zusammen: Das ist ein Gegensatz, also obwohl.'
+  block: 6
+- id: e22-1
+  prompt: Wohin gehört „trotzdem“?
+  options:
+  - id: a
+    text: Position 0 (normale V2-Stellung)
+  - id: b
+    text: Verb direkt danach
+  - id: c
+    text: Verb am Ende
+  answer: b
+  explanation: aber, denn, sondern pozisyon saymaz; sonraki cümlede çekimli fiil 2. pozisyondadır (…, aber heute
+    arbeite ich). deshalb, trotzdem, dann baştaysa fiil hemen ardından gelir (Trotzdem gehe ich). Ortada da kullanılabilir
+    (Ich gehe trotzdem). weil ve obwohl yan cümle kurar; çekimli fiil sona gider (…, obwohl es regnet).
+  block: 12
+- id: e22-2
+  prompt: Wohin gehört „dann“?
+  options:
+  - id: a
+    text: Position 0 (normale V2-Stellung)
+  - id: b
+    text: Verb direkt danach
+  - id: c
+    text: Verb am Ende
+  answer: b
+  explanation: aber, denn, sondern pozisyon saymaz; sonraki cümlede çekimli fiil 2. pozisyondadır (…, aber heute
+    arbeite ich). deshalb, trotzdem, dann baştaysa fiil hemen ardından gelir (Trotzdem gehe ich). Ortada da kullanılabilir
+    (Ich gehe trotzdem). weil ve obwohl yan cümle kurar; çekimli fiil sona gider (…, obwohl es regnet).
+  block: 12
+- id: e22-3
+  prompt: Wohin gehört „weil“?
+  options:
+  - id: a
+    text: Position 0 (normale V2-Stellung)
+  - id: b
+    text: Verb direkt danach
+  - id: c
+    text: Verb am Ende
+  answer: c
+  explanation: aber, denn, sondern pozisyon saymaz; sonraki cümlede çekimli fiil 2. pozisyondadır (…, aber heute
+    arbeite ich). deshalb, trotzdem, dann baştaysa fiil hemen ardından gelir (Trotzdem gehe ich). Ortada da kullanılabilir
+    (Ich gehe trotzdem). weil ve obwohl yan cümle kurar; çekimli fiil sona gider (…, obwohl es regnet).
+  block: 12
+- id: e22-4
+  prompt: Wohin gehört „obwohl“?
+  options:
+  - id: a
+    text: Position 0 (normale V2-Stellung)
+  - id: b
+    text: Verb direkt danach
+  - id: c
+    text: Verb am Ende
+  answer: c
+  explanation: aber, denn, sondern pozisyon saymaz; sonraki cümlede çekimli fiil 2. pozisyondadır (…, aber heute
+    arbeite ich). deshalb, trotzdem, dann baştaysa fiil hemen ardından gelir (Trotzdem gehe ich). Ortada da kullanılabilir
+    (Ich gehe trotzdem). weil ve obwohl yan cümle kurar; çekimli fiil sona gider (…, obwohl es regnet).
+  block: 12
 meta:
-  authors: [Emir]
+  authors:
+  - Emir
   origin: content_team
   review_status: draft
   created_at: 2026-12-13
+  source: content-inbox/emir/Emir - Dilbilgisi - B1_3.docx · Alıştırma 22

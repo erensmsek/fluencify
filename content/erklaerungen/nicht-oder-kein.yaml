@@ -1,0 +1,82 @@
+schema_version: 1
+id: nicht-oder-kein
+title: 'Verneinung: nicht oder kein?'
+level: A1
+category: grammatik
+summary: kein verneint Nomen ohne Artikel oder mit ein. nicht verneint Verben, Adjektive, Adverbien und Nomen mit
+  bestimmtem Artikel.
+topics:
+- negation
+- nicht
+- kein
+related_tasks: []
+blocks:
+- type: hinweis_tr
+  text: '"kein" belirsiz artikelli (ein) ya da artikelsiz isimleri olumsuz yapar ve ein gibi çekilir: Ich habe keinen
+    Hunger. Wir haben keine Zeit. "nicht" fiili, sıfatı, zarfı ya da belirli artikelli ismi olumsuz yapar: Ich trinke
+    nicht gern Kaffee. Der Tee ist nicht heiß.'
+- type: example
+  text: Im Café bestelle ich einen Tee, aber keinen Zucker.
+  highlight:
+  - keinen
+  note: der Zucker eril, Akkusativ (bestellen) → keinen.
+- type: example
+  text: Mein Freund trinkt nicht gern Tee, er nimmt eine Cola.
+  highlight:
+  - nicht
+  note: Fiil (trinkt gern) olumsuz yapılıyor → nicht.
+- type: example
+  text: Der Kuchen ist leider nicht frisch.
+  highlight:
+  - nicht
+  note: Sıfat (frisch) olumsuz yapılıyor → nicht.
+check:
+- id: e8-1
+  prompt: Haben Sie noch Brötchen? – Nein, heute haben wir ___ Brötchen mehr.
+  options:
+  - id: a
+    text: kein
+  - id: b
+    text: keine
+  - id: c
+    text: nicht
+  - id: d
+    text: keinen
+  answer: b
+  explanation: Artikelsiz çoğul isim (Brötchen) → keine.
+  block: 0
+- id: e8-2
+  prompt: Wir haben auch ___ Zeit, wir müssen gleich gehen.
+  options:
+  - id: a
+    text: keine
+  - id: b
+    text: kein
+  - id: c
+    text: nicht
+  - id: d
+    text: keinen
+  answer: a
+  explanation: die Zeit dişil, artikelsiz → keine.
+  block: 0
+- id: e8-3
+  prompt: Ich möchte bezahlen, aber ich habe ___ Bargeld.
+  options:
+  - id: a
+    text: keine
+  - id: b
+    text: keinen
+  - id: c
+    text: nicht
+  - id: d
+    text: kein
+  answer: d
+  explanation: das Bargeld nötr, artikelsiz → kein.
+  block: 0
+meta:
+  authors:
+  - Emir
+  origin: content_team
+  review_status: draft
+  created_at: '2026-12-13'
+  source: content-inbox/emir/Emir - Dilbilgisi - A1_3.docx · Alıştırma 8

@@ -76,8 +76,15 @@ class FehlerBlock(_Model):
     note: str | None = None
 
 
+class HinweisTrBlock(_Model):
+    """İçerik ekibinin Türkçe konu anlatımı (P22-T02 `hinweis_tr`); arayüzde ayrı kutuda."""
+
+    type: Literal["hinweis_tr"]
+    text: str = Field(min_length=1)
+
+
 Block = Annotated[
-    TextBlock | TableBlock | ExampleBlock | MerkeBlock | FehlerBlock,
+    TextBlock | TableBlock | ExampleBlock | MerkeBlock | FehlerBlock | HinweisTrBlock,
     Field(discriminator="type"),
 ]
 
@@ -113,6 +120,7 @@ class Meta(_Model):
     origin: str
     review_status: str
     created_at: date | None = None
+    source: str | None = None  # ör. "content-inbox/emir/… · Alıştırma 3"
 
 
 class Erklaerung(_Model):
@@ -125,7 +133,7 @@ class Erklaerung(_Model):
     topics: list[str] = Field(default_factory=list)
     related_tasks: list[str] = Field(default_factory=list)  # "Jetzt üben" bağlantıları
     blocks: list[Block] = Field(min_length=1)
-    check: list[CheckItem] = Field(min_length=3, max_length=5)
+    check: list[CheckItem] = Field(min_length=3, max_length=8)
     meta: Meta
 
     @model_validator(mode="after")

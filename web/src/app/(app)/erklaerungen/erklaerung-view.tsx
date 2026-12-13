@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, CheckCircle2, Lightbulb, XCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Languages, Lightbulb, XCircle } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -138,6 +138,19 @@ function BlockView({ block }: { block: Block }) {
           <div className="flex flex-col gap-1">
             <p className="font-heading font-semibold">{block.title ?? t("detail.merke")}</p>
             <p>
+              <Rich segments={parseBold(block.text)} />
+            </p>
+          </div>
+        </aside>
+      );
+    case "hinweis_tr":
+      // İçerik ekibinin Türkçe konu anlatımı: metin Türkçe olduğu için lang="tr".
+      return (
+        <aside className="flex gap-3 rounded-xl bg-subtle px-5 py-4 ring-1 ring-border" aria-label={t("detail.hinweisTr")}>
+          <Languages aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
+          <div className="flex flex-col gap-1">
+            <p className="text-xs font-semibold tracking-[0.08em] text-muted-foreground uppercase">{t("detail.hinweisTr")}</p>
+            <p lang="tr">
               <Rich segments={parseBold(block.text)} />
             </p>
           </div>

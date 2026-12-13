@@ -40,7 +40,7 @@ class CheckAnswer(BaseModel):
 
 
 class CheckIn(BaseModel):
-    answers: list[CheckAnswer] = Field(min_length=1, max_length=10)
+    answers: list[CheckAnswer] = Field(min_length=1, max_length=8)
 
 
 class CheckResult(BaseModel):

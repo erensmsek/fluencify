@@ -11,7 +11,7 @@ def test_content_files_are_valid():
     docs = load_all(content_dir())
     assert {d.id for d in docs} >= {"konnektoren", "passiv", "grafik-beschreiben"}
     for d in docs:
-        assert 3 <= len(d.check) <= 5
+        assert 3 <= len(d.check) <= 8
         assert d.meta.authors
 
 

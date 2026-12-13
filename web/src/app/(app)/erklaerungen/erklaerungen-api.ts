@@ -25,7 +25,8 @@ export type Block =
   | { type: "table"; caption: string | null; header: string[]; rows: string[][] }
   | { type: "example"; text: string; highlight: string[]; note: string | null }
   | { type: "merke"; title: string | null; text: string }
-  | { type: "fehler"; wrong: string; right: string; note: string | null };
+  | { type: "fehler"; wrong: string; right: string; note: string | null }
+  | { type: "hinweis_tr"; text: string };
 
 export type CheckQuestion = { id: string; prompt: string; options: { id: string; text: string }[] };
 
