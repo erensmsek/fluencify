@@ -1,0 +1,220 @@
+# Automatisch erzeugt aus content-inbox/mert/Mert – Kelime kartları – A2 Freizeit und Reisen.md (app/cards/import_inbox.py)
+id: a2-freizeit-reisen
+title: Freizeit und Reisen
+level: A2
+topics:
+- freizeit
+- reisen
+position: 30
+meta:
+  author: Mert Mirzaoğlu
+  review_status: format_reviewed
+  source: content-inbox/mert/Mert – Kelime kartları – A2 Freizeit und Reisen.md
+sections:
+- title: Freizeit
+  tip_tr: null
+  cards:
+  - n: 1
+    word: Freizeit
+    article: die
+    plural: null
+    pos: Nomen
+    definition: die Zeit, in der man nicht arbeiten oder lernen muss
+    example: In meiner Freizeit spiele ich Gitarre.
+    translation_tr: boş zaman
+  - n: 2
+    word: Hobby
+    article: das
+    plural: die Hobbys
+    pos: Nomen
+    definition: etwas, das man in der Freizeit gern macht
+    example: Mein Hobby ist Fotografieren.
+    translation_tr: hobi
+  - n: 3
+    word: Verein
+    article: der
+    plural: die Vereine
+    pos: Nomen
+    definition: eine Gruppe von Menschen mit einem gemeinsamen Hobby, zum Beispiel Sport
+    example: Ich spiele im Verein Fußball.
+    translation_tr: kulüp, dernek
+  - n: 4
+    word: Ausflug
+    article: der
+    plural: die Ausflüge
+    pos: Nomen
+    definition: eine kurze Fahrt an einen schönen Ort, meistens für einen Tag
+    example: Am Sonntag machen wir einen Ausflug an den See.
+    translation_tr: günübirlik gezi
+  - n: 5
+    word: Konzert
+    article: das
+    plural: die Konzerte
+    pos: Nomen
+    definition: Musiker spielen live vor Publikum
+    example: Gestern war ich auf einem Konzert.
+    translation_tr: konser
+  - n: 6
+    word: Ausstellung
+    article: die
+    plural: die Ausstellungen
+    pos: Nomen
+    definition: Bilder oder Objekte, die man zum Beispiel im Museum ansehen kann
+    example: Die Ausstellung im Museum war sehr interessant.
+    translation_tr: sergi
+  - n: 7
+    word: sich treffen
+    article: null
+    plural: null
+    pos: Verb (reflexiv)
+    definition: zusammenkommen, sich sehen
+    example: Wir treffen uns um sieben vor dem Kino.
+    translation_tr: buluşmak
+  - n: 8
+    word: sich interessieren für
+    article: null
+    plural: null
+    pos: Verb (reflexiv)
+    definition: etwas spannend finden
+    example: Ich interessiere mich für Kunst.
+    translation_tr: ilgilenmek
+  - n: 9
+    word: wandern
+    article: null
+    plural: null
+    pos: Verb
+    definition: lange zu Fuß in der Natur gehen
+    example: Im Sommer wandern wir in den Bergen.
+    translation_tr: doğa yürüyüşü yapmak
+  - n: 10
+    word: Spaß machen
+    article: null
+    plural: null
+    pos: Ausdruck
+    definition: Freude bringen
+    example: Tanzen macht mir viel Spaß.
+    translation_tr: keyif vermek, eğlenceli olmak
+- title: Reisen
+  tip_tr: 'Yer değiştirme anlatan fiiller Perfekt''te "sein" alır: Ich bin angekommen, der Zug ist abgefahren,
+    wir sind umgestiegen, wir sind gewandert.'
+  cards:
+  - n: 11
+    word: Reise
+    article: die
+    plural: die Reisen
+    pos: Nomen
+    definition: eine Fahrt an einen anderen Ort, oft für mehrere Tage
+    example: Die Reise nach Italien war wunderschön.
+    translation_tr: seyahat
+  - n: 12
+    word: Urlaub
+    article: der
+    plural: die Urlaube
+    pos: Nomen
+    definition: freie Tage, an denen man nicht arbeitet und oft verreist
+    example: Im August mache ich zwei Wochen Urlaub.
+    translation_tr: tatil, izin
+  - n: 13
+    word: Fahrkarte
+    article: die
+    plural: die Fahrkarten
+    pos: Nomen
+    definition: ein Ticket für Bus oder Bahn
+    example: Die Fahrkarte kaufe ich am Automaten.
+    translation_tr: bilet
+  - n: 14
+    word: Bahnhof
+    article: der
+    plural: die Bahnhöfe
+    pos: Nomen
+    definition: dort fahren die Züge ab und kommen an
+    example: Wir treffen uns am Bahnhof.
+    translation_tr: tren istasyonu
+  - n: 15
+    word: Flughafen
+    article: der
+    plural: die Flughäfen
+    pos: Nomen
+    definition: dort starten und landen Flugzeuge
+    example: Der Flughafen liegt 20 Kilometer außerhalb der Stadt.
+    translation_tr: havalimanı
+  - n: 16
+    word: Gepäck
+    article: das
+    plural: null
+    pos: Nomen
+    definition: Koffer und Taschen, die man auf eine Reise mitnimmt
+    example: Mein Gepäck ist sehr schwer.
+    translation_tr: bagaj
+  - n: 17
+    word: Koffer
+    article: der
+    plural: die Koffer
+    pos: Nomen
+    definition: eine große Tasche mit Griff, oft mit Rollen, für Kleidung auf Reisen
+    example: Heute Abend packe ich meinen Koffer.
+    translation_tr: bavul
+  - n: 18
+    word: Unterkunft
+    article: die
+    plural: die Unterkünfte
+    pos: Nomen
+    definition: ein Ort zum Schlafen auf einer Reise, zum Beispiel ein Hotel
+    example: Wir suchen eine günstige Unterkunft.
+    translation_tr: konaklama yeri
+  - n: 19
+    word: Reservierung
+    article: die
+    plural: die Reservierungen
+    pos: Nomen
+    definition: man bestellt vorher ein Zimmer oder einen Tisch
+    example: Ich habe eine Reservierung für zwei Nächte.
+    translation_tr: rezervasyon
+  - n: 20
+    word: Sehenswürdigkeit
+    article: die
+    plural: die Sehenswürdigkeiten
+    pos: Nomen
+    definition: ein bekannter Ort, den Touristen gern besuchen
+    example: Der Kölner Dom ist eine berühmte Sehenswürdigkeit.
+    translation_tr: görülmeye değer yer
+  - n: 21
+    word: abfahren
+    article: null
+    plural: null
+    pos: Verb (trennbar)
+    definition: einen Ort mit Zug, Bus oder Auto verlassen
+    example: Der Zug fährt um 9:15 Uhr ab.
+    translation_tr: kalkmak, yola çıkmak
+  - n: 22
+    word: ankommen
+    article: null
+    plural: null
+    pos: Verb (trennbar)
+    definition: nach einer Fahrt an einem Ort sein
+    example: Wann kommen wir in Hamburg an?
+    translation_tr: varmak
+  - n: 23
+    word: umsteigen
+    article: null
+    plural: null
+    pos: Verb (trennbar)
+    definition: von einem Zug oder Bus in einen anderen gehen
+    example: In Frankfurt müssen Sie umsteigen.
+    translation_tr: aktarma yapmak
+  - n: 24
+    word: buchen
+    article: null
+    plural: null
+    pos: Verb
+    definition: eine Reise, einen Flug oder ein Hotel fest bestellen
+    example: Ich habe den Flug online gebucht.
+    translation_tr: rezervasyon yapmak, ayırtmak
+  - n: 25
+    word: verspätet
+    article: null
+    plural: null
+    pos: Adjektiv
+    definition: später als geplant
+    example: Der Zug ist zehn Minuten verspätet.
+    translation_tr: gecikmeli

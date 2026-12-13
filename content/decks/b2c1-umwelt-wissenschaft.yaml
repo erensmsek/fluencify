@@ -1,0 +1,221 @@
+# Automatisch erzeugt aus content-inbox/mert/Mert – Kelime kartları – B2-C1 Umwelt und Wissenschaft.md (app/cards/import_inbox.py)
+id: b2c1-umwelt-wissenschaft
+title: Umwelt und Wissenschaft
+level: B2
+level_to: C1
+topics:
+- umwelt
+- forschung
+position: 60
+meta:
+  author: Mert Mirzaoğlu
+  review_status: format_reviewed
+  source: content-inbox/mert/Mert – Kelime kartları – B2-C1 Umwelt und Wissenschaft.md
+sections:
+- title: Umwelt
+  tip_tr: null
+  cards:
+  - n: 1
+    word: Klimawandel
+    article: der
+    plural: null
+    pos: Nomen
+    definition: die langfristige Veränderung des Klimas auf der Erde
+    example: Der Klimawandel betrifft alle Länder der Welt.
+    translation_tr: iklim değişikliği
+  - n: 2
+    word: Treibhausgas
+    article: das
+    plural: die Treibhausgase
+    pos: Nomen
+    definition: ein Gas wie CO₂, das die Erde wärmer macht
+    example: Der Verkehr verursacht große Mengen an Treibhausgasen.
+    translation_tr: sera gazı
+  - n: 3
+    word: Emission
+    article: die
+    plural: die Emissionen
+    pos: Nomen
+    definition: Stoffe, die in die Luft abgegeben werden
+    example: Die Emissionen sollen bis 2030 deutlich sinken.
+    translation_tr: emisyon, salım
+  - n: 4
+    word: erneuerbare Energie
+    article: die
+    plural: die erneuerbaren Energien
+    pos: Nomen
+    definition: Energie aus Sonne, Wind oder Wasser, die nicht ausgeht
+    example: Deutschland setzt immer stärker auf erneuerbare Energien.
+    translation_tr: yenilenebilir enerji
+  - n: 5
+    word: Nachhaltigkeit
+    article: die
+    plural: null
+    pos: Nomen
+    definition: ein Handeln, das die Umwelt auch für zukünftige Generationen schützt
+    example: Nachhaltigkeit spielt in vielen Unternehmen eine große Rolle.
+    translation_tr: sürdürülebilirlik
+  - n: 6
+    word: Ressource
+    article: die
+    plural: die Ressourcen
+    pos: Nomen
+    definition: Material oder Mittel, das man nutzen kann, zum Beispiel Wasser oder Öl
+    example: Wir müssen sparsamer mit unseren Ressourcen umgehen.
+    translation_tr: kaynak
+  - n: 7
+    word: Maßnahme
+    article: die
+    plural: die Maßnahmen
+    pos: Nomen
+    definition: eine Handlung, mit der man ein Ziel erreichen will
+    example: Die Regierung plant neue Maßnahmen gegen Plastikmüll.
+    translation_tr: önlem, tedbir
+  - n: 8
+    word: Herausforderung
+    article: die
+    plural: die Herausforderungen
+    pos: Nomen
+    definition: eine schwierige Aufgabe
+    example: Die Energiewende ist eine große Herausforderung.
+    translation_tr: zorluk
+  - n: 9
+    word: Gesellschaft
+    article: die
+    plural: die Gesellschaften
+    pos: Nomen
+    definition: alle Menschen, die in einem Land zusammenleben
+    example: Unsere Gesellschaft wird immer älter.
+    translation_tr: toplum
+- title: Wissenschaftliche Sprache
+  tip_tr: zunehmen, abnehmen, Anteil ve Entwicklung TestDaF'ta grafik anlatırken (SCH-2) en çok kullanılan
+    kelimelerdir. Günlük dilde zunehmen ve abnehmen "kilo almak" ve "kilo vermek" anlamına da gelir.
+  cards:
+  - n: 10
+    word: Untersuchung
+    article: die
+    plural: die Untersuchungen
+    pos: Nomen
+    definition: eine genaue wissenschaftliche Prüfung eines Themas
+    example: Eine neue Untersuchung zeigt, dass Jugendliche weniger lesen.
+    translation_tr: araştırma, inceleme
+  - n: 11
+    word: Studie
+    article: die
+    plural: die Studien
+    pos: Nomen
+    definition: eine wissenschaftliche Untersuchung mit Ergebnissen
+    example: Laut einer aktuellen Studie schlafen Studierende zu wenig.
+    translation_tr: (bilimsel) çalışma
+  - n: 12
+    word: Ergebnis
+    article: das
+    plural: die Ergebnisse
+    pos: Nomen
+    definition: das, was am Ende einer Untersuchung herauskommt
+    example: Die Ergebnisse wurden in einer Fachzeitschrift veröffentlicht.
+    translation_tr: sonuç, bulgu
+  - n: 13
+    word: Hypothese
+    article: die
+    plural: die Hypothesen
+    pos: Nomen
+    definition: eine Annahme, die man wissenschaftlich prüfen will
+    example: Die Hypothese konnte nicht bestätigt werden.
+    translation_tr: hipotez
+  - n: 14
+    word: Ursache
+    article: die
+    plural: die Ursachen
+    pos: Nomen
+    definition: der Grund, warum etwas passiert
+    example: Die Ursache des Problems ist noch unklar.
+    translation_tr: neden
+  - n: 15
+    word: Auswirkung
+    article: die
+    plural: die Auswirkungen
+    pos: Nomen
+    definition: die Folge oder der Effekt von etwas
+    example: Die Auswirkungen der Hitze sind deutlich spürbar.
+    translation_tr: etki, sonuç
+  - n: 16
+    word: Zusammenhang
+    article: der
+    plural: die Zusammenhänge
+    pos: Nomen
+    definition: eine Verbindung zwischen zwei Dingen
+    example: Es gibt einen Zusammenhang zwischen Schlaf und Lernerfolg.
+    translation_tr: ilişki, bağlantı
+  - n: 17
+    word: Anteil
+    article: der
+    plural: die Anteile
+    pos: Nomen
+    definition: ein Teil von einem Ganzen, oft in Prozent
+    example: Der Anteil der Radfahrer ist auf 15 Prozent gestiegen.
+    translation_tr: pay, oran
+  - n: 18
+    word: Entwicklung
+    article: die
+    plural: die Entwicklungen
+    pos: Nomen
+    definition: eine Veränderung über eine längere Zeit
+    example: Die Grafik zeigt die Entwicklung der Strompreise seit 2010.
+    translation_tr: gelişme, eğilim
+  - n: 19
+    word: untersuchen
+    article: null
+    plural: null
+    pos: Verb
+    definition: etwas genau prüfen, um es zu verstehen
+    example: Die Forscher untersuchen den Einfluss sozialer Medien.
+    translation_tr: incelemek, araştırmak
+  - n: 20
+    word: nachweisen
+    article: null
+    plural: null
+    pos: Verb (trennbar)
+    definition: mit Daten zeigen, dass etwas stimmt
+    example: Die Forscher konnten den Effekt eindeutig nachweisen.
+    translation_tr: kanıtlamak
+  - n: 21
+    word: beeinflussen
+    article: null
+    plural: null
+    pos: Verb
+    definition: eine Wirkung auf etwas haben
+    example: Das Wetter beeinflusst unsere Stimmung.
+    translation_tr: etkilemek
+  - n: 22
+    word: verringern
+    article: null
+    plural: null
+    pos: Verb
+    definition: kleiner oder weniger machen
+    example: Wir müssen den Energieverbrauch verringern.
+    translation_tr: azaltmak
+  - n: 23
+    word: zunehmen
+    article: null
+    plural: null
+    pos: Verb (trennbar)
+    definition: mehr werden, steigen
+    example: Die Zahl der Elektroautos nimmt stetig zu.
+    translation_tr: artmak
+  - n: 24
+    word: abnehmen
+    article: null
+    plural: null
+    pos: Verb (trennbar)
+    definition: weniger werden, sinken
+    example: Der Wasserverbrauch hat deutlich abgenommen.
+    translation_tr: azalmak
+  - n: 25
+    word: erheblich
+    article: null
+    plural: null
+    pos: Adjektiv
+    definition: sehr groß, bedeutend
+    example: Die Kosten sind erheblich gestiegen.
+    translation_tr: önemli ölçüde, ciddi

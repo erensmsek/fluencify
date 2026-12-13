@@ -12,9 +12,9 @@ F-60…F-63.
 
 ## Görevler
 
-- [ ] **P11-T01 – Veri modeli.** `decks` (sahip: sistem/öğretmen/öğrenci, görünürlük), `cards` (kelime, artikel, çoğul, tür, anlam açıklaması [Almanca tanım veya görsel], örnek cümle, ses, seviye, etiketler), `card_reviews` (kullanıcı, kart, SRS durumu). Kart içeriği YAML'dan yüklenebilir (`content/decks/`). **Kabul:** Migrasyon ve seed çalışıyor.
-- [ ] **P11-T02 – SRS algoritması.** FSRS (veya basit başlangıç için SM-2). Değerlendirme: "Nochmal / Schwer / Gut / Leicht". Günlük tekrar kuyruğu. **Kabul:** Algoritma birim testli. Panelde "Heute fällig: 23 Karten".
-- [ ] **P11-T03 – Çalışma modları.**
+- [x] **P11-T01 – Veri modeli.** *(Demo vitrini, 13.12, mert: sistem desteleri; öğretmen/öğrenci desteleri T06'da.)* `decks` (sahip: sistem/öğretmen/öğrenci, görünürlük), `cards` (kelime, artikel, çoğul, tür, anlam açıklaması [Almanca tanım veya görsel], örnek cümle, ses, seviye, etiketler), `card_reviews` (kullanıcı, kart, SRS durumu). Kart içeriği YAML'dan yüklenebilir (`content/decks/`). **Kabul:** Migrasyon ve seed çalışıyor.
+- [~] **P11-T02 – SRS algoritması.** *(Vitrin bitti: basit Leitner kutuları, "Gewusst / Nochmal". FSRS ve 4 düğmeli değerlendirme sprint dışı.)* FSRS (veya basit başlangıç için SM-2). Değerlendirme: "Nochmal / Schwer / Gut / Leicht". Günlük tekrar kuyruğu. **Kabul:** Algoritma birim testli. Panelde "Heute fällig: 23 Karten".
+- [~] **P11-T03 – Çalışma modları.** *(Vitrin bitti: "Lernen" kart çevirme. Schreiben/Zuordnen/Test sprint dışı.)*
   - **Lernen:** kartı çevirme.
   - **Schreiben:** anlamı görüp kelimeyi artikeliyle yazma; artikel hatası ayrı gösterilir.
   - **Zuordnen:** süreli eşleştirme oyunu.
@@ -37,3 +37,20 @@ F-60…F-63.
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-13 · mert (Claude) · P11 vitrini + P20 vitrini + P24-T02 (dal `mert`)
+
+**Ne yapıldı**
+- **Veri modeli (T01):** `api/app/cards/` (models, schema, seed, router, srs, demo_data). Migrasyon `0010_a5_cards.py` (`down_revision = "0009_user_goals"`): `decks`, `cards`, `card_reviews` (kullanıcı × kart, Leitner kutusu), `card_review_log` (her tekrar bir satır → "heute wiederholt" ve seri). Desteler `content/decks/*.yaml`'dan `python -m app.cards.seed` ile yüklenir (`--check` yalnızca doğrular). `docker-compose.yml` api komutuna bu seed eklendi (tek satır).
+- **Aktarım:** Mert'in 6 destesi (`content-inbox/mert/… Kelime kartları …md`) → `content/decks/` (150 kart, hepsi şemadan geçti; isimlerde artikel zorunlu). Çevirici: `python api/app/cards/import_inbox.py content-inbox/mert content/decks`. Düzeltme Markdown'da yapılıp çevirici tekrar çalıştırılır. Türkçe "Püf noktası" notları bölüm ipucu (`tip_tr`), Türkçe karşılık kartın arka yüzünde küçük gösterilir. `review_status: format_reviewed` (taslak değil, varsayılan seed'de görünür).
+- **Tekrar (T02 vitrini):** Leitner: Gewusst → bir üst kutu (1/3/7/14/30 gün), Nochmal → kutu 0, hemen tekrar sırada; oturumda 3 kart sonra yeniden gelir. 3. kutu ve üstü "gelernt".
+- **API:** `GET /api/cards/decks`, `GET /api/cards/decks/{id}`, `GET /api/cards/decks/{id}/session?limit=20`, `POST /api/cards/{card_id}/review` (`gewusst|nochmal`), `GET /api/cards/summary` (fällig, neu, heute, Serie, önerilen deste).
+- **Web:** `/karteikarten` (deste listesi), `/karteikarten/<deste>` (kelime listesi + Türkçe ipuçları), `/wiederholen` (Gewusst/Nochmal, klavye 1/2/Leertaste), `/lernen` (T03: çevir, ileri/geri, karıştır). Menüye "Karteikarten" (tek satır). Metinler `de.json` › `karteikarten`.
+- **Demo verisi (P24-T02):** `app/cards/demo_data.py` › `seed_demo(db, users)`: desteleri yükler; Deniz'e 13 güne yayılmış tekrar geçmişi (75 kart, 5 günlük seri, bugün ~29 fällig). Lena boş. Sabit tohum. `app.demo.reset` (yigithan'ın P24-T03'ü) bunu kendisi bulur.
+- `api/tests/test_demo_reset.py`: sürüm kontrolü `0009` yerine Alembic head (yigithan'ın dalındaki değişikliğin aynısı, birleşirken çakışmaz).
+
+**Test kaydı**
+- *Claude, otomatik:* `api/tests/test_cards.py` (14 test) + bütün API testleri, ruff; web lint, tsc, `npm test` (session-core, heute-core), `npm run build`. Yerel Postgres'te reset + seed_demo + Playwright: Deniz ve Lena ile panel, deste listesi, tekrar (Gewusst/Nochmal sayaçları), Lernen (375 px). Konsol temiz.
+- *Hiç test edilmedi → Eren:* Docker'da `docker compose up` (yeni seed satırı), 0010 zincirinin diğer akışlarla sıraya konması.
+
+**Sonraki pencerede:** Mert gözle kontrol eder ("Şimdi kontrol etmen gerekenler"), onay verirse `mert` dalına push + PR. Kalan P11 işleri (FSRS, diğer modlar, ses) sprint dışı (P23 §6).
