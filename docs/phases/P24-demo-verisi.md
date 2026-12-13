@@ -27,6 +27,8 @@ Demoda her ekran dolu ve gerçekçi görünsün. P07-T02 yalnızca alıştırma 
 
 ### 2026-12-13 · yigithan · P24-T03 bitti, T01/T02'nin A4 kısmı bitti
 
+**Sonraki pencerede (yigithan):** önce `git status` ve PR #22 yorumları (`gh api repos/erensmsek/fluencify/issues/22/comments` ve `.../pulls/22/comments`) → Eren'in bulgularını düzelt. Sonra P21 dönüşümü (`content-inbox/<kişi>/` → YAML, docs/02 şeması, `review_status: auto_checked`) — Eren teslimleri `content-inbox/`'a koyunca. Açık iş yok, yarım kalan kod yok.
+
 **Diğer akışlar için sözleşme (önemli):** kendi modülünüzde `api/app/<modül>/demo_data.py` dosyasına şu fonksiyonu yazın. `reset.py`'ye satır eklemeyin; sıfırlama onu kendisi bulur (`app/demo/seed.py`, paket adı sırasıyla).
 
 ```python
