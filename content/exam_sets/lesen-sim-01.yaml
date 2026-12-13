@@ -1,0 +1,15 @@
+# Lesen simülasyonu 1 (P03-T07): LES-1…7, her tipten B2 görevi, resmi sıra ve süreler
+# (4/5/15/6/9/7/7 dk ≈ 53 dk). Görevler format incelemesinden geçince (format_reviewed) seed edilir.
+id: lesen-sim-01
+kind: section_simulation
+section: lesen
+exam_format: digital
+title: "Lesen – Simulation 1"
+tasks: [les1-0002, les2-0002, les3-0002, les4-0002, les5-0002, les6-0002, les7-0002]
+rules:
+  enforce_timing: true
+  timing_scope: task
+  allow_back: false
+  auto_advance: true
+  show_solutions: after_finish
+score_estimate: linear_v1

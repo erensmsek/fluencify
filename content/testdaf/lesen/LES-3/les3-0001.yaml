@@ -1,0 +1,125 @@
+id: les3-0001
+schema_version: 1
+task_type: LES-3
+exam_format: digital
+skill: lesen
+level: B1
+topics: [freizeit, gesundheit]
+title: "Gemeinsam statt allein: Sport im Verein"
+instructions: >-
+  Lesen Sie den Text und die Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Antwort.
+  Die Aufgaben folgen der Reihenfolge des Textes.
+timing:
+  work_seconds: 900
+stimulus:
+  - id: s1
+    kind: text
+    title: "Gemeinsam statt allein: Warum Sportvereine wieder beliebter werden"
+    body: |
+      Lange Zeit sah es so aus, als hätten die Sportvereine ihre besten Jahre hinter sich. Viele Menschen trainierten lieber allein im Fitnessstudio, weil sie dort zu jeder Tageszeit kommen und gehen konnten. Seit einigen Jahren melden viele Vereine aber wieder steigende Mitgliederzahlen. Ein Sportverein in einer mittelgroßen Stadt hat zum Beispiel heute fast doppelt so viele Mitglieder wie vor fünf Jahren, besonders viele davon sind zwischen 18 und 30 Jahre alt.
+
+      Für diese Entwicklung gibt es mehrere Gründe. Der wichtigste ist wohl der Wunsch nach Gemeinschaft. „Im Fitnessstudio hatte ich immer Kopfhörer im Ohr und habe mit niemandem gesprochen“, erzählt die 24-jährige Studentin Mira. „Beim Volleyball im Verein habe ich in kurzer Zeit viele Freunde gefunden.“ Nach dem Training geht ihre Gruppe oft noch zusammen etwas essen, und am Wochenende fahren sie manchmal gemeinsam zu Spielen in andere Städte.
+
+      Ein zweiter Grund ist der Preis. Ein Fitnessstudio kostet oft 30 bis 50 Euro im Monat. Der Beitrag für einen Verein ist meistens viel niedriger, weil viele Trainerinnen und Trainer ehrenamtlich arbeiten, also kein Geld für ihre Arbeit bekommen. Für Studierende und für Familien mit Kindern ist das ein wichtiges Argument.
+
+      Außerdem schätzen viele Mitglieder die festen Termine. Wer weiß, dass die Mannschaft am Dienstagabend auf ihn wartet, geht auch dann zum Training, wenn er eigentlich keine Lust hat. Feste Zeiten helfen also dabei, regelmäßig Sport zu treiben. Im Fitnessstudio findet man dagegen leicht eine Ausrede, zum Beispiel wenn man müde ist oder das Wetter schlecht ist.
+
+      Auch das Angebot ist oft größer, als viele denken. Neben Fußball, Handball und Tennis gibt es in vielen Vereinen Yoga, Klettern, Tanzen oder Kampfsport. Manche Abteilungen sind speziell für Anfängerinnen und Anfänger gedacht, sodass man auch ohne Erfahrung mitmachen kann. Wer eine neue Sportart ausprobieren möchte, darf häufig zwei- oder dreimal kostenlos zum Training kommen.
+
+      Natürlich hat der Vereinssport auch Nachteile. Die Trainingszeiten passen nicht immer zum Stundenplan oder zu den Arbeitszeiten. Und wer im Verein mitmacht, muss manchmal auch selbst helfen, zum Beispiel beim Sommerfest oder bei Turnieren am Wochenende. Nicht alle Mitglieder haben dafür Zeit oder Lust.
+
+      Viele Vereine reagieren inzwischen auf diese Probleme. Sie bieten Kurse am frühen Morgen oder am späten Abend an, und manche Angebote kann man auch ohne feste Mitgliedschaft ausprobieren. Ein Verein hat sogar eine App entwickelt, mit der man sich für einzelne Trainingsstunden anmelden kann.
+
+      Die Fitnessstudios beobachten diese Entwicklung genau. Einige von ihnen bieten jetzt mehr Kurse in Gruppen an, damit sich ihre Kundinnen und Kunden besser kennenlernen. Ob sie damit Erfolg haben, ist noch offen. Für Mira ist die Sache jedenfalls klar: „Allein trainieren kann ich auch zu Hause. In den Verein gehe ich wegen der Leute.“
+items:
+  - id: i1
+    type: single_choice
+    prompt: "Was sagt der Text über die Sportvereine?"
+    options:
+      - {id: a, text: "Sie verlieren seit Jahren immer mehr Mitglieder."}
+      - {id: b, text: "Viele haben heute wieder mehr Mitglieder."}
+      - {id: c, text: "Sie sind vor allem bei älteren Menschen beliebt."}
+      - {id: d, text: "Sie haben die gleichen Öffnungszeiten wie Fitnessstudios."}
+    answer: b
+    explanation: >-
+      „Seit einigen Jahren melden viele Vereine aber wieder steigende Mitgliederzahlen.“
+  - id: i2
+    type: single_choice
+    prompt: "Was gefällt Mira am Verein besonders?"
+    options:
+      - {id: a, text: "Sie kann beim Training Musik hören."}
+      - {id: b, text: "Das Training dauert nicht so lange."}
+      - {id: c, text: "Sie hat dort schnell neue Freunde gefunden."}
+      - {id: d, text: "Nach dem Training gibt es kostenloses Essen."}
+    answer: c
+    explanation: >-
+      „Beim Volleyball im Verein habe ich in kurzer Zeit viele Freunde gefunden.“ Kopfhörer trug sie
+      im Fitnessstudio; das Essen bezahlt die Gruppe selbst.
+  - id: i3
+    type: single_choice
+    prompt: "Warum ist ein Verein oft billiger als ein Fitnessstudio?"
+    options:
+      - {id: a, text: "Viele Trainerinnen und Trainer arbeiten ohne Bezahlung."}
+      - {id: b, text: "Die Stadt bezahlt einen Teil der Beiträge."}
+      - {id: c, text: "Vereine haben weniger Sportgeräte."}
+      - {id: d, text: "Nur Studierende und Familien dürfen Mitglied werden."}
+    answer: a
+    explanation: >-
+      „… weil viele Trainerinnen und Trainer ehrenamtlich arbeiten, also kein Geld für ihre Arbeit
+      bekommen.“
+  - id: i4
+    type: single_choice
+    prompt: "Welche Wirkung haben feste Trainingszeiten laut Text?"
+    options:
+      - {id: a, text: "Man ist nach dem Training weniger müde."}
+      - {id: b, text: "Man kann das Training leichter absagen."}
+      - {id: c, text: "Man muss seltener trainieren."}
+      - {id: d, text: "Man treibt regelmäßiger Sport."}
+    answer: d
+    explanation: >-
+      „Feste Zeiten helfen also dabei, regelmäßig Sport zu treiben.“
+  - id: i5
+    type: single_choice
+    prompt: "Welchen Nachteil des Vereinssports nennt der Text?"
+    options:
+      - {id: a, text: "Die Trainerinnen und Trainer sind schlecht ausgebildet."}
+      - {id: b, text: "Man darf nur am Wochenende trainieren."}
+      - {id: c, text: "Die Mitglieder müssen manchmal bei Veranstaltungen helfen."}
+      - {id: d, text: "Es gibt zu viele Mitglieder in einer Gruppe."}
+    answer: c
+    explanation: >-
+      „… muss manchmal auch selbst helfen, zum Beispiel beim Sommerfest oder bei Turnieren am
+      Wochenende.“
+  - id: i6
+    type: single_choice
+    prompt: "Wie reagieren viele Vereine auf diese Probleme?"
+    options:
+      - {id: a, text: "Sie erhöhen die Beiträge für neue Mitglieder."}
+      - {id: b, text: "Sie machen ihre Angebote flexibler."}
+      - {id: c, text: "Sie verzichten auf Turniere am Wochenende."}
+      - {id: d, text: "Sie suchen mehr bezahlte Trainerinnen und Trainer."}
+    answer: b
+    explanation: >-
+      Kurse „am frühen Morgen oder am späten Abend“, Angebote „ohne feste Mitgliedschaft“ und eine
+      App für „einzelne Trainingsstunden“.
+  - id: i7
+    type: single_choice
+    prompt: "Was machen einige Fitnessstudios jetzt?"
+    options:
+      - {id: a, text: "Sie senken ihre Preise für Studierende."}
+      - {id: b, text: "Sie arbeiten mit Sportvereinen zusammen."}
+      - {id: c, text: "Sie öffnen nur noch am Abend."}
+      - {id: d, text: "Sie bieten mehr Kurse in Gruppen an."}
+    answer: d
+    explanation: >-
+      „Einige von ihnen bieten jetzt mehr Kurse in Gruppen an, damit sich ihre Kundinnen und Kunden
+      besser kennenlernen.“
+scoring:
+  mode: auto
+strategy_id: LES-3
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-13

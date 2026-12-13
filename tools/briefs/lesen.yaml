@@ -1,0 +1,63 @@
+# P03-T07: Lesen demo içeriği (05 §7): LES-1…7 × B1 · B2 · C1.
+# Üretim: python3 tools/generate_task.py generate tools/briefs/lesen.yaml
+# lesen-sim-01: her tipten -0002 (B2) veya -0003 (C1) görevi.
+briefs:
+  # ---------------------------------------------------------------- LES-1 Lückentext
+  - {id: les1-0001, task_type: LES-1, level: B1, topics: [hochschule_alltag],
+     thema: "Die Mensa einer Hochschule bietet jetzt jeden Tag ein günstiges vegetarisches Gericht an."}
+  - {id: les1-0002, task_type: LES-1, level: B2, topics: [gesundheit, hochschule_alltag],
+     thema: "Warum ausreichend Schlaf in der Prüfungszeit wichtiger ist als eine zusätzliche Lernnacht."}
+  - {id: les1-0003, task_type: LES-1, level: C1, topics: [forschung, digitalisierung],
+     thema: "Offene Forschungsdaten: Warum Forschende ihre Rohdaten zunehmend frei zugänglich machen.",
+     hinweise: "Lücken prüfen anspruchsvolle Konnektoren und Nomen-Verb-Verbindungen."}
+  # ---------------------------------------------------------------- LES-2 Abschnitte ordnen
+  - {id: les2-0001, task_type: LES-2, level: B1, topics: [hochschule_alltag, wohnen],
+     thema: "Eine Studentin sucht in einer neuen Stadt ein WG-Zimmer und findet es nach mehreren Besichtigungen."}
+  - {id: les2-0002, task_type: LES-2, level: B2, topics: [technik, umwelt],
+     thema: "Studierende entwickeln im Projektseminar eine App, mit der Lebensmittelreste aus der Mensa verteilt werden."}
+  - {id: les2-0003, task_type: LES-2, level: C1, topics: [naturwiss, forschung],
+     thema: "Wie ein Forschungsteam zufällig einen Bakterienstamm entdeckt, der Kunststoff abbauen kann, und welche Schritte bis zur Veröffentlichung folgen."}
+  # ---------------------------------------------------------------- LES-3 Multiple Choice
+  - {id: les3-0001, task_type: LES-3, level: B1, topics: [freizeit, gesundheit],
+     thema: "Warum immer mehr Menschen in Vereinen Sport treiben, statt allein ins Fitnessstudio zu gehen."}
+  - {id: les3-0002, task_type: LES-3, level: B2, topics: [wirtschaft, gesellschaft],
+     thema: "Die Vier-Tage-Woche: Was Pilotprojekte in Betrieben über Produktivität und Zufriedenheit zeigen."}
+  - {id: les3-0003, task_type: LES-3, level: C1, topics: [geistes_sozialwiss, forschung],
+     thema: "Mehrsprachigkeit im Gehirn: Was die Forschung über die geistigen Vorteile des Sprachenlernens im Erwachsenenalter weiß und wo sie vorsichtig ist."}
+  # ---------------------------------------------------------------- LES-4 Sprachhandlungen
+  - {id: les4-0001, task_type: LES-4, level: B1, topics: [hochschule_alltag],
+     thema: "Ein Student schreibt im Forum seiner Hochschule, warum die Bibliothek am Wochenende länger geöffnet sein sollte."}
+  - {id: les4-0002, task_type: LES-4, level: B2, topics: [bildung, digitalisierung],
+     thema: "Eine Studentin kommentiert den Plan ihrer Fakultät, alle schriftlichen Prüfungen nur noch am Computer durchzuführen."}
+  - {id: les4-0003, task_type: LES-4, level: C1, topics: [forschung, gesellschaft],
+     thema: "Ein Doktorand äußert sich in einem Leserbrief zur Frage, ob Wissenschaftlerinnen und Wissenschaftler ihre Ergebnisse stärker in sozialen Medien vermitteln sollten."}
+  # ---------------------------------------------------------------- LES-5 Kategorien
+  - {id: les5-0001, task_type: LES-5, level: B1, topics: [reisen, hochschule_alltag],
+     thema: "Zwei Wege, ein Semester im Ausland zu verbringen: ein Austauschprogramm der Hochschule und ein selbst organisiertes Auslandssemester.",
+     hinweise: "Kategorien: Austauschprogramm, selbst organisiert, beide, keines."}
+  - {id: les5-0002, task_type: LES-5, level: B2, topics: [umwelt, technik],
+     thema: "Zwei Arten, ein Wohnheim mit Energie zu versorgen: Solaranlagen auf dem Dach und eine Wärmepumpe.",
+     hinweise: "Kategorien: Solaranlage, Wärmepumpe, beide, keines."}
+  - {id: les5-0003, task_type: LES-5, level: C1, topics: [medizin, forschung],
+     thema: "Zwei Studiendesigns in der medizinischen Forschung: die randomisierte kontrollierte Studie und die Beobachtungsstudie.",
+     hinweise: "Kategorien: randomisierte Studie, Beobachtungsstudie, beide, keines. Ohne medizinisches Fachwissen verständlich."}
+  # ---------------------------------------------------------------- LES-6 Begriffspaare
+  - {id: les6-0001, task_type: LES-6, level: B1, topics: [arbeit, hochschule_alltag],
+     thema: "Nebenjobs im Studium: was sie für Studierende, Arbeitgeber, Hochschulen und Familien bedeuten.",
+     hinweise: "Begriffspaare: Vorteil/Nachteil für Studierende, Arbeitgeber, Hochschulen, Eltern."}
+  - {id: les6-0002, task_type: LES-6, level: B2, topics: [digitalisierung, bildung],
+     thema: "Digitale Lehrbücher statt gedruckter Bücher an Hochschulen.",
+     hinweise: "Begriffspaare: Chance/Risiko für Studierende, Lehrende, Verlage, Bibliotheken."}
+  - {id: les6-0003, task_type: LES-6, level: C1, topics: [umwelt, wirtschaft],
+     thema: "Die Einführung einer City-Maut für Autos in Großstädten.",
+     hinweise: "Begriffspaare: Vorteil/Nachteil für Pendler, Einzelhandel, Stadtverwaltung, Umwelt."}
+  # ---------------------------------------------------------------- LES-7 Zusammenfassung
+  - {id: les7-0001, task_type: LES-7, level: B1, topics: [freizeit, alltag],
+     thema: "Eine Umfrage unter Studierenden: Wie viele Stunden pro Woche sie mit Freizeitaktivitäten verbringen (Sport, Freunde, Medien, Ehrenamt).",
+     hinweise: "Balkendiagramm mit zwei Jahren."}
+  - {id: les7-0002, task_type: LES-7, level: B2, topics: [hochschule_alltag, wirtschaft],
+     thema: "Wie Studierende ihr Studium finanzieren: Eltern, Nebenjob, BAföG, Stipendium, Kredit.",
+     hinweise: "Kreis- oder Balkendiagramm mit Anteilen in Prozent."}
+  - {id: les7-0003, task_type: LES-7, level: C1, topics: [forschung, gesellschaft],
+     thema: "Wie Forschungsergebnisse die Öffentlichkeit erreichen: Fernsehen, Online-Zeitungen, soziale Medien, Podcasts; Entwicklung über zehn Jahre.",
+     hinweise: "Liniendiagramm mit drei Messzeitpunkten."}

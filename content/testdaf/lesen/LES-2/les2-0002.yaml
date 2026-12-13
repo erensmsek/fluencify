@@ -1,0 +1,41 @@
+id: les2-0002
+schema_version: 1
+task_type: LES-2
+exam_format: digital
+skill: lesen
+level: B2
+topics: [technik, umwelt]
+title: "Eine App gegen Lebensmittelverschwendung"
+instructions: >-
+  Der Anfang des Textes ist vorgegeben. Bringen Sie die fünf Abschnitte danach in die richtige
+  Reihenfolge.
+timing:
+  work_seconds: 300
+stimulus:
+  - id: s1
+    kind: text
+    title: "Reste teilen statt wegwerfen"
+    body: >-
+      Im Sommersemester haben Studierende der Informatik in einem Projektseminar eine App entwickelt, mit der übrig gebliebenes Essen aus der Mensa verteilt wird.
+items:
+  - id: i1
+    type: order
+    prompt: "Ordnen Sie die Abschnitte."
+    parts:
+          - {id: idee, text: "Ausgangspunkt war eine Beobachtung, die eine Teilnehmerin beim Mittagessen gemacht hatte: Nach der Essensausgabe wurden täglich mehrere Kilogramm einwandfreier Speisen weggeworfen."}
+          - {id: kontakt, text: "Um das zu ändern, nahm die Gruppe Kontakt mit der Mensaleitung auf, die sofort Interesse an einer Zusammenarbeit zeigte."}
+          - {id: verfahren, text: "Gemeinsam entwickelte man ein einfaches Verfahren: Kurz vor Schließung meldet das Küchenpersonal die Reste in der App, und registrierte Studierende können sie für einen symbolischen Betrag reservieren."}
+          - {id: abholung, text: "Abgeholt werden die reservierten Portionen anschließend in eigenen Behältern, sodass kein zusätzlicher Verpackungsmüll entsteht."}
+          - {id: bilanz, text: "Nach einem Semester fällt die Bilanz positiv aus: Die Menge der weggeworfenen Speisen hat sich etwa halbiert, und die App soll nun auch in anderen Mensen eingesetzt werden."}
+    answer: [idee, kontakt, verfahren, abholung, bilanz]
+    explanation: >-
+      Beobachtung („weggeworfen“) → „Um das zu ändern“ Kontakt zur Mensa → „Gemeinsam“ mit der Mensa ein Verfahren → „die reservierten Portionen“ werden abgeholt → „Nach einem Semester“ Bilanz.
+scoring:
+  mode: auto
+strategy_id: LES-2
+meta:
+  origin: ai_draft
+  authors: ["KI-Entwurf (groq_alt/openai/gpt-oss-20b)", "Claude (Überarbeitung)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-13

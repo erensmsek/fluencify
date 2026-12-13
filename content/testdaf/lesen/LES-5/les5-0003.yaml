@@ -1,0 +1,62 @@
+id: les5-0003
+schema_version: 1
+task_type: LES-5
+exam_format: digital
+skill: lesen
+level: C1
+topics: [medizin, forschung]
+title: "Zwei Wege zu medizinischem Wissen"
+instructions: >-
+  Lesen Sie den Text. Auf welches Studiendesign bezieht sich die Aussage: auf die randomisierte
+  Studie, auf die Beobachtungsstudie, auf beide oder auf keines? Wählen Sie für jede Aussage eine
+  Kategorie.
+timing:
+  work_seconds: 540
+stimulus:
+  - id: s1
+    kind: text
+    title: "Experiment oder Beobachtung? Wie die Medizin zu ihren Erkenntnissen kommt"
+    body: |
+      Ob ein Medikament wirkt oder eine bestimmte Lebensweise das Krankheitsrisiko senkt, lässt sich nicht am Schreibtisch entscheiden. Die medizinische Forschung stützt sich vor allem auf zwei Arten von Studien, die jeweils eigene Stärken und Schwächen haben. Es handelt sich um die randomisierte kontrollierte Studie und die Beobachtungsstudie.
+
+      Bei der randomisierten Studie werden die Teilnehmenden nach dem Zufallsprinzip auf zwei Gruppen verteilt. Die eine erhält die zu prüfende Behandlung, die andere ein Scheinmedikament oder die bisherige Standardtherapie. Weil der Zufall entscheidet, unterscheiden sich die Gruppen im Mittel nur durch die Behandlung selbst. Treten am Ende Unterschiede auf, lassen sie sich daher mit großer Sicherheit auf diese zurückführen. Solche Studien sind jedoch aufwendig und teuer, und aus ethischen Gründen ist dieses Vorgehen nicht immer zulässig: Niemand würde Versuchspersonen etwa auffordern, jahrelang zu rauchen.
+
+      Hier kommt die Beobachtungsstudie ins Spiel. Forschende greifen dabei nicht in das Leben der Teilnehmenden ein, sondern erfassen lediglich, wie diese leben und welche Krankheiten auftreten. Auf diese Weise lassen sich sehr große Gruppen über Jahrzehnte begleiten. Der Nachteil: Ein festgestellter Zusammenhang ist noch kein Beleg für eine Ursache. Wer viel Sport treibt, ernährt sich womöglich auch gesünder, sodass unklar bleibt, welcher Faktor tatsächlich wirkt.
+
+      Gemeinsam ist beiden Ansätzen, dass die Teilnehmenden vorab umfassend aufgeklärt werden und schriftlich einwilligen müssen. In beiden Fällen prüft zudem eine Ethikkommission das Vorhaben, bevor es beginnen darf.
+
+      Unterschiede zeigen sich auch in der Dauer. Randomisierte Studien laufen meist über einige Monate oder wenige Jahre, weil die Teilnehmenden in dieser Zeit regelmäßig untersucht und betreut werden müssen. Langfristige Folgen einer Behandlung bleiben daher mitunter unentdeckt. Beobachtungsstudien sind hier im Vorteil, weil sie Veränderungen über Jahrzehnte erfassen können – vorausgesetzt, die Teilnehmenden bleiben über so lange Zeit erreichbar.
+
+      Häufig ist zu lesen, eine der beiden Methoden sei der anderen grundsätzlich überlegen. Fachleute widersprechen dem: Erst das Zusammenspiel beider Ansätze ergebe ein verlässliches Bild. Beobachtungsstudien liefern oft erste Hinweise, die anschließend in randomisierten Studien gezielt überprüft werden.
+items:
+  - id: i1
+    type: category
+    prompt: "Worauf bezieht sich die Aussage?"
+    categories:
+      - {id: rct, text: "randomisierte Studie"}
+      - {id: beob, text: "Beobachtungsstudie"}
+      - {id: beide, text: "beide"}
+      - {id: keines, text: "keines"}
+    statements:
+      - {id: a1, text: "Die Zuteilung zu den Gruppen wird nicht von den Forschenden gesteuert, sondern dem Zufall überlassen."}
+      - {id: a2, text: "Sie eignet sich auch für Fragestellungen, bei denen ein Eingriff ethisch nicht vertretbar wäre."}
+      - {id: a3, text: "Ein unabhängiges Gremium muss der Untersuchung zustimmen."}
+      - {id: a4, text: "Nach Ansicht von Fachleuten ist sie der anderen Methode in jeder Hinsicht überlegen."}
+      - {id: a5, text: "Ihre Ergebnisse können durch weitere Einflussgrößen verzerrt sein."}
+      - {id: a6, text: "Die Teilnehmenden müssen ihr Einverständnis schriftlich erklären."}
+      - {id: a7, text: "Ihre Durchführung ist mit hohen Kosten verbunden."}
+    answer: {a1: rct, a2: beob, a3: beide, a4: keines, a5: beob, a6: beide, a7: rct}
+    explanation: >-
+      a1, a7: Absatz 2 („nach dem Zufallsprinzip“; „aufwendig und teuer“). a2, a5: Absatz 3 (kein
+      Eingriff, z. B. beim Rauchen; Sport und Ernährung als konkurrierende Faktoren). a3, a6: Absatz 4
+      (Ethikkommission; schriftliche Einwilligung bei beiden). a4: Absatz 5 – Fachleute widersprechen
+      dieser Behauptung.
+scoring:
+  mode: auto
+strategy_id: LES-5
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-13

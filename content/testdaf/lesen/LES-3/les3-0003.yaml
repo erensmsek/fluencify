@@ -1,0 +1,131 @@
+id: les3-0003
+schema_version: 1
+task_type: LES-3
+exam_format: digital
+skill: lesen
+level: C1
+topics: [geistes_sozialwiss, forschung]
+title: "Hält Sprachenlernen das Gehirn jung?"
+instructions: >-
+  Lesen Sie den Text und die Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Antwort.
+  Die Aufgaben folgen der Reihenfolge des Textes.
+timing:
+  work_seconds: 900
+stimulus:
+  - id: s1
+    kind: text
+    title: "Mehrsprachigkeit und Gehirn: Was die Forschung weiß – und was nicht"
+    body: |
+      Wer als Erwachsener eine neue Sprache lernt, tut das meist aus praktischen Gründen: für den Beruf, für ein Studium im Ausland oder für die nächste Reise. Seit einigen Jahren wird jedoch ein weiteres Argument ins Feld geführt. Sprachenlernen, so heißt es in Ratgebern und in der Werbung mancher Sprachschulen, halte das Gehirn jung und könne sogar den geistigen Abbau im Alter verzögern. Doch was weiß die Forschung tatsächlich über diese Zusammenhänge?
+
+      Ausgangspunkt der Debatte waren Studien, in denen zweisprachig aufgewachsene Menschen bei bestimmten Aufgaben besser abschnitten als einsprachige. Gemessen wurde vor allem die sogenannte exekutive Kontrolle, also die Fähigkeit, die Aufmerksamkeit zu lenken, störende Reize auszublenden und flexibel zwischen Aufgaben zu wechseln. Die Erklärung lag nahe: Wer ständig zwei Sprachen im Kopf hat, muss eine davon fortwährend unterdrücken und trainiert dadurch gewissermaßen nebenbei die Steuerung seiner Aufmerksamkeit.
+
+      Wie solche Messungen aussehen, zeigt ein typisches Beispiel: Auf einem Bildschirm erscheinen Farbwörter wie „rot“ oder „grün“, die jedoch in einer anderen Farbe geschrieben sind. Die Versuchspersonen sollen so schnell wie möglich die Schriftfarbe nennen und dabei das gelesene Wort ignorieren. Wer dabei weniger Zeit benötigt und weniger Fehler macht, gilt als besser in der Lage, störende Informationen auszublenden.
+
+      In den folgenden Jahren geriet dieser vermeintliche Vorteil allerdings ins Wanken. Größere Untersuchungen mit mehreren tausend Teilnehmenden konnten die ursprünglichen Befunde häufig nicht bestätigen. Fachleute wiesen zudem darauf hin, dass sich die verglichenen Gruppen oft auch in anderen Merkmalen unterschieden hatten, etwa in ihrem Bildungsstand oder ihrem sozialen Umfeld. Solche Unterschiede könnten die gemessenen Effekte ebenso gut erklären wie die Zweisprachigkeit selbst.
+
+      Etwas solider ist die Datenlage beim Thema Alter. Mehrere Studien deuten darauf hin, dass bei mehrsprachigen Menschen die Symptome einer Demenz im Durchschnitt einige Jahre später auftreten. Die Krankheit selbst verhindert Mehrsprachigkeit nach heutigem Kenntnisstand nicht. Vermutet wird vielmehr, dass das Gehirn durch die jahrelange Beanspruchung eine Art Reserve aufbaut, mit der es beginnende Schäden länger ausgleichen kann.
+
+      Ob dies auch für Menschen gilt, die erst im Erwachsenenalter eine Sprache lernen, ist weitaus weniger klar. Die meisten Untersuchungen beziehen sich auf Personen, die von Kindheit an mehrere Sprachen täglich verwenden. Erste Studien mit älteren Kursteilnehmenden zeigen zwar Verbesserungen bei Aufmerksamkeit und Gedächtnis. Ähnliche Fortschritte beobachtet man allerdings auch bei anderen anspruchsvollen Tätigkeiten, etwa beim Erlernen eines Musikinstruments.
+
+      Entscheidend scheint demnach weniger die Sprache an sich zu sein als die Tatsache, dass man sich über längere Zeit intensiv mit etwas Neuem auseinandersetzt. Hinzu kommt ein Faktor, der in Laborstudien kaum zu erfassen ist: Wer einen Sprachkurs besucht, trifft andere Menschen, knüpft Kontakte und bleibt sozial eingebunden. Soziale Aktivität gilt ihrerseits als Schutzfaktor für die geistige Gesundheit, sodass sich die Wirkungen nur schwer voneinander trennen lassen.
+
+      Methodisch ist die Untersuchung dieser Fragen ohnehin schwierig. Um die Wirkung des Sprachenlernens im Alter verlässlich zu prüfen, müsste man eine große Zahl von Menschen nach dem Zufallsprinzip auf Sprachkurse und andere Aktivitäten verteilen und über viele Jahre begleiten. Solche Studien sind teuer und langwierig, weshalb bislang nur wenige existieren.
+
+      Viele Forschende plädieren daher für mehr Zurückhaltung in der öffentlichen Darstellung. Es sei problematisch, wenn Sprachkurse als eine Art Medikament gegen das Vergessen beworben würden. Damit wecke man Erwartungen, die die Wissenschaft derzeit nicht einlösen könne, und lenke zugleich von Maßnahmen ab, deren Nutzen deutlich besser belegt sei, etwa von regelmäßiger Bewegung.
+
+      Dennoch rät auch unter den Skeptikern niemand vom Sprachenlernen ab. Die Fähigkeit, sich in einer anderen Sprache zu verständigen, eröffnet berufliche Möglichkeiten, erleichtert Begegnungen und erweitert den eigenen Horizont. Ob das Gehirn darüber hinaus profitiert, bleibt vorerst eine offene Frage – ein notwendiger Grund, mit dem Lernen anzufangen, ist es jedenfalls nicht.
+items:
+  - id: i1
+    type: single_choice
+    prompt: "Welche Behauptung über das Sprachenlernen stellt der erste Absatz in Frage?"
+    options:
+      - {id: a, text: "Sprachkenntnisse verbessern die beruflichen Chancen."}
+      - {id: b, text: "Sprachenlernen erhält die geistige Leistungsfähigkeit."}
+      - {id: c, text: "Sprachkenntnisse erleichtern ein Studium im Ausland."}
+      - {id: d, text: "Sprachschulen werben vor allem mit Reisen."}
+    answer: b
+    explanation: >-
+      „… halte das Gehirn jung und könne sogar den geistigen Abbau im Alter verzögern. Doch was weiß
+      die Forschung tatsächlich …?“ Die praktischen Gründe werden nicht in Frage gestellt.
+  - id: i2
+    type: single_choice
+    prompt: "Wie wurde der Vorteil zweisprachiger Menschen ursprünglich erklärt?"
+    options:
+      - {id: a, text: "Zweisprachige seien von Geburt an aufmerksamer."}
+      - {id: b, text: "Zweisprachige erhielten in der Schule mehr Förderung."}
+      - {id: c, text: "Zweisprachige wechselten seltener zwischen verschiedenen Aufgaben."}
+      - {id: d, text: "Das ständige Unterdrücken einer Sprache schule die Steuerung der Aufmerksamkeit."}
+    answer: d
+    explanation: >-
+      „Wer ständig zwei Sprachen im Kopf hat, muss eine davon fortwährend unterdrücken und trainiert
+      dadurch … die Steuerung seiner Aufmerksamkeit.“
+  - id: i3
+    type: single_choice
+    prompt: "Warum werden die frühen Befunde heute angezweifelt?"
+    options:
+      - {id: a, text: "Die Vergleichsgruppen unterschieden sich auch in anderen Merkmalen."}
+      - {id: b, text: "Die Studien wurden ausschließlich mit Kindern durchgeführt."}
+      - {id: c, text: "Die Teilnehmenden hatten ihre Sprachkenntnisse falsch angegeben."}
+      - {id: d, text: "Die Messverfahren für die Aufmerksamkeit waren veraltet."}
+    answer: a
+    explanation: >-
+      „… dass sich die verglichenen Gruppen oft auch in anderen Merkmalen unterschieden hatten,
+      etwa in ihrem Bildungsstand oder ihrem sozialen Umfeld.“
+  - id: i4
+    type: single_choice
+    prompt: "Was gilt nach heutigem Kenntnisstand für Demenz bei mehrsprachigen Menschen?"
+    options:
+      - {id: a, text: "Sie tritt deutlich seltener auf."}
+      - {id: b, text: "Sie verläuft insgesamt milder."}
+      - {id: c, text: "Ihre Anzeichen zeigen sich im Mittel später."}
+      - {id: d, text: "Sie wird früher erkannt und behandelt."}
+    answer: c
+    explanation: >-
+      „… dass bei mehrsprachigen Menschen die Symptome einer Demenz im Durchschnitt einige Jahre
+      später auftreten. Die Krankheit selbst verhindert Mehrsprachigkeit … nicht.“
+  - id: i5
+    type: single_choice
+    prompt: "Was schränkt die Aussagekraft der Forschung für Erwachsene ein, die eine Sprache neu lernen?"
+    options:
+      - {id: a, text: "Erwachsene vergessen neue Wörter schneller als Kinder."}
+      - {id: b, text: "Die Studien betreffen überwiegend Menschen, die seit ihrer Kindheit mehrsprachig sind."}
+      - {id: c, text: "Für ältere Menschen gibt es kaum geeignete Sprachkurse."}
+      - {id: d, text: "Musizieren hat sich als wirksamer erwiesen als Sprachenlernen."}
+    answer: b
+    explanation: >-
+      „Die meisten Untersuchungen beziehen sich auf Personen, die von Kindheit an mehrere Sprachen
+      täglich verwenden.“ Beim Musizieren werden nur „ähnliche“ Fortschritte beobachtet.
+  - id: i6
+    type: single_choice
+    prompt: "Welche Bedeutung hat laut Text der soziale Aspekt von Sprachkursen?"
+    options:
+      - {id: a, text: "Er ist für die meisten Teilnehmenden der wichtigste Grund für den Kursbesuch."}
+      - {id: b, text: "Er wurde in Laborstudien bereits gründlich untersucht."}
+      - {id: c, text: "Er könnte selbst zu den beobachteten positiven Wirkungen beitragen."}
+      - {id: d, text: "Er verringert den Lernerfolg im Sprachkurs."}
+    answer: c
+    explanation: >-
+      „Soziale Aktivität gilt ihrerseits als Schutzfaktor für die geistige Gesundheit, sodass sich
+      die Wirkungen nur schwer voneinander trennen lassen.“
+  - id: i7
+    type: single_choice
+    prompt: "Welche Position vertreten die Forschenden am Ende des Textes?"
+    options:
+      - {id: a, text: "Älteren Menschen sollte man vom Sprachenlernen abraten."}
+      - {id: b, text: "Ein Nutzen des Sprachenlernens für das Gehirn ist widerlegt."}
+      - {id: c, text: "Sprachkurse sollten Bewegung als Vorbeugung ersetzen."}
+      - {id: d, text: "Es gibt gute Gründe für das Sprachenlernen, auch wenn der Nutzen für das Gehirn ungewiss ist."}
+    answer: d
+    explanation: >-
+      „Dennoch rät auch unter den Skeptikern niemand vom Sprachenlernen ab … Ob das Gehirn darüber
+      hinaus profitiert, bleibt vorerst eine offene Frage.“
+scoring:
+  mode: auto
+strategy_id: LES-3
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: auto_checked
+  license: internal
+  created_at: 2026-12-13

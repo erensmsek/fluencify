@@ -1,0 +1,16 @@
+# Grafik tanımı (P03-T06). PNG için:
+# python tools/chart_generate.py content/media/_sources/les7-0003.chart.yaml
+id: les7-0003
+task: content/testdaf/lesen/LES-7/les7-0003.yaml
+stimulus: s2
+type: line
+title: "Wichtigste Quelle für Informationen über Wissenschaft"
+x: Jahr
+series: ["Fernsehen", "Online-Zeitungen", "soziale Medien", "Podcasts"]
+y_label: "Anteil der Befragten"
+unit: "%"
+source: "Quelle: repräsentative Bevölkerungsbefragung, jeweils n ≈ 1.000 (fiktive Daten)"
+data:
+  - {Jahr: "2014", Fernsehen: 46, Online-Zeitungen: 21, soziale Medien: 8, Podcasts: 1}
+  - {Jahr: "2019", Fernsehen: 38, Online-Zeitungen: 27, soziale Medien: 14, Podcasts: 4}
+  - {Jahr: "2024", Fernsehen: 31, Online-Zeitungen: 24, soziale Medien: 18, Podcasts: 9}

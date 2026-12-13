@@ -61,7 +61,7 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
   - **Ne:** `tools/chart_generate.py`: CSV/JSON veri + başlık/eksen/kaynak → sınav tarzında sade PNG (matplotlib, Almanca etiketler, ondalık virgül). Çubuk, çizgi ve pasta grafik türleri. Veri ayrıca görev YAML'ına (`stimulus.data`) yazılır (LLM değerlendirmesi için, bkz. P04).
   - **Kabul:** LES-7 ve SCH-2 örnek görevleri için grafik üretilir, `validate_content` medya kontrolünden geçer.
 
-- [ ] **P03-T07 – İçerik üretim aracı ve Lesen içeriği**
+- [x] **P03-T07 – İçerik üretim aracı ve Lesen içeriği** (13.12, eren; format incelemesi açık, GEN kısmı P21'de)
   - **Ne:** `tools/generate_task.py`: brief YAML → görev tipine özel istem şablonu (`tools/prompts/<KOD>.md`) → LLM gateway → taslak YAML (`review_status: draft`) → otomatik kontroller (validate + LanguageTool + "çözüm testi", bkz. [05 §2](../05-icerik-uretim-sureci.md#2-iş-akışı-her-görev-için)). Ardından demo içeriği üretilir ve format incelemesinden geçirilir: **LES-1…7 için 3–4'er görev (B1 · B2 · C1)** ve Wortschatz/Grammatik alıştırmaları için **GEN-MC, GEN-GAP, GEN-ORDER, GEN-MATCH, GEN-READ'den 3–4'er görev (A1 · A2 · B1)** ([05 §7](../05-icerik-uretim-sureci.md#7-demo-için-içerik-hedefi-p03p05); karar 2026-12-08: çok tip, her tipten birkaç seviye).
   - **Bağımlılık:** P04-T01 (gateway).
   - **Kabul:** Görevlerin hepsi `format_reviewed` veya üstünde. Katalogda her Lesen ve GEN tipi en az 3 görevle ve en az 2 farklı seviyede görünüyor. Bir Lesen simülasyonu için gereken 7 görev hazır (`content/exam_sets/lesen-sim-01.yaml`).
@@ -84,6 +84,19 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-13 · eren · P03-T07 bitti (içerik üretim aracı + Lesen içeriği)
+
+- **Araç:** `api/app/content/generate.py` (asıl kod, API imajında çalışır) + ana makine sarmalayıcısı `tools/generate_task.py`. Kullanım (repo kökünde, yığın çalışırken):
+  - `python3 tools/generate_task.py generate tools/briefs/lesen.yaml [--only les1-0002] [--force] [--dry-run] [--keep-invalid]` → `content/testdaf/<skill>/<TYP>/<id>.yaml`
+  - `python3 tools/generate_task.py check <dosyalar> [--promote]` → elle düzeltilen görevleri yeniden denetler, temizse `auto_checked` yapar.
+  - Yığın başka bir proje adıyla çalışıyorsa önce `COMPOSE_PROJECT_NAME=<ad>` verin. Sarmalayıcı `content/` ve `tools/` klasörlerini konteynerde `/work/content` ve `/tools` olarak bağlar (api servisindeki `/content` salt okunur olduğu için).
+- **Akış:** brief → istem (`tools/prompts/_base.md` + `<KOD>.md` + `content/_examples` örneği) → LLM gateway (taslak, 240 sn bütçe) → şema + tip kuralları + ek kontroller (LES-4 hedefleri metinden birebir alıntı, yinelenen seçenek, LES-7 grafiği) → LanguageTool (boşluklar doğru cevapla doldurularak; kısa seçenek ifadelerinde cümle başı büyük harf kuralı yok sayılır) → **çözüm testi** (başka bir sağlayıcı, sıcaklık 0, cevap anahtarı görmeden çözer). Hata veya kısa metin varsa onarım turu. Temizse `auto_checked`, değilse `draft` + işaretler.
+- **Gözlem:** Groq ücretsiz kotası (~200K token/gün) 7 görevden sonra doldu (`429`); Cloudflare/Llama uzun JSON'da sık bozuluyor. Taslakların kalitesi de zayıftı (kısa metin, birden fazla doğru çeldirici). Bu yüzden LES-1/2 taslakları elle yeniden yazıldı, LES-3…7 doğrudan Claude ile yazılıp araçla denetlendi (`authors` alanında görünür). Çözüm testi gerçek sorunları yakaladı (les1-0001'de belirsiz bağlaç boşlukları, les7-0003'te belirsiz özet cümlesi), hepsi düzeltildi.
+- **Sonuç:** 21 görev `content/testdaf/lesen/LES-1…7/` (her tipte B1 · B2 · C1), hepsi çözüm testinden tam puanla geçti ve `auto_checked`. LES-7 grafikleri `content/media/_sources/les7-000X.chart.yaml` → `content/media/charts/`. `chart_generate.py`'de lejant en fazla 3 sütun (4 seri taşıyordu). `content/exam_sets/lesen-sim-01.yaml`: LES-1…7'nin B2 görevleri.
+- **Uzunluk:** B1 görevleri bilerek kısa (istemde ×0,75); `validate_content` bunlar için uyarı veriyor (les3-0001, les5-0001, les6-0001, les7-0001). B2/C1 görevleri aralıkta.
+- **Açık:** (1) **Format incelemesi** (docs/05 §3), Eren Şimşek: inceleyip `review_status: format_reviewed` yapın. O zamana kadar görevler normal seed'de yüklenmez, `lesen-sim-01` de atlanır. (2) Strateji kartları yok (P03-T09) → doğrulayıcı uyarısı. (3) GEN-MC/GAP/ORDER/READ alıştırmaları ekip materyallerinden P21 ile gelecek (şu an yalnızca Mert'in 12 GEN-MATCH'i var). Gerekirse aynı araçla `tools/briefs/` altına brief yazılıp üretilebilir (GEN istemleri henüz yok).
+- **Testler:** `api/tests/test_generate.py` (33 test, LLM taklitli; istem dosyası testleri API konteynerinde `tools/` olmadığı için atlanır).
 
 ### 2026-12-12 · eren · P03-T06 bitti (grafik üretimi)
 
