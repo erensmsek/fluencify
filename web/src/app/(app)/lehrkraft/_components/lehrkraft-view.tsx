@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight, Users } from "lucide-react";
+import { ChevronRight, Users, Zap } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
@@ -28,6 +28,7 @@ export function LehrkraftView() {
   return (
     <div className="flex flex-col gap-6">
       <PageTitle eyebrow={t("eyebrow")} title={t("titel")} subtitle={t("untertitel", { name: data.me.display_name })} />
+      <QuizHinweis />
       <NeueKlasseForm />
       <KlassenListe />
     </div>
@@ -110,5 +111,22 @@ function NeueKlasseForm() {
         </p>
       )}
     </form>
+  );
+}
+
+function QuizHinweis() {
+  const t = useTranslations("lehrkraft");
+  return (
+    <Link
+      href="/lehrkraft/quiz"
+      className="flex items-center gap-4 rounded-2xl border border-primary/30 bg-primary-subtle p-5 transition-colors outline-none hover:border-primary focus-visible:ring-3 focus-visible:ring-ring/50"
+    >
+      <Zap aria-hidden className="size-6 text-primary" />
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="font-semibold text-primary">{t("quizKarte.titel")}</span>
+        <span className="text-sm text-muted-foreground">{t("quizKarte.text")}</span>
+      </div>
+      <ChevronRight aria-hidden className="size-5 text-primary" />
+    </Link>
   );
 }

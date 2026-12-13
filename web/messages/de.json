@@ -911,6 +911,49 @@
       "keineAntwort": "keine Antwort",
       "loesung": "Lösung",
       "kiAusstehend": "Die KI-Einschätzung ist noch nicht fertig."
+    },
+    "quizKarte": {
+      "titel": "Live-Quiz",
+      "text": "Quiz aus der Aufgabenbank erstellen und live mit der Klasse spielen."
+    }
+  },
+  "quiz": {
+    "liste": {
+      "titel": "Live-Quiz",
+      "untertitel": "Erstellen Sie ein Quiz aus vorhandenen Fragen und spielen Sie es live mit Ihrer Klasse.",
+      "fehler": "Die Quizze konnten nicht geladen werden.",
+      "leer": {
+        "titel": "Noch keine Quizze",
+        "text": "Wählen Sie unten 5–10 Fragen aus und legen Sie Ihr erstes Quiz an."
+      },
+      "meta": "{n, plural, one {# Frage} other {# Fragen}} · {s} Sekunden pro Frage"
+    },
+    "neu": {
+      "titel": "Neues Quiz",
+      "name": "Titel",
+      "namePlatzhalter": "z. B. Konnektoren – Wiederholung",
+      "sekunden": "Zeit pro Frage",
+      "sekundenWert": "{s} Sekunden",
+      "fragenWaehlen": "Fragen auswählen",
+      "filter": "Fertigkeit",
+      "alle": "Alle",
+      "auswahlLeer": "Noch keine Frage ausgewählt.",
+      "auswahlEmpfehlung": "{n} ausgewählt – empfohlen sind {min}–{max} Fragen.",
+      "auswahlOk": "{n} Fragen ausgewählt.",
+      "keineFragen": "Für diese Auswahl gibt es keine passenden Fragen.",
+      "anlegen": "Quiz anlegen",
+      "fehler": "Das Quiz konnte nicht angelegt werden. Bitte versuchen Sie es erneut."
+    },
+    "vorschau": {
+      "eyebrow": "Live-Quiz",
+      "zurueck": "Alle Quizze",
+      "nichtGefunden": "Dieses Quiz gibt es nicht.",
+      "meta": "{n, plural, one {# Frage} other {# Fragen}} · {s} Sekunden pro Frage",
+      "frage": "Frage {n}",
+      "richtig": "richtige Antwort",
+      "loeschen": "Quiz löschen",
+      "wirklichLoeschen": "Wirklich löschen",
+      "abbrechen": "Abbrechen"
     }
   }
 }

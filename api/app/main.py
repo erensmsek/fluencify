@@ -18,6 +18,7 @@ from app.core.errors import register_error_handlers
 from app.demo.router import router as demo_router
 from app.exams.router import router as exams_router
 from app.progress.router import router as progress_router
+from app.quiz.router import router as quiz_router
 from app.submissions.router import router as submissions_router
 
 app = FastAPI(
@@ -36,6 +37,7 @@ app.include_router(demo_router)
 app.include_router(lehrkraft_router)  # P08 (A4)
 app.include_router(klassen_router)  # P08 (A4)
 app.include_router(hausaufgaben_router)  # P08 (A4)
+app.include_router(quiz_router)  # P12 (A4)
 
 
 class MediaFiles(StaticFiles):
