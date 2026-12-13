@@ -22,12 +22,12 @@ Kâğıt sürümün item tipleri (`match`, `single_choice`, `short_answer`, `ope
 
 ## Görevler
 
-- [ ] **P16-T01 – Format teyidi ve görev kuralları**
+- [x] **P16-T01 – Format teyidi ve görev kuralları**
   - **Ne:** Resmi Modelltest'lerden (yalnızca formatı incelemek için) araştırma dokümanındaki "⚠️ Teyit edilecek" noktaları kontrol et: LV metin–item tipi eşlemesi, LV-2 seçenek sayısı, MA-1…7 görevleri, hazırlık ve konuşma süreleri. `api/app/content/task_type_rules.py` dosyasına LV/HV/SA/MA kurallarını ekle (item sayısı, seçenek sayısı, metin uzunluğu, süre).
   - **Dosyalar:** `docs/research/02-papierbasierter-testdaf-analizi.md`, `docs/02-icerik-modeli-ve-mufredat.md` §4b, `api/app/content/task_type_rules.py`
   - **Kabul:** Araştırma dokümanında "⚠️" işareti kalmaz (veya neden kaldığı yazılır). Kurallar için birim testleri geçer.
 
-- [ ] **P16-T02 – Profilde sürüm seçimi ve katalog filtresi**
+- [~] **P16-T02 – Profilde sürüm seçimi ve katalog filtresi**
   - **Ne:** `users` tablosuna `exam_format` alanı (`digital` | `papier`, varsayılan `digital`; Alembic migrasyonu). Profilde seçim ("Welche TestDaF-Version planen Sie?"). Görev kataloğu ve panel seçilen sürümün görevlerini gösterir. Sürümden bağımsız görevler (`exam_format: null`, ör. GEN-*) her iki seçimde de görünür.
   - **Kabul:** Sürüm değişince katalog anında değişir. Testler: migrasyon, API filtresi.
 
@@ -60,3 +60,15 @@ Kâğıt sürümün item tipleri (`match`, `single_choice`, `short_answer`, `ope
 ## Devir notları
 
 <!-- Her görev sonunda 1–3 satır: ne yapıldı, nerede, neye dikkat edilmeli. En yeni en üstte. -->
+
+### 2026-12-13 · ali · P16-T02 (profil kısmı, görev [~])
+
+- `users.exam_format` (`digital` | `papier`, varsayılan `digital`), migrasyon `0010_a7_exam_format.py`. eren'in istediği zincirde `0010_a4_quiz`'e bağlı (0009 → a5_cards → a4_classes → a4_assignments → a4_quiz → a7_exam_format). `PATCH /api/auth/me` alanı kabul eder (null 422). Testler: `api/tests/test_papier_profile.py`.
+- Arayüz: `web/src/components/exam/papier-version-select.tsx` (tıklayınca kaydeder), profil sayfasına eklendi. Metinler `de.json` → `papier.version`. Ortak dosyalarda küçük ekler: `auth/models.py`, `auth/schemas.py`, `lib/api.ts`, `profile-view.tsx` (eren'e bildirildi).
+- Sonraki pencerede: T02 katalog filtresi (katalog ve panel `user.exam_format`'a göre; `exam_format: null` görevler her iki seçimde görünür) + API filtre testi. Bitince T02 → [x].
+
+### 2026-12-13 · ali · P16-T01
+
+- Kâğıt kuralları `api/app/content/task_type_rules.py`: LV-3 ve HV-2 için sabit seçenek metinleri (`fixed_options`), HV-1/2/3 için `listen_count` (1/1/2), bölüm süreleri `PAPIER_SECTIONS` (LV 60 dk, HV 40 dk, ikisinde de 10 dk aktarma; SA 60, MA 35). T04 sınav modu süreleri buradan almalı. Testler: `api/tests/test_papier_rules.py`.
+- Resmi "Aufbau" sayfasıyla teyit edildi. Açık kalan ⚠️: LV-2 seçenek sayısı (kuralda 3), LV-1'de "uygun metin yok" seçeneği, MA-1…7 süreleri. Bunlar yalnızca Modelltest PDF'lerinde var (araştırma dok. §3, §6).
+- Sonraki: P16-T02 profil seçimi (`users.exam_format`, migrasyon `0010_a7_exam_format.py`).

@@ -1200,5 +1200,17 @@
       "abbrechen": "Abbrechen",
       "fehler": "Die Sitzung konnte nicht beendet werden. Bitte versuchen Sie es erneut."
     }
+  },
+  "papier": {
+    "version": {
+      "titel": "Welche TestDaF-Version planen Sie?",
+      "text": "Aufgaben und Übersicht zeigen dann nur Formate, die zu Ihrer Prüfung passen. Allgemeine Übungen sehen Sie in beiden Versionen.",
+      "digital": "Digitaler TestDaF",
+      "digitalText": "Am Computer im Testzentrum, 4 Teile mit 23 Aufgabentypen.",
+      "papier": "Papierbasierter TestDaF",
+      "papierText": "Auf Papier, Lesen und Hören mit Zeit zum Übertragen auf den Antwortbogen.",
+      "gespeichert": "Gespeichert.",
+      "fehler": "Die Auswahl konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+    }
   }
 }
