@@ -1,0 +1,79 @@
+id: hoe1-0003
+schema_version: 1
+task_type: HOE-1
+exam_format: digital
+skill: hoeren
+level: C1
+topics: [forschung, gesundheit, digitalisierung]
+title: "Teilnahme an einer Schlafstudie"
+instructions: >-
+  Sie hören die Vorstellung eines Forschungsprojekts in einer Lehrveranstaltung. Lesen Sie zuerst
+  die Übersicht. Hören Sie dann den Text und ergänzen Sie die Übersicht in Stichworten.
+timing:
+  work_seconds: 300
+  preview_seconds: 45
+  review_seconds: 30
+  listen_count: 1
+stimulus:
+  - id: s1
+    kind: audio
+    title: "Projektvorstellung: Bildschirmnutzung und Schlaf"
+    # Erzeugt mit tools/tts_generate.py aus content/media/_sources/hoe1-0003.yaml (P03-T08).
+    src: audio/hoe1-0003.mp3
+    transcript: |
+      Dr. Hartmann: Schönen guten Tag. Ich bin Doktor Hartmann vom Institut für Psychologie und möchte Ihnen heute unser aktuelles Forschungsprojekt vorstellen, für das wir noch Teilnehmende suchen. Wir untersuchen, wie sich die Nutzung von Bildschirmgeräten am Abend auf die Schlafqualität von Studierenden auswirkt. Die bisherige Forschungslage dazu ist nämlich erstaunlich widersprüchlich.
+      Dr. Hartmann: Zum Aufbau der Studie: Sie erstreckt sich über insgesamt vier Wochen. In den ersten beiden Wochen verhalten Sie sich ganz wie gewohnt, damit wir einen Ausgangswert erheben können. In der zweiten Hälfte bitten wir Sie dann, nach einundzwanzig Uhr auf Smartphone, Laptop und Fernseher zu verzichten. Uns ist bewusst, dass das gerade während des Semesters eine erhebliche Umstellung bedeutet.
+      Dr. Hartmann: Gemessen wird der Schlaf nicht etwa im Labor, sondern bei Ihnen zu Hause. Sie erhalten von uns ein Armband, das Bewegungen und Herzfrequenz aufzeichnet. Ergänzend füllen Sie jeden Morgen einen kurzen Fragebogen aus, der höchstens fünf Minuten in Anspruch nimmt.
+      Teilnehmer: Muss man das Armband auch tagsüber tragen?
+      Dr. Hartmann: Idealerweise ja, denn so können wir zusätzlich erkennen, wie aktiv Sie tagsüber sind und ob Sie Mittagsschlaf halten. Beim Duschen oder Schwimmen legen Sie es selbstverständlich zur Seite. Der Akku hält ungefähr eine Woche, das Ladekabel bekommen Sie ebenfalls von uns. Nach Ende der Studie geben Sie das Gerät einfach im Institut zurück.
+      Teilnehmer: Gibt es denn Voraussetzungen, die man erfüllen muss?
+      Dr. Hartmann: Ja, einige. Sie sollten zwischen achtzehn und dreißig Jahre alt sein. Ausschließen müssen wir leider alle, die im Schichtdienst arbeiten, denn ein unregelmäßiger Tagesrhythmus würde die Ergebnisse verfälschen. Eine bekannte Schlafstörung ist dagegen kein Ausschlussgrund, wir erfassen sie lediglich im Vorgespräch.
+      Teilnehmer: Und wie sieht es mit einer Vergütung aus?
+      Dr. Hartmann: Für die vollständige Teilnahme zahlen wir eine Aufwandsentschädigung von sechzig Euro. Psychologiestudierende können sich alternativ Versuchspersonenstunden anrechnen lassen, die sie ja für ihr Studium nachweisen müssen. Beides zu kombinieren, ist allerdings nicht möglich.
+      Dr. Hartmann: Lassen Sie mich noch kurz auf den Datenschutz eingehen, da hier erfahrungsgemäß die meisten Bedenken bestehen. Sämtliche Daten werden pseudonymisiert, das heißt, wir arbeiten nicht mit Ihrem Namen, sondern mit einem Code. Die Liste, die Code und Person verbindet, liegt ausschließlich bei unserer Ethikbeauftragten und wird nach Abschluss der Auswertung vernichtet. Sie können Ihre Teilnahme zudem jederzeit ohne Angabe von Gründen beenden.
+      Dr. Hartmann: Falls Sie Interesse haben, tragen Sie sich bitte in die Liste ein, die gleich herumgeht. Wir melden uns dann innerhalb einer Woche bei Ihnen, um einen Termin für das Vorgespräch zu vereinbaren. Vielen Dank für Ihre Aufmerksamkeit.
+items:
+  - id: i1
+    type: short_answer
+    prompt: "Zweite Studienhälfte: kein Bildschirm nach (Uhrzeit)"
+    accepted: ["21 Uhr", "nach 21 Uhr", "ab 21 Uhr", "nach einundzwanzig Uhr", "einundzwanzig Uhr", "ab einundzwanzig Uhr", "21:00", "21.00 Uhr", "ab 21 Uhr keine Bildschirmgeräte", "ab 21 Uhr kein Bildschirm"]
+    keywords_any: ["21", "einundzwanzig"]
+    max_words: 7
+    explanation: "„In der zweiten Hälfte bitten wir Sie dann, nach einundzwanzig Uhr auf Smartphone, Laptop und Fernseher zu verzichten.“"
+  - id: i2
+    type: short_answer
+    prompt: "Messung zu Hause mit"
+    accepted: ["Armband", "einem Armband", "Armband und Fragebogen", "Armband, Fragebogen"]
+    keywords_any: ["armband"]
+    max_words: 4
+    explanation: "„Sie erhalten von uns ein Armband, das Bewegungen und Herzfrequenz aufzeichnet.“"
+  - id: i3
+    type: short_answer
+    prompt: "Ausschlusskriterium"
+    accepted: ["Schichtdienst", "Arbeit im Schichtdienst", "Schichtarbeit", "wer im Schichtdienst arbeitet", "unregelmäßiger Tagesrhythmus"]
+    keywords_any: ["schicht", "schichtdienst", "schichtarbeit", "tagesrhythmus"]
+    max_words: 5
+    explanation: "„Ausschließen müssen wir leider alle, die im Schichtdienst arbeiten“. Eine Schlafstörung ist ausdrücklich kein Ausschlussgrund."
+  - id: i4
+    type: short_answer
+    prompt: "Aufwandsentschädigung"
+    accepted: ["60 Euro", "sechzig Euro", "60 €", "60", "60 Euro oder Versuchspersonenstunden"]
+    keywords_any: ["60", "sechzig"]
+    max_words: 5
+    explanation: "„zahlen wir eine Aufwandsentschädigung von sechzig Euro“"
+  - id: i5
+    type: short_answer
+    prompt: "Zuordnung von Code und Person liegt bei"
+    accepted: ["Ethikbeauftragte", "der Ethikbeauftragten", "Ethikbeauftragter", "bei der Ethikbeauftragten"]
+    keywords_any: ["ethik", "ethikbeauftragte", "ethikbeauftragten"]
+    max_words: 4
+    explanation: "„liegt ausschließlich bei unserer Ethikbeauftragten“"
+scoring:
+  mode: auto
+strategy_id: HOE-1
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-13

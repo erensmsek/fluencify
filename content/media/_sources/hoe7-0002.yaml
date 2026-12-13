@@ -1,0 +1,7 @@
+# Hören senaryosu (P03-T08, kayra). Üretmek için:
+#   docker compose --profile tools run --rm tools python tools/tts_generate.py content/media/_sources/hoe7-0002.yaml
+id: hoe7-0002
+task: content/testdaf/hoeren/HOE-7/hoe7-0002.yaml
+stimulus: s1
+dialog: |
+  Sprecher (E): Lange galt die Stadt als schlechter Lebensraum für Bienen. Neuere Untersuchungen zeigen jedoch, dass Wildbienen in Städten oft eine größere Vielfalt an Pflanzen finden als auf dem Land. Der Grund ist einfach: Auf vielen Feldern wächst nur eine einzige Pflanzenart, während Parks, Gärten und Balkone das ganze Jahr über blühen. In Berlin hat man inzwischen mehr als dreihundert Bienenarten gezählt. Allerdings fehlt es in der Stadt häufig an Nistplätzen. Forscher empfehlen deshalb, offene Bodenflächen nicht zu versiegeln und abgestorbene Pflanzenstängel im Herbst nicht zu entfernen.

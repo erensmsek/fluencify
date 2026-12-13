@@ -1,0 +1,17 @@
+# Hören senaryosu (P03-T08, kayra). Üretmek için:
+#   docker compose --profile tools run --rm tools python tools/tts_generate.py content/media/_sources/hoe4-0003.yaml
+# 3 konuşmacı (1 kadın + 2 erkek): iyi kalitede yalnızca 3 ses var (kayra, 13.12). 4. seçenek "Niemand".
+id: hoe4-0003
+task: content/testdaf/hoeren/HOE-4/hoe4-0003.yaml
+stimulus: s1
+dialog: |
+  Herr Wagner (E): Wir sollen heute darüber beraten, ob der Masterstudiengang Wirtschaftsinformatik zum kommenden Wintersemester vollständig auf Englisch angeboten wird. Ich will meine Position offenlegen: Ich befürworte den Wechsel. Unsere Bewerberzahlen aus dem Ausland stagnieren seit Jahren, und das liegt nachweislich nicht an der Qualität unseres Angebots, sondern an der Sprachbarriere. Wer in Indien oder Brasilien einen Master sucht, filtert schlicht nach englischsprachigen Programmen.
+  Frau Yilmaz (K): Dass wir international sichtbarer werden müssen, bestreite ich gar nicht, Herr Wagner. Mich beschäftigt aber eine andere Frage: Wie gut ist eigentlich die Lehre, wenn weder die Lehrenden noch die Studierenden in ihrer Erstsprache sprechen? Es gibt Untersuchungen, die zeigen, dass in solchen Veranstaltungen weniger nachgefragt und oberflächlicher diskutiert wird. Bevor wir umstellen, bräuchten wir also verpflichtende Sprachfortbildungen für das Kollegium.
+  Herr Schulte (E): Aus Sicht der Studierenden möchte ich auf einen Punkt hinweisen, der in solchen Debatten oft untergeht. Viele internationale Studierende wollen nach dem Abschluss in Deutschland bleiben und arbeiten. Wenn sie zwei Jahre lang ausschließlich auf Englisch studieren, lernen sie kaum Deutsch. Ich kenne mehrere Absolventinnen, die fachlich hervorragend waren, dann aber im Vorstellungsgespräch an der Sprache gescheitert sind, weil in den Unternehmen nun einmal überwiegend Deutsch gesprochen wird.
+  Herr Wagner (E): Das spricht aber doch nicht gegen Englisch als Lehrsprache, sondern dafür, Deutschkurse fest ins Curriculum einzubauen.
+  Herr Schulte (E): Einverstanden, sofern sie mit Leistungspunkten honoriert werden. Freiwillige Kurse am Abend besucht neben einem anspruchsvollen Studium erfahrungsgemäß kaum jemand.
+  Frau Yilmaz (K): Ich könnte mir außerdem ein gemischtes Modell vorstellen: die Pflichtmodule auf Englisch, die Wahlmodule teilweise auf Deutsch. So würden die Studierenden schrittweise an die deutsche Fachsprache herangeführt.
+  Herr Schulte (E): Wenn ich noch etwas anregen darf: Pflichtpraktika in deutschen Unternehmen wären ein idealer Rahmen, um die Sprache im Berufsalltag anzuwenden. Und vergessen wir nicht, dass ein englischsprachiger Master auch für deutsche Studierende attraktiv sein kann, gerade wenn sie später im Ausland arbeiten möchten.
+  Herr Wagner (E): Völlig richtig, Herr Schulte. In den Beratungsgesprächen mit Bachelorabsolventen hören wir genau diesen Wunsch immer häufiger.
+  Frau Yilmaz (K): Dann sollten wir aber auch klären, wer die zusätzlichen Sprachkurse und Fortbildungen bezahlt. Ohne zusätzliche Mittel bleibt das alles ein frommer Wunsch.
+  Herr Wagner (E): Gut. Dann halte ich als Zwischenergebnis fest, dass wir die Umstellung grundsätzlich befürworten, sie aber an Bedingungen knüpfen. Ich bereite bis zur nächsten Sitzung eine Vorlage vor, auch mit einer Kostenschätzung.

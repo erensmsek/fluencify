@@ -1,0 +1,17 @@
+# Hören senaryosu (P03-T08, kayra). Üretmek için:
+#   docker compose --profile tools run --rm tools python tools/tts_generate.py content/media/_sources/hoe1-0002.yaml
+id: hoe1-0002
+task: content/testdaf/hoeren/HOE-1/hoe1-0002.yaml
+stimulus: s1
+dialog: |
+  Frau Kessler (K): Guten Abend und vielen Dank, dass Sie so zahlreich gekommen sind. Mein Name ist Kessler, ich leite die Abteilung Wohnen beim Studierendenwerk. Da gerade zu Semesterbeginn viele von Ihnen dringend eine Unterkunft suchen, möchte ich Ihnen erklären, wie die Vergabe unserer Wohnheimplätze funktioniert und worauf Sie achten sollten.
+  Frau Kessler (K): Wir verwalten insgesamt elf Wohnheime mit rund dreitausend Plätzen. Das klingt nach viel, reicht aber bei Weitem nicht aus. Im Moment beträgt die durchschnittliche Wartezeit etwa drei Semester. Wer also erst jetzt einen Antrag stellt, sollte sich parallel unbedingt auf dem privaten Wohnungsmarkt umsehen.
+  Frau Kessler (K): Was die Kosten angeht: Ein Einzelzimmer in einer Wohngemeinschaft kostet bei uns im Durchschnitt 320 Euro im Monat. Darin sind Strom, Heizung und Internet bereits enthalten, sodass keine Nachzahlungen auf Sie zukommen. Bei Einzug verlangen wir außerdem eine Kaution in Höhe von zwei Monatsmieten, die Sie beim Auszug zurückerhalten.
+  Jonas (E): Darf ich kurz fragen, ob man sich ein bestimmtes Wohnheim aussuchen kann?
+  Frau Kessler (K): Sie können bis zu drei Wunschwohnheime angeben. Wir versuchen, diese Wünsche zu berücksichtigen, garantieren können wir es allerdings nicht. Je flexibler Sie sind, desto schneller bekommen Sie in der Regel ein Angebot.
+  Frau Kessler (K): Nun zum Ablauf. Den Antrag stellen Sie ausschließlich über unser Online-Portal. Entscheidend ist dabei, dass Sie eine Immatrikulationsbescheinigung hochladen. Ein Zulassungsbescheid allein genügt nicht, denn wir dürfen nur an eingeschriebene Studierende vermieten. Fehlt die Bescheinigung, bleibt Ihr Antrag liegen, und Sie rücken auf der Warteliste nicht nach oben.
+  Jonas (E): Und was passiert, wenn mir ein Zimmer angeboten wird?
+  Frau Kessler (K): Dann bekommen Sie eine E-Mail und haben fünf Werktage Zeit, um zuzusagen. Reagieren Sie in dieser Zeit nicht, geht das Angebot an die nächste Person auf der Liste, und Ihr Antrag wird gelöscht. Viele übersehen diese Mails, weil sie im Spam-Ordner landen. Schauen Sie dort also regelmäßig nach.
+  Jonas (E): Gibt es eigentlich auch Zimmer für Studierende mit Kind?
+  Frau Kessler (K): Ja, in zwei unserer Wohnheime gibt es kleine Familienwohnungen mit zwei Zimmern. Dafür führen wir eine eigene Warteliste, die meist deutlich kürzer ist. Wenn Sie mit Kind einziehen möchten, geben Sie das bitte gleich im Antrag an. Auch Studierende mit einer Behinderung werden bei der Vergabe bevorzugt berücksichtigt, sofern sie uns einen entsprechenden Nachweis vorlegen.
+  Frau Kessler (K): Ein letzter Hinweis: Wer ein Zimmer im Wohnheim hat, darf dort höchstens acht Semester wohnen. Danach müssen Sie ausziehen, damit auch Erstsemester eine Chance bekommen. Ausnahmen gibt es nur in begründeten Fällen, etwa bei einer Verlängerung des Studiums wegen Krankheit. Wenn Sie noch persönliche Fragen haben, kommen Sie gern im Anschluss zu mir nach vorn.

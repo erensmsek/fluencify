@@ -1,0 +1,66 @@
+id: hoe4-0001
+schema_version: 1
+task_type: HOE-4
+exam_format: digital
+skill: hoeren
+level: B1
+topics: [hochschule_alltag, wohnen]
+title: "Wohnen im ersten Semester"
+instructions: >-
+  Sie hören ein Gespräch von drei Studierenden. Lesen Sie zuerst die Aussagen. Hören Sie dann das
+  Gespräch. Wer sagt das? Ordnen Sie jede Aussage einer Person zu. Eine Aussage passt zu keiner
+  Person: Wählen Sie dann „Niemand“.
+timing:
+  work_seconds: 360
+  preview_seconds: 60
+  review_seconds: 30
+  listen_count: 1
+stimulus:
+  - id: s1
+    kind: audio
+    title: "Umfrage: Wie wohnst du im ersten Semester?"
+    # Erzeugt mit tools/tts_generate.py aus content/media/_sources/hoe4-0001.yaml (P03-T08).
+    src: audio/hoe4-0001.mp3
+    transcript: |
+      Lea: Hallo, schön, dass ihr Zeit habt. Unsere Hochschulzeitung macht eine Umfrage zum Thema Wohnen im ersten Semester, und ich soll ein paar Meinungen sammeln. Ich fange mit mir an: Ich wohne noch bei meinen Eltern. Das ist billig, denn ich muss keine Miete zahlen. Aber ich fahre jeden Tag fast eine Stunde mit dem Zug zur Uni, und das ist anstrengend. Abends bin ich oft zu müde zum Lernen.
+      Tim: Bei mir ist das ganz anders. Ich wohne in einer WG mit drei anderen Studenten. Am Anfang hatte ich Angst, dass es Streit gibt, zum Beispiel wegen der Küche. Aber wir haben einen Putzplan gemacht, und das funktioniert super. Und ich bin nie allein. Wenn ich eine Frage zur Uni habe, kann ich einfach meine Mitbewohner fragen.
+      Jan: Ich wohne im Studentenwohnheim, direkt neben dem Campus. Ich brauche nur fünf Minuten zu Fuß bis zum Hörsaal. Das ist praktisch, vor allem im Winter. Das Zimmer ist nicht groß, und die Wände sind dünn. Manchmal feiern die Nachbarn bis zwei Uhr nachts, dann kann ich nicht schlafen. Aber es gibt viele Partys und Veranstaltungen, da lernt man schnell Leute kennen.
+      Lea: Und wie teuer ist das bei euch?
+      Tim: Mein Zimmer kostet dreihundertachtzig Euro im Monat. Das ist nicht wenig, aber meine Eltern helfen mir, und ich bekomme ein kleines Stipendium. Neben dem Studium arbeiten muss ich zum Glück nicht.
+      Jan: Im Wohnheim zahle ich nur zweihundertneunzig Euro, und Strom und Internet sind schon dabei. Das ist für mich das Beste am Wohnheim.
+      Lea: Und was würdet ihr Erstsemestern empfehlen?
+      Tim: Ganz klar eine WG. Man spart Geld und hat sofort Freunde. Und schaut euch ein Zimmer immer an, bevor ihr unterschreibt. Ein Freund von mir hat ein Zimmer nur nach Fotos genommen. Am Ende war es viel kleiner und dunkler als gedacht.
+      Jan: Und meldet euch für das Wohnheim an, auch wenn ihr noch nicht sicher seid. Die Warteliste ist lang. Absagen könnt ihr immer noch.
+      Lea: Ich glaube, ich ziehe im nächsten Semester aus. Die lange Fahrt kostet mich einfach zu viel Zeit. Am liebsten würde ich in eine WG ziehen, so wie Tim. Danke euch, das hilft mir sehr für meinen Artikel!
+items:
+  - id: i1
+    type: category
+    prompt: "Wer sagt das?"
+    categories:
+      - {id: lea, text: "Lea"}
+      - {id: tim, text: "Tim"}
+      - {id: jan, text: "Jan"}
+      - {id: niemand, text: "Niemand"}
+    statements:
+      - {id: a1, text: "Der lange Weg zur Hochschule macht mich müde."}
+      - {id: a2, text: "Mit klaren Regeln gibt es beim Zusammenwohnen keine Probleme."}
+      - {id: a3, text: "Bei mir ist es nachts manchmal zu laut."}
+      - {id: a4, text: "Wegen der hohen Miete muss ich neben dem Studium arbeiten."}
+      - {id: a5, text: "Man sollte sich anmelden, auch wenn man noch nicht sicher ist."}
+      - {id: a6, text: "Ich möchte bald umziehen."}
+    answer: {a1: lea, a2: tim, a3: jan, a4: niemand, a5: jan, a6: lea}
+    explanation: >-
+      1: „fahre jeden Tag fast eine Stunde mit dem Zug … Abends bin ich oft zu müde“ 2: „wir haben
+      einen Putzplan gemacht, und das funktioniert super“ 3: „feiern die Nachbarn bis zwei Uhr
+      nachts“ 4: Niemand. Tim sagt: „Neben dem Studium arbeiten muss ich zum Glück nicht“, Jans
+      Zimmer ist günstig. 5: „meldet euch für das Wohnheim an, auch wenn ihr noch nicht sicher seid“
+      6: „Ich glaube, ich ziehe im nächsten Semester aus“
+scoring:
+  mode: auto
+strategy_id: HOE-4
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-13
