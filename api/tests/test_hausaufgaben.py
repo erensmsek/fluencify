@@ -193,3 +193,108 @@ def test_delete_assignment_keeps_attempts(db, setup):
     db.expire_all()
     att = db.get(Attempt, uuid.UUID(attempt_id))
     assert att is not None and att.assignment_id is None
+
+
+def test_writing_submission_completes_assignment_with_ki_score(db, setup):
+    """Yazma görevinde deneme 'submitted' olmaz; teslim submissions kaydıdır."""
+    from app.submissions.models import Feedback, Submission
+
+    teacher, klass, lena = setup
+    _assign(teacher, klass, task_id="ex-sch2")
+    att = lena.post("/api/attempts", json={"task_id": "ex-sch2"}).json()
+    assert lena.get("/api/hausaufgaben").json()[0]["status"] == "offen"
+    db.commit()  # kurulumdan kalan açık işlemi kapat: now() işlem başlangıcını döndürür
+    sub = Submission(
+        attempt_id=uuid.UUID(att["id"]), kind="writing", text="Ein kurzer Text.", status="done"
+    )
+    db.add(sub)
+    db.flush()
+    db.add(Feedback(submission_id=sub.id, score=4, criteria={}))
+    db.commit()
+    assert lena.get("/api/hausaufgaben").json()[0]["status"] == "erledigt"
+    db.expire_all()
+    assert db.get(Attempt, uuid.UUID(att["id"])).assignment_id is not None
+
+
+# ----------------------------------------------------------------------------- P08-T05: sonuç tablosu
+
+
+def _submit_with(client, responses, task_id=TASK):
+    att = client.post("/api/attempts", json={"task_id": task_id}).json()
+    client.post(f"/api/attempts/{att['id']}/submit", json={"responses": responses})
+    return att["id"]
+
+
+def test_results_table_for_class_of_three(db, setup):
+    teacher, klass, lena = setup
+    max_ = _client_student("max@example.de", "Max")
+    ayse = _client_student("ayse@example.de", "Ayşe")
+    for c in (max_, ayse):
+        c.post("/api/klassen/beitreten", json={"code": klass["join_code"]})
+    a = _assign(teacher, klass)
+
+    _submit_with(lena, {"i1": "b", "i2": "a", "i3": "c"})  # hepsi doğru
+    _submit_with(max_, {"i1": "b", "i2": "b", "i3": "a"})  # 1/3
+    # Ayşe teslim etmedi
+
+    res = teacher.get(f"/api/lehrkraft/hausaufgaben/{a['id']}/ergebnisse")
+    assert res.status_code == 200
+    body = res.json()
+    rows = {r["display_name"]: r for r in body["rows"]}
+    assert set(rows) == {"Lena", "Max", "Ayşe"}
+    assert rows["Lena"]["status"] == "erledigt" and rows["Lena"]["percent"] == 100.0
+    assert rows["Max"]["raw_score"] == 1 and rows["Max"]["max_score"] == 3
+    assert rows["Ayşe"]["status"] == "offen" and rows["Ayşe"]["percent"] is None
+    assert body["average_percent"] == pytest.approx((100 + 33.3) / 2, abs=0.1)
+    assert body["assignment"]["done_count"] == 2 and body["assignment"]["member_count"] == 3
+    hardest = body["hardest_items"]
+    assert {h["item_id"] for h in hardest} == {"i2", "i3"}  # i1'i ikisi de bildi
+    assert all(h["rate"] == 50.0 and h["total"] == 2 and h["prompt"] for h in hardest)
+
+
+def test_result_detail_read_only(db, setup):
+    teacher, klass, lena = setup
+    a = _assign(teacher, klass)
+    lena_id = lena.get("/api/auth/me").json()["id"]
+    base = f"/api/lehrkraft/hausaufgaben/{a['id']}/ergebnisse/{lena_id}"
+    empty = teacher.get(base).json()
+    assert empty["status"] == "offen" and empty["attempts"] == []
+
+    _submit_with(lena, {"i1": "b"})
+    detail = teacher.get(base).json()
+    assert detail["status"] == "erledigt" and len(detail["attempts"]) == 1
+    items = detail["attempts"][0]["items"]
+    assert items[0]["response"] == "b" and items[0]["is_correct"] is True
+    assert items[0]["solution"] is not None  # öğretmen çözümü görür
+
+    stranger = _client_student("x@example.de", "X")
+    sid = stranger.get("/api/auth/me").json()["id"]
+    assert teacher.get(f"/api/lehrkraft/hausaufgaben/{a['id']}/ergebnisse/{sid}").status_code == 404
+    other = _client_teacher(db, "mueller@example.de")
+    assert other.get(f"/api/lehrkraft/hausaufgaben/{a['id']}/ergebnisse").status_code == 403
+    assert other.get(base).status_code == 403
+    assert lena.get(f"/api/lehrkraft/hausaufgaben/{a['id']}/ergebnisse").status_code == 403
+
+
+def test_results_show_ki_score_for_writing(db, setup):
+    from app.submissions.models import Feedback, Submission
+
+    teacher, klass, lena = setup
+    a = _assign(teacher, klass, task_id="ex-sch2")
+    att = lena.post("/api/attempts", json={"task_id": "ex-sch2"}).json()
+    db.commit()
+    sub = Submission(
+        attempt_id=uuid.UUID(att["id"]), kind="writing", text="Mein Text.", status="done"
+    )
+    db.add(sub)
+    db.flush()
+    db.add(Feedback(submission_id=sub.id, score=3, criteria={}, summary="Gute Struktur."))
+    db.commit()
+    row = teacher.get(f"/api/lehrkraft/hausaufgaben/{a['id']}/ergebnisse").json()["rows"][0]
+    assert row["ki_score"] == 3 and row["percent"] == 60.0 and row["raw_score"] is None
+    lena_id = lena.get("/api/auth/me").json()["id"]
+    detail = teacher.get(f"/api/lehrkraft/hausaufgaben/{a['id']}/ergebnisse/{lena_id}").json()
+    assert (
+        detail["submission"]["text"] == "Mein Text."
+        and detail["submission"]["feedback"]["score"] == 3
+    )

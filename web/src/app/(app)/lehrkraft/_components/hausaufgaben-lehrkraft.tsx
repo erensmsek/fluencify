@@ -2,6 +2,7 @@
 
 // Öğretmen: sınıf sayfasındaki "Hausaufgaben" bölümü (P08-T04). Görev veya sınav seti seçilir,
 // mod ve son tarih belirlenir. Liste: kaç öğrencinin tamamladığı.
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useId, useMemo, useState } from "react";
 
@@ -65,6 +66,12 @@ function HausaufgabeZeile({ h, classId }: { h: Hausaufgabe; classId: string }) {
       <span className="text-sm font-semibold tabular-nums" aria-label={t("erledigtAria", { n: h.done_count, von: h.member_count })}>
         {t("erledigtZahl", { n: h.done_count, von: h.member_count })}
       </span>
+      <Link
+        href={`/lehrkraft/hausaufgaben/${h.id}`}
+        className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+      >
+        {t("ergebnisse")}
+      </Link>
       {bestaetigen ? (
         <div className="flex gap-2">
           <Button size="sm" variant="outline" className="text-error" disabled={loeschen.isPending} onClick={() => loeschen.mutate(h.id)}>

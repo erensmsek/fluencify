@@ -7,6 +7,7 @@ from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from app.attempts.models import Attempt
+from app.attempts.router import _result as attempt_result  # salt okunur sonuç (çözümlerle)
 from app.auth.deps import get_current_user
 from app.auth.models import User
 from app.classes import assignments as hausaufgaben
@@ -20,14 +21,21 @@ from app.classes.schemas import (
     ClassDetail,
     ClassIn,
     ClassOut,
+    ErgebnisDetail,
+    ErgebnisUebersicht,
+    ErgebnisZeile,
     JoinIn,
     LehrkraftOut,
     MemberOut,
     MyClassOut,
+    SchwierigesItem,
     StudentAssignmentOut,
 )
+from app.content.router import get_task_or_404
 from app.core.db import get_db
 from app.core.errors import AppError
+from app.submissions.models import Submission
+from app.submissions.router import _out as submission_out  # KI geri bildirimi dahil
 
 router = APIRouter(prefix="/api/lehrkraft", tags=["lehrkraft"])
 klassen_router = APIRouter(prefix="/api/klassen", tags=["klassen"])
@@ -210,6 +218,77 @@ def delete_assignment(
     db.delete(a)
     db.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+# ----------------------------------------------------------------------------- sonuçlar (öğretmen, P08-T05)
+
+
+@router.get("/hausaufgaben/{assignment_id}/ergebnisse", response_model=ErgebnisUebersicht)
+def assignment_results(
+    assignment_id: uuid.UUID, user: User = Depends(require_lehrkraft), db: Session = Depends(get_db)
+) -> ErgebnisUebersicht:
+    """Ödev başına sonuç tablosu: öğrenci, durum, puan/KI puanı, teslim, ortalama, en zor item'lar."""
+    a = _get_own_assignment(db, user, assignment_id)
+    members = service.members(db, a.class_id)
+    rows = []
+    for u, _ in members:
+        c = hausaufgaben.find_completion(db, a, u.id)
+        rows.append(
+            ErgebnisZeile(
+                user_id=u.id,
+                display_name=u.display_name,
+                status=hausaufgaben.status_for(a, c),
+                submitted_at=c.submitted_at if c else None,
+                raw_score=c.raw_score if c else None,
+                max_score=c.max_score if c and c.ki_score is None else None,
+                ki_score=c.ki_score if c else None,
+                percent=hausaufgaben.percent_of(c),
+            )
+        )
+    scored = [r.percent for r in rows if r.percent is not None]
+    return ErgebnisUebersicht(
+        assignment=_assignment_out(db, a, [u.id for u, _ in members]),
+        rows=rows,
+        average_percent=round(sum(scored) / len(scored), 1) if scored else None,
+        hardest_items=[SchwierigesItem(**x) for x in hausaufgaben.hardest_items(db, a)],
+    )
+
+
+@router.get("/hausaufgaben/{assignment_id}/ergebnisse/{user_id}", response_model=ErgebnisDetail)
+def assignment_result_detail(
+    assignment_id: uuid.UUID,
+    user_id: uuid.UUID,
+    user: User = Depends(require_lehrkraft),
+    db: Session = Depends(get_db),
+) -> ErgebnisDetail:
+    """Bir öğrencinin bu ödevdeki cevapları ve KI geri bildirimi (salt okunur)."""
+    a = _get_own_assignment(db, user, assignment_id)
+    student = next((u for u, _ in service.members(db, a.class_id) if u.id == user_id), None)
+    if student is None:
+        raise AppError(404, "MEMBER_NOT_FOUND", "Diese Person ist nicht in der Klasse.")
+    c = hausaufgaben.find_completion(db, a, student.id)
+    detail = ErgebnisDetail(
+        user_id=student.id,
+        display_name=student.display_name,
+        status=hausaufgaben.status_for(a, c),
+        submitted_at=c.submitted_at if c else None,
+    )
+    if c is None:
+        return detail
+    if c.exam_session_id is not None:
+        attempts = db.scalars(
+            select(Attempt)
+            .where(Attempt.exam_session_id == c.exam_session_id, Attempt.status == "submitted")
+            .order_by(Attempt.started_at)
+        ).all()
+    else:
+        attempts = [db.get(Attempt, c.attempt_id)]
+    for att in attempts:
+        if att is not None and att.status == "submitted":
+            detail.attempts.append(attempt_result(att, get_task_or_404(db, att.task_id), True))
+    if c.submission_id is not None:
+        detail.submission = submission_out(db.get(Submission, c.submission_id))
+    return detail
 
 
 # ----------------------------------------------------------------------------- öğrenci

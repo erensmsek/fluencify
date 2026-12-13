@@ -2,6 +2,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { ApiError, apiFetch, type Role } from "@/lib/api";
+import type { AttemptResult } from "@/lib/tasks";
+import type { Submission } from "@/lib/writing";
 
 /** Öğretmen menüsü ve sayfaları bu rollere açıktır (API'de de aynı kural: classes/deps.py). */
 export const LEHRKRAFT_ROLES: readonly Role[] = ["lehrkraft", "admin"];
@@ -194,4 +196,48 @@ export function hausaufgabeHref(h: { target: HausaufgabeZiel; mode: "practice" |
 export function formatDatum(iso: string | null): string | null {
   if (!iso) return null;
   return new Intl.DateTimeFormat("de-DE", { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
+}
+
+// ----------------------------------------------------------------------------- sonuçlar (P08-T05)
+
+export type ErgebnisZeile = {
+  user_id: string;
+  display_name: string;
+  status: HausaufgabeStatus;
+  submitted_at: string | null;
+  raw_score: number | null;
+  max_score: number | null;
+  ki_score: number | null;
+  percent: number | null;
+};
+export type SchwierigesItem = { task_id: string; item_id: string; prompt: string; correct: number; total: number; rate: number };
+export type ErgebnisUebersicht = {
+  assignment: Hausaufgabe;
+  rows: ErgebnisZeile[];
+  average_percent: number | null;
+  hardest_items: SchwierigesItem[];
+};
+export type ErgebnisDetail = {
+  user_id: string;
+  display_name: string;
+  status: HausaufgabeStatus;
+  submitted_at: string | null;
+  attempts: AttemptResult[];
+  submission: Submission | null;
+};
+
+export function useErgebnisse(assignmentId: string) {
+  return useQuery({
+    queryKey: ["lehrkraft", "ergebnisse", assignmentId],
+    queryFn: () => apiFetch<ErgebnisUebersicht>(`/api/lehrkraft/hausaufgaben/${assignmentId}/ergebnisse`),
+    retry: (count, e) => !(e instanceof ApiError && [403, 404].includes(e.status)) && count < 2,
+  });
+}
+
+export function useErgebnisDetail(assignmentId: string, userId: string | null) {
+  return useQuery({
+    queryKey: ["lehrkraft", "ergebnisse", assignmentId, userId],
+    queryFn: () => apiFetch<ErgebnisDetail>(`/api/lehrkraft/hausaufgaben/${assignmentId}/ergebnisse/${userId}`),
+    enabled: userId !== null,
+  });
 }

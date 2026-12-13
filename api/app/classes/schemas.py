@@ -4,7 +4,9 @@ from typing import Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator
 
+from app.attempts.schemas import AttemptResult
 from app.auth.models import Role
+from app.submissions.schemas import SubmissionOut
 
 
 class LehrkraftOut(BaseModel):
@@ -104,3 +106,42 @@ class StudentAssignmentOut(BaseModel):
     due_at: datetime | None
     status: AssignmentStatus
     submitted_at: datetime | None
+
+
+# ----------------------------------------------------------------------------- sonuçlar (P08-T05)
+
+
+class ErgebnisZeile(BaseModel):
+    user_id: uuid.UUID
+    display_name: str
+    status: AssignmentStatus
+    submitted_at: datetime | None
+    raw_score: int | None = None
+    max_score: int | None = None
+    ki_score: int | None = None  # yazma/konuşma 0–5 → arayüzde "KI-Einschätzung"
+    percent: float | None = None
+
+
+class SchwierigesItem(BaseModel):
+    task_id: str
+    item_id: str
+    prompt: str
+    correct: int
+    total: int
+    rate: float
+
+
+class ErgebnisUebersicht(BaseModel):
+    assignment: AssignmentOut
+    rows: list[ErgebnisZeile]
+    average_percent: float | None
+    hardest_items: list[SchwierigesItem]
+
+
+class ErgebnisDetail(BaseModel):
+    user_id: uuid.UUID
+    display_name: str
+    status: AssignmentStatus
+    submitted_at: datetime | None
+    attempts: list[AttemptResult] = []
+    submission: SubmissionOut | None = None

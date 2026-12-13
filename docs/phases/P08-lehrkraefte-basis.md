@@ -1,6 +1,6 @@
 # P08 – Öğretmen Modülü (Temel)
 
-**Durum:** Bekliyor (opsiyonel) · **Hedef:** Demo, yalnızca [06 §5](../06-demo-plani.md#5-karar-noktası-p08-1512-sabahı) karar noktası olumluysa; değilse demodan sonra
+**Durum:** Vitrin sürümü hazır (T01–T05, 13.12; T06 demo verisi P24'te) · **Hedef:** Demo, yalnızca [06 §5](../06-demo-plani.md#5-karar-noktası-p08-1512-sabahı) karar noktası olumluysa; değilse demodan sonra
 
 ## Amaç
 
@@ -35,7 +35,7 @@ P02 (görevler ve denemeler). Öğrenci ekranları için P03 ve P04'ün çalış
     - Öğrenci: panelde "Meine Hausaufgaben" kartı (açık, tamamlanan, gecikmiş). Tıklayınca görev doğru modda açılır.
   - **Kabul:** Atama → öğrenci panelinde görünme → çözme → durum "erledigt" akışı uçtan uca çalışıyor.
 
-- [ ] **P08-T05 – Sonuç tablosu**
+- [x] **P08-T05 – Sonuç tablosu**
   - **Ne:** Ödev başına tablo: öğrenci, durum, puan veya KI puanı, teslim tarihi. Bir satıra tıklayınca öğrencinin cevapları ve KI geri bildirimi (salt okunur) görünür. Sınıf ortalaması ve en zor item'lar gösterilir.
   - **Kabul:** 3 öğrencili demo sınıfıyla doğru tablo. Başka sınıfın verisine erişim yok.
 
@@ -50,6 +50,18 @@ P02 (görevler ve denemeler). Öğrenci ekranları için P03 ve P04'ün çalış
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-13 · yigithan · P08-T05 bitti (sonuç tablosu) + T03 düzeltmesi
+
+- **T03 düzeltmesi (önemli):** Yazma/konuşma görevlerinde deneme hiç `submitted` olmuyor; teslim `submissions` kaydı. İlk sürüm bu ödevleri hiç "erledigt" saymıyordu. Artık ilk gönderim de teslim sayılıyor; puan en son tamamlanan gönderimin `feedback.score`'u (0–5, KI). Test: `test_writing_submission_completes_assignment_with_ki_score`.
+- **API:** `GET /api/lehrkraft/hausaufgaben/{id}/ergebnisse` → ödev özeti, satırlar (öğrenci, durum, `raw_score/max_score` veya `ki_score`, `percent`, teslim), `average_percent` (yüzdesi olanların ortalaması; KI puanı ×20), `hardest_items` (ödeve bağlı denemelerde otomatik puanlanan item'lar, doğru oranı en düşük 3; %100 olanlar gösterilmez). `GET …/ergebnisse/{user_id}` → salt okunur ayrıntı: `attempts` (`attempts.router._result`, çözümlerle) ve/veya `submission` (`submissions.router._out`, KI geri bildirimi). Başka sınıfın öğrencisi 404, başka öğretmen 403.
+- **Web:** `/lehrkraft/hausaufgaben/[id]` (sınıf sayfasındaki ödev satırında "Ergebnisse"): "Erledigt n/m", "Durchschnitt der Klasse", "Schwierigste Fragen", tablo (Name, Status, Ergebnis, Abgegeben); isme tıklayınca cevaplar (doğru/yanlış, cevap, çözüm) ya da metin + "KI-Einschätzung" n/5 + özet. Tablo dar ekranda kendi içinde kayar.
+- **Not:** `attempts.router._result` ve `submissions.router._out` başka modüllerin iç fonksiyonları; yalnızca içe aktarılıyor, değiştirilmedi. İmzaları değişirse bu sayfa etkilenir.
+- **Test kaydı:**
+  - *Claude, otomatik:* `test_hausaufgaben.py` (19 → T05 için 3 yeni: 3 öğrencili sınıfta tablo/ortalama/en zor item'lar, salt okunur ayrıntı + erişim, yazmada KI puanı), pytest tamamı 481 geçti + ruff, web lint/tsc/`npm test`. Playwright 1280/360 px: sınıf → Ergebnisse → özet + tablo → satır ayrıntısı; taşma yok, konsol temiz → geçti.
+  - *Yiğithan, gözle:* yok.
+  - *Hiç test edilmedi → Eren:* Gerçek bir yazma/konuşma gönderimiyle (worker + LLM) sonuç tablosunda KI puanı ve ayrıntıda geri bildirim; sınav seti ödevinin ayrıntısı (birden çok görev); 8 öğrencili sınıfta tablonun görünümü (P24 demo verisiyle bakılacak).
+
 
 ### 2026-12-13 · yigithan · P08-T04 bitti (ödev arayüzü)
 

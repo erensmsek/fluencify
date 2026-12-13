@@ -859,7 +859,8 @@
         "ueberfaellig": "Überfällig",
         "erledigt": "Erledigt",
         "verspaetet": "Verspätet abgegeben"
-      }
+      },
+      "ergebnisse": "Ergebnisse"
     },
     "meine": {
       "titel": "Meine Hausaufgaben",
@@ -879,6 +880,37 @@
       "nochmal": "Nochmal",
       "kartenTitel": "Meine Hausaufgaben",
       "alle": "Alle anzeigen"
+    },
+    "ergebnisse": {
+      "eyebrow": "Ergebnisse",
+      "zurKlasse": "Zur Klasse",
+      "nichtGefunden": "Diese Hausaufgabe gibt es nicht.",
+      "frist": "Abgabefrist: {datum}",
+      "ohneFrist": "Ohne Abgabefrist",
+      "erledigt": "Erledigt",
+      "durchschnitt": "Durchschnitt der Klasse",
+      "schwierigste": "Schwierigste Fragen",
+      "richtigQuote": "{rate} % richtig ({n}/{von})",
+      "tabelle": "Ergebnisse der Lernenden",
+      "keineLernenden": "In dieser Klasse sind noch keine Lernenden.",
+      "spalte": {
+        "name": "Name",
+        "status": "Status",
+        "ergebnis": "Ergebnis",
+        "abgegeben": "Abgegeben"
+      },
+      "punkte": "{n}/{von} Punkte",
+      "kiPunkte": "{n}/5",
+      "kiEinschaetzung": "KI-Einschätzung",
+      "detailFehler": "Die Antworten konnten nicht geladen werden.",
+      "nochNichts": "Noch nichts abgegeben.",
+      "nurLesen": "Nur zur Ansicht – Antworten und Bewertung können hier nicht geändert werden.",
+      "richtig": "richtig",
+      "falsch": "falsch",
+      "antwort": "Antwort",
+      "keineAntwort": "keine Antwort",
+      "loesung": "Lösung",
+      "kiAusstehend": "Die KI-Einschätzung ist noch nicht fertig."
     }
   }
 }
