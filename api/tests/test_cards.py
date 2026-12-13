@@ -192,3 +192,45 @@ def test_summary_without_reviews(client, decks):
     s = client.get("/api/cards/summary").json()
     assert s["due_total"] == 0 and s["streak_days"] == 0 and s["new_total"] >= 75
     assert s["suggested_deck"]["level"] == "A1"
+
+
+# --- Demo verisi (P24-T02) ----------------------------------------------------
+
+
+def test_seed_demo_fills_deniz(client, db):
+    from types import SimpleNamespace
+
+    from app.auth.models import User
+    from app.cards.demo_data import seed_demo
+
+    login_as(client, "deniz@example.de", "Deniz")
+    client.post("/api/auth/logout")
+    login_as(client, "lena2@example.de", "Lena")
+    deniz = db.scalar(select(User).where(User.email == "deniz@example.de"))
+    lena = db.scalar(select(User).where(User.email == "lena2@example.de"))
+    now = datetime.now(UTC)
+    users = SimpleNamespace(lernende=lena, fortgeschritten=deniz, lehrkraft=None, now=now)
+
+    out = seed_demo(db, users)
+    db.commit()
+    assert out["decks"] >= 3
+    assert out["deniz"]["karten"] > 50
+    assert out["deniz"]["faellig_heute"] > 0
+
+    # Lena (giriş yapan) boş kalır
+    s = client.get("/api/cards/summary").json()
+    assert s["due_total"] == 0 and s["reviewed_today"] == 0
+
+    client.post("/api/auth/logout")
+    client.post("/api/auth/login", json={"email": "deniz@example.de", "password": "geheim123"})
+    s = client.get("/api/cards/summary").json()
+    assert s["streak_days"] == 5
+    assert s["reviewed_today"] == 0
+    assert s["due_total"] == out["deniz"]["faellig_heute"]
+    assert s["learned_total"] > 0
+
+    # Aynı tohum → aynı sonuç
+    with engine.begin() as conn:
+        conn.execute(text("TRUNCATE card_reviews, card_review_log"))
+    again = seed_demo(db, users)
+    assert again["deniz"] == out["deniz"]

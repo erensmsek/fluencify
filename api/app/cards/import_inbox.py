@@ -57,7 +57,9 @@ def parse(path: Path) -> dict:
         elif (m := CARD_RE.match(line)) and sections:
             parts = [p.strip() for p in m.group(2).split("|")]
             if len(parts) != 7:
-                raise ValueError(f"{path.name}: Karte {m.group(1)} hat {len(parts)} statt 7 Spalten")
+                raise ValueError(
+                    f"{path.name}: Karte {m.group(1)} hat {len(parts)} statt 7 Spalten"
+                )
             word, article, plural, pos, definition, example, tr = parts
             sections[-1]["cards"].append(
                 {
@@ -100,7 +102,11 @@ def main(argv: list[str]) -> int:
         deck["position"] = pos * 10
         # position, meta'dan önce dursun (okunabilirlik)
         ordered = {k: deck[k] for k in deck if k not in {"position", "meta", "sections"}}
-        ordered |= {"position": deck["position"], "meta": deck["meta"], "sections": deck["sections"]}
+        ordered |= {
+            "position": deck["position"],
+            "meta": deck["meta"],
+            "sections": deck["sections"],
+        }
         if ordered.get("description") is None:
             ordered.pop("description")
         out = dst / f"{deck['id']}.yaml"
