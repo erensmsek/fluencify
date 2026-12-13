@@ -26,7 +26,7 @@ Bu görev önce P10-T05 olarak planlanmıştı. 2026-12-10'da ayrı faza alınd�
 - [~] **P18-T02 – Madde bankası.** Seviye başına en az 10 madde (iki form için yedek), toplam ≥ 50. `content/einstufung/` altında ortak şemada ([02](../02-icerik-modeli-ve-mufredat.md)). Hören maddeleri kısa (≤ 30 sn) ve Piper ile seslendirilmiş. `tools/validate_content.py` geçiyor, maddeler insan incelemesinden geçmiş (`approved`). **Kabul:** Her seviye ve beceri için yeterli madde var. Seviye uygunluğu kelime sıklığı ve cümle uzunluğuyla kontrol edildi.
 - [x] **P18-T03 – Veri modeli ve API.** `placement_attempts` (kullanıcı, başlangıç/bitiş, durum) ve `placement_answers` tabloları; `users.level` ve `users.level_source` (`placement` / `manual`). Uçlar: `POST /api/placement` (başlat), `GET /api/placement/{id}/next` (sıradaki blok), `POST /api/placement/{id}/answers`, `POST /api/placement/{id}/finish`. Doğru cevaplar istemciye gönderilmez. Alembic migration. **Kabul:** Durma kuralı ve seviye hesabı birim testleriyle (5 profil) doğrulandı. Yarıda bırakılan test kaldığı yerden sürüyor.
 - [~] **P18-T04 – Test ekranları.** Giriş ekranı (süre, ne ölçüldüğü, "Später machen"), test ekranı (ilerleme çubuğu, test sırasında doğru/yanlış gösterilmez, geri dönülmez), sonuç ekranı (seviye rozeti, beceri bazında kısa döküm, "Mit diesen Aufgaben beginnen" → seviyeye göre filtrelenmiş Üben). P17 tasarım diliyle; metinler `de.json`'da. Figma'ya da eklenir. **Kabul:** Masaüstü ve mobilde (375 px) uçtan uca tamamlanabiliyor. Klavyeyle kullanılabiliyor.
-- [ ] **P18-T05 – Akışa bağlama.** Kayıttan sonra test teklif edilir (zorunlu değil). Test yapılmadıysa panelde "Einstufungstest machen" kartı. Profilde sonuç, tarih ve "Test wiederholen" (en erken 7 gün sonra) ile "Niveau selbst wählen". Üben kataloğunun varsayılan seviye filtresi `users.level`'dan gelir (URL'deki filtre her zaman önceliklidir). **Kabul:** Yeni kullanıcı kayıt → test → sonuç → kendi seviyesindeki görevler akışını kesintisiz yaşıyor. Testi atlayan kullanıcı her şeyi eskisi gibi kullanabiliyor.
+- [~] **P18-T05 – Akışa bağlama.** Kayıttan sonra test teklif edilir (zorunlu değil). Test yapılmadıysa panelde "Einstufungstest machen" kartı. Profilde sonuç, tarih ve "Test wiederholen" (en erken 7 gün sonra) ile "Niveau selbst wählen". Üben kataloğunun varsayılan seviye filtresi `users.level`'dan gelir (URL'deki filtre her zaman önceliklidir). **Kabul:** Yeni kullanıcı kayıt → test → sonuç → kendi seviyesindeki görevler akışını kesintisiz yaşıyor. Testi atlayan kullanıcı her şeyi eskisi gibi kullanabiliyor.
 - [ ] **P18-T06 – Kalibrasyon ve kontrol.** Seviyesi bilinen en az 8 kişi (ekip, öğretmenin tanıdığı öğrenciler) testi çözer. Sonuçlar bilinen seviyeyle karşılaştırılır; eşikler ve maddeler gerekirse düzeltilir. **Kabul:** Kişilerin ≥ %80'inde sonuç bilinen seviyeden en fazla bir seviye uzakta. Ortalama süre ≤ 15 dk. Karşılaştırma tablosu Devir notlarında (isimsiz).
 
 ## Fazın kabul kriterleri
@@ -38,6 +38,12 @@ Bu görev önce P10-T05 olarak planlanmıştı. 2026-12-10'da ayrı faza alınd�
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-13 · emir · P18-T05 akışa bağlama (vitrin kısmı)
+
+- **Yapıldı:** `POST /api/placement/{id}/finish` sonucu `users.level` + `users.level_source = "placement"` olarak yazar (`test_finish_writes_user_level`). Kayıttan sonra `/dashboard` yerine `/einstufung` açılır (`web/src/components/auth/register-form.tsx`, tek satır); "Später machen" panele götürür. `web/e2e/helpers.ts` içindeki `register` yardımcısı buna göre "Später machen"e tıklıyor (Playwright yerelde çalıştırılmadı).
+- **Yapılmadı (`[~]`, başka akışların dosyaları):** panelde "Einstufungstest machen" kartı (`/dashboard`, A5 "Heute"), profilde sonuç / "Test wiederholen" / "Niveau selbst wählen" (`profil`), Üben kataloğunda `users.level`'dan varsayılan filtre (`catalog-view.tsx`), `/api/auth/me` çıktısında `level`, menü bağlantısı. eren'le konuşulup sprint sonrasına bırakılabilir.
+- **Denendi:** Tarayıcıda kayıt → `/einstufung` → test → sonuç; veritabanında `level = A2`, `level_source = placement`. Web konteyneri değişen dosyayı görmezse `docker compose restart web`.
 
 ### 2026-12-13 · emir · P18-T04 test ekranları (vitrin)
 

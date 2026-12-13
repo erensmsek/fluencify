@@ -138,6 +138,18 @@ def test_strong_learner_climbs_to_c1_in_four_blocks(client):
     assert client.post(f"/api/placement/{attempt_id}/finish").json()["level"] == "C1"
 
 
+def test_finish_writes_user_level(client, db):
+    from app.auth.models import User
+
+    login_as(client, email="level@example.de")
+    attempt_id = client.post("/api/placement").json()["id"]
+    _answer_block(client, attempt_id, correct=False)
+    _answer_block(client, attempt_id, correct=False)
+    client.post(f"/api/placement/{attempt_id}/finish")
+    user = db.query(User).filter_by(email="level@example.de").one()
+    assert (user.level, user.level_source) == ("A1", "placement")
+
+
 def test_weak_learner_goes_down_to_a1(client):
     login_as(client)
     attempt_id = client.post("/api/placement").json()["id"]

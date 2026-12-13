@@ -210,7 +210,10 @@ def finish_placement(
     if attempt.status == "completed":
         attempt.status = "finished"
         attempt.finished_at = datetime.now(UTC)
-        # 15.12 P1 (P18-T05): sonuç burada users.level / users.level_source'a yazılacak.
+        # P18-T05: sonuç kullanıcının seviyesi olur (elle seçilen seviyenin de üstüne yazar).
+        if attempt.result_level:
+            user.level = attempt.result_level
+            user.level_source = "placement"
         db.commit()
         db.refresh(attempt)
     return _result(attempt, _answers(db, attempt), get_bank())
