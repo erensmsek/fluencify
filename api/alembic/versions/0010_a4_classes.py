@@ -15,7 +15,9 @@ from sqlalchemy.dialects import postgresql
 from alembic import op
 
 revision: str = "0010_a4_classes"
-down_revision: str | None = "0010_a5_cards"  # main'de önce A5 (kartlar) geldi, A4 zinciri onun arkasında
+down_revision: str | None = (
+    "0010_a5_cards"  # main'de önce A5 (kartlar) geldi, A4 zinciri onun arkasında
+)
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
