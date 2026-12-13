@@ -36,20 +36,23 @@
 | 17.12 08:00 – 11:00 | P24 demo verisi (yigithan) | Bütün `seed_demo`'lar `main`'de |
 | **17.12 12:00** | **Kod dondurma.** Sonrası: prova, yedek video (P07-T06/T07) | Son dakika değişikliği demoyu bozmasın |
 
+
+> **Karar (2026-12-13 gece, Eren Şimşek + Yiğithan):** Yiğithan şehir dışında, yalnızca **Claude Code bulut oturumlarıyla** çalışıyor (yerel Docker yok, Pro planı yetiyor). Bu yüzden A1/A4 iş bölümü değişti: **kodu yiğithan yazar** (A4 + P21'in YAML dönüşümü), **eren yerel test eder ve revizyon listesi çıkarır** (Docker, migrasyon, seed, tarayıcı, telefonla canlı quiz). yiğithan'ın test kapısı GitHub CI'dır (her push'ta Postgres'li pytest + web lint/tsc/build). Bulgular PR yorumu olarak yazılır, düzeltmeyi yiğithan yapar; eren yalnızca kendi dalında düzeltir.
+
 **Kişi × pencere tablosu:**
 
 | Zaman | eren (A1) | kayra (A2) | erenbag (A3) | yigithan (A4) | mert (A5) | emir (A6) | ali (A7) |
 |---|---|---|---|---|---|---|---|
-| 14.12 P1 | Strateji kartları 1–7 · Lesen format incelemesi | Kurulum | SCH-1 görevleri | P08-T01 rol | Kurulum | Kurulum · seviye belgesi 10:00'a kadar `content-inbox/emir/` | Kurulum |
-| 14.12 P2 | Kartlar 8–13 → PR | HOE-1, HOE-4 (senaryo + ses) | SCH-2 + grafikler | **P08-T01 → PR 18:30** | P11-T01 veri modeli | P18 model + sorular | P16-T01 + profil seçimi |
-| 14.12 P3 | P08-T01'i birleştir · kurulum yardımı | HOE-6, HOE-7 | Denetim (`check`) | P08-T02 sınıf + kod | 6 destenin aktarımı | P18 test ekranı | P16 katalog filtresi |
-| 15.12 P1 | P21 hazırlığı | Ses düzeltmeleri | Kalibrasyon koşusu | P08-T03/T04 ödev | P11-T02 tekrar | Seviye kaydı + öneri | P16-T03 LV görevleri |
+| 14.12 P1 | ✅ Strateji kartları 1–7 · Lesen format incelemesi | Kurulum | SCH-1 görevleri | P08-T01 rol (bulut, CI) | Kurulum | Kurulum · seviye belgesi 10:00'a kadar `content-inbox/emir/` | Kurulum |
+| 14.12 P2 | ✅ Kartlar 8–16 → PR #20 (main'de) | HOE-1, HOE-4 (senaryo + ses) | SCH-2 + grafikler | **P08-T01 → PR 18:30** | P11-T01 veri modeli | P18 model + sorular | P16-T01 + profil seçimi |
+| 14.12 P3 | **P08-T01 yerel test** → bulgular PR yorumu · birleştir · kurulum yardımı | HOE-6, HOE-7 | Denetim (`check`) | P08-T02 sınıf + kod · T01 bulgularını düzelt | 6 destenin aktarımı | P18 test ekranı | P16 katalog filtresi |
+| 15.12 P1 | P21 hazırlığı: Drive teslimleri → `content-inbox/<kişi>/` · P08-T02 yerel test | Ses düzeltmeleri | Kalibrasyon koşusu | P08-T03/T04 ödev | P11-T02 tekrar | Seviye kaydı + öneri | P16-T03 LV görevleri |
 | 15.12 P2 | (akşam için sakla) | Hören → **ARA PR** | Kalibrasyon → **ARA PR** | P08-T05 → **ARA PR** | P11-T03 Lernen → **ARA PR** | P22 model + API → **ARA PR** | P16-T04 kâğıt mod → **ARA PR** |
-| 15.12 P3 | Ara PR'ları birleştir | SPR-1, SPR-2 | Kalibrasyon · cila ekran listesi | P12-T01 + T02 sunucu | P20 "Heute" | P22 ekran + anlatım 1 | P13-T04 sunum modu |
-| 16.12 P1 | P21 ekip içeriği | SPR-3 · mikrofon testi | Kalibrasyon düzeltme | P12-T02 + T03 tahta | P20 bitir + demo verisi | Anlatım 2–3 + mini kontrol | Sunum modu + demo verisi |
-| 16.12 P2 | P21 ekip içeriği | **SON PR 18:00** | **SON PR 18:00** (kısa tut) | P12-T04 telefon → **SON PR** | **SON PR 18:00** | Demo verisi → **SON PR** | **SON PR 18:00** |
-| 16.12 P3 | Son PR'ları birleştir | – | P15 UI cilası (~20:00) | – (Claude'u kullanma) | – | – | – |
-| 17.12 08–12 | Son birleştirmeler · **12:00 dondurma** | – | Cila → PR 10:00 | P24 demo verisi → PR 11:00 | – | – | – |
+| 15.12 P3 | Ara PR'ları test et + birleştir (0010 zinciri) | SPR-1, SPR-2 | Kalibrasyon · cila ekran listesi | P12-T01 + T02 sunucu · ara PR bulguları | P20 "Heute" | P22 ekran + anlatım 1 | P13-T04 sunum modu |
+| 16.12 P1 | P12 canlı quiz yerel test (2–3 telefon) · P21 dönüşümünü incele | SPR-3 · mikrofon testi | Kalibrasyon düzeltme | P12-T02 + T03 tahta | P20 bitir + demo verisi | Anlatım 2–3 + mini kontrol | Sunum modu + demo verisi |
+| 16.12 P2 | P21 format incelemesi + revizyon | **SON PR 18:00** | **SON PR 18:00** (kısa tut) | P12-T04 telefon → **SON PR** | **SON PR 18:00** | Demo verisi → **SON PR** | **SON PR 18:00** |
+| 16.12 P3 | Son PR'ları birleştir | – | P15 UI cilası (~20:00) | **P21 dönüşümü** (`content-inbox` → YAML) → PR · son PR bulguları | – | – | – |
+| 17.12 08–12 | P24'ü demo bilgisayarında çalıştır · son birleştirmeler · **12:00 dondurma** | – | Cila → PR 10:00 | P24 demo verisi → PR 11:00 | – | – | – |
 
 **Yetişmezse ilk kesilecekler:** kayra: her tipten 2 görev · erenbag: SCH C1 sürümü, cilada 2 ekran · yigithan: P08-T05 basit liste, P12-T04 sıralama sona · mert: 3 deste, "Heute"de 2 kural · emir: 3. konu anlatımı · ali: tek LV görevi. Bir iş yetişmeyecekse 21:00 mesajında söylenir, sıradakine geçilir; yetişmeyen kısım sunumda vizyon olarak anlatılır.
 
@@ -59,10 +62,10 @@ Vitrin = gösterilecek kadar küçük ama gerçekten çalışan sürüm. Listede
 
 | Akış | Kişi (dal) | Görevler (sırayla) | Kendi klasörleri |
 |---|---|---|---|
-| **A1 İçerik: Lesen + koordinasyon** | eren | ✅ P03-T07 Lesen içeriği + `lesen-sim-01` (13.12; format incelemesi) · P03-T09 strateji kartları (13) · P21 ekip içeriği aktarımı (16–17.12) · PR'ları `main`'e almak | `content/testdaf/lesen/`, `content/strategies/`, `tools/` |
+| **A1 İçerik: Lesen + koordinasyon** | eren | ✅ P03-T07 Lesen içeriği + `lesen-sim-01` (13.12; format incelemesi) · ✅ P03-T09 strateji kartları (16) · **A4'ün yerel testi ve revizyon listesi** · P21: Drive → `content-inbox/` ve format incelemesi · PR'ları `main`'e almak | `content/testdaf/lesen/`, `content/strategies/`, `tools/` |
 | **A2 İçerik: Hören + Sprechen** | kayra | P03-T08 Hören (HOE-1/4/6/7 × 2–3, Piper sesleri, **her sesi dinleyip onaylama**) · P05-T08 Sprechen (SPR-1/2/3 × 2–3) · P05-T01 süreler, P05-T02 tarayıcıda mikrofon testi | `content/testdaf/hoeren/`, `content/testdaf/sprechen/`, `content/media/`, `tools/prompts/HOE-*`, `SPR-*` |
 | **A3 İçerik: Schreiben + UI cilası** | erenbag | P04-T08 Schreiben (SCH-1/2 × 2–3, grafikler) · P04-T02/T05 kalibrasyon · **P15 cilası** (16.12 akşam – 17.12 10:00, en çok gösterilen 3–4 ekran) | `content/testdaf/schreiben/`, `content/calibration/`; cilada yalnızca seçilen ekranların stil dosyaları |
-| **A4 Öğretmen + Kahoot + demo verisi** | yigithan | **P08-T01** rol (14.12 akşam `main`'e) · P08-T02 sınıf + katılım kodu · P08-T03/T04 ödev · P08-T05 sonuç tablosu · **P12 vitrin:** T01 quiz tanımı (5–10 soru, mevcut sorulardan) · T02 canlı oturum (WebSocket) · T03 tahta ekranı · T04 telefon ekranı (PIN + takma ad, sıralama) · **P24 demo verisi** (17.12 08:00–11:00) | `api/app/classes/`, `api/app/quiz/`, `web/src/app/(app)/lehrkraft/`, `web/src/app/quiz/`, `api/app/demo/` |
+| **A4 Öğretmen + Kahoot + demo verisi** | yigithan | **P08-T01** rol (14.12 akşam `main`'e) · P08-T02 sınıf + katılım kodu · P08-T03/T04 ödev · P08-T05 sonuç tablosu · **P12 vitrin:** T01 quiz tanımı (5–10 soru, mevcut sorulardan) · T02 canlı oturum (WebSocket) · T03 tahta ekranı · T04 telefon ekranı (PIN + takma ad, sıralama) · **P24 demo verisi** (17.12 08:00–11:00) · **P21 dönüşümü** (16.12 akşam) | `api/app/classes/`, `api/app/quiz/`, `web/src/app/(app)/lehrkraft/`, `web/src/app/quiz/`, `api/app/demo/` |
 | **A5 Kartlar + Heute** | mert | **P11 vitrin:** T01 veri modeli + Mert'in 6 destesinin aktarımı (`content-inbox/mert/`) · T02 basit tekrar ("Gewusst / Nochmal") · T03 "Lernen" modu (kart çevirme) · **P20 vitrin:** bugün listesi basit kurallarla (P19 algoritması yok), `/dashboard`'da | `api/app/cards/`, `content/decks/`, `web/src/app/(app)/karteikarten/`, `web/src/components/heute/` |
 | **A6 Seviye testi + konu anlatımları** | emir | **P18 vitrin:** 15–20 soruluk test (Emir'in teslimindeki seviye soruları), `users.level`'a yazma, kayıttan sonra teklif · **P22 vitrin:** model + API + ekranlar + 3 interaktif anlatım (ör. Konnektoren, Passiv, Grafik beschreiben) + sonunda mini kontrol | `api/app/placement/`, `content/einstufung/`, `api/app/erklaerungen/`, `content/erklaerungen/`, `web/src/app/(app)/einstufung/`, `web/src/app/(app)/erklaerungen/` |
 | **A7 Kâğıt TestDaF + sunum modu** | ali (Ali Eren) | **P16 vitrin:** T01 kurallar (LV) · T02 profilde "digital / papierbasiert" seçimi + katalog filtresi · T03 1–2 LV görevi · T04 kâğıt sınav modu (bölüm süresi, bölümde serbest gezinme) ile kısa LV seti · **P13-T04 sunum modu** ("Präsentieren") | `content/papier/`, `web/src/components/exam/papier-*`, `web/src/components/present/` |
