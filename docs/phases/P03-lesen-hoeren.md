@@ -71,9 +71,9 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
   - **Bağımlılık:** P03-T05, P03-T07.
   - **Kabul:** Görevler `format_reviewed`. Her sesi bir ekip üyesi baştan sona dinleyip sorularla eşleştiğini onaylamış.
 
-- [~] **P03-T09 – Strateji kartları** (14.12, eren)
+- [x] **P03-T09 – Strateji kartları** (14.12, eren)
   - **Ne:** Demodaki tüm görev tipleri (LES-1…7, HOE-1/4/6/7, SCH-1/2, SPR-1/2/3) için `content/strategies/<KOD>.yaml`: amaç, adımlar, sık hatalar, süre yönetimi, (SCH/SPR için) Redemittel. TestDaF deneyimli üyeler yazar, sade Almanca. Görev ekranındaki "Strategie" panelinde gösterilir.
-  - **Kabul:** 13 kart var, doğrulamadan geçiyor ve görev ekranında açılıyor.
+  - **Kabul:** 16 kart var (7 LES + 4 HOE + 2 SCH + 3 SPR; ilk planda "13" yazıyordu, sayım hatası), doğrulamadan geçiyor ve görev ekranında açılıyor.
 
 ## Fazın kabul kriterleri
 
@@ -85,6 +85,13 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 
 <!-- En yeni en üstte -->
 
+### 2026-12-14 · eren · P03-T09 bitti (strateji kartları)
+
+- 16 kart `content/strategies/`: LES-1…7, HOE-1/4/6/7, SCH-1/2, SPR-1/2/3 (+ Mert'in GEN-MATCH'i). SCH ve SPR kartlarında `redemittel` var. Süreler 02 §4'teki tablodan (HOE önce/sonra süreleri, SPR hazırlık/konuşma süreleri; SPR süreleri P05-T01 teyidine kadar geçici).
+- LanguageTool ile denetlendi; kalan 2 uyarı bilinçli (LES-4'te küçük harfli alıntılar, SCH-1'deki „…“ yer tutucusu).
+- Doğrulayıcı: 18 strateji kartı, 0 hata. `/api/strategies/<KOD>` 9 yeni kartın hepsi için 200 dönüyor.
+- **Dikkat (kayra, erenbag):** „Strategie“ düğmesi yalnızca görevde `strategy_id` varsa görünür. `generate_task.py` bunu otomatik yazar; elle yazılan HOE/SCH/SPR görevlerine `strategy_id: <KOD>` eklenmeli. `_examples` görevlerinde bu alan yok, bu yüzden şu an HOE/SCH/SPR ekranlarında düğme görünmüyor.
+
 ### 2026-12-14 · eren · P03-T07 format incelemesi bitti, P03-T09 başladı (LES-1…7)
 
 - **Format incelemesi (docs/05 §3):** 21 Lesen görevinin hepsi `format_reviewed`. Düzeltilenler: les3-0003'te anlamı ters okunabilen cümle („Verhindern kann Mehrsprachigkeit die Krankheit selbst … nicht“); les5-0002/0003 ve les6-0001/0002/0003 açıklamalarında yanlış paragraf numarası (5 → 6); les7-0002 z1 „Die meisten …“ → „Viele …“ (metinle birebir); LES-5'te üç görevin cevap kalıbı aynıydı, 0002 ve 0003'te ifadelerin sırası değişti; les4-0001/0002'de bariz yanlış çeldiriciler metindeki işaretlenmemiş bölümlere uyan makul seçeneklerle değiştirildi. Değişen 9 görev `check --promote` ile yeniden denetlendi (çözüm testi tam puan).
@@ -92,7 +99,6 @@ Alıştırma motorunu (P02) TestDaF'ın Lesen ve Hören görev tiplerine uyarlam
 - **Strateji kartları:** `content/strategies/LES-1…7.yaml` (sade Almanca, „Sie“, süreler simülasyondakiyle aynı). Görev ekranındaki „Strategie“ panelinde açıldığı görüldü.
 - **Seed kontrolü:** taslaksız seed ile katalogda 21 görev ve „Lesen – Simulation 1“ (7 B2 görev) görünüyor. Not: taslaksız seed Mert'in 12 GEN-MATCH görevini (`auto_checked`) pasif yapar. Bunlar format incelemesinden sonra yeniden görünür.
 - **Worktree'den çalışma:** Yığın ana klasörden çalışırken worktree içeriğiyle araç çalıştırmak için `docker compose -p fluencify_code --project-directory <ana klasör> -f <ana klasör>/docker-compose.yml run --rm -T -v <worktree>/content:/work/content -v <worktree>/tools:/tools -e CONTENT_DIR=/work/content api python -m app.content.generate check …` (`.env` ana klasörde kalır).
-- **Sonraki pencerede:** kartlar 8–13 (HOE-1/4/6/7, SCH-1/2, SPR-1/2/3).
 
 ### 2026-12-13 · eren · P03-T07 bitti (içerik üretim aracı + Lesen içeriği)
 
