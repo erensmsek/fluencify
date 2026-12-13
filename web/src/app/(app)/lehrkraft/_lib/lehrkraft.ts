@@ -112,10 +112,10 @@ export function useKlasseBeitreten() {
 }
 
 /** Katılım bağlantısı: öğretmen paylaşır, öğrenci açınca kod hazır gelir. */
-/** Sınıf davet linki. Telefonların ulaştığı adresle (NEXT_PUBLIC_QUIZ_BASE_URL, yoksa sayfa adresi). */
+/** Sınıf davet linki (sayfanın adresiyle). */
 export function beitrittsLink(code: string): string {
   const origin = typeof window === "undefined" ? "" : window.location.origin;
-  return klassenBeitrittUrl(oeffentlicheBasis(process.env.NEXT_PUBLIC_QUIZ_BASE_URL, origin).basis, code);
+  return klassenBeitrittUrl(oeffentlicheBasis(origin).basis, code);
 }
 
 // ----------------------------------------------------------------------------- ödevler (P08-T03/T04)

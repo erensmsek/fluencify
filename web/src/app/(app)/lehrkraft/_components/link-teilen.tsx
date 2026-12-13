@@ -13,7 +13,17 @@ import { Label } from "@/components/ui/label";
 
 import { type KopierErgebnis, imBrowserKopieren } from "../_lib/kopieren";
 
-export function LinkTeilen({ link, label, hinweis }: { link: string; label: string; hinweis?: string }) {
+export function LinkTeilen({
+  link,
+  label,
+  hinweis,
+  knopf,
+}: {
+  link: string;
+  label: string;
+  hinweis?: string;
+  knopf?: string;
+}) {
   const t = useTranslations("lehrkraft.teilen");
   const id = useId();
   const feld = useRef<HTMLInputElement>(null);
@@ -46,7 +56,7 @@ export function LinkTeilen({ link, label, hinweis }: { link: string; label: stri
         />
         <Button type="button" onClick={kopieren} className="shrink-0">
           {ergebnis === "clipboard" || ergebnis === "execCommand" ? <Check /> : <Copy />}
-          {ergebnis === "clipboard" || ergebnis === "execCommand" ? t("kopiert") : t("kopieren")}
+          {ergebnis === "clipboard" || ergebnis === "execCommand" ? t("kopiert") : (knopf ?? t("kopieren"))}
         </Button>
       </div>
       <p id={`${id}-status`} role="status" aria-live="polite" className="min-h-5 text-sm">

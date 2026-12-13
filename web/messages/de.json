@@ -1042,12 +1042,13 @@
       "kopieren": "Link kopieren",
       "kopiert": "Kopiert",
       "kopiertLang": "Kopiert – jetzt z. B. in WhatsApp oder Classroom einfügen.",
-      "nichtMoeglich": "Kopieren nicht möglich – Link markieren und kopieren",
+      "nichtMoeglich": "Kopieren nicht möglich – Link markieren",
       "einladungslink": "Einladungslink",
       "einladungHinweis": "Wer den Link öffnet, landet mit fertig eingetragenem Code bei „Klasse beitreten“.",
       "hausaufgabenTitel": "Mit Lernenden teilen",
       "hausaufgabenLink": "Hausaufgaben-Link",
-      "hausaufgabenHinweis": "Neue Lernende treten über den Link der Klasse bei; wer schon dabei ist, kommt direkt zu den Hausaufgaben. Dort steht diese Aufgabe mit Frist."
+      "hausaufgabenHinweis": "Neue Lernende treten über den Link der Klasse bei; wer schon dabei ist, kommt direkt zu den Hausaufgaben. Dort steht diese Aufgabe mit Frist.",
+      "hausaufgabeTeilen": "Hausaufgabe teilen"
     }
   },
   "quiz": {
@@ -1147,7 +1148,7 @@
       },
       "qrScannen": "Mit dem Handy scannen",
       "qrAlt": "QR-Code zum Mitmachen: {url}",
-      "nurLokal": "Auf dem Handy nicht erreichbar – öffnen Sie die Tafel über die IP-Adresse",
+      "nurLokal": "Auf dem Handy nicht erreichbar",
       "zurueckUebersicht": "Zurück zur Übersicht",
       "uebersicht": "Übersicht"
     },

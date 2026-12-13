@@ -269,16 +269,21 @@ function Lobby({ view, basis }: { view: HostView; basis: Basis | null }) {
                 className="h-[clamp(240px,30vh,420px)] w-[clamp(240px,30vh,420px)]"
               />
             </div>
-            <figcaption className="text-[clamp(1rem,1.5vw,1.75rem)] font-semibold">{t("tafel.qrScannen")}</figcaption>
+            <figcaption className="flex flex-col items-center gap-[0.6vh]">
+              <span className="text-[clamp(1rem,1.5vw,1.75rem)] font-semibold">{t("tafel.qrScannen")}</span>
+              {basis?.nurLokal && (
+                <span
+                  role="note"
+                  className="flex items-center gap-2 rounded-xl bg-warning-subtle px-3 py-1.5 text-base"
+                >
+                  <TriangleAlert aria-hidden className="size-5 shrink-0" />
+                  {t("tafel.nurLokal")}
+                </span>
+              )}
+            </figcaption>
           </figure>
         )}
       </div>
-      {basis?.nurLokal && (
-        <p role="note" className="flex max-w-[70vw] items-center gap-2 rounded-xl bg-warning-subtle px-4 py-2 text-base">
-          <TriangleAlert aria-hidden className="size-5 shrink-0" />
-          {t("tafel.nurLokal")}
-        </p>
-      )}
       <p className="flex items-center gap-3 text-[clamp(1.25rem,1.8vw,2.25rem)] font-semibold">
         <Users aria-hidden className="size-[1.2em]" />
         {t("tafel.spieler", { n: view.players.length })}

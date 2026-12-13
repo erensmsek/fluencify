@@ -199,10 +199,10 @@ export function optionStyle(i: number) {
 const keinAbo = () => () => {};
 
 /**
- * Telefonların açacağı temel adres (QR, davet linkleri). NEXT_PUBLIC_QUIZ_BASE_URL varsa o,
- * yoksa sayfanın adresi; ikincisi localhost ise `nurLokal` true (arayüz uyarır). Sunucuda null.
+ * Telefonların açacağı temel adres (QR, davet linkleri): sayfanın adresi. localhost ise
+ * `nurLokal` true (arayüz uyarır). Sunucuda null.
  */
 export function useOeffentlicheBasis(): Basis | null {
   const origin = useSyncExternalStore(keinAbo, () => window.location.origin, () => "");
-  return origin ? oeffentlicheBasis(process.env.NEXT_PUBLIC_QUIZ_BASE_URL, origin) : null;
+  return origin ? oeffentlicheBasis(origin) : null;
 }

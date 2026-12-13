@@ -27,6 +27,8 @@ Demoda her ekran dolu ve gerçekçi görünsün. P07-T02 yalnızca alıştırma 
 
 ### 2026-12-13 (gece) · yigithan · Sprechen demo verisi eklendi (Eren bulgusu 5)
 
+- **Migrasyon sırası (main birleştirmesi, 13.12 gece):** main'de A5'in `0010_a5_cards`'ı `0009`'dan çıkıyordu; A4 zinciri onun arkasına alındı: `0009 → 0010_a5_cards → 0010_a4_classes → 0010_a4_assignments → 0010_a4_quiz` (tek head). **PR #22'yi daha önce yerelde denediyseniz** veritabanı eski zincirle `0010_a4_quiz`'de kalmıştır ve `decks` tablosu oluşmaz: `docker compose exec api python -m app.demo.reset --yes` (şemayı sıfırlayıp baştan kurar). Bulutta test veritabanında aynısı görüldü, sıfırlayınca 532 test geçti. Sıfırlama Mert'in `app/cards/demo_data.seed_demo`'sunu da kendiliğinden çalıştırır.
+
 - Demo sınıfına 5. ödev: **"Sprechen: Wohnheim oder WG?"** (`ex-spr2`, 2 gün sonra). 5 öğrenci (Deniz dahil) için kayıtlı teslim: deneme (arayüzdeki gibi kapalı) + özgün transkript + gerçek `compute_metrics` ile hesaplanmış konuşma ölçüleri + KI-Einschätzung (3–5, kriter yorumları). Ses dosyası yok, LLM/STT çağrılmaz: anahtarsız demoda da sonuç tablosu ve ayrıntı (transkript, puan, özet) tam görünür.
 - Yazma demo denemeleri de arayüzdeki gibi `submitted` (önceden `started` idi; yeni bir yazma ödevinin teslimini eski ödevin sahiplenmesine yol açıyordu, P08 notu).
 - Deniz'in ödevleri artık: Lesen erledigt, Schreiben erledigt, **Sprechen erledigt**, Hören offen, Prüfungssimulation offen.

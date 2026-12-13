@@ -1,16 +1,14 @@
 // Telefonların açacağı adres (QR kod, davet linkleri). Saf fonksiyonlar: tarayıcısız test edilir.
 //
-// Öğretmen tahtayı http://localhost:3000 ile açarsa telefon o adrese ulaşamaz. Bu yüzden
-// NEXT_PUBLIC_QUIZ_BASE_URL tanımlıysa (ör. http://192.168.1.20:3000) o kullanılır; yoksa sayfanın
-// kendi adresi. Tanımsızken adres localhost ise arayüz uyarı gösterir.
+// Adres sayfanın kendi adresidir (window.location.origin). Öğretmen tahtayı localhost ile açarsa
+// telefon o adrese ulaşamaz: arayüz uyarı gösterir. Telefondan test için tahta bilgisayarın IP'si
+// ile açılır (Next dev için .env'de ALLOWED_DEV_ORIGINS, P23 §5).
 
 const LOKAL = new Set(["localhost", "127.0.0.1", "0.0.0.0", "::1", "[::1]"]);
 
 export type Basis = { basis: string; nurLokal: boolean };
 
-export function oeffentlicheBasis(env: string | undefined, origin: string): Basis {
-  const konfig = (env ?? "").trim().replace(/\/+$/, "");
-  if (konfig) return { basis: konfig, nurLokal: false };
+export function oeffentlicheBasis(origin: string): Basis {
   let host = "";
   try {
     host = new URL(origin).hostname;

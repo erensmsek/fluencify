@@ -282,6 +282,7 @@ function HausaufgabeTeilen({ classId }: { classId: string }) {
         link={beitrittsLink(data.join_code)}
         label={t("hausaufgabenLink")}
         hinweis={t("hausaufgabenHinweis")}
+        knopf={t("hausaufgabeTeilen")}
       />
     </section>
   );
