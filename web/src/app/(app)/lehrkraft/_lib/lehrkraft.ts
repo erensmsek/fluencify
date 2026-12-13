@@ -79,8 +79,13 @@ export const klassenApi = {
     apiFetch<void>(`/api/lehrkraft/klassen/${id}/mitglieder/${userId}`, { method: "DELETE" }),
 };
 
-export function useMeineKlassen() {
-  return useQuery({ queryKey: ["klassen", "meine"], queryFn: () => apiFetch<MeineKlasse[]>("/api/klassen") });
+export function useMeineKlassen(enabled = true) {
+  return useQuery({
+    queryKey: ["klassen", "meine"],
+    queryFn: () => apiFetch<MeineKlasse[]>("/api/klassen"),
+    enabled,
+    staleTime: 60_000,
+  });
 }
 
 export function useKlasseBeitreten() {
@@ -96,4 +101,97 @@ export function useKlasseBeitreten() {
 export function beitrittsLink(code: string): string {
   const origin = typeof window === "undefined" ? "" : window.location.origin;
   return `${origin}/klassen/beitreten?code=${encodeURIComponent(code)}`;
+}
+
+// ----------------------------------------------------------------------------- ödevler (P08-T03/T04)
+
+export type HausaufgabeStatus = "offen" | "ueberfaellig" | "erledigt" | "verspaetet";
+export type HausaufgabeZiel = {
+  kind: "task" | "exam_set";
+  id: string;
+  title: string;
+  skill: string | null;
+  task_type: string | null;
+  level: string | null;
+};
+export type Hausaufgabe = {
+  id: string;
+  class_id: string;
+  title: string;
+  target: HausaufgabeZiel;
+  mode: "practice" | "exam";
+  starts_at: string;
+  due_at: string | null;
+  created_at: string;
+  done_count: number;
+  member_count: number;
+};
+export type MeineHausaufgabe = {
+  id: string;
+  title: string;
+  class_name: string;
+  target: HausaufgabeZiel;
+  mode: "practice" | "exam";
+  due_at: string | null;
+  status: HausaufgabeStatus;
+  submitted_at: string | null;
+};
+export type HausaufgabeIn = {
+  task_id?: string;
+  exam_set_id?: string;
+  mode: "practice" | "exam";
+  title?: string;
+  due_at?: string;
+};
+
+const hausaufgabenKey = (classId: string) => ["lehrkraft", "hausaufgaben", classId] as const;
+export const MEINE_HAUSAUFGABEN_KEY = ["hausaufgaben", "meine"] as const;
+
+export function useHausaufgaben(classId: string) {
+  return useQuery({
+    queryKey: hausaufgabenKey(classId),
+    queryFn: () => apiFetch<Hausaufgabe[]>(`/api/lehrkraft/klassen/${classId}/hausaufgaben`),
+  });
+}
+
+export function useHausaufgabeZuweisen(classId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: HausaufgabeIn) =>
+      apiFetch<Hausaufgabe>(`/api/lehrkraft/klassen/${classId}/hausaufgaben`, {
+        method: "POST",
+        body: JSON.stringify(body),
+      }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: hausaufgabenKey(classId) }),
+  });
+}
+
+export function useHausaufgabeLoeschen(classId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => apiFetch<void>(`/api/lehrkraft/hausaufgaben/${id}`, { method: "DELETE" }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: hausaufgabenKey(classId) }),
+  });
+}
+
+/** Öğrencinin ödevleri. Durum sunucuda, teslimlere bakılarak hesaplanır (pencereye dönünce yenilenir). */
+export function useMeineHausaufgaben(enabled = true) {
+  return useQuery({
+    queryKey: MEINE_HAUSAUFGABEN_KEY,
+    queryFn: () => apiFetch<MeineHausaufgabe[]>("/api/hausaufgaben"),
+    enabled,
+    refetchOnWindowFocus: true,
+  });
+}
+
+/** Ödevin açılacağı sayfa: görev doğru modda, sınav seti sınav simülasyonu sayfasında. */
+export function hausaufgabeHref(h: { target: HausaufgabeZiel; mode: "practice" | "exam" }): string {
+  if (h.target.kind === "exam_set") return "/pruefung";
+  const base = `/aufgabe/${encodeURIComponent(h.target.id)}`;
+  return h.mode === "exam" ? `${base}?modus=pruefung` : base;
+}
+
+export function formatDatum(iso: string | null): string | null {
+  if (!iso) return null;
+  return new Intl.DateTimeFormat("de-DE", { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
 }

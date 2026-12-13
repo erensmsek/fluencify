@@ -29,7 +29,7 @@ P02 (görevler ve denemeler). Öğrenci ekranları için P03 ve P04'ün çalış
   - **Ne:** `assignments` tablosu (sınıf, başlık, hedef: `task_id` veya `exam_set_id`, mod: practice/exam, başlangıç, son tarih). Ödev üzerinden yapılan denemeler `attempts.assignment_id` alanıyla bağlanır. Uç noktalar: oluştur, listele (öğretmen ve öğrenci görünümleri), sil.
   - **Kabul:** Öğrenci yalnızca kendi sınıflarının ödevlerini görüyor. Son tarih geçince yeni deneme "verspätet" (gecikmiş) işaretleniyor.
 
-- [ ] **P08-T04 – Ödev arayüzü**
+- [x] **P08-T04 – Ödev arayüzü**
   - **Ne:**
     - Öğretmen: katalogdan görev veya sınav seti seçip "Als Hausaufgabe zuweisen" ile tarih belirler.
     - Öğrenci: panelde "Meine Hausaufgaben" kartı (açık, tamamlanan, gecikmiş). Tıklayınca görev doğru modda açılır.
@@ -50,6 +50,18 @@ P02 (görevler ve denemeler). Öğrenci ekranları için P03 ve P04'ün çalış
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-13 · yigithan · P08-T04 bitti (ödev arayüzü)
+
+- **Öğretmen:** Sınıf sayfasında (`/lehrkraft/klassen/[id]`) "Hausaufgaben" bölümü: Art (Aufgabe / Prüfungssimulation) → listeden seçim (`/api/tasks`, `/api/exam-sets`), Modus (Übung/Prüfung), Abgabefrist (isteğe bağlı, geçmiş tarih engellenir), Titel (isteğe bağlı). Liste: "n/m erledigt", iki adımlı "Löschen". Katalog sayfalarına (`/ueben`) düğme eklenmedi (A4 klasörü değil).
+- **Öğrenci:** `/klassen` "Meine Hausaufgaben" (açık/gecikmiş önce, sonra tamamlananlar; durum rozetleri Offen / Überfällig / Erledigt / Verspätet abgegeben; "Starten" görevi doğru modda açar: `/aufgabe/<id>` veya `?modus=pruefung`, sınav seti → `/pruefung`). Sınıfı olmayan öğrenciye "Klasse beitreten". Menü: sınıf üyesi öğrencide "Hausaufgaben" bağlantısı (aynı `LehrkraftNavLink` bileşeni; sınıfı yoksa görünmez).
+- **Panel kartı hazır ama panele eklenmedi:** `MeineHausaufgabenKarte` (`web/src/app/(app)/lehrkraft/_components/meine-hausaufgaben.tsx`, açık ödev yoksa hiçbir şey çizmez). `/dashboard` A4'ün değil ve "Heute" (A5) orayı değiştiriyor; eren/mert uygun görürse tek satırla eklenir.
+- **Durum yenilemesi:** Öğrenci görevi bitirip `/klassen`'e dönünce durum sunucudan yeniden hesaplanır (`refetchOnWindowFocus`).
+- **Test kaydı:**
+  - *Claude, otomatik:* pytest tamamı + ruff, web lint/tsc/`npm test`. Playwright: öğretmen (1280 px) sınıf açar, `ex-single-choice`'u ödev verir ("0/0 erledigt") → öğrenci (360 px) bağlantıyla katılır → menüde "Hausaufgaben" → `/klassen`'de "Offen" → "Starten" → görevi çözer, "Ihr Ergebnis" → `/klassen`'de "Erledigt" → öğretmen "1/1 erledigt"; taşma yok, konsol temiz → geçti.
+  - *Yiğithan, gözle:* yok.
+  - *Hiç test edilmedi → Eren:* Prüfungsmodus ödevi tarayıcıda (`?modus=pruefung` ile açılıp teslim edilince "Erledigt"), sınav seti ödevi (`/pruefung` → simülasyonu bitirince "Erledigt"), Abgabefrist alanı Safari/Firefox'ta (`datetime-local`, tarayıcı diline göre biçim), son tarihten sonra teslim → "Verspätet abgegeben" (yalnızca API testinde denendi).
+
 
 ### 2026-12-13 · yigithan · P08-T03 bitti (ödev backend)
 

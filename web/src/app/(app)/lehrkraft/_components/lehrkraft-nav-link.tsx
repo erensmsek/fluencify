@@ -8,18 +8,27 @@ import { useTranslations } from "next-intl";
 import { useCurrentUser } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
-import { isLehrkraft } from "../_lib/lehrkraft";
+import { isLehrkraft, useMeineKlassen } from "../_lib/lehrkraft";
 
 export const LEHRKRAFT_HREF = "/lehrkraft";
+export const KLASSEN_HREF = "/klassen";
 
+/**
+ * Öğretmende "Meine Klassen" (/lehrkraft), bir sınıfa üye öğrencide "Hausaufgaben" (/klassen).
+ * Sınıfı olmayan öğrencide bağlantı görünmez (katılım öğretmenin paylaştığı bağlantıyla).
+ */
 export function LehrkraftNavLink({ pathname, onNavigate }: { pathname: string; onNavigate: () => void }) {
   const t = useTranslations("lehrkraft");
   const { data: user } = useCurrentUser();
-  if (!isLehrkraft(user?.role)) return null;
-  const active = pathname === LEHRKRAFT_HREF || pathname.startsWith(`${LEHRKRAFT_HREF}/`);
+  const lehrkraft = isLehrkraft(user?.role);
+  const klassen = useMeineKlassen(!!user && !lehrkraft);
+  const lernendeMitKlasse = !lehrkraft && (klassen.data?.length ?? 0) > 0;
+  if (!lehrkraft && !lernendeMitKlasse) return null;
+  const href = lehrkraft ? LEHRKRAFT_HREF : KLASSEN_HREF;
+  const active = pathname === href || pathname.startsWith(`${href}/`);
   return (
     <Link
-      href={LEHRKRAFT_HREF}
+      href={href}
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
       className={cn(
@@ -29,7 +38,7 @@ export function LehrkraftNavLink({ pathname, onNavigate }: { pathname: string; o
           : "text-muted-foreground hover:bg-subtle hover:text-foreground",
       )}
     >
-      {t("nav")}
+      {lehrkraft ? t("nav") : t("navLernende")}
     </Link>
   );
 }

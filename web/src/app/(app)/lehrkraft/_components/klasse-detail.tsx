@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api";
 
 import { beitrittsLink, klassenApi, useKlasse, useKlasseMutation, type KlasseDetail } from "../_lib/lehrkraft";
+import { HausaufgabenLehrkraft } from "./hausaufgaben-lehrkraft";
 
 /** Sınıf ayrıntısı (P08-T02): katılım kodu, yeni kod, üye listesi. */
 export function KlasseDetailView() {
@@ -37,6 +38,7 @@ export function KlasseDetailView() {
       <ZurueckLink />
       <PageTitle eyebrow={t("klasse.eyebrow")} title={data.name} />
       <CodeKarte klasse={data} />
+      <HausaufgabenLehrkraft classId={data.id} />
       <MitgliederListe klasse={data} />
     </div>
   );

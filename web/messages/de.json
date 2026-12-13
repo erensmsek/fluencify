@@ -821,6 +821,64 @@
       },
       "zumDashboard": "Zur Übersicht",
       "meineKlassen": "Ihre Klassen"
+    },
+    "navLernende": "Hausaufgaben",
+    "hausaufgaben": {
+      "titel": "Hausaufgaben",
+      "ladefehler": "Die Hausaufgaben konnten nicht geladen werden.",
+      "keine": "Noch keine Hausaufgaben für diese Klasse.",
+      "zuweisenTitel": "Als Hausaufgabe zuweisen",
+      "art": "Art",
+      "artAufgabe": "Aufgabe",
+      "artPruefungssatz": "Prüfungssimulation",
+      "aufgabe": "Aufgabe",
+      "pruefungssatz": "Prüfungssatz",
+      "bitteWaehlen": "Bitte wählen …",
+      "modusLabel": "Modus",
+      "modus": {
+        "practice": "Übungsmodus",
+        "exam": "Prüfungsmodus"
+      },
+      "fristLabel": "Abgabefrist (optional)",
+      "fristVergangen": "Die Abgabefrist muss in der Zukunft liegen.",
+      "titelLabel": "Titel (optional)",
+      "titelPlatzhalter": "Sonst wird der Titel der Aufgabe verwendet",
+      "zuweisen": "Als Hausaufgabe zuweisen",
+      "zuweisenFehler": "Die Hausaufgabe konnte nicht zugewiesen werden. Bitte versuchen Sie es erneut.",
+      "zugewiesen": "Hausaufgabe zugewiesen.",
+      "frist": "bis {datum}",
+      "ohneFrist": "ohne Frist",
+      "erledigtZahl": "{n}/{von} erledigt",
+      "erledigtAria": "{n} von {von} Lernenden haben die Hausaufgabe erledigt",
+      "loeschen": "Löschen",
+      "loeschenAria": "Hausaufgabe „{titel}“ löschen",
+      "wirklichLoeschen": "Wirklich löschen",
+      "abbrechen": "Abbrechen",
+      "status": {
+        "offen": "Offen",
+        "ueberfaellig": "Überfällig",
+        "erledigt": "Erledigt",
+        "verspaetet": "Verspätet abgegeben"
+      }
+    },
+    "meine": {
+      "titel": "Meine Hausaufgaben",
+      "untertitel": "Hausaufgaben aus Ihren Klassen. Sobald Sie eine Aufgabe abgeben, gilt sie als erledigt.",
+      "fehler": "Ihre Hausaufgaben konnten nicht geladen werden. Bitte versuchen Sie es später erneut.",
+      "keineKlasse": {
+        "titel": "Sie sind noch in keiner Klasse",
+        "text": "Mit dem Beitrittscode Ihrer Lehrkraft treten Sie einer Klasse bei."
+      },
+      "beitreten": "Klasse beitreten",
+      "offen": "Offen ({n})",
+      "erledigt": "Erledigt ({n})",
+      "nichtsOffen": "Keine offenen Hausaufgaben. Gut gemacht!",
+      "klassen": "Ihre Klassen",
+      "weitereKlasse": "Weiterer Klasse beitreten",
+      "starten": "Starten",
+      "nochmal": "Nochmal",
+      "kartenTitel": "Meine Hausaufgaben",
+      "alle": "Alle anzeigen"
     }
   }
 }
