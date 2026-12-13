@@ -70,7 +70,7 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
     - "Feedback melden" düğmesi (gerekçeyle birlikte kaydedilir).
   - **Kabul:** Örnek geri bildirimlerle görsel kontrol, mobilde okunaklı. Bildirim kaydı veritabanına düşüyor.
 
-- [~] **P04-T08 – Schreiben içeriği**
+- [x] **P04-T08 – Schreiben içeriği**
   - **Ne:** SCH-1 ve SCH-2 için **3–4'er görev (B1 · B2 · C1)** (SCH-2: metin + grafik + veri; P03-T06 aracıyla). Her biri `format_reviewed`. Rubriğe göreve özgü beklentiler (ör. hangi görev noktaları) eklenir.
   - **Bağımlılık:** P03-T06, P04-T05.
   - **Kabul:** 6–8 görev doğrulamadan geçer, katalogda görünür ve geri bildirim üretir.
@@ -105,6 +105,13 @@ P01. T05 ve sonrası için P02-T01 (şema) ve P02-T05 (attempts).
 - **Karar (13.12, Eren Bağ):** varsayılan zincir `groq,groq_alt,cloudflare,openrouter,ollama` (`config.py`, `.env.example`, 03-mimari, 04 §2). **Herkes kendi `.env`'indeki `LLM_PROVIDER_CHAIN` satırını bu değere çekmeli** (`.env` varsayılanı ezer), sonra `docker compose up -d api worker`. **Dikkat (P04-T02 kalibrasyonu):** aynı metne Groq 120b 1–3, Cloudflare llama-3.3 hep 3 verdi; yedek model puanı kayabilir, kalibrasyonda iki model de ölçülmeli.
 
 <!-- En yeni en üstte. P04-T01: sağlayıcı limitleri ve seçilen modeller buraya. -->
+
+### 2026-12-14 · erenbag · P04-T08 bitti (2/2): SCH-2 görevleri
+
+- `content/testdaf/schreiben/SCH-2/sch2-0001` (B1, Wohnformen, Balken), `sch2-0002` (B2, Lehrveranstaltungen nach Format, Balken 3 seri), `sch2-0003` (C1, Auslandsaufenthalte nach Fachgruppe, Balken). Metinler 264–276 kelime, özgün; grafik verileri kurgusal ("fiktive Daten") ve metinle çelişmez, birbirini tamamlar.
+- Grafik tanımları `content/media/_sources/sch2-000X.chart.yaml`, PNG'ler `content/media/charts/` (Docker `tools`). **Dikkat:** `chart_generate.py` uzun kategori adlarını kaydırmıyor, x ekseninde üst üste biniyor → kısa etiket kullan (WG, Eltern …). Çizgi grafikte yakın değerlerin etiketleri çakışıyor → çok serili veride `bar`. Var olan `alt` metni yeniden üretimde güncellenmiyor; etiket değişince `alt` satırını silip yeniden üret.
+- `check --promote` temiz → `format_reviewed`. Tarayıcıda uçtan uca: sch2-0002 grafik yüklendi, 126 kelimelik özet → ~30 sn'de KI-Einschätzung 4/5 (TDN 5).
+- Toplam 6 Schreiben görevi (SCH-1 ve SCH-2 × B1/B2/C1), hepsi katalogda.
 
 ### 2026-12-14 · erenbag · P04-T08 (1/2): SCH-1 görevleri
 

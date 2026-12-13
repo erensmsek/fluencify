@@ -1,0 +1,55 @@
+id: sch2-0002
+schema_version: 1
+task_type: SCH-2
+exam_format: digital
+skill: schreiben
+level: B2
+topics: [digitalisierung, bildung]
+title: "Lehrveranstaltungen im Netz"
+instructions: >-
+  Lesen Sie den Text und sehen Sie sich die Grafik an. Fassen Sie die wichtigsten Informationen aus
+  Text und Grafik in einem zusammenhängenden Text zusammen. Schreiben Sie 100–150 Wörter.
+timing:
+  work_seconds: 1800
+stimulus:
+  - id: s1
+    kind: text
+    title: "Hörsaal oder Bildschirm?"
+    body: |
+      Noch vor wenigen Jahren waren Online-Lehrveranstaltungen an deutschen Hochschulen eine Ausnahme. Einzelne Lehrende stellten ihre Folien ins Netz, manche nahmen ihre Vorlesungen auf. Das änderte sich schlagartig, als die Hochschulen während der Pandemie ihre Gebäude schließen mussten. Innerhalb weniger Wochen wurde fast der gesamte Lehrbetrieb auf Videokonferenzen und Lernplattformen umgestellt.
+
+      Nach der Rückkehr in die Hörsäle stellte sich die Frage, was von dieser Erfahrung bleiben soll. Eine Umfrage unter Studierenden zeigt ein gemischtes Bild. Geschätzt wird vor allem die zeitliche Flexibilität: Aufgezeichnete Vorlesungen lassen sich anhalten, wiederholen und zu einem passenden Zeitpunkt ansehen. Davon profitieren besonders Studierende, die arbeiten oder Kinder betreuen. Gleichzeitig berichten viele, dass ihnen der Austausch mit anderen fehlt und dass es schwerfällt, sich zu Hause zu konzentrieren.
+
+      Auch die Lehrenden sind geteilter Meinung. Ein Teil von ihnen nutzt die neuen Möglichkeiten, um die Präsenzzeit für Diskussionen und Übungen freizuhalten, während die reine Wissensvermittlung im Video stattfindet. Andere kritisieren, dass die Vorbereitung guter digitaler Angebote viel Zeit kostet, die ihnen für die Forschung fehlt.
+
+      Bemerkenswert ist, dass reine Online-Veranstaltungen nach dem Ende der Pandemie nicht ganz verschwunden sind. Vor allem Wahlfächer und Kurse, an denen Studierende mehrerer Standorte teilnehmen, werden weiterhin ausschließlich im Netz angeboten. Für Hochschulen ist das auch eine Kostenfrage, denn große Hörsäle müssen dann seltener reserviert, beheizt und betreut werden.
+
+      Viele Hochschulen setzen deshalb inzwischen auf sogenannte hybride Formate, bei denen Präsenz- und Online-Elemente kombiniert werden. Seminare, in denen intensiv diskutiert wird, finden überwiegend vor Ort statt. Große Einführungsvorlesungen mit mehreren Hundert Teilnehmenden werden dagegen häufig aufgezeichnet. Experten gehen davon aus, dass sich diese Mischung dauerhaft durchsetzen wird.
+  - id: s2
+    kind: chart
+    title: "Lehrveranstaltungen nach Format"
+    src: charts/sch2-0002.png
+    data:
+      - {Jahr: '2018', Präsenz: 92, online: 5, hybrid: 3}
+      - {Jahr: '2020', Präsenz: 8, online: 85, hybrid: 7}
+      - {Jahr: '2022', Präsenz: 61, online: 21, hybrid: 18}
+      - {Jahr: '2024', Präsenz: 64, online: 12, hybrid: 24}
+      - {Jahr: '2026', Präsenz: 63, online: 10, hybrid: 27}
+    alt: 'Balkendiagramm: Lehrveranstaltungen nach Format. 2018: Präsenz 92 %, online 5 %, hybrid 3 %; 2020: Präsenz 8 %, online 85 %, hybrid 7 %; 2022: Präsenz 61 %, online 21 %, hybrid 18 %; 2024: Präsenz 64 %, online 12 %, hybrid 24 %; 2026: Präsenz 63 %, online 10 %, hybrid 27 %.'
+items:
+  - id: i1
+    type: open_text
+    prompt: "Ihr Text:"
+    min_words: 100
+    max_words: 150
+scoring:
+  mode: rubric_ai
+  rubric_id: SCH-2
+strategy_id: SCH-2
+meta:
+  origin: original
+  authors: ["Claude (Entwurf)", "Eren Bağ (Prüfung)"]
+  review_status: format_reviewed
+  reviewed_by: ["Eren Bağ"]
+  license: internal
+  created_at: 2026-12-14
