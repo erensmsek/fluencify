@@ -31,3 +31,25 @@ En az P06'nın ekranları (panel, sınav kabuğu) mevcut olmalı. Demodan önce 
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-14 · erenbag · Cila ekran listesi (P23 A3, yalnızca liste, kod yok)
+
+Demo senaryosuna (06 §4) göre en çok gösterilen ekranlar, öncelik sırasıyla. Zaman yetmezse yalnızca 1 ve 2 yapılır. Bulgular 14.12 gecesi `main` + erenbag üzerinde, 1280 px ve 375 px'te bakılarak çıkarıldı; 16.12 akşamı güncel `main`'de yeniden bakılacak (Heute, kartlar ve öğretmen ekranları o zamana kadar değişiyor).
+
+1. **Schreiben görev ekranı + geri bildirim** (`/aufgabe/sch2-…`, `components/writing/`; demoda 2 dk, kendi akışım)
+   - Mobilde SCH-2'de metin + grafik + editör alt alta: editöre ulaşmak için çok kaydırma. Kaynağa "Text und Grafik" açılır/kapanır başlık veya editöre atlama bağlantısı (yalnızca görünüm).
+   - Gönderim sonrası "Text wird abgegeben … geprüft … Feedback wird erstellt" üç satır aynı anda görünüyor; etkin adım vurgusu ve bitenlerde onay işareti tutarlı olsun.
+   - Geri bildirim: puan kartı, kriter çubukları ve işaretli metin arasında boşluk ritmi (24/32 px), `KiTag` konumu başlıkla hizalı.
+   - Grafik altında "Daten als Tabelle anzeigen" düğmesi diğer ikincil düğmelerle aynı stil (`ghost`/`link`).
+2. **Panel** (`/dashboard`; açılış ekranı)
+   - İki güçlü çağrı yan yana: "Heute" listesindeki birincil "Starten" ve "Willkommen" bandındaki sarı "Zu den Übungen". Ekranda tek birincil eylem kuralı (tasarım sistemi §6.3) → bant boş-panel durumunda kalsın ama düğmesi ikincil, ya da Heute varken bant küçülsün. **Mantığa dokunulmaz, yalnızca stil.** (Heute: mert'in akışı, değişiklik öncesi eren'e sorulur.)
+   - "Heute für Sie" başlığı ile "Ihr Ziel" / "Zuletzt geübt" kart başlıklarının yazı boyutu ve ağırlığı tutarlı değil (`text-h3` ortak).
+   - Mobilde Heute kartında süre + düğme satırı sağa yaslı, başlık metni ile hizası kayık.
+3. **Görev kataloğu** (`/ueben`)
+   - Beceri sekmeleri satırında masaüstünde de dikey kaydırma oku görünüyor; mobilde "Sprechen" yarım kesik ve kaydırılabileceği belli değil (kenarda solma/gölge).
+   - "Niveau" seçimi dar, "33 Aufgaben" sayacı ile aynı satırda; filtreler masaüstünde tek satırda hizalı olsun.
+   - Kart etiket sırası tutarsız (TaskType, seviye, "digital", "Beispiel"); sabit sıra ve aynı yükseklik.
+   - Demo bilgisayarında `CONTENT_INCLUDE_EXAMPLES` kapalı olmalı (örnek görevler katalogun başında "Beispiel" etiketiyle görünüyor). Bu ayar P24'ün işi, yigithan'a not.
+4. **Simülasyon sonucu** (`/pruefung/…/ergebnis`; demoda 1 dk) — 16.12 akşamı bakılacak (bugün test hesabında sonuç yok).
+
+Genel: her ekranda boş, yükleniyor ve hata durumu `StatusPanel`/`Loading` ile; renkler yalnızca tasarım sistemi sınıfları (`grep -rn "emerald\|amber\|sky-\|red-[0-9]" web/src` boş).
