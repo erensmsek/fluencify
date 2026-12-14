@@ -1,0 +1,68 @@
+schema_version: 1
+id: infinitiv-mit-zu
+title: Infinitiv mit zu und um … zu
+level: B1
+category: grammatik
+summary: Nach vielen Verben und Ausdrücken folgt zu + Infinitiv am Satzende. Ein Ziel nennen Sie mit um … zu.
+topics:
+- infinitiv mit zu
+- um zu
+- finalsatz
+related_tasks: []
+blocks:
+- type: hinweis_tr
+  text: 'Bazı fiil ve kalıplardan sonra "zu + mastar" gelir ve cümlenin sonunda durur: Ich habe vor, … zu machen.
+    · Es ist wichtig, … zu üben. Amaç bildirirken (iki cümlenin öznesi aynıysa) "um … zu" kullanılır: Er lernt Deutsch,
+    um in Deutschland zu studieren. Ayrılabilen fiillerde "zu" araya girer: anrufen → anzurufen.'
+- type: example
+  text: Ich habe vor, im Sommer ein Praktikum zu machen.
+  highlight: []
+  note: '"vorhaben" + zu + mastar; "zu machen" sonda.'
+- type: example
+  text: Er lernt Deutsch, um in Deutschland zu studieren.
+  highlight: []
+  note: Amaç → "um" başta, "zu + mastar" sonda.
+- type: example
+  text: Vergiss nicht, heute deine Mutter anzurufen.
+  highlight: []
+  note: 'anrufen ayrılabilen fiil → "zu" araya girer: anzurufen.'
+check:
+- id: e21-1
+  prompt: Welcher Satz hat die richtige Wortstellung?
+  options:
+  - id: a
+    text: Es ist wichtig, zu üben jeden Tag.
+  - id: b
+    text: Es ist wichtig, jeden Tag zu üben.
+  answer: b
+  explanation: '"Es ist wichtig" + zu + mastar sonda.'
+  block: 0
+- id: e21-2
+  prompt: Welcher Satz hat die richtige Wortstellung?
+  options:
+  - id: a
+    text: Sie spart Geld, um zu kaufen ein neues Fahrrad.
+  - id: b
+    text: Sie spart Geld, ein neues Fahrrad um zu kaufen.
+  - id: c
+    text: Sie spart Geld, um ein neues Fahrrad zu kaufen.
+  answer: c
+  explanation: Amaç → um … zu kaufen.
+  block: 0
+- id: e21-3
+  prompt: Welcher Satz hat die richtige Wortstellung?
+  options:
+  - id: a
+    text: Hast du Lust, zu gehen mit uns ins Kino?
+  - id: b
+    text: Hast du Lust, mit uns ins Kino zu gehen?
+  answer: b
+  explanation: '"Lust haben" + zu + mastar sonda.'
+  block: 0
+meta:
+  authors:
+  - Emir
+  origin: content_team
+  review_status: draft
+  created_at: '2026-12-13'
+  source: content-inbox/emir/Emir - Dilbilgisi - B1_3.docx · Alıştırma 21

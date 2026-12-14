@@ -1,0 +1,78 @@
+schema_version: 1
+id: verbformen-erkennen
+title: 'Verbformen erkennen: Wer macht was?'
+level: A1
+category: grammatik
+summary: An der Endung des Verbs erkennen Sie die Person. Einige Verben sind unregelmäßig oder bekommen einen Umlaut.
+topics:
+- konjugation
+- verbendungen
+- unregelmäßige verben
+related_tasks: []
+blocks:
+- type: hinweis_tr
+  text: 'Fiilin ekine bakarak öznesini bulabilirsin: ich → -e (wohne), du → -st (fährst), er/sie/es → -t (hat).
+    Bazı fiiller düzensizdir: sein → ich bin, du bist, er ist. fahren gibi fiillerde du ve er/sie/es formunda Umlaut
+    gelir: du fährst, er fährt.'
+- type: table
+  caption: null
+  header:
+  - Wort
+  - Gruppe
+  rows:
+  - - heiße
+    - ich
+  - - wohne
+    - ich
+  - - bist
+    - du
+- type: hinweis_tr
+  text: '"ich" formu -e ile biter (heiße, wohne). "du" formu -st ile biter (bist, fährst). "hat" ve "ist", haben
+    ve sein fiillerinin er/sie/es formudur.'
+check:
+- id: e6-1
+  prompt: Wohin gehört „fährst“?
+  options:
+  - id: a
+    text: ich
+  - id: b
+    text: du
+  - id: c
+    text: er, sie, es
+  answer: b
+  explanation: '"ich" formu -e ile biter (heiße, wohne). "du" formu -st ile biter (bist, fährst). "hat" ve "ist",
+    haben ve sein fiillerinin er/sie/es formudur.'
+  block: 2
+- id: e6-2
+  prompt: Wohin gehört „hat“?
+  options:
+  - id: a
+    text: ich
+  - id: b
+    text: du
+  - id: c
+    text: er, sie, es
+  answer: c
+  explanation: '"ich" formu -e ile biter (heiße, wohne). "du" formu -st ile biter (bist, fährst). "hat" ve "ist",
+    haben ve sein fiillerinin er/sie/es formudur.'
+  block: 2
+- id: e6-3
+  prompt: Wohin gehört „ist“?
+  options:
+  - id: a
+    text: ich
+  - id: b
+    text: du
+  - id: c
+    text: er, sie, es
+  answer: c
+  explanation: '"ich" formu -e ile biter (heiße, wohne). "du" formu -st ile biter (bist, fährst). "hat" ve "ist",
+    haben ve sein fiillerinin er/sie/es formudur.'
+  block: 2
+meta:
+  authors:
+  - Emir
+  origin: content_team
+  review_status: draft
+  created_at: '2026-12-13'
+  source: content-inbox/emir/Emir - Dilbilgisi - A1_3.docx · Alıştırma 6

@@ -27,7 +27,8 @@ export function RegisterForm() {
         email: String(form.get("email")),
         password: String(form.get("password")),
       },
-      { onSuccess: () => router.replace("/dashboard") },
+      // P18-T05: yeni kullanıcıya önce seviye testi teklif edilir ("Später machen" → /dashboard).
+      { onSuccess: () => router.replace("/einstufung") },
     );
   }
 

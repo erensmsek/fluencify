@@ -1,0 +1,89 @@
+schema_version: 1
+id: grafik-beschreiben
+title: "Eine Grafik beschreiben"
+level: B2
+category: akademisch
+summary: "Im TestDaF beschreiben Sie Grafiken sachlich und genau. Eine feste Reihenfolge und passende Redemittel helfen Ihnen, schnell einen klaren Text zu schreiben."
+topics: [grafik, diagramm, redemittel, schreiben, statistik, prozent]
+related_tasks: [ex-les7, les7-0002]
+blocks:
+  - type: text
+    text: "Eine gute Grafikbeschreibung beantwortet drei Fragen: **Worum geht es?** **Was fällt auf?** **Was bedeutet das?** Ihre eigene Meinung gehört hier noch nicht hinein."
+  - type: table
+    caption: "Aufbau in vier Schritten"
+    header: ["Schritt", "Inhalt", "Redemittel"]
+    rows:
+      - ["1. Einleitung", "Thema, Quelle, Zeitraum, Art der Grafik", "Das Säulendiagramm zeigt …, Die Daten stammen von …"]
+      - ["2. Überblick", "die wichtigste Aussage in einem Satz", "Insgesamt lässt sich feststellen, dass …"]
+      - ["3. Details", "höchste und niedrigste Werte, Vergleiche, Entwicklungen", "An erster Stelle steht …, im Vergleich zu …"]
+      - ["4. Abschluss", "kurze Zusammenfassung, ggf. Gründe", "Zusammenfassend kann man sagen, dass …"]
+  - type: example
+    text: "Das Balkendiagramm zeigt, wie Studierende im Jahr 2025 zur Universität gekommen sind."
+    highlight: ["Das Balkendiagramm zeigt"]
+    note: "Nennen Sie im ersten Satz immer die Art der Grafik und das Thema."
+  - type: table
+    caption: "Entwicklungen beschreiben"
+    header: ["Richtung", "Verben", "Beispiel"]
+    rows:
+      - ["nach oben", "steigen, zunehmen, wachsen", "Der Anteil ist um 8 Prozentpunkte gestiegen."]
+      - ["nach unten", "sinken, abnehmen, zurückgehen", "Die Zahl der Autofahrer ging deutlich zurück."]
+      - ["gleich", "gleich bleiben, stagnieren", "Der Wert blieb mit 20 % nahezu gleich."]
+  - type: merke
+    title: "um oder auf?"
+    text: "**um** nennt die Differenz, **auf** den neuen Wert: Der Anteil stieg **um** 5 % **auf** 35 %."
+  - type: example
+    text: "Mit 42 Prozent fährt die Mehrheit mit dem Fahrrad, während nur 9 Prozent das Auto nutzen."
+    highlight: ["Mit 42 Prozent", "während"]
+    note: "während verbindet zwei Werte und zeigt den Gegensatz."
+  - type: fehler
+    wrong: "Die Zahl der Studierenden hat um 20.000 gestiegen."
+    right: "Die Zahl der Studierenden ist um 20.000 gestiegen."
+    note: "steigen und sinken bilden das Perfekt mit sein."
+  - type: fehler
+    wrong: "Ich finde, dass das Fahrrad am besten ist, und die Grafik zeigt das."
+    right: "Das Fahrrad ist mit 42 Prozent das häufigste Verkehrsmittel."
+    note: "In der Beschreibung bleiben Sie bei den Daten; Ihre Meinung kommt später."
+check:
+  - id: g1
+    prompt: "Was gehört in den ersten Satz einer Grafikbeschreibung?"
+    options:
+      - {id: a, text: "Ihre eigene Meinung zum Thema"}
+      - {id: b, text: "Art der Grafik und Thema"}
+      - {id: c, text: "der niedrigste Wert"}
+      - {id: d, text: "eine Frage an die Leser"}
+    answer: b
+    explanation: "Die Einleitung nennt, welche Grafik was zeigt (und ggf. Quelle und Zeitraum)."
+    block: 1
+  - id: g2
+    prompt: "Der Anteil der Busfahrer stieg ___ 12 % ___ 30 %."
+    options:
+      - {id: a, text: "auf … um"}
+      - {id: b, text: "von … auf"}
+      - {id: c, text: "um … um"}
+      - {id: d, text: "bei … zu"}
+    answer: b
+    explanation: "von nennt den alten Wert, auf den neuen Wert."
+    block: 4
+  - id: g3
+    prompt: "Welches Verb passt? Die Zahl der Bibliotheksbesuche ist stark ___ ."
+    options:
+      - {id: a, text: "gesunken"}
+      - {id: b, text: "gesenkt"}
+      - {id: c, text: "gesinkt"}
+    answer: a
+    explanation: "sinken – sank – ist gesunken. senken (gesenkt) braucht ein Objekt: Man senkt die Preise."
+    block: 3
+  - id: g4
+    prompt: "Welcher Satz passt zum Schritt Überblick?"
+    options:
+      - {id: a, text: "Insgesamt lässt sich feststellen, dass umweltfreundliche Verkehrsmittel dominieren."}
+      - {id: b, text: "Die Daten stammen vom Studierendenwerk."}
+      - {id: c, text: "Ich fahre auch lieber mit dem Fahrrad."}
+    answer: a
+    explanation: "Der Überblick fasst die wichtigste Aussage der Grafik in einem Satz zusammen."
+    block: 1
+meta:
+  authors: [Emir]
+  origin: content_team
+  review_status: draft
+  created_at: 2026-12-13

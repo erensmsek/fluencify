@@ -1,6 +1,6 @@
 # P22 – Konu Anlatımları (Grammatik- und Themenerklärungen)
 
-**Durum:** Bekliyor · **Hedef:** Demodan sonra, P21'den sonraki ilk içerik fazı. P10'dan (öğrenme yolu) önce yapılır: P10'un dersleri bu anlatımları kullanır.
+**Durum:** Vitrin sürümü (demo sprinti, A6) · **Hedef:** Demodan sonra, P21'den sonraki ilk içerik fazı. P10'dan (öğrenme yolu) önce yapılır: P10'un dersleri bu anlatımları kullanır.
 
 ## Amaç
 
@@ -45,7 +45,7 @@ Her anlatım kısa ve görseldir: kural, tablo, vurgulu örnekler, "Merke" kutus
     - ilgili `topics`
   - P10-T01 müfredatıyla uyumlu olur. Bir dilbilgisi konusu tek yerde anlatılır.
   - **Kabul:** A1–B1 için en az 25, B2–C1 için en az 12 konu. Ekip listeyi onaylamış.
-- [ ] **P22-T02 – İçerik modeli.** `content/erklaerungen/<id>.yaml`.
+- [~] **P22-T02 – İçerik modeli.** `content/erklaerungen/<id>.yaml`.
   - Başlık alanları: `id`, `title`, `level`, `category`, `summary` (1–2 cümle).
   - `blocks` listesi (Markdown destekli), türleri:
     - `text`
@@ -63,12 +63,12 @@ Her anlatım kısa ve görseldir: kural, tablo, vurgulu örnekler, "Merke" kutus
   - Pydantic şeması, `validate_content` kontrolü ve seed yazılır.
   - Görev şemasına isteğe bağlı `erklaerung_ids` alanı eklenir.
   - **Kabul:** Örnek iki anlatım (`_examples`) doğrulamadan geçiyor ve seed ediliyor. Hatalı blok satır numarasıyla raporlanıyor.
-- [ ] **P22-T03 – API.**
+- [x] **P22-T03 – API.**
   - `GET /api/erklaerungen`: seviye, kategori ve arama filtresiyle.
   - `GET /api/erklaerungen/{id}`
   - Okundu bilgisi (`erklaerung_views`) P19/P20'nin önerileri için tutulur.
   - **Kabul:** Filtre ve arama testli. Okundu bilgisi kullanıcıya özel.
-- [ ] **P22-T04 – Ekranlar.**
+- [~] **P22-T04 – Ekranlar.**
   - `/erklaerungen`: seviye ve kategori sekmeleri, arama, kart listesi.
   - `/erklaerungen/[id]`: bloklar, ilgili alıştırmalar ve mini kontrol.
   - Tasarım ilkeleri:
@@ -77,15 +77,15 @@ Her anlatım kısa ve görseldir: kural, tablo, vurgulu örnekler, "Merke" kutus
     - "Merke" kutusu ayrı bir bileşendir.
   - Menüye "Grammatik" (veya ekip kararıyla "Wissen") eklenir.
   - **Kabul:** 1280 px ve 375 px'te okunaklı. Klavye ve ekran okuyucuyla gezilebilir. Figma'ya ekran eklendi.
-- [ ] **P22-T05 – Bağlantılar.**
+- [~] **P22-T05 – Bağlantılar.**
   - Alıştırmada yanlış cevaptan sonra açıklamanın altında "Zum Thema: Perfekt →" bağlantısı (`erklaerung_ids` veya `topics` eşleşmesi).
   - Strateji panelinde ilgili akademik dil anlatımları.
   - Sonuç ekranında (P06-T04) zayıf görev tipine uygun anlatım önerisi.
   - Anlatımın altında "Jetzt üben": aynı konudaki alıştırmalar.
   - **Kabul:** Bağlantılar örnek içerikle uçtan uca çalışıyor. Bağlantısı olmayan görevde hiçbir şey gösterilmiyor.
-- [ ] **P22-T06 – Mini kontrol.** Anlatım sonundaki 3–5 soru mevcut alıştırma motoruyla çözülür, sonuç kaydedilir. Yanlışta ilgili bloğa geri dönme bağlantısı çıkar.
+- [~] **P22-T06 – Mini kontrol.** Anlatım sonundaki 3–5 soru mevcut alıştırma motoruyla çözülür, sonuç kaydedilir. Yanlışta ilgili bloğa geri dönme bağlantısı çıkar.
   - **Kabul:** Mini kontrol sonucu ilerleme API'sinde (P06-T05) ayrı bir kalem olarak görünüyor.
-- [ ] **P22-T07 – İçerik üretimi.** İlk paket:
+- [~] **P22-T07 – İçerik üretimi.** İlk paket:
   - A1–B1'den 25 dilbilgisi konusu
   - B2–C1'den 12 akademik dil ve sınav konusu
   - İş akışı:
@@ -106,6 +106,23 @@ Her anlatım kısa ve görseldir: kural, tablo, vurgulu örnekler, "Merke" kutus
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-13 · emir · P22-T07: Emir'in Dilbilgisi A1/A2/B1 belgeleri aktarıldı
+
+- **Kaynak:** `content-inbox/emir/Emir - Dilbilgisi - A1_3/A2_3/B1_3.docx` (24 alıştırma, her birinde Türkçe "Konu anlatımı" ve 6–7 madde). Her alıştırma bir anlatım oldu: A1 8, A2 8, B1 8 (toplam 25 anlatım, B2'de `grafik-beschreiben`). `meta.source` hangi alıştırmadan geldiğini gösterir.
+- **Dönüştürme kuralı:** Türkçe konu anlatımı aynen yeni `hinweis_tr` bloğunda ("Kurz erklärt auf Türkisch" kutusu). Maddelerin ilk yarısı doğru cevabı vurgulanmış örnek (Türkçe açıklama not olarak), ikinci yarısı mini kontrol (cevaplar sayfada önceden görünmesin diye). Hata bulma → `fehler` blokları ve "Welcher Teil ist falsch?"; sıralama → "Welcher Satz hat die richtige Wortstellung?" (yanlış şıklar parçaların yer değiştirmesiyle üretildi); gruplama → tablo ve "Wohin gehört …?".
+- **Birleştirilenler:** Alıştırma 18 (Passiv) ve 22 (Konnektoren) aynı konudaki elle yazılmış `passiv` ve `konnektoren` anlatımlarına eklendi (bir konu tek yerde). Mini kontrol en fazla 8 soru.
+- **Kendim yazdıklarım (Emir'in onayı gerekli):** her anlatımın Almanca başlığı ve 1–2 cümlelik Almanca özeti, sıralama sorularının yanlış şıkları. Almanca kural metni yok; anlatım Türkçe kutu + örneklerden oluşuyor (T02'deki "sade Almanca" hedefi için sonra eklenebilir).
+- **Dönüştürme betiği** repoya eklenmedi (tek seferlik, `tools/` eren'in klasörü). Belge değişirse YAML'lar elle güncellenir.
+
+### 2026-12-13 · emir · P22 vitrin: model, API, ekranlar, 3 anlatım, mini kontrol
+
+- **İçerik:** `content/erklaerungen/<id>.yaml` – `konnektoren` (B1, akademisch), `passiv` (B1, grammatik), `grafik-beschreiben` (B2, akademisch). Özgün Almanca, "Sie", `review_status: draft` (eren'in format/doğruluk incelemesi bekleniyor). Konu listesi (`_index.yaml`, T01) yazılmadı; liste dosyalardan üretiliyor.
+- **Şema:** `api/app/erklaerungen/content.py` (Pydantic; bloklar `text`, `table`, `example` + `highlight`, `merke`, `fehler`; `check` 3–5 tek seçimli soru, yanlışta dönülecek `block`; `related_tasks`). Dosyadan okunur, DB'ye seed edilmez. İçerik yükleyicisi `erklaerungen/`'i atlar (`api/app/content/loader.py`, `SKIP_DIRS` tek satır). `hinweis_tr` ve görev şemasına `erklaerung_ids` eklenmedi.
+- **API:** `GET /api/erklaerungen?level=&category=&q=`, `GET /api/erklaerungen/{id}` (okundu kaydı, mini kontrol cevapsız), `POST /api/erklaerungen/{id}/check` (puan + açıklama + blok, son sonuç kaydedilir). Tablo `erklaerung_views` (`0010_a6_erklaerungen`, `down_revision = "0010_a6_placement"`: aynı akışın ikinci migrasyonu, zinciri eren sıraya koyar). Testler `tests/test_erklaerungen.py`.
+- **Ekranlar:** `web/src/app/(app)/erklaerungen/` (liste: seviye/kategori sekmeleri, arama, boş durum; detay: bloklar, mobilde kaydırılan tablolar, "Merke" kutusu, "Jetzt üben" → ilgili görevler, mini kontrol). Metinler `de.json` → `erklaerungen`. 1280 ve 375 px'te tarayıcıda denendi. Seviye testi sonuç ekranında "Grammatik wiederholen" → `/erklaerungen`.
+- **Yapılmadı:** menüde "Grammatik" bağlantısı (`app-header.tsx` + `de.json` → `nav`, eren'e sorulacak; şimdilik yalnızca adresle ve seviye testi sonucundan ulaşılıyor), Figma, alıştırma/sonuç ekranından bağlantılar (T05'in büyük kısmı), mini kontrolün ilerleme API'sinde görünmesi (T06), 34 anlatım daha (T07), E2E testi (T08).
+- **Demo verisi (P24-T02):** `api/app/erklaerungen/demo_data.py` → `seed_demo(db, users)`; Deniz üç anlatımı okumuş, Konnektoren 4/4 ve Passiv 3/4 çözmüş olur. `app.demo.reset`'e bağlanmadı (P24-T03).
 
 ### 2026-12-10 · eren · Faz açıldı
 

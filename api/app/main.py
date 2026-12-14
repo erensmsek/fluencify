@@ -17,7 +17,9 @@ from app.core.config import get_settings
 from app.core.db import get_db
 from app.core.errors import register_error_handlers
 from app.demo.router import router as demo_router
+from app.erklaerungen.router import router as erklaerungen_router
 from app.exams.router import router as exams_router
+from app.placement.router import router as placement_router
 from app.progress.router import router as progress_router
 from app.quiz.live_router import router as quiz_live_router
 from app.quiz.router import router as quiz_router
@@ -36,6 +38,8 @@ app.include_router(submissions_router)
 app.include_router(exams_router)
 app.include_router(progress_router)
 app.include_router(demo_router)
+app.include_router(placement_router)
+app.include_router(erklaerungen_router)
 app.include_router(lehrkraft_router)  # P08 (A4)
 app.include_router(klassen_router)  # P08 (A4)
 app.include_router(hausaufgaben_router)  # P08 (A4)

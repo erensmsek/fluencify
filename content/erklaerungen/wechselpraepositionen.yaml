@@ -1,0 +1,84 @@
+schema_version: 1
+id: wechselpraepositionen
+title: Wo oder wohin? Wechselpräpositionen
+level: A2
+category: grammatik
+summary: 'in, an, auf, unter, über, vor, hinter, neben und zwischen: Wo? verlangt den Dativ, Wohin? den Akkusativ.'
+topics:
+- wechselpräpositionen
+- dativ
+- akkusativ
+- wo
+- wohin
+related_tasks: []
+blocks:
+- type: hinweis_tr
+  text: 'in, an, auf, unter, über, vor, hinter, neben, zwischen iki hal alabilir. Yer bildiren kullanımda "Wo?"
+    (konum veya hareketin gerçekleştiği yer) → Dativ: Ich laufe im Park. "Wohin?" (hareketin hedefi) → Akkusativ:
+    Ich laufe in den Park. Hareket olması tek başına Akkusativ gerektirmez. Çift fiillere dikkat: stellen/legen/hängen
+    (bir şeyi bir yere koymak) → Akkusativ; stehen/liegen/hängen (bir yerde durmak) → Dativ.'
+- type: example
+  text: Das Buch liegt auf dem Tisch.
+  highlight:
+  - dem
+  note: liegen = konum (Wo?) → Dativ; der Tisch → dem.
+- type: example
+  text: Ich stelle die Flasche in den Kühlschrank.
+  highlight:
+  - den
+  note: stellen = hareket (Wohin?) → Akkusativ; der Kühlschrank → den.
+- type: example
+  text: Die Lampe hängt über dem Sofa.
+  highlight:
+  - dem
+  note: Lamba zaten orada asılı (Wo?) → Dativ; das Sofa → dem.
+check:
+- id: e11-1
+  prompt: Kannst du das Bild an ___ Wand hängen?
+  options:
+  - id: a
+    text: der
+  - id: b
+    text: dem
+  - id: c
+    text: den
+  - id: d
+    text: die
+  answer: d
+  explanation: Resmi duvara asma hareketi (Wohin?) → Akkusativ; die Wand → die.
+  block: 0
+- id: e11-2
+  prompt: Die Katze schläft unter ___ Bett.
+  options:
+  - id: a
+    text: dem
+  - id: b
+    text: das
+  - id: c
+    text: den
+  - id: d
+    text: der
+  answer: a
+  explanation: schlafen = konum (Wo?) → Dativ; das Bett → dem.
+  block: 0
+- id: e11-3
+  prompt: Leg bitte die Schlüssel neben ___ Lampe.
+  options:
+  - id: a
+    text: der
+  - id: b
+    text: dem
+  - id: c
+    text: die
+  - id: d
+    text: den
+  answer: c
+  explanation: legen = hareket (Wohin?) → Akkusativ; die Lampe → die.
+  block: 0
+meta:
+  authors:
+  - Emir
+  origin: content_team
+  review_status: draft
+  created_at: '2026-12-13'
+  source: content-inbox/emir/Emir - Dilbilgisi - A2_3.docx · Alıştırma 11

@@ -1,0 +1,75 @@
+schema_version: 1
+id: praeteritum
+title: Präteritum
+level: B1
+category: grammatik
+summary: 'In schriftlichen Texten über die Vergangenheit steht meist das Präteritum: wohnte, ging, war, hatte, konnte.'
+topics:
+- präteritum
+- vergangenheit
+- unregelmäßige verben
+related_tasks: []
+blocks:
+- type: hinweis_tr
+  text: 'Yazılı anlatımda (hikâye, biyografi) geçmiş zaman için Präteritum kullanılır. Düzenli fiiller -te alır:
+    wohnen → wohnte. Düzensiz fiillerin kökü değişir: gehen → ging, finden → fand, schreiben → schrieb. sein → war,
+    haben → hatte. Modal fiiller Umlaut''u kaybeder: können → konnte (könnte = Konjunktiv II).'
+- type: fehler
+  wrong: Als Kind wohnt ich in einem kleinen Dorf.
+  right: Als Kind wohnte ich in einem kleinen Dorf.
+  note: '"Als Kind" geçmişi anlatır → Präteritum: ich wohnte.'
+- type: fehler
+  wrong: Jeden Tag gehte ich zu Fuß zur Schule.
+  right: Jeden Tag ging ich zu Fuß zur Schule.
+  note: 'gehen düzensizdir: gehen – ging – gegangen.'
+- type: fehler
+  wrong: Mein Großvater habte einen kleinen Laden.
+  right: Mein Großvater hatte einen kleinen Laden.
+  note: 'haben''in Präteritum''u: hatte.'
+check:
+- id: e20-1
+  prompt: Welcher Teil ist falsch? „Damals könnten wir im Winter oft nicht draußen spielen.“
+  options:
+  - id: a
+    text: Damals
+  - id: b
+    text: könnten
+  - id: c
+    text: wir im Winter oft nicht
+  - id: d
+    text: draußen spielen.
+  answer: b
+  explanation: '"Damals" geçmişi anlatır → konnten; "könnten" Konjunktiv II''dir (olsaydı yapabilirdik). Richtig:
+    konnten.'
+  block: 0
+- id: e20-2
+  prompt: Welcher Teil ist falsch? „Eines Tages findete ich einen alten Brief.“
+  options:
+  - id: a
+    text: Eines Tages
+  - id: b
+    text: findete
+  - id: c
+    text: ich einen alten Brief.
+  answer: b
+  explanation: 'finden düzensizdir: finden – fand – gefunden. Richtig: fand.'
+  block: 0
+- id: e20-3
+  prompt: Welcher Teil ist falsch? „Mein Großvater schreibte den Brief an meine Großmutter.“
+  options:
+  - id: a
+    text: Mein Großvater
+  - id: b
+    text: schreibte
+  - id: c
+    text: den Brief an meine Großmutter.
+  answer: b
+  explanation: 'schreiben düzensizdir: schreiben – schrieb – geschrieben. Richtig: schrieb.'
+  block: 0
+meta:
+  authors:
+  - Emir
+  origin: content_team
+  review_status: draft
+  created_at: '2026-12-13'
+  source: content-inbox/emir/Emir - Dilbilgisi - B1_3.docx · Alıştırma 20
