@@ -1312,6 +1312,10 @@
       "papierText": "Auf Papier, Lesen und Hören mit Zeit zum Übertragen auf den Antwortbogen.",
       "gespeichert": "Gespeichert.",
       "fehler": "Die Auswahl konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+    },
+    "hinweis": {
+      "text": "Sie sehen Aufgaben für: {version}",
+      "aendern": "Im Profil ändern"
     }
   }
 }

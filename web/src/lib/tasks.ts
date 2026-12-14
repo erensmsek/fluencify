@@ -163,7 +163,8 @@ export type Attempt = {
 
 export type Transcript = { stimulus_id: string; kind: string; transcript: string };
 
-export type TaskFilters = { skill?: string; level?: string; task_type?: string };
+/** exam_format: kullanıcının TestDaF sürümü (P16-T02); sürümden bağımsız görevler de döner. */
+export type TaskFilters = { skill?: string; level?: string; task_type?: string; exam_format?: string };
 
 function query(params: Record<string, string | undefined>) {
   const qs = new URLSearchParams();

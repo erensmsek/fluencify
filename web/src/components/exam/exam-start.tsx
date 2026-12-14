@@ -7,9 +7,11 @@ import { useTranslations } from "next-intl";
 import { Loading } from "@/components/common/loading";
 import { StatusPanel } from "@/components/common/status-panel";
 import { PageTitle } from "@/components/layout/page-title";
+import { PapierVersionHint } from "@/components/exam/papier-version-hint";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api";
 import { minutes } from "@/lib/exam-core";
+import { useCurrentUser } from "@/lib/auth";
 import { useExamSets, useStartExam, type ExamSet } from "@/lib/exams";
 
 /**
@@ -19,17 +21,20 @@ import { useExamSets, useStartExam, type ExamSet } from "@/lib/exams";
 export function ExamStart() {
   const t = useTranslations("pruefung.start");
   const sets = useExamSets();
+  const examFormat = useCurrentUser().data?.exam_format; // P16-T02: yalnızca seçilen sürümün setleri
   const speed = Number(useSearchParams().get("speed") ?? "1") || 1;
 
   if (sets.isPending) return <Loading />;
   if (sets.isError) return <StatusPanel title={t("ladefehler")} />;
+  const visible = sets.data.filter((es) => !examFormat || es.exam_format === examFormat);
   return (
     <div className="flex flex-col gap-6">
       <PageTitle title={t("titel")} subtitle={t("beschreibung")} />
-      {sets.data.length === 0 ? (
+      <PapierVersionHint />
+      {visible.length === 0 ? (
         <StatusPanel title={t("keine")} />
       ) : (
-        sets.data.map((es) => (
+        visible.map((es) => (
           <ExamSetCard key={es.id} set={es} speed={speed} />
         ))
       )}

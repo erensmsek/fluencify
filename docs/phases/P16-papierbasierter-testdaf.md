@@ -27,7 +27,7 @@ Kâğıt sürümün item tipleri (`match`, `single_choice`, `short_answer`, `ope
   - **Dosyalar:** `docs/research/02-papierbasierter-testdaf-analizi.md`, `docs/02-icerik-modeli-ve-mufredat.md` §4b, `api/app/content/task_type_rules.py`
   - **Kabul:** Araştırma dokümanında "⚠️" işareti kalmaz (veya neden kaldığı yazılır). Kurallar için birim testleri geçer.
 
-- [~] **P16-T02 – Profilde sürüm seçimi ve katalog filtresi**
+- [x] **P16-T02 – Profilde sürüm seçimi ve katalog filtresi**
   - **Ne:** `users` tablosuna `exam_format` alanı (`digital` | `papier`, varsayılan `digital`; Alembic migrasyonu). Profilde seçim ("Welche TestDaF-Version planen Sie?"). Görev kataloğu ve panel seçilen sürümün görevlerini gösterir. Sürümden bağımsız görevler (`exam_format: null`, ör. GEN-*) her iki seçimde de görünür.
   - **Kabul:** Sürüm değişince katalog anında değişir. Testler: migrasyon, API filtresi.
 
@@ -61,7 +61,13 @@ Kâğıt sürümün item tipleri (`match`, `single_choice`, `short_answer`, `ope
 
 <!-- Her görev sonunda 1–3 satır: ne yapıldı, nerede, neye dikkat edilmeli. En yeni en üstte. -->
 
-### 2026-12-13 · ali · P16-T02 (profil kısmı, görev [~])
+### 2026-12-14 · ali · P16-T02 (katalog filtresi, görev [x])
+
+- Katalog (`catalog-view.tsx`) `useTasks`'a `exam_format: user.exam_format` gönderiyor (API filtresi zaten vardı; GEN-* her iki sürümde). Simülasyon listesi (`exam-start.tsx`) setleri istemcide sürüme göre süzüyor. İki sayfada da `papier-version-hint.tsx` ("Sie sehen Aufgaben für … · Im Profil ändern"). Test: `test_catalog_filter_keeps_version_independent_tasks`.
+- Henüz `exam_format: papier` içerik yok: kâğıt seçilince katalogda yalnızca GEN-*, simülasyon listesi boş. T03/T04 ile dolacak.
+- Sonraki: P16-T03 (1–2 LV görevi, `content/papier/`).
+
+### 2026-12-13 · ali · P16-T02 (profil kısmı)
 
 - `users.exam_format` (`digital` | `papier`, varsayılan `digital`), migrasyon `0010_a7_exam_format.py`. eren'in istediği zincirde `0010_a4_quiz`'e bağlı (0009 → a5_cards → a4_classes → a4_assignments → a4_quiz → a7_exam_format). `PATCH /api/auth/me` alanı kabul eder (null 422). Testler: `api/tests/test_papier_profile.py`.
 - Arayüz: `web/src/components/exam/papier-version-select.tsx` (tıklayınca kaydeder), profil sayfasına eklendi. Metinler `de.json` → `papier.version`. Ortak dosyalarda küçük ekler: `auth/models.py`, `auth/schemas.py`, `lib/api.ts`, `profile-view.tsx` (eren'e bildirildi).
