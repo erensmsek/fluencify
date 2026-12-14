@@ -60,6 +60,12 @@ Her biri ayrıca 1–2 strateji kartı yazar.
 
 <!-- En yeni en üstte -->
 
+### 2026-12-14 · erenbag · P21-T03: Mert'in GEN-MATCH alıştırmaları format incelemesi
+
+- 12 dosya `content/uebungen/wortschatz/GEN-MATCH/` incelendi (05 §3 kontrol listesi): cevap anahtarları, artikeller, kategori atamaları doğru; her item'ın tek doğru cevabı var. Hepsi `format_reviewed` (`reviewed_by: Eren Bağ`).
+- Düzeltme yalnızca çeldiricilerde (B1–C1 eşleştirme): konu dışı, tahmini çok kolay seçenekler makul ama yanlış olanlarla değişti. C1: "Bedingung, die erfüllt sein muss" (Voraussetzung), "kurze Darstellung der wichtigsten Ergebnisse" (Zusammenfassung); B2: Klausur, Semesterbeitrag (+ Vorlesung tanımı isim öbeği yapıldı); B1: Teilzeit. Açıklamalar buna göre güncellendi. A1/A2 çeldiricileri basit seviye için bilerek bırakıldı.
+- `generate_task.py check`: üç dosya temiz, çözüm testi 6/6. Tarayıcıda C1 alıştırması açıldı.
+
 ### 2026-12-11 · mert (Claude ile) · Mert'in teslimi ve ön aktarım
 
 - Mert'in Wortschatz teslimi tamam: 6 deste × 25 kart (A1 Wohnen, A1 Essen und Einkaufen, A2 Freizeit und Reisen, B1 Arbeit und Beruf, B2 Hochschule und Studium, B2–C1 Umwelt und Wissenschaft), 12 alıştırma, 53 Redemittel, 2 strateji kartı. Kaynak belgeler `content-inbox/mert/` altında (Drive'a da yükleniyor).

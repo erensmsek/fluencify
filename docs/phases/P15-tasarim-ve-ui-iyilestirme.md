@@ -32,6 +32,13 @@ En az P06'nın ekranları (panel, sınav kabuğu) mevcut olmalı. Demodan önce 
 
 <!-- En yeni en üstte -->
 
+### 2026-12-14 · erenbag · P15-T02 (1/4): Schreiben ekranı cilası
+
+- `writing-task.tsx`: kaynaklı görevlerde (SCH-1/SCH-2) mobilde kaynağın üstünde "Zum Schreibfeld springen ↓" bağlantısı (`schreiben.zumSchreibfeld`, yalnızca yazarken, `lg:hidden`); masaüstünde yapışkan kaynak sütunu `max-h` `100vh-6rem` (önceki `100vh-2rem` + `top-20` sütunu ekranın altına 3rem taşırıyordu). Mantık değişmedi.
+- Listedeki "durum adımları" maddesi gereksizmiş: `SubmissionStatus` zaten etkin/biten adımı gösteriyor.
+- Kontrol: 375 px'te bağlantı editöre kaydırıyor; 1024×768'de sütun 672 px (ekrana sığıyor). Web birim + E2E yeşil.
+- **Sonraki pencerede (16.12 ~20:00, güncel main):** liste maddeleri 2 (panel), 3 (katalog), 4 (simülasyon sonucu) ve geri bildirim görünümünün boşluk ritmi. Bu commit henüz push edilmedi; cila PR'ı ile (17.12 10:00) gidecek.
+
 ### 2026-12-14 · erenbag · Cila ekran listesi (P23 A3, yalnızca liste, kod yok)
 
 Demo senaryosuna (06 §4) göre en çok gösterilen ekranlar, öncelik sırasıyla. Zaman yetmezse yalnızca 1 ve 2 yapılır. Bulgular 14.12 gecesi `main` + erenbag üzerinde, 1280 px ve 375 px'te bakılarak çıkarıldı; 16.12 akşamı güncel `main`'de yeniden bakılacak (Heute, kartlar ve öğretmen ekranları o zamana kadar değişiyor).

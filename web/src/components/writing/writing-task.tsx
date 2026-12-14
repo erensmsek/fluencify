@@ -162,13 +162,7 @@ export function WritingTask({ task, mode = "practice" }: Props) {
   /** "Erneut senden": metin değişmediyse ve hak varsa retry, yoksa aynı denemeye yeni gönderim. */
   function resend() {
     const sub = submission.data;
-    if (
-      !send.isError &&
-      sub &&
-      sub.status === "failed" &&
-      sub.can_retry &&
-      draft.submittedText === draft.text
-    ) {
+    if (!send.isError && sub && sub.status === "failed" && sub.can_retry && draft.submittedText === draft.text) {
       send.reset();
       retry.mutate(sub.id);
       return;
@@ -200,7 +194,7 @@ export function WritingTask({ task, mode = "practice" }: Props) {
 
   // ----------------------------------------------------------------- görünüm
   const editor = (
-    <div className="flex flex-col gap-3">
+    <div id={`${editorId}-bereich`} className="flex scroll-mt-20 flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <label htmlFor={editorId} className="text-[15px] font-medium">
           {item.prompt ?? t("ihrText")}
@@ -216,9 +210,7 @@ export function WritingTask({ task, mode = "practice" }: Props) {
           />
         )}
       </div>
-      {editable && mode === "practice" && (
-        <DemoWritingAnswer taskId={task.id} onInsert={(text) => update({ text })} />
-      )}
+      {editable && mode === "practice" && <DemoWritingAnswer taskId={task.id} onInsert={(text) => update({ text })} />}
       {editable && (
         <UmlautBar onInsert={(c) => insertIntoTextarea(textareaRef.current, c, (text) => update({ text }))} />
       )}
@@ -267,7 +259,17 @@ export function WritingTask({ task, mode = "practice" }: Props) {
       <TaskHeader task={task} />
       {hasStimulus ? (
         <div className="grid gap-6 lg:grid-cols-2">
-          <div className="flex flex-col gap-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-2rem)] lg:self-start lg:overflow-y-auto">
+          {/* Mobilde kaynak uzun: editöre doğrudan atlama (yalnızca görünüm, P15) */}
+          {phase === "editing" && (
+            <a
+              href={`#${editorId}-bereich`}
+              className="self-start rounded-lg text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none lg:hidden"
+            >
+              {t("zumSchreibfeld")} ↓
+            </a>
+          )}
+          {/* top-20 (5rem) + alt boşluk: sütun ekranın altına taşmasın */}
+          <div className="flex flex-col gap-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto">
             {task.stimulus.map((s) => (
               <StimulusView key={s.id} stimulus={s} />
             ))}
