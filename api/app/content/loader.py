@@ -23,8 +23,9 @@ SKIP_DIRS = {
     "lernpfad",
     "decks",
     "einstufung",
+    "erklaerungen",  # P22
     "calibration",  # P04-T02: KI-Bewertung kalibrasyon metinleri, görev değil
-}  # başka fazların dosyaları (einstufung: P18)
+}  # başka fazların dosyaları (einstufung: P18, erklaerungen: P22)
 
 
 @dataclass

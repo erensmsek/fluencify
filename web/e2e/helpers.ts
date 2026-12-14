@@ -12,6 +12,8 @@ export async function register(page: Page, user = uniqueUser()) {
   await page.getByLabel("E-Mail-Adresse").fill(user.email);
   await page.getByLabel("Passwort").fill(user.password);
   await page.getByRole("button", { name: "Registrieren" }).click();
+  // P18-T05: kayıttan sonra seviye testi teklif edilir; testler onu atlar.
+  await page.getByRole("link", { name: "Später machen" }).click();
   await expect(page.getByRole("heading", { name: `Hallo, ${user.name}!` })).toBeVisible();
   return user;
 }

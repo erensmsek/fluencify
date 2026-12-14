@@ -1,0 +1,80 @@
+schema_version: 1
+id: akkusativ-artikel
+title: Artikel im Akkusativ
+level: A1
+category: grammatik
+summary: 'Im Akkusativ ändert sich nur der maskuline Artikel: der → den, ein → einen, kein → keinen.'
+topics:
+- akkusativ
+- artikel
+- kasus
+related_tasks: []
+blocks:
+- type: hinweis_tr
+  text: 'Akkusativ''de yalnızca eril (der) isimler değişir: der → den, ein → einen, kein → keinen. Dişil (die),
+    nötr (das) ve çoğul aynı kalır. kaufen, haben, brauchen, sehen, möchten gibi fiiller Akkusativ ister.'
+- type: example
+  text: Ich kaufe einen Apfel.
+  highlight:
+  - einen
+  note: der Apfel eril → Akkusativ'de "einen".
+- type: example
+  text: Hast du die Zeitung von heute?
+  highlight:
+  - die
+  note: 'die Zeitung dişil → Akkusativ''de değişmez: "die".'
+- type: example
+  text: Wir brauchen noch ein Brot.
+  highlight:
+  - ein
+  note: das Brot nötr → Akkusativ'de "ein".
+check:
+- id: e4-1
+  prompt: Ich habe ___ Hunger.
+  options:
+  - id: a
+    text: keinen
+  - id: b
+    text: keine
+  - id: c
+    text: kein
+  - id: d
+    text: keiner
+  answer: a
+  explanation: der Hunger eril → Akkusativ'de "keinen".
+  block: 0
+- id: e4-2
+  prompt: Siehst du ___ Mann dort?
+  options:
+  - id: a
+    text: der
+  - id: b
+    text: die
+  - id: c
+    text: das
+  - id: d
+    text: den
+  answer: d
+  explanation: der Mann eril, "sehen" Akkusativ ister → "den".
+  block: 0
+- id: e4-3
+  prompt: Sie kauft ___ Tomaten.
+  options:
+  - id: a
+    text: den
+  - id: b
+    text: der
+  - id: c
+    text: die
+  - id: d
+    text: das
+  answer: c
+  explanation: Çoğul isimler Akkusativ'de "die" alır.
+  block: 0
+meta:
+  authors:
+  - Emir
+  origin: content_team
+  review_status: draft
+  created_at: '2026-12-13'
+  source: content-inbox/emir/Emir - Dilbilgisi - A1_3.docx · Alıştırma 4

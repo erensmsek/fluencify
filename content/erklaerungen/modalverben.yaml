@@ -1,0 +1,73 @@
+schema_version: 1
+id: modalverben
+title: Modalverben
+level: A1
+category: grammatik
+summary: 'können, müssen, wollen, sollen, dürfen und möchten: Bei ich und er/sie/es gibt es keine Endung, das zweite
+  Verb steht im Infinitiv am Satzende.'
+topics:
+- modalverben
+- können
+- müssen
+- satzklammer
+related_tasks: []
+blocks:
+- type: hinweis_tr
+  text: 'Modal fiiller (können, müssen, wollen, sollen, dürfen, möchten): "ich" ve "er/sie/es" formunda ek almaz
+    (ich kann, er muss, sie möchte). İkinci fiil mastar halinde cümlenin sonuna gider: Ich kann gut schwimmen.'
+- type: fehler
+  wrong: Ich kannst gut schwimmen.
+  right: Ich kann gut schwimmen.
+  note: '"ich" ile können → "kann".'
+- type: fehler
+  wrong: Er muss heute arbeitet.
+  right: Er muss heute arbeiten.
+  note: Modal fiilden sonra ikinci fiil mastar halinde olur.
+- type: fehler
+  wrong: Willst wir ins Kino gehen?
+  right: Wollen wir ins Kino gehen?
+  note: '"wir" ile wollen → "wollen".'
+check:
+- id: e5-1
+  prompt: Welcher Teil ist falsch? „Meine Schwester möchtet einen Kaffee.“
+  options:
+  - id: a
+    text: Meine Schwester
+  - id: b
+    text: möchtet
+  - id: c
+    text: einen Kaffee.
+  answer: b
+  explanation: 'er/sie/es ile "möchte" (ek almaz). Richtig: möchte.'
+  block: 0
+- id: e5-2
+  prompt: Welcher Teil ist falsch? „Du soll mehr Wasser trinken.“
+  options:
+  - id: a
+    text: Du
+  - id: b
+    text: soll
+  - id: c
+    text: mehr Wasser trinken.
+  answer: b
+  explanation: '"du" ile sollen → "sollst". Richtig: sollst.'
+  block: 0
+- id: e5-3
+  prompt: Welcher Teil ist falsch? „Ich möchte trinken einen Tee.“
+  options:
+  - id: a
+    text: Ich
+  - id: b
+    text: möchte
+  - id: c
+    text: trinken einen Tee.
+  answer: c
+  explanation: 'Mastar (trinken) cümlenin sonuna gider. Richtig: einen Tee trinken.'
+  block: 0
+meta:
+  authors:
+  - Emir
+  origin: content_team
+  review_status: draft
+  created_at: '2026-12-13'
+  source: content-inbox/emir/Emir - Dilbilgisi - A1_3.docx · Alıştırma 5

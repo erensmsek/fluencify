@@ -1,0 +1,206 @@
+schema_version: 1
+id: passiv
+title: 'Das Passiv: Wer etwas tut, ist nicht so wichtig'
+level: B1
+category: grammatik
+summary: Im Passiv steht die Handlung im Mittelpunkt, nicht die Person. Sie bilden es mit werden und dem Partizip
+  II. In wissenschaftlichen Texten ist es sehr häufig.
+topics:
+- partizip
+- passiv
+- vorgangspassiv
+- werden
+- wissenschaftssprache
+related_tasks:
+- les4-0002
+- les6-0002
+blocks:
+- type: hinweis_tr
+  text: 'Passiv = werden + Partizip II. Präsens: Der Müll wird abgeholt. · Präteritum: Die Brücke wurde gebaut.
+    · Perfekt: Das Gesetz ist beschlossen worden. · Modal fiille: Die Fenster müssen geschlossen werden. İşi yapan
+    belirtilecekse "von + Dativ" kullanılır.'
+- type: text
+  text: Im **Aktiv** ist wichtig, **wer** etwas tut. Im **Passiv** ist wichtig, **was passiert**. Die handelnde
+    Person wird oft gar nicht genannt, weil sie unbekannt, unwichtig oder selbstverständlich ist.
+- type: example
+  text: 'Aktiv: Die Universität verlängert die Öffnungszeiten der Bibliothek.'
+  highlight:
+  - Die Universität verlängert
+- type: example
+  text: 'Passiv: Die Öffnungszeiten der Bibliothek werden verlängert.'
+  highlight:
+  - werden
+  - verlängert
+  note: Das Objekt des Aktivsatzes wird zum Subjekt. werden steht auf Position 2, das Partizip II am Ende.
+- type: table
+  caption: 'Passiv in den Zeitformen (Beispiel: prüfen)'
+  header:
+  - Zeitform
+  - Form
+  - Beispiel
+  rows:
+  - - Präsens
+    - werden + Partizip II
+    - Die Arbeit wird geprüft.
+  - - Präteritum
+    - wurden + Partizip II
+    - Die Arbeit wurde geprüft.
+  - - Perfekt
+    - sein + Partizip II + worden
+    - Die Arbeit ist geprüft worden.
+  - - mit Modalverb
+    - Modalverb + Partizip II + werden
+    - Die Arbeit muss geprüft werden.
+- type: merke
+  title: Merke
+  text: 'Im Perfekt heißt es **worden**, nicht geworden: Die Arbeit ist geprüft worden.'
+- type: text
+  text: 'Wenn Sie die handelnde Person doch nennen möchten, verwenden Sie **von + Dativ**: Die Studie wurde **von
+    einem internationalen Team** durchgeführt.'
+- type: example
+  text: In der Umfrage wurden 500 Studierende befragt.
+  highlight:
+  - wurden
+  - befragt
+  note: 'Typisch für Berichte und Grafikbeschreibungen: Wer gefragt hat, ist hier nicht wichtig.'
+- type: fehler
+  wrong: Das Projekt ist letztes Jahr beendet geworden.
+  right: Das Projekt ist letztes Jahr beendet worden.
+  note: Im Passiv-Perfekt steht worden.
+- type: fehler
+  wrong: Die Ergebnisse werden morgen präsentieren.
+  right: Die Ergebnisse werden morgen präsentiert.
+  note: Im Passiv brauchen Sie das Partizip II, nicht den Infinitiv. werden + Infinitiv wäre Futur.
+- type: example
+  text: In unserer Stadt werden jedes Jahr viele Bäume gepflanzt.
+  highlight:
+  - werden
+  note: Özne çoğul (viele Bäume), zaman Präsens → werden.
+- type: example
+  text: Der Müll wird jeden Dienstag abgeholt.
+  highlight:
+  - wird
+  note: Tekil özne, düzenli tekrar (Präsens) → wird.
+- type: example
+  text: Die neue Brücke wurde letztes Jahr gebaut.
+  highlight:
+  - wurde
+  note: '"letztes Jahr" geçmiş → Passiv Präteritum: wurde.'
+check:
+- id: p1
+  prompt: Die neue Mensa ___ im Mai eröffnet.
+  options:
+  - id: a
+    text: wurde
+  - id: b
+    text: hat
+  - id: c
+    text: worden
+  - id: d
+    text: geworden
+  answer: a
+  explanation: 'Passiv Präteritum: wurde + Partizip II (eröffnet).'
+  block: 4
+- id: p2
+  prompt: Welcher Satz steht im Passiv-Perfekt?
+  options:
+  - id: a
+    text: Der Antrag ist abgelehnt geworden.
+  - id: b
+    text: Der Antrag ist abgelehnt worden.
+  - id: c
+    text: Der Antrag hat abgelehnt worden.
+  answer: b
+  explanation: 'Passiv-Perfekt: sein + Partizip II + worden.'
+  block: 5
+- id: p3
+  prompt: Die Daten müssen sorgfältig ___ .
+  options:
+  - id: a
+    text: geprüft werden
+  - id: b
+    text: prüfen werden
+  - id: c
+    text: geprüft worden
+  - id: d
+    text: werden geprüft
+  answer: a
+  explanation: 'Mit Modalverb: Partizip II + werden am Satzende.'
+  block: 4
+- id: p4
+  prompt: Die Studie wurde ___ zwei Forscherinnen geleitet.
+  options:
+  - id: a
+    text: durch den
+  - id: b
+    text: mit
+  - id: c
+    text: von
+  - id: d
+    text: bei
+  answer: c
+  explanation: Die handelnde Person nennen Sie mit von + Dativ.
+  block: 6
+- id: e18-1
+  prompt: Die Fenster müssen am Abend geschlossen ___.
+  options:
+  - id: a
+    text: wurden
+  - id: b
+    text: worden
+  - id: c
+    text: geworden
+  - id: d
+    text: werden
+  answer: d
+  explanation: Modal fiil + Partizip II + werden (mastar).
+  block: 0
+- id: e18-2
+  prompt: Das neue Gesetz ist im Mai beschlossen ___.
+  options:
+  - id: a
+    text: worden
+  - id: b
+    text: geworden
+  - id: c
+    text: werden
+  - id: d
+    text: wurde
+  answer: a
+  explanation: 'Passiv Perfekt: ist + Partizip II + worden ("geworden" değil).'
+  block: 0
+- id: e18-3
+  prompt: Der Park wurde ___ der Stadt renoviert.
+  options:
+  - id: a
+    text: mit
+  - id: b
+    text: von
+  - id: c
+    text: bei
+  - id: d
+    text: aus
+  answer: b
+  explanation: Passiv'de işi yapan "von + Dativ" ile verilir.
+  block: 0
+- id: e18-4
+  prompt: Plastik ___ heute in vielen Ländern recycelt.
+  options:
+  - id: a
+    text: werden
+  - id: b
+    text: wurden
+  - id: c
+    text: wird
+  - id: d
+    text: worden
+  answer: c
+  explanation: '"Plastik" tekil, "heute" Präsens → wird.'
+  block: 0
+meta:
+  authors:
+  - Emir
+  origin: content_team
+  review_status: draft
+  created_at: 2026-12-13
+  source: content-inbox/emir/Emir - Dilbilgisi - B1_3.docx · Alıştırma 18

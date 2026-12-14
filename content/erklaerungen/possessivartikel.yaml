@@ -1,0 +1,83 @@
+schema_version: 1
+id: possessivartikel
+title: Possessivartikel
+level: A1
+category: grammatik
+summary: 'mein, dein, sein, ihr, unser, euer, Ihr: Der Possessivartikel richtet sich nach der Person und bekommt
+  Endungen wie ein Artikel.'
+topics:
+- possessivartikel
+- artikel
+- familie
+related_tasks: []
+blocks:
+- type: hinweis_tr
+  text: 'İyelik artikelleri: ich → mein, du → dein, er/es → sein, sie → ihr, wir → unser, ihr → euer, sie (çoğul)
+    → ihr, Sie (resmî) → Ihr. Nominativ ve Akkusativ''de dişil ve çoğul isimlerin iyelik artikeli -e alır: meine
+    Mutter, meine Eltern. Eril isim Akkusativ''de -en alır: meinen Bruder. Dativ''de ise meiner Mutter, meinen Eltern
+    olur.'
+- type: example
+  text: Ich habe einen Bruder. Mein Bruder heißt Ali.
+  highlight:
+  - Mein
+  note: Konuşan "ich" → mein; der Bruder eril, Nominativ → Mein.
+- type: example
+  text: Anna hat eine Katze. Ihre Katze ist schwarz.
+  highlight:
+  - Ihre
+  note: Anna (sie) → ihr; die Katze dişil → Ihre.
+- type: example
+  text: Tom und Lisa, ist das euer Haus? – Ja, das ist unser Haus.
+  highlight:
+  - euer
+  note: İki kişiye hitap (ihr) → euer; das Haus nötr → euer.
+check:
+- id: e7-1
+  prompt: Peter, wo ist ___ Handy? – Mein Handy ist in der Tasche.
+  options:
+  - id: a
+    text: deinen
+  - id: b
+    text: deine
+  - id: c
+    text: dein
+  - id: d
+    text: sein
+  answer: c
+  explanation: Peter'a doğrudan hitap (du) → dein; das Handy nötr → dein.
+  block: 0
+- id: e7-2
+  prompt: Wir haben zwei Kinder. ___ Kinder sind 5 und 8 Jahre alt.
+  options:
+  - id: a
+    text: Unser
+  - id: b
+    text: Unsere
+  - id: c
+    text: Eure
+  - id: d
+    text: Ihre
+  answer: b
+  explanation: '"wir" → unser; çoğul → Unsere.'
+  block: 0
+- id: e7-3
+  prompt: Frau Schmidt, ist das ___ Tasche? – Ja, das ist meine Tasche.
+  options:
+  - id: a
+    text: Ihren
+  - id: b
+    text: deine
+  - id: c
+    text: Ihr
+  - id: d
+    text: Ihre
+  answer: d
+  explanation: Resmî hitap (Sie) → Ihr; die Tasche dişil → Ihre.
+  block: 0
+meta:
+  authors:
+  - Emir
+  origin: content_team
+  review_status: draft
+  created_at: '2026-12-13'
+  source: content-inbox/emir/Emir - Dilbilgisi - A1_3.docx · Alıştırma 7

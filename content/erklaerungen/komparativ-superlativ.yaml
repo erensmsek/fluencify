@@ -1,0 +1,75 @@
+schema_version: 1
+id: komparativ-superlativ
+title: Komparativ und Superlativ
+level: A2
+category: grammatik
+summary: Vergleichen Sie mit -er und als, den höchsten Grad bilden Sie mit am … -sten. Einige Adjektive sind unregelmäßig.
+topics:
+- komparativ
+- superlativ
+- adjektive
+- vergleich
+related_tasks: []
+blocks:
+- type: hinweis_tr
+  text: 'Komparativ: sıfat + -er + als (schneller als). Superlativ: am + sıfat + -sten (am schnellsten) ya da isimden
+    önce der/die/das + -ste (die größte Stadt). Kısa sıfatlar çoğunlukla Umlaut alır: alt → älter, kalt → kälter,
+    groß → größer. Düzensiz: gut – besser – am besten, gern – lieber – am liebsten, viel – mehr – am meisten.'
+- type: fehler
+  wrong: Der Zug ist schnell als der Bus.
+  right: Der Zug ist schneller als der Bus.
+  note: '"als" ile karşılaştırmada Komparativ (-er) gerekir.'
+- type: fehler
+  wrong: Mein Bruder ist älter wie ich.
+  right: Mein Bruder ist älter als ich.
+  note: Komparativ'den sonra "als" gelir; "wie" sadece "so … wie" kalıbında kullanılır.
+- type: fehler
+  wrong: Ich trinke gerner Tee als Kaffee.
+  right: Ich trinke lieber Tee als Kaffee.
+  note: 'gern düzensizdir: gern – lieber – am liebsten.'
+check:
+- id: e13-1
+  prompt: Welcher Teil ist falsch? „Im Winter ist es kalter als im Herbst.“
+  options:
+  - id: a
+    text: Im Winter ist es
+  - id: b
+    text: kalter
+  - id: c
+    text: als im Herbst.
+  answer: b
+  explanation: 'kalt Komparativ''de Umlaut alır: kälter. Richtig: kälter.'
+  block: 0
+- id: e13-2
+  prompt: Welcher Teil ist falsch? „Berlin ist die größteste Stadt in Deutschland.“
+  options:
+  - id: a
+    text: Berlin ist
+  - id: b
+    text: die
+  - id: c
+    text: größteste
+  - id: d
+    text: Stadt in Deutschland.
+  answer: c
+  explanation: 'Superlativ eki bir kez eklenir: groß → größte. Richtig: größte.'
+  block: 0
+- id: e13-3
+  prompt: Welcher Teil ist falsch? „Anna singt am guten in unserer Klasse.“
+  options:
+  - id: a
+    text: Anna singt
+  - id: b
+    text: am guten
+  - id: c
+    text: in unserer Klasse.
+  answer: b
+  explanation: 'gut düzensizdir: gut – besser – am besten. Richtig: am besten.'
+  block: 0
+meta:
+  authors:
+  - Emir
+  origin: content_team
+  review_status: draft
+  created_at: '2026-12-13'
+  source: content-inbox/emir/Emir - Dilbilgisi - A2_3.docx · Alıştırma 13

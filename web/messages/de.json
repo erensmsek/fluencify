@@ -759,6 +759,107 @@
     "dateiHochladen": "Audiodatei hochladen",
     "fehler": "Die Aufnahme konnte nicht geladen werden."
   },
+  "einstufung": {
+    "metaTitel": "Einstufungstest",
+    "eyebrow": "Einstufungstest",
+    "intro": {
+      "titel": "Wo stehen Sie gerade?",
+      "untertitel": "Ein kurzer Test zeigt Ihr aktuelles Niveau zwischen A1 und C1. Danach empfehlen wir Ihnen passende Aufgaben.",
+      "dauerTitel": "Etwa 10 Minuten",
+      "dauer": "5 bis 20 Fragen mit je vier Antworten. Es gibt kein Zeitlimit.",
+      "wasTitel": "Was wird geprüft?",
+      "was": "Grammatik und Satzbau auf allen Niveaus von A1 bis C1.",
+      "wieTitel": "Passt sich Ihnen an",
+      "wie": "Die Fragen werden schwerer oder leichter, je nachdem, wie Sie antworten.",
+      "hinweis": "Während des Tests sehen Sie nicht, ob eine Antwort richtig ist, und Sie können nicht zurückgehen. Wenn Sie die Seite schließen, machen Sie später an derselben Stelle weiter.",
+      "starten": "Test starten",
+      "spaeter": "Später machen"
+    },
+    "test": {
+      "frage": "Frage {n}",
+      "hoechstens": "höchstens {max} Fragen",
+      "fortschritt": "Fortschritt im Test",
+      "anleitung": "Wählen Sie die passende Antwort.",
+      "keinZurueck": "Ihre Antwort wird gespeichert. Sie können nicht zurückgehen.",
+      "weiter": "Weiter"
+    },
+    "ergebnis": {
+      "titel": "Ihr Ergebnis",
+      "niveau": "Ihr Niveau: {level}",
+      "text": {
+        "A1": "Sie verstehen und verwenden einfache Sätze. Beginnen Sie mit den Grundlagen.",
+        "A2": "Sie kommen in vertrauten Alltagssituationen gut zurecht. Bauen Sie jetzt Ihre Grammatik aus.",
+        "B1": "Sie können sich zu vielen Themen verständlich äußern. Jetzt lohnt sich gezieltes Üben für die Prüfung.",
+        "B2": "Sie verstehen auch anspruchsvolle Texte. Üben Sie die TestDaF-Aufgabentypen gezielt.",
+        "C1": "Sie verwenden die Sprache sicher und differenziert. Trainieren Sie jetzt unter Prüfungsbedingungen."
+      },
+      "decke": "Höher konnten wir Sie mit den vorhandenen Fragen noch nicht einstufen. Ihr Niveau liegt mindestens hier.",
+      "skillsTitel": "So haben Sie geantwortet",
+      "richtig": "{correct} von {total} richtig",
+      "hinweis": "Der Test ist eine Orientierung, keine offizielle Einstufung.",
+      "beginnen": "Mit diesen Aufgaben beginnen",
+      "erklaerungen": "Grammatik wiederholen",
+      "zurUebersicht": "Zur Übersicht"
+    },
+    "fehler": {
+      "titel": "Der Test konnte nicht geladen werden",
+      "text": "Bitte versuchen Sie es noch einmal. Ihre bisherigen Antworten bleiben gespeichert.",
+      "erneut": "Erneut versuchen"
+    }
+  },
+  "erklaerungen": {
+    "metaTitel": "Erklärungen",
+    "kategorie": {
+      "grammatik": "Grammatik",
+      "wortschatz": "Wortschatz",
+      "akademisch": "Akademische Sprache",
+      "pruefung": "Prüfungswissen"
+    },
+    "liste": {
+      "titel": "Erklärungen",
+      "untertitel": "Kurze Erklärungen zu Grammatik und akademischer Sprache, jeweils mit einer Mini-Kontrolle am Ende.",
+      "niveau": "Niveau",
+      "kategorie": "Bereich",
+      "alle": "Alle",
+      "suche": "Erklärungen durchsuchen",
+      "suchePlatzhalter": "Thema suchen, z. B. Passiv",
+      "anzahl": "{n, plural, one {# Erklärung} other {# Erklärungen}}",
+      "gelesen": "Gelesen",
+      "kontrolle": "Kontrolle: {correct}/{total}",
+      "leerTitel": "Keine Erklärung gefunden",
+      "leerText": "Versuchen Sie einen anderen Suchbegriff oder einen anderen Filter.",
+      "zuruecksetzen": "Filter zurücksetzen",
+      "ladefehler": "Die Erklärungen konnten nicht geladen werden."
+    },
+    "detail": {
+      "zurListe": "Alle Erklärungen",
+      "nichtGefunden": "Diese Erklärung gibt es nicht.",
+      "beispiel": "Beispiel",
+      "merke": "Merke",
+      "typischerFehler": "Typischer Fehler",
+      "hinweisTr": "Kurz erklärt auf Türkisch",
+      "falsch": "Falsch",
+      "richtig": "Richtig",
+      "tabelle": "Tabelle",
+      "jetztUeben": "Jetzt üben",
+      "jetztUebenText": "Wenden Sie das Thema gleich in einer Aufgabe an.",
+      "aufgabe": "Aufgabe {n}"
+    },
+    "check": {
+      "titel": "Mini-Kontrolle",
+      "untertitel": "{n} kurze Fragen: Haben Sie alles verstanden?",
+      "letztes": "Ihr letztes Ergebnis: {correct} von {total} richtig. Versuchen Sie es noch einmal.",
+      "frage": "Frage {n}",
+      "alleBeantworten": "Bitte beantworten Sie alle Fragen.",
+      "pruefen": "Antworten prüfen",
+      "richtig": "Richtig",
+      "falsch": "Leider falsch",
+      "zurueckZumTeil": "Diesen Teil noch einmal lesen",
+      "ergebnis": "{correct} von {total} richtig",
+      "nochmal": "Noch einmal",
+      "fehler": "Ihre Antworten konnten nicht geprüft werden. Bitte versuchen Sie es noch einmal."
+    }
+  },
   "karteikarten": {
     "titel": "Karteikarten",
     "untertitel": "Wortschatz Schritt für Schritt: Karte ansehen, umdrehen, ehrlich bewerten.",

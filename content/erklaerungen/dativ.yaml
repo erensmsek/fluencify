@@ -1,0 +1,84 @@
+schema_version: 1
+id: dativ
+title: Der Dativ
+level: A2
+category: grammatik
+summary: Im Dativ heißen die Artikel dem, der, dem und im Plural den. Manche Präpositionen und Verben verlangen
+  immer den Dativ.
+topics:
+- dativ
+- kasus
+- artikel
+- präpositionen
+related_tasks: []
+blocks:
+- type: hinweis_tr
+  text: 'Dativ artikelleri: der → dem, die → der, das → dem, çoğul → den; isme genellikle -n eklenir: mit den Kindern.
+    Çoğulu zaten -n/-en veya -s ile bitenlerde ek -n gelmez: mit den Frauen, mit den Autos. mit, nach, bei, von,
+    zu, aus, seit her zaman Dativ ister. helfen, danken, gefallen, gehören fiilleri de Dativ ister. "schenken/geben"
+    ile kişi Dativ''de, şey Akkusativ''dedir: Ich schenke meiner Mutter eine Tasche.'
+- type: example
+  text: Ich möchte meiner Mutter eine Tasche schenken.
+  highlight:
+  - meiner
+  note: schenken + kişi Dativ'de; die Mutter → meiner.
+- type: example
+  text: Ich gehe mit meiner Schwester in die Stadt.
+  highlight:
+  - meiner
+  note: mit + Dativ; die Schwester → meiner.
+- type: example
+  text: Ein Verkäufer hilft uns und zeigt uns viele Taschen.
+  highlight:
+  - uns
+  note: helfen Dativ ister; wir → uns.
+check:
+- id: e10-1
+  prompt: Die rote Tasche gefällt ___ Schwester sehr gut.
+  options:
+  - id: a
+    text: meine
+  - id: b
+    text: meinen
+  - id: c
+    text: meinem
+  - id: d
+    text: meiner
+  answer: d
+  explanation: gefallen Dativ ister; die Schwester → meiner.
+  block: 0
+- id: e10-2
+  prompt: Nach ___ Einkauf trinken wir einen Kaffee bei unseren Freunden.
+  options:
+  - id: a
+    text: der
+  - id: b
+    text: dem
+  - id: c
+    text: den
+  - id: d
+    text: des
+  answer: b
+  explanation: nach + Dativ; der Einkauf → dem.
+  block: 0
+- id: e10-3
+  prompt: Nach dem Einkauf trinken wir einen Kaffee bei ___ Freunden.
+  options:
+  - id: a
+    text: unsere
+  - id: b
+    text: unserer
+  - id: c
+    text: unseren
+  - id: d
+    text: unserem
+  answer: c
+  explanation: bei + Dativ; çoğul (Freunde) → unseren Freunden.
+  block: 0
+meta:
+  authors:
+  - Emir
+  origin: content_team
+  review_status: draft
+  created_at: '2026-12-13'
+  source: content-inbox/emir/Emir - Dilbilgisi - A2_3.docx · Alıştırma 10

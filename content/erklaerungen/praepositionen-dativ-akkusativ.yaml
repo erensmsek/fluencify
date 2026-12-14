@@ -1,0 +1,87 @@
+schema_version: 1
+id: praepositionen-dativ-akkusativ
+title: Präpositionen mit Dativ oder Akkusativ
+level: A2
+category: grammatik
+summary: aus, bei, mit, nach, seit, von und zu stehen immer mit Dativ; durch, für, gegen, ohne und um immer mit
+  Akkusativ.
+topics:
+- präpositionen
+- dativ
+- akkusativ
+- kasus
+related_tasks: []
+blocks:
+- type: hinweis_tr
+  text: 'Bazı edatlar her zaman aynı hali ister. Dativ: aus, bei, mit, nach, seit, von, zu (Ich fahre mit dem Bus.).
+    Akkusativ: durch, für, gegen, ohne, um (Das Geschenk ist für den Vater.). Not: in, an, auf gibi edatlar iki
+    hal alabilir (Alıştırma 11); burada yoklar.'
+- type: table
+  caption: null
+  header:
+  - Wort
+  - Gruppe
+  rows:
+  - - mit
+    - + Dativ
+  - - bei
+    - + Dativ
+  - - nach
+    - + Dativ
+  - - seit
+    - + Dativ
+- type: hinweis_tr
+  text: mit, bei, nach, seit her zaman Dativ ister (mit dem Auto, seit einem Jahr). für, ohne, durch, gegen her
+    zaman Akkusativ ister (für den Kurs, ohne meinen Bruder).
+check:
+- id: e14-1
+  prompt: Wohin gehört „für“?
+  options:
+  - id: a
+    text: + Dativ
+  - id: b
+    text: + Akkusativ
+  answer: b
+  explanation: mit, bei, nach, seit her zaman Dativ ister (mit dem Auto, seit einem Jahr). für, ohne, durch, gegen
+    her zaman Akkusativ ister (für den Kurs, ohne meinen Bruder).
+  block: 2
+- id: e14-2
+  prompt: Wohin gehört „ohne“?
+  options:
+  - id: a
+    text: + Dativ
+  - id: b
+    text: + Akkusativ
+  answer: b
+  explanation: mit, bei, nach, seit her zaman Dativ ister (mit dem Auto, seit einem Jahr). für, ohne, durch, gegen
+    her zaman Akkusativ ister (für den Kurs, ohne meinen Bruder).
+  block: 2
+- id: e14-3
+  prompt: Wohin gehört „durch“?
+  options:
+  - id: a
+    text: + Dativ
+  - id: b
+    text: + Akkusativ
+  answer: b
+  explanation: mit, bei, nach, seit her zaman Dativ ister (mit dem Auto, seit einem Jahr). für, ohne, durch, gegen
+    her zaman Akkusativ ister (für den Kurs, ohne meinen Bruder).
+  block: 2
+- id: e14-4
+  prompt: Wohin gehört „gegen“?
+  options:
+  - id: a
+    text: + Dativ
+  - id: b
+    text: + Akkusativ
+  answer: b
+  explanation: mit, bei, nach, seit her zaman Dativ ister (mit dem Auto, seit einem Jahr). für, ohne, durch, gegen
+    her zaman Akkusativ ister (für den Kurs, ohne meinen Bruder).
+  block: 2
+meta:
+  authors:
+  - Emir
+  origin: content_team
+  review_status: draft
+  created_at: '2026-12-13'
+  source: content-inbox/emir/Emir - Dilbilgisi - A2_3.docx · Alıştırma 14
