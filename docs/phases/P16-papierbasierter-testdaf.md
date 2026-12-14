@@ -61,6 +61,12 @@ Kâğıt sürümün item tipleri (`match`, `single_choice`, `short_answer`, `ope
 
 <!-- Her görev sonunda 1–3 satır: ne yapıldı, nerede, neye dikkat edilmeli. En yeni en üstte. -->
 
+### 2026-12-14 · ali · P24-T02 (A7 demo verisi)
+
+- `api/app/papier/demo_data.py` → `seed_demo`: Deniz (fortgeschritten) 3 gün önce `papier-lesen-kurz`'u bitirmiş (LV-2 7/10, LV-3 6/10, ikisi de aktarılmış → 13/20, `papier_linear_v1`). Deniz'in `exam_format`'ı `digital` kalır. Set/görev yoksa hiçbir şey yazılmaz. Test: `api/tests/test_papier_demo.py` (tekrar çalıştırılabilirlik dahil).
+- Not: testler aynı test veritabanını paylaşır; iki pytest aynı anda çalıştırılırsa TRUNCATE ile kilitlenir.
+- Sonraki: 15.12 18:30 ara PR (sormadan push yok), sonra 16.12 düzeltmeler + son PR.
+
 ### 2026-12-14 · ali · P16-T04 (demo kapsamı: kâğıt mod + kısa LV seti, görev [x])
 
 - Kâğıt modu `api/app/exams/papier.py`: `rules.timing_scope: section` olan setlerde kitapçık (bölüm süresi − aktarma, metinler arası serbest gezinme) → Antwortbogen (`transfer_seconds`, görev görev "übertragen") → bitiş. Aktarılmayan görev 0 puan. Durum `exam_sessions.draft["papier"]`'de (migrasyon yok); denemeler bitişte açılıp puanlanır, sonuç ekranı aynı. Uç noktalar: `/api/exam-sessions/{id}/papier/answer|antwortbogen|transfer|abgeben`; dijital `/answer` ve `/next` kâğıt oturumunda 409.
