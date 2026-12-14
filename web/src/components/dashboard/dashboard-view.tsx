@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
+import { LiveQuizKarteFuerLernende } from "@/app/(app)/lehrkraft/_components/live-quiz-karte";
 import { Loading } from "@/components/common/loading";
 import { HeuteListe } from "@/components/heute/heute-liste";
 import { PageTitle } from "@/components/layout/page-title";
@@ -27,6 +28,7 @@ export function DashboardView() {
     <div className="flex flex-col gap-7">
       <PageTitle eyebrow={t("ueberschrift")} title={t("begruessung", { name: user.display_name })} />
       <HeuteListe />
+      <LiveQuizKarteFuerLernende />
       {progress.isError ? (
         /* Hata boş hesap gibi görünmesin: "Willkommen" yerine açık bir mesaj (P07-T05). */
         <p role="alert" className="rounded-2xl border border-dashed px-6 py-5 text-muted-foreground">

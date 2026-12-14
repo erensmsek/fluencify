@@ -1,6 +1,7 @@
 "use client";
 
-// Öğrenci: canlı quiz'e uygulama içinden giriş (/klassen; panel için de hazır, tek satırla eklenir).
+// Öğrenci: canlı quiz'e uygulama içinden giriş (/klassen ve panel). Görünme kuralı:
+// _lib/live-quiz-anzeige.ts (öğretmende gizli; açık oturum → PIN dolu, yoksa sade kart).
 // Sınıfında açık oturum varsa "Jetzt läuft ein Quiz – beitreten" → /quiz?pin=… (PIN sorulmaz),
 // yoksa sade "Live-Quiz beitreten" → /quiz. Misafir (hesapsız) katılım /quiz'de aynen sürer.
 import { Radio, Zap } from "lucide-react";
@@ -8,15 +9,24 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { buttonVariants } from "@/components/ui/button";
+import { useCurrentUser } from "@/lib/auth";
 
 import { useOffeneQuizze } from "../_lib/lehrkraft";
+import { liveQuizKartenModus } from "../_lib/live-quiz-anzeige";
+
+/** Panel (dashboard) için: öğretmen ve yönetici hesabında görünmez, sorgu da atılmaz. */
+export function LiveQuizKarteFuerLernende() {
+  const { data: user } = useCurrentUser();
+  if (!user || liveQuizKartenModus(user.role, 0) === "versteckt") return null;
+  return <LiveQuizKarte />;
+}
 
 export function LiveQuizKarte() {
   const t = useTranslations("lehrkraft.meine.liveQuiz");
   const { data } = useOffeneQuizze();
   const offen = data ?? [];
 
-  if (offen.length > 0) {
+  if (liveQuizKartenModus(null, offen.length) === "laeuft") {
     return (
       <section aria-label={t("laeuft")} className="flex flex-col gap-2">
         {offen.map((q) => (

@@ -12,7 +12,8 @@ import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 
 import { useKlassen } from "../_lib/lehrkraft";
-import { useLiveStarten } from "../_lib/quiz";
+import { offeneSitzungFuer } from "../_lib/live-quiz-anzeige";
+import { useLiveSitzungen, useLiveStarten } from "../_lib/quiz";
 
 const OHNE = "";
 
@@ -22,9 +23,14 @@ export function QuizLiveStarten({ quizId }: { quizId: string }) {
   const id = useId();
   const starten = useLiveStarten();
   const { data: klassen } = useKlassen();
+  const { data: sitzungen, isPending: sitzungenLaden } = useLiveSitzungen();
   // null = kullanıcı henüz seçmedi → ilk sınıf önerilir
   const [gewaehlt, setGewaehlt] = useState<string | null>(null);
   const klasse = gewaehlt ?? klassen?.[0]?.id ?? OHNE;
+
+  // Bu quiz zaten canlı oynanıyorsa ikinci oturum açılmasın: yerine "Laufendes Quiz" şeridi
+  // (Zur Tafel / Sitzung beenden) görünür. Liste yüklenirken de düğme gösterilmez.
+  if (sitzungenLaden || offeneSitzungFuer(sitzungen, quizId)) return null;
 
   return (
     <div className="flex flex-col gap-4 rounded-2xl border bg-primary-subtle p-5 sm:flex-row sm:items-end sm:justify-between">

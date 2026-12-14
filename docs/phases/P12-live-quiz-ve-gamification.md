@@ -24,6 +24,18 @@ F-80, F-81, F-82.
 
 <!-- En yeni en üstte -->
 
+### 2026-12-14 · yigithan · P12: panelde "Live-Quiz beitreten" kartı + ikinci oturum engeli
+
+- **Panel kartı (Eren onayladı):** öğrenci panelinde, Mert'in "Heute für Sie" kutusunun hemen altında `/klassen`'deki kartın aynısı (`LiveQuizKarte`, endpoint `GET /api/klassen/live-quiz`, yeni metin yok: `lehrkraft.meine.liveQuiz`). Sınıfında açık oturum varsa "Jetzt läuft ein Quiz – beitreten" + PIN düğmesi (`/quiz?pin=…`), yoksa sade kart → `/quiz`. Öğretmen/yönetici hesabında kart çizilmez ve sorgu atılmaz (`LiveQuizKarteFuerLernende`).
+- **`web/src/components/dashboard/dashboard-view.tsx`'te dokunulan satırlar (yalnızca eklendi, mevcut satır değişmedi):** satır 7 `import { LiveQuizKarteFuerLernende } from "@/app/(app)/lehrkraft/_components/live-quiz-karte";` ve satır 31 `<LiveQuizKarteFuerLernende />` (satır 30 `<HeuteListe />`'nin hemen altı). `heute-liste.tsx`'e dokunulmadı.
+- **Görünme kuralı tek yerde:** `lehrkraft/_lib/live-quiz-anzeige.ts` (`liveQuizKartenModus`: öğretmen → `versteckt`, açık oturum → `laeuft`, yoksa `sade`; `offeneSitzungFuer`). `LEHRKRAFT_ROLES` artık oradan geliyor (`lehrkraft.ts` aynı adla dışa vermeye devam ediyor). `useOffeneQuizze(enabled = true)`.
+- **Önizleme düzeltmesi:** `quiz-vorschau` sayfasında bu quiz için açık oturum varken "Live starten" kutusu gizli (oturum listesi yüklenirken de); yerinde "Laufendes Quiz" şeridi (Zur Tafel / Sitzung beenden). Oturum bitince düğme geri gelir. API değişmedi (aynı quiz için ikinci oturum API'de hâlâ açılabilir; yalnızca arayüz engeli).
+- **P24 yan düzeltme:** demo kurulumunda A6'nın `placement` ve `erklaerungen` demo verisi `'DemoUsers' object has no attribute 'get'` hatasıyla atlanıyordu (sessizce). `DemoUsers.get("fortgeschritten")` eklendi (A6 dosyalarına dokunulmadı); `test_full_reset_creates_clean_demo_state` artık hiçbir modülün `FEHLER` vermediğini de kontrol ediyor.
+- **Test kaydı:**
+  - *Claude, otomatik:* web `live-quiz-anzeige.test.ts` (3: öğretmen/yönetici gizli, öğrenci laeuft/sade, açık oturum eşleşmesi); web lint/tsc/test 98/98; API tam test 578 geçti (4 atlandı, `DEMO_MODE=false`), ruff temiz. Playwright (dev, demo verisi): Deniz panelinde sade kart → öğretmen önizlemeden Live starten → önizlemede düğme kayboldu, şerit göründü → Deniz panelinde "Jetzt läuft ein Quiz – beitreten" + PIN linki `/quiz?pin=…` → Lena (sınıfsız) sade kart → öğretmen panelinde kart yok → Sitzung beenden sonrası "Live starten" geri geldi. Telefon genişliği (390 px, Playwright mobil): kart taşmıyor, PIN düğmesi tam genişlikte, basınca `/quiz?pin=…` açılıyor.
+  - *Yiğithan, gözle:* yok (Yiğithan'da Docker/Node yok; bütün kontroller bulut çalışma alanında yapıldı).
+  - *Hiç test edilmedi → Eren:* Docker'da aynı akış (`docker compose up` ile).
+
 ### 2026-12-13 (gece) · yigithan · Eren'in gerçek cihaz bulguları 1–3 düzeltildi (QR, öğrenci girişi, tahtaya dönüş)
 
 - **1) QR kod (tahta lobisi):** PIN'in yanında beyaz zeminde siyah QR (en az 240 px, ekranla büyür, `qrcode.react` 4.2.0, istemci tarafı, sunucuya istek yok), altında "Mit dem Handy scannen". İçerik `<window.location.origin>/quiz?pin=<PIN>`: telefon PIN sormadan "Spielname" adımına gelir. Tahta localhost ile açıldıysa QR'ın altında "Auf dem Handy nicht erreichbar" uyarısı. Saf fonksiyonlar `web/src/app/quiz/_lib/adresse.ts` (+ test). **Telefondan kullanım:** tahta bilgisayarın IP adresiyle açılır (`http://<IP>:3000/...`); Next dev bunun için `.env`'de `ALLOWED_DEV_ORIGINS=<IP>` ister (eren'in main düzeltmesi; kodda IP tutulmaz). Ara sürümde eklenen `NEXT_PUBLIC_QUIZ_BASE_URL` geri alındı, ortak dosyalara (docker-compose, .env.example) dokunulmadı.

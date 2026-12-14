@@ -112,6 +112,9 @@ def test_full_reset_creates_clean_demo_state():
     # Sabit sürüm yerine en son migrasyon: sprintte her akış yeni bir 0010_* ekliyor (P23 §4).
     assert version == _alembic_head()
     assert logs[-1].startswith("Fertig in")
+    # Hiçbir modülün demo verisi hata vermemeli (hata sessizce "FEHLER: …" olarak yazılıyordu).
+    fehler = {k: v for k, v in summary["module"].items() if str(v).startswith("FEHLER")}
+    assert fehler == {}
 
 
 def test_reset_can_clear_cache():
