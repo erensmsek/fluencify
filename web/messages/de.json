@@ -1345,5 +1345,23 @@
       "regelBogen": "Danach haben Sie 10 Minuten, um Ihre Antworten auf den Antwortbogen zu übertragen.",
       "regelPunkte": "Nur Antworten auf dem Antwortbogen werden bewertet."
     }
+  },
+  "praesentation": {
+    "praesentieren": "Präsentieren",
+    "material": "Text und Material",
+    "frageVon": "Frage {n} von {total}",
+    "zurueck": "Zurück",
+    "weiter": "Weiter",
+    "loesungAn": "Lösung zeigen",
+    "loesungAus": "Lösung ausblenden",
+    "vollbild": "Vollbild",
+    "beenden": "Präsentation beenden",
+    "liveQuiz": "Als Live-Quiz starten",
+    "quizFehler": "Das Live-Quiz konnte nicht erstellt werden. Bitte versuchen Sie es erneut.",
+    "tasten": "Tasten: → oder Leertaste weiter · ← zurück · L Lösung · F Vollbild",
+    "nurLehrkraft": "Die Präsentation ist nur für Lehrkräfte verfügbar.",
+    "nichtGefunden": "Diese Aufgabe gibt es nicht.",
+    "fehler": "Die Präsentation konnte nicht geladen werden.",
+    "zurAufgabe": "Zur Aufgabe"
   }
 }

@@ -15,6 +15,7 @@ import {
   isSpeakingTask,
   SpeakingTask,
 } from "@/components/speaking/speaking-task";
+import { PresentButton } from "@/components/present/present-button";
 import { layoutEntry } from "@/components/tasks/registry";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { isWritingTask, WritingTask } from "@/components/writing/writing-task";
@@ -205,6 +206,7 @@ function TaskSolver({
     <div className="flex flex-col gap-6">
       <TaskHeader task={task}>
         {hasAudio(task) && <ModeSwitch task={task} exam={!!exam} />}
+        <PresentButton taskId={task.id} />
       </TaskHeader>
 
       {result && <ResultSummary result={result} onRestart={restart} />}
