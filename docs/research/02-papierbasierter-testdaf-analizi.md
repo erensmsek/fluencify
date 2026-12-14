@@ -1,7 +1,7 @@
 # Kâğıt Tabanlı TestDaF (papierbasierter TestDaF) – Sınav Analizi
 
 > Kapsam: Hâlâ uygulanan **kâğıt tabanlı TestDaF**. Dijital sürüm için bkz. [01-testdaf-sinav-analizi.md](01-testdaf-sinav-analizi.md).
-> Durum: 2026-12-07 itibarıyla resmi siteden derlendi. "⚠️ Teyit edilecek" işaretli bilgiler resmi sayfalarda yok; P16-T01'de resmi Modelltest'lerden kontrol edilecek.
+> Durum: 2026-12-07 itibarıyla resmi siteden derlendi. 2026-12-13'te (P16-T01) "Aufbau des papierbasierten TestDaF" sayfasından yeniden teyit edildi: bölüm süreleri, item sayıları, dinleme sayıları ve 10 dakikalık aktarma süreleri doğru. Kalan "⚠️" işaretleri resmi HTML sayfalarında yazmıyor; Modelltest PDF'leri (testdaf.de → Modelltests) otomatik okunamadı. Neden kaldıkları ve şimdilik hangi değerin kullanıldığı her işaretin yanında yazıyor.
 
 ## 1. Neden ikisi birden?
 
@@ -39,7 +39,8 @@ Toplam saf sınav süresi 3 sa 15 dk. Bölümler her zaman bu sırayla yapılır
 | LV-2 | Gazete/dergi metni | Multiple-Choice | 10 | `single_choice` (3 seçenek ⚠️) |
 | LV-3 | Bilimsel/akademik dergi metni | Ja / Nein / Text sagt dazu nichts | 10 | `single_choice` (3 sabit seçenek) |
 
-⚠️ Teyit edilecek: Hangi item tipinin hangi metne ait olduğu ve LV-2'deki seçenek sayısı resmi sayfada açıkça yazmıyor. Yukarıdaki eşleme Modelltest'lerdeki alışılmış sıraya göredir.
+- Teyit edildi (2026-12-13, resmi "Aufbau" sayfası): 3 metin (Kurztexte · journalistischer Text · Text aus einer Fachzeitschrift), 30 item (10 Zuordnung, 10 Multiple-Choice, 10 ja/nein/Text sagt dazu nichts), 60 dk. Cevaplar önce kitapçığa yazılır; **50. dakikadan sonra 10 dk** içinde Antwortbogen'a aktarılır, yalnızca Antwortbogen puanlanır.
+- ⚠️ Hâlâ açık: Metin–item tipi eşlemesi sayfada sırayla verilmiyor ama metin türleri ve item tipleri aynı sırada sayılıyor; yukarıdaki eşleme buna ve Modelltest'lerdeki alışılmış sıraya göredir. LV-2'deki seçenek sayısı (kuralda **3**) ve LV-1'de "uygun metin yok" seçeneğinin olup olmadığı (kuralda seçenek sayısı serbest) yalnızca Modelltest PDF'lerinde görülebilir. Bir ekip üyesi PDF'e bakıp `api/app/content/task_type_rules.py` dosyasındaki değeri düzeltebilir.
 
 ## 4. Hörverstehen (HV)
 
@@ -49,6 +50,8 @@ Toplam saf sınav süresi 3 sa 15 dk. Bölümler her zaman bu sırayla yapılır
 | HV-2 | Röportaj / tartışma | Richtig / Falsch | 10 | 1× | `single_choice` (2 seçenek) |
 | HV-3 | Ders veya röportaj kesiti | Kısa cevap | 7 | **2×** | `short_answer` |
 
+- Teyit edildi (2026-12-13): 3 metin (Dialog · Interview · Vortrag/Interview), 25 item, 40 dk. Metin 1 ve 2 bir kez, Metin 3 **iki kez** çalınır. Metin 3'ün sonunda **10 dk** aktarma süresi.
+- Kurallar (`task_type_rules.py`): HV-1 ve HV-2 `listen_count: 1`, HV-3 `listen_count: 2` zorunlu; HV-2 seçenekleri sırayla "Richtig / Falsch", LV-3 seçenekleri "Ja / Nein / Text sagt dazu nichts".
 - Kısa cevaplar eğitimli değerlendiriciler tarafından okunur. Platform için [02 §5.1](../02-icerik-modeli-ve-mufredat.md#51-kısa-cevap-puanlaması-hoe-125) kısa cevap kuralları aynen kullanılabilir.
 
 ## 5. Schriftlicher Ausdruck (SA-1)
@@ -67,7 +70,8 @@ Toplam saf sınav süresi 3 sa 15 dk. Bölümler her zaman bu sırayla yapılır
   - fikir toplama ve bir açıklamayı planlama
   - görüş bildirme, artıları ve eksileri tartma
   - grafik verilerini ve etkilerini betimleme, hipotez kurma ve sunma
-- ⚠️ Teyit edilecek: Görev görev durumlar, **hazırlık ve konuşma süreleri** resmi sayfada yok. P16-T01'de Modelltest'lerden (ses kayıtları ve kitapçık) çıkarılıp `timing` alanlarına yazılacak.
+- Teyit edildi (2026-12-13): 7 görev, toplam **35 dk**, canlı değerlendirici yok.
+- ⚠️ Hâlâ açık: Görev görev durumlar, **hazırlık ve konuşma süreleri** resmi HTML sayfalarında yok; Modelltest'in "Mündlicher Ausdruck – Aufgaben / Masterbandmanuskript" PDF'lerinde var ama otomatik okunamadı. MA-1…7 kuralında süre tanımlanmadı (P16-T06 demo kapsamı dışında). T06 başlamadan önce PDF'ten elle bakılıp `timing.prep_seconds` / `answer_seconds` alanlarına yazılmalı.
 - Değerlendirme: Her görev ayrı ayrı TDN 3, 4 veya 5 olarak değerlendirilir. Ölçütler: genel izlenim (akıcılık, anlaşılırlık), görevin yerine getirilmesi (duruma ve göreve uygunluk), dilsel araçlar (üslup, kelime, sözdizimi, anlamayı engelleyen hatalar).
 
 ## 7. Puanlama

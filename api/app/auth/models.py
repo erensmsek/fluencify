@@ -36,6 +36,10 @@ class User(Base):
     # P18: seviye testi sonucu veya elle seçilen seviye (A1–C1); kaynak: placement | manual
     level: Mapped[str | None] = mapped_column(String(2))
     level_source: Mapped[str | None] = mapped_column(String(16))
+    # P16-T02: hazırlanılan TestDaF sürümü ("digital" | "papier"); katalog buna göre filtrelenir.
+    exam_format: Mapped[str] = mapped_column(
+        String(10), default="digital", server_default="digital"
+    )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     def is_locked(self, now: datetime) -> bool:

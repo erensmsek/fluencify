@@ -1,0 +1,41 @@
+id: sch1-0003
+schema_version: 1
+task_type: SCH-1
+exam_format: digital
+skill: schreiben
+level: C1
+topics: [hochschule_alltag, digitalisierung, bildung]
+title: "KI-Werkzeuge bei Hausarbeiten"
+instructions: >-
+  An Ihrer Hochschule wird diskutiert, ob Studierende Programme mit künstlicher Intelligenz beim
+  Verfassen von Haus- und Seminararbeiten nutzen dürfen. Lesen Sie die beiden Stellungnahmen und
+  verfassen Sie für die Lernplattform der Hochschule einen argumentativen Text von mindestens 200
+  Wörtern. Erörtern Sie Chancen und Risiken einer Zulassung solcher Werkzeuge, setzen Sie sich mit
+  beiden Stellungnahmen kritisch auseinander und entwickeln Sie abschließend einen begründeten
+  eigenen Vorschlag, unter welchen Bedingungen die Nutzung erlaubt sein sollte.
+timing:
+  work_seconds: 1800
+stimulus:
+  - id: s1
+    kind: text
+    title: "Stellungnahmen"
+    body: |
+      Dr. Felix Hartmann (Schreibzentrum der Hochschule): „Ein generelles Verbot lässt sich ohnehin nicht kontrollieren. Sinnvoller ist es, den reflektierten Umgang mit diesen Werkzeugen zu lehren, etwa beim Gliedern eines Themas oder beim Überarbeiten eigener Formulierungen. Das werden die Studierenden auch im Berufsleben brauchen.“
+
+      Selin Kaya (Studierendenvertretung): „Wer Texte von einer Maschine schreiben lässt, lernt weder selbstständig zu argumentieren noch sauber zu recherchieren. Zudem entsteht eine Ungerechtigkeit: Leistungsfähigere Programme kosten Geld, das sich nicht alle Studierenden leisten können.“
+items:
+  - id: i1
+    type: open_text
+    prompt: "Ihr Text:"
+    min_words: 200
+scoring:
+  mode: rubric_ai
+  rubric_id: SCH-1
+strategy_id: SCH-1
+meta:
+  origin: original
+  authors: ["Claude (Entwurf)", "Eren Bağ (Prüfung)"]
+  review_status: format_reviewed
+  reviewed_by: ["Eren Bağ"]
+  license: internal
+  created_at: 2026-12-14

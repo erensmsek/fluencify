@@ -1,7 +1,7 @@
 """P18 seviye testi: placement_attempts, placement_answers, users.level (P18-T03)
 
 Revision ID: 0010_a6_placement
-Revises: 0010_a4_quiz
+Revises: 0010_a7_exam_format
 Create Date: 2026-12-13 18:00:00
 """
 
@@ -13,9 +13,8 @@ from sqlalchemy.dialects import postgresql
 from alembic import op
 
 revision: str = "0010_a6_placement"
-# Geçici: main'deki son migrasyon (A4). Ali'nin 0010_a7_exam_format'ı main'e girince
-# down_revision "0010_a7_exam_format" yapılacak (eren'in talimatı).
-down_revision: str | None = "0010_a4_quiz"
+# Zincir: ... → 0010_a4_quiz → 0010_a7_exam_format → 0010_a6_placement → 0010_a6_erklaerungen
+down_revision: str | None = "0010_a7_exam_format"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 

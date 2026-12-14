@@ -69,6 +69,9 @@ export async function apiUpload<T>(path: string, form: FormData): Promise<T> {
 
 export type Role = "lernende" | "lehrkraft" | "admin";
 
+/** Hazırlanılan TestDaF sürümü (P16-T02). */
+export type ExamFormat = "digital" | "papier";
+
 export type User = {
   id: string;
   email: string;
@@ -79,9 +82,10 @@ export type User = {
   target_tdn_by_skill: Partial<Record<string, number>> | null;
   exam_date: string | null;
   self_level: string | null;
+  exam_format: ExamFormat;
   created_at: string;
 };
 
 export type ProfileUpdate = Partial<
-  Pick<User, "display_name" | "target_tdn" | "target_tdn_by_skill" | "exam_date" | "self_level">
+  Pick<User, "display_name" | "target_tdn" | "target_tdn_by_skill" | "exam_date" | "self_level" | "exam_format">
 >;

@@ -47,12 +47,14 @@ class UserOut(BaseModel):
     target_tdn_by_skill: dict[str, int] | None = None
     exam_date: date | None
     self_level: str | None = None
+    exam_format: str = "digital"
     created_at: datetime
 
 
 TdnGoal = Literal[3, 4, 5]
 MainSkill = Literal["lesen", "hoeren", "schreiben", "sprechen"]
 SelfLevel = Literal["A1", "A2", "B1", "B2", "C1"]
+ExamFormatChoice = Literal["digital", "papier"]
 MAX_EXAM_DATE_YEARS = 3
 
 
@@ -66,6 +68,14 @@ class ProfileUpdate(BaseModel):
     target_tdn_by_skill: dict[MainSkill, TdnGoal] | None = None
     exam_date: date | None = None
     self_level: SelfLevel | None = None
+    exam_format: ExamFormatChoice | None = None  # P16-T02; null kabul edilmez (aşağıda)
+
+    @field_validator("exam_format")
+    @classmethod
+    def exam_format_not_null(cls, v: str | None) -> str:
+        if v is None:
+            raise ValueError("Bitte wählen Sie eine TestDaF-Version.")
+        return v
 
     @field_validator("display_name")
     @classmethod
