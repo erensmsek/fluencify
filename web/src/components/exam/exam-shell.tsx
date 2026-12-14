@@ -30,6 +30,7 @@ import { useMarkAudioPlayed, type Stimulus } from "@/lib/tasks";
 import { cn } from "@/lib/utils";
 
 import { ExamResultView } from "./exam-result";
+import { PapierExamShell } from "./papier-exam-shell";
 
 const AUTOSAVE_MS = 1500;
 
@@ -63,6 +64,8 @@ export function ExamShell() {
   const s = session.data;
   if (s.status === "finished" || !s.task)
     return <ExamResultView sessionId={s.id} />;
+  // P16-T04: kâğıt modu (bölüm süresi, serbest gezinme, Antwortbogen)
+  if (s.papier) return <PapierExamShell session={{ ...s, papier: s.papier }} />;
   // key: her görev kendi cevap durumuyla başlar
   return <ExamTask key={`${s.id}-${s.index}`} session={s} />;
 }

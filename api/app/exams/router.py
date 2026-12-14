@@ -28,6 +28,7 @@ from app.content.task_type_rules import task_type_name
 from app.core.config import get_settings
 from app.core.db import get_db
 from app.core.errors import AppError
+from app.exams import papier
 from app.exams.models import ExamSession
 from app.exams.schemas import (
     ExamResultOut,
@@ -38,6 +39,9 @@ from app.exams.schemas import (
     ExamSetTaskOut,
     ExamTaskResult,
     ExamTypeStat,
+    PapierAnswer,
+    PapierStateOut,
+    PapierTransfer,
     ScoreEstimateOut,
     TaskAnswer,
 )
@@ -114,6 +118,9 @@ def _close_current(db: Session, s: ExamSession, responses: dict | None, at: date
 
 def _enforce_deadline(db: Session, s: ExamSession, now: datetime) -> None:
     """Süresi (tolerans dahil) geçen görevleri kapatır; zincirleme olabilir."""
+    if papier.is_papier(s):  # P16-T04: kâğıt modunda aşama (kitapçık/aktarma) süreleri
+        papier.enforce(db, s, _get_set(db, s.exam_set_id), now)
+        return
     while (
         s.status == "active"
         and s.current_deadline is not None
@@ -122,7 +129,51 @@ def _enforce_deadline(db: Session, s: ExamSession, now: datetime) -> None:
         _close_current(db, s, None, s.current_deadline)
 
 
+def _papier_out(db: Session, s: ExamSession, es: ExamSet, now: datetime) -> ExamSessionOut:
+    """Kâğıt modu (P16-T04): `task` öğrencinin baktığı görev, `papier` tüm bölüm."""
+    active = s.status == "active"
+    state = s.draft["papier"]  # type: ignore[index]
+    tasks = [get_task_or_404(db, tid) for tid in s.task_ids]
+    phase_seconds = (
+        es.rules.transfer_seconds or 0
+        if state["phase"] == papier.TRANSFER
+        else papier.booklet_seconds(es)
+    )
+    phase_seconds = max(1, round(phase_seconds / s.speed))
+    current = s.task_ids[s.current_index]
+    return ExamSessionOut(
+        id=s.id,
+        exam_set_id=s.exam_set_id,
+        title=es.title,
+        section=es.section.value if es.section else None,
+        status=s.status,
+        index=s.current_index,
+        total=len(s.task_ids),
+        task=public_task(tasks[s.current_index]) if active else None,
+        attempt_id=None,
+        deadline=s.current_deadline if active else None,
+        remaining_seconds=(
+            max(0.0, (s.current_deadline - now).total_seconds())
+            if active and s.current_deadline
+            else None
+        ),
+        task_seconds=phase_seconds if active else None,
+        server_time=now,
+        draft=state["answers"].get(current) if active else None,
+        speed=s.speed,
+        papier=PapierStateOut(
+            phase=state["phase"],
+            phase_seconds=phase_seconds,
+            tasks=[public_task(t) for t in tasks] if active else [],
+            answers=state["answers"] if active else {},
+            transferred=state["transferred"],
+        ),
+    )
+
+
 def _out(db: Session, s: ExamSession, es: ExamSet, now: datetime) -> ExamSessionOut:
+    if papier.is_papier(s):
+        return _papier_out(db, s, es, now)
     active = s.status == "active"
     task = get_task_or_404(db, s.task_ids[s.current_index]) if active else None
     remaining = (
@@ -186,7 +237,10 @@ def _set_out(db: Session, es: ExamSet) -> ExamSetOut:
         section=es.section.value if es.section else None,
         exam_format=es.exam_format.value,
         title=es.title,
-        total_seconds=sum(t.seconds for t in tasks),
+        # Kâğıt modunda süre bölüm başınadır (P16-T04), görev süreleri toplanmaz.
+        total_seconds=es.rules.section_seconds
+        if papier.is_papier_set(es)
+        else sum(t.seconds for t in tasks),
         tasks=tasks,
     )
 
@@ -236,7 +290,10 @@ def start_session(
     )
     db.add(s)
     db.flush()
-    _open_task(db, s, 0, now)
+    if papier.is_papier_set(es):
+        papier.start(s, es, now)
+    else:
+        _open_task(db, s, 0, now)
     db.commit()
     return _out(db, s, es, now)
 
@@ -253,6 +310,8 @@ def current(
 
 
 def _check_current(db: Session, s: ExamSession, task_index: int, now: datetime) -> None:
+    if papier.is_papier(s):
+        raise AppError(409, "PAPIER_MODE", "Diese Prüfung läuft im papierbasierten Modus.")
     _enforce_deadline(db, s, now)
     if s.status != "active" or task_index != s.current_index:
         db.commit()  # süre aşımı kapanışları kalıcı olsun
@@ -293,6 +352,74 @@ def next_task(
     _close_current(db, s, body.responses, now)
     db.commit()
     return _out(db, s, _get_set(db, s.exam_set_id), now)
+
+
+# ------------------------------------------------------------------------------ kâğıt modu (P16-T04)
+
+
+def _papier_session(db: Session, session_id: uuid.UUID, user: User) -> tuple[ExamSession, ExamSet]:
+    s = _own_session(db, session_id, user, lock=True)
+    if not papier.is_papier(s):
+        raise AppError(
+            409, "NOT_PAPIER_MODE", "Diese Prüfung läuft nicht im papierbasierten Modus."
+        )
+    es = _get_set(db, s.exam_set_id)
+    return s, es
+
+
+def _papier_step(db: Session, s: ExamSession, es: ExamSet, now: datetime, action) -> ExamSessionOut:
+    papier.enforce(db, s, es, now)
+    try:
+        action()
+    finally:
+        db.commit()  # süre aşımı kapanışları hata olsa da kalıcı olsun
+    return _out(db, s, es, now)
+
+
+@router.post("/api/exam-sessions/{session_id}/papier/answer", response_model=ExamSessionOut)
+def papier_answer(
+    session_id: uuid.UUID,
+    body: PapierAnswer,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> ExamSessionOut:
+    """Kitapçığa ara kayıt; bölüm içinde her göreve gidilebilir (allow_back)."""
+    s, es = _papier_session(db, session_id, user)
+    return _papier_step(
+        db, s, es, _now(), lambda: papier.save_answers(s, body.task_index, body.responses)
+    )
+
+
+@router.post("/api/exam-sessions/{session_id}/papier/antwortbogen", response_model=ExamSessionOut)
+def papier_to_transfer(
+    session_id: uuid.UUID, user: User = Depends(get_current_user), db: Session = Depends(get_db)
+) -> ExamSessionOut:
+    """Kitapçığı erken bitirir, aktarma süresini başlatır."""
+    s, es = _papier_session(db, session_id, user)
+    now = _now()
+    return _papier_step(db, s, es, now, lambda: papier.to_transfer(db, s, es, now))
+
+
+@router.post("/api/exam-sessions/{session_id}/papier/transfer", response_model=ExamSessionOut)
+def papier_transfer(
+    session_id: uuid.UUID,
+    body: PapierTransfer,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> ExamSessionOut:
+    """Bir görevin cevaplarını Antwortbogen'a aktarır."""
+    s, es = _papier_session(db, session_id, user)
+    return _papier_step(db, s, es, _now(), lambda: papier.transfer_task(s, body.task_index))
+
+
+@router.post("/api/exam-sessions/{session_id}/papier/abgeben", response_model=ExamSessionOut)
+def papier_hand_in(
+    session_id: uuid.UUID, user: User = Depends(get_current_user), db: Session = Depends(get_db)
+) -> ExamSessionOut:
+    """Antwortbogen'u teslim eder; yalnızca aktarılan görevler puanlanır."""
+    s, es = _papier_session(db, session_id, user)
+    now = _now()
+    return _papier_step(db, s, es, now, lambda: papier.hand_in(db, s, now))
 
 
 @router.get("/api/exam-sessions/{session_id}/result", response_model=ExamResultOut)

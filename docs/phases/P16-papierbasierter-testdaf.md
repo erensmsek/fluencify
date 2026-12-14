@@ -35,7 +35,7 @@ Kâğıt sürümün item tipleri (`match`, `single_choice`, `short_answer`, `ope
   - **Ne:** Her görev tipinden en az 2 özgün görev (LV-1…3, HV-1…3). HV-3 için `listen_count: 2`. Kısa cevaplar için [02 §5.1](../02-icerik-modeli-ve-mufredat.md#51-kısa-cevap-puanlaması-hoe-125) kuralları. Ses kayıtları Piper TTS ile ([05](../05-icerik-uretim-sureci.md)).
   - **Kabul:** Tüm içerikler `validate_content.py` kontrolünden geçer ve en az `format_reviewed` durumundadır.
 
-- [ ] **P16-T04 – Kâğıt sınav modu (bölüm süresi + aktarma)**
+- [x] **P16-T04 – Kâğıt sınav modu (bölüm süresi + aktarma)**
   - **Ne:** Sınav motoruna (P06) `ExamSet.rules` ile kâğıt modu: `timing_scope: section` (bölüm başına tek süre), `allow_back: true` (bölüm içinde metinler arası serbest gezinme), `transfer_seconds: 600` (süre sonunda "Antwortbogen" ekranı: kitapçıktaki cevaplar özet olarak gösterilir, 10 dk içinde onaylanır; aktarılmayan cevap puanlanmaz). HV'de kayıtlar sırayla çalar, HV-3 iki kez.
   - **Kabul:** Tam bir LV simülasyonu (3 metin, 60 dk) ve HV simülasyonu uçtan uca çalışır. Sonuç ekranı bölüm başına tahmini TDN gösterir (`papier_linear_v1`).
 
@@ -60,6 +60,14 @@ Kâğıt sürümün item tipleri (`match`, `single_choice`, `short_answer`, `ope
 ## Devir notları
 
 <!-- Her görev sonunda 1–3 satır: ne yapıldı, nerede, neye dikkat edilmeli. En yeni en üstte. -->
+
+### 2026-12-14 · ali · P16-T04 (demo kapsamı: kâğıt mod + kısa LV seti, görev [x])
+
+- Kâğıt modu `api/app/exams/papier.py`: `rules.timing_scope: section` olan setlerde kitapçık (bölüm süresi − aktarma, metinler arası serbest gezinme) → Antwortbogen (`transfer_seconds`, görev görev "übertragen") → bitiş. Aktarılmayan görev 0 puan. Durum `exam_sessions.draft["papier"]`'de (migrasyon yok); denemeler bitişte açılıp puanlanır, sonuç ekranı aynı. Uç noktalar: `/api/exam-sessions/{id}/papier/answer|antwortbogen|transfer|abgeben`; dijital `/answer` ve `/next` kâğıt oturumunda 409.
+- Arayüz `web/src/components/exam/papier-exam-shell.tsx` (+ saf yardımcılar `papier-core.ts`, testli); `exam-shell.tsx` kâğıt oturumunu buraya yönlendirir, `exam-start.tsx` kâğıt kurallarını gösterir. Metinler `de.json` → `papier.pruefung`.
+- Set: `content/papier/exam_sets/papier-lesen-kurz.yaml` (lv2-0001 + lv3-0001, 2000 sn kitapçık + 600 sn aktarma, `papier_linear_v1`). Testler `api/tests/test_papier_exam.py` (7). Ali Eren tarayıcıda uçtan uca denedi.
+- Kapsam dışı kaldı: HV kâğıt simülasyonu (HV içeriği yok; ses sırası/HV-3 iki kez çalma bu modda yok), tam 3 metinli LV (LV-1 yok).
+- Sonraki: 15.12 18:30 ara PR (ali → main, sormadan push yok) · P13-T04 sunum modu (önce `git fetch && git merge origin/main`, P08-T01 main'de mi kontrol).
 
 ### 2026-12-14 · ali · P16-T03 (demo kapsamı: 2 LV görevi, görev [x])
 
