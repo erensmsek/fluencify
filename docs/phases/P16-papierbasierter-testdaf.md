@@ -31,7 +31,7 @@ Kâğıt sürümün item tipleri (`match`, `single_choice`, `short_answer`, `ope
   - **Ne:** `users` tablosuna `exam_format` alanı (`digital` | `papier`, varsayılan `digital`; Alembic migrasyonu). Profilde seçim ("Welche TestDaF-Version planen Sie?"). Görev kataloğu ve panel seçilen sürümün görevlerini gösterir. Sürümden bağımsız görevler (`exam_format: null`, ör. GEN-*) her iki seçimde de görünür.
   - **Kabul:** Sürüm değişince katalog anında değişir. Testler: migrasyon, API filtresi.
 
-- [ ] **P16-T03 – LV ve HV içerikleri**
+- [x] **P16-T03 – LV ve HV içerikleri**
   - **Ne:** Her görev tipinden en az 2 özgün görev (LV-1…3, HV-1…3). HV-3 için `listen_count: 2`. Kısa cevaplar için [02 §5.1](../02-icerik-modeli-ve-mufredat.md#51-kısa-cevap-puanlaması-hoe-125) kuralları. Ses kayıtları Piper TTS ile ([05](../05-icerik-uretim-sureci.md)).
   - **Kabul:** Tüm içerikler `validate_content.py` kontrolünden geçer ve en az `format_reviewed` durumundadır.
 
@@ -60,6 +60,12 @@ Kâğıt sürümün item tipleri (`match`, `single_choice`, `short_answer`, `ope
 ## Devir notları
 
 <!-- Her görev sonunda 1–3 satır: ne yapıldı, nerede, neye dikkat edilmeli. En yeni en üstte. -->
+
+### 2026-12-14 · ali · P16-T03 (demo kapsamı: 2 LV görevi, görev [x])
+
+- Sprint kapsamı (P23 §3: "1–2 LV görevi"): `content/papier/LV-2/lv2-0001.yaml` (Repair-Café, B2, 10 MC × 3 seçenek) ve `content/papier/LV-3/lv3-0001.yaml` (Stadtbäume, C1, 10 × Ja/Nein/Text sagt dazu nichts). Özgün metin, `validate` 0 hata, `review_status: format_reviewed`, Ali Eren tarayıcıda okudu.
+- `generate_task.py check` (model çözüm testi) çalıştırılmadı: ali'de API anahtarı yok (P23 §5). Tam T03 kapsamı (LV-1, HV-1…3) demodan sonra.
+- Sonraki: P16-T04 kâğıt sınav modu; bu iki görevle kısa LV seti (`content/exam_sets/`), süreler `PAPIER_SECTIONS`'tan.
 
 ### 2026-12-14 · ali · P16-T02 (katalog filtresi, görev [x])
 

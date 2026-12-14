@@ -1,0 +1,121 @@
+id: lv3-0001
+schema_version: 1
+task_type: LV-3
+exam_format: papier
+skill: lesen
+level: C1
+topics: [umwelt, naturwiss]
+title: "Stadtbäume gegen Hitze"
+instructions: >-
+  Lesen Sie den Text und die Aussagen 1–10. Entscheiden Sie bei jeder Aussage: Stimmt die Aussage
+  mit dem Text überein (Ja), widerspricht sie dem Text (Nein) oder sagt der Text dazu nichts?
+  Die Aussagen folgen der Reihenfolge des Textes.
+stimulus:
+  - id: s1
+    kind: text
+    title: "Kühlende Infrastruktur: Was Stadtbäume gegen sommerliche Hitze leisten können"
+    body: |
+      In dicht bebauten Innenstädten liegen die Lufttemperaturen an heißen Sommertagen deutlich über denen im unbebauten Umland. Dieses Phänomen wird in der Stadtklimatologie als „städtische Wärmeinsel“ bezeichnet. Ursache sind vor allem versiegelte Flächen wie Asphalt und Beton, die tagsüber Sonnenenergie speichern und sie nachts nur langsam wieder abgeben. Hinzu kommt die Abwärme von Verkehr, Klimaanlagen und Industrie. Besonders ausgeprägt ist der Effekt in den Nachtstunden: Während das Umland nach Sonnenuntergang rasch abkühlt, bleibt es zwischen den Häusern oft bis zum Morgen warm.
+
+      Für die Gesundheit der Stadtbevölkerung ist gerade dieser fehlende nächtliche Temperaturrückgang problematisch. Der Körper kann sich im Schlaf nicht ausreichend erholen, was vor allem für ältere Menschen und für Personen mit Herz-Kreislauf-Erkrankungen ein Risiko darstellt. Kommunen suchen daher nach Maßnahmen, die sich vergleichsweise schnell und kostengünstig umsetzen lassen. Stadtbäumen kommt dabei in den meisten Klimaanpassungskonzepten eine zentrale Rolle zu.
+
+      Bäume kühlen ihre Umgebung auf zwei Wegen. Zum einen spenden sie Schatten und verhindern so, dass sich Straßen, Gehwege und Fassaden überhaupt erst stark aufheizen. Zum anderen verdunsten sie über ihre Blätter große Mengen Wasser. Für diesen Vorgang wird der Umgebung Energie entzogen, sodass die Luft in der Nähe der Krone abkühlt. Messungen in mehreren europäischen Städten zeigen, dass die gefühlte Temperatur unter einer großen Baumkrone an Hitzetagen um mehrere Grad niedriger liegen kann als auf einem unbeschatteten Platz in unmittelbarer Nähe.
+
+      Allerdings ist nicht jeder Baum gleich wirksam. Entscheidend sind die Größe und Dichte der Krone sowie die Wasserversorgung. Ein junger Baum mit schmaler Krone trägt nur wenig zur Kühlung bei; seine volle Wirkung entfaltet er häufig erst nach zwei bis drei Jahrzehnten. Leidet ein Baum unter Trockenheit, schließt er zudem die Spaltöffnungen seiner Blätter, um Wasser zu sparen. Die Verdunstung und damit die Kühlleistung gehen dann stark zurück – ausgerechnet in den heißesten und trockensten Wochen des Jahres.
+
+      Hier liegt eines der größten Probleme städtischer Begrünung. Viele Straßenbäume wachsen in kleinen Baumscheiben, die von Leitungen, Fundamenten und verdichtetem Boden umgeben sind. Ihre Wurzeln finden kaum Platz und nur wenig Wasser. Fachleute empfehlen deshalb, bei Neupflanzungen größere unterirdische Wurzelräume anzulegen und Regenwasser von Dächern und Straßen gezielt zu den Bäumen zu leiten. Solche Lösungen sind beim Bau zunächst teurer, verlängern aber die Lebensdauer der Bäume erheblich.
+
+      Auch die Auswahl der Baumarten verändert sich. Lange Zeit wurden in deutschen Städten vor allem heimische Arten wie Linde, Ahorn und Rosskastanie gepflanzt. Einige von ihnen kommen mit den zunehmend heißen und trockenen Sommern jedoch schlecht zurecht. Viele Grünflächenämter testen daher sogenannte Klimabäume, also Arten, die aus wärmeren Regionen stammen und Trockenheit besser vertragen. Kritische Stimmen geben zu bedenken, dass nicht heimische Arten für viele Insekten und Vögel einen geringeren ökologischen Wert haben könnten. Die meisten Städte setzen deshalb auf eine Mischung aus heimischen und neuen Arten.
+
+      Schließlich weisen Stadtplanerinnen und Stadtplaner darauf hin, dass Bäume allein das Problem nicht lösen. Wirksam sei vor allem die Kombination verschiedener Maßnahmen: helle Oberflächen, die weniger Wärme aufnehmen, begrünte Dächer und Fassaden, offene Wasserflächen sowie Frischluftschneisen, durch die kühle Luft aus dem Umland in die Stadt strömen kann. Diese Schneisen müssten bei der Planung neuer Wohngebiete freigehalten werden, was immer wieder zu Konflikten mit dem Wunsch nach zusätzlichem Wohnraum führt.
+
+      Ob die Städte rechtzeitig handeln, hängt nicht zuletzt von der Finanzierung ab. Die Pflege eines Stadtbaums über Jahrzehnte verursacht laufende Kosten, die in vielen kommunalen Haushalten bisher nicht ausreichend eingeplant sind. Dennoch gilt die Pflanzung und Pflege von Bäumen unter Fachleuten als eine der Maßnahmen mit dem besten Verhältnis von Aufwand und Nutzen.
+items:
+  - id: i1
+    type: single_choice
+    prompt: "In der Innenstadt ist es an heißen Sommertagen wärmer als im Umland."
+    options: &jn
+      - {id: j, text: "Ja"}
+      - {id: n, text: "Nein"}
+      - {id: x, text: "Text sagt dazu nichts"}
+    answer: j
+    explanation: >-
+      „In dicht bebauten Innenstädten liegen die Lufttemperaturen an heißen Sommertagen deutlich
+      über denen im unbebauten Umland.“
+  - id: i2
+    type: single_choice
+    prompt: "Der Unterschied zwischen Stadt und Umland ist am Mittag am größten."
+    options: *jn
+    answer: n
+    explanation: >-
+      „Besonders ausgeprägt ist der Effekt in den Nachtstunden“ – nicht am Mittag.
+  - id: i3
+    type: single_choice
+    prompt: "Die Zahl der hitzebedingten Krankenhausaufenthalte ist in den letzten Jahren gestiegen."
+    options: *jn
+    answer: x
+    explanation: >-
+      Der Text nennt Risiken für ältere und kranke Menschen, aber keine Zahlen zu
+      Krankenhausaufenthalten.
+  - id: i4
+    type: single_choice
+    prompt: "Bäume kühlen die Luft unter anderem dadurch, dass sie Wasser verdunsten."
+    options: *jn
+    answer: j
+    explanation: >-
+      „Zum anderen verdunsten sie über ihre Blätter große Mengen Wasser … sodass die Luft in der
+      Nähe der Krone abkühlt.“
+  - id: i5
+    type: single_choice
+    prompt: "Junge Bäume kühlen ihre Umgebung genauso stark wie alte Bäume."
+    options: *jn
+    answer: n
+    explanation: >-
+      „Ein junger Baum mit schmaler Krone trägt nur wenig zur Kühlung bei; seine volle Wirkung
+      entfaltet er häufig erst nach zwei bis drei Jahrzehnten.“
+  - id: i6
+    type: single_choice
+    prompt: "Bei Trockenheit nimmt die Kühlwirkung eines Baumes ab."
+    options: *jn
+    answer: j
+    explanation: >-
+      Der Baum schließt die Spaltöffnungen, „die Verdunstung und damit die Kühlleistung gehen dann
+      stark zurück“.
+  - id: i7
+    type: single_choice
+    prompt: "Größere Wurzelräume sind beim Bau günstiger als herkömmliche Baumscheiben."
+    options: *jn
+    answer: n
+    explanation: >-
+      „Solche Lösungen sind beim Bau zunächst teurer, verlängern aber die Lebensdauer der Bäume
+      erheblich.“
+  - id: i8
+    type: single_choice
+    prompt: "Die meisten Städte wollen heimische Baumarten vollständig durch Klimabäume ersetzen."
+    options: *jn
+    answer: n
+    explanation: >-
+      „Die meisten Städte setzen deshalb auf eine Mischung aus heimischen und neuen Arten.“
+  - id: i9
+    type: single_choice
+    prompt: "Begrünte Fassaden kühlen eine Straße stärker als Bäume."
+    options: *jn
+    answer: x
+    explanation: >-
+      Begrünte Fassaden werden als weitere Maßnahme genannt, aber nicht mit Bäumen verglichen.
+  - id: i10
+    type: single_choice
+    prompt: "Die langfristigen Pflegekosten für Stadtbäume sind in vielen Haushalten noch nicht genug berücksichtigt."
+    options: *jn
+    answer: j
+    explanation: >-
+      „Die Pflege eines Stadtbaums über Jahrzehnte verursacht laufende Kosten, die in vielen
+      kommunalen Haushalten bisher nicht ausreichend eingeplant sind.“
+scoring:
+  mode: auto
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-14
