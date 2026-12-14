@@ -1,0 +1,18 @@
+# Kâğıt TestDaF – kısa Leseverstehen seti (P16-T04, demo vitrini).
+# Gerçek LV: 3 metin, 60 dk (50 dk kitapçık + 10 dk aktarma). Bu kısa set 2 metinle orantılı:
+# 2 × 50/3 ≈ 33 dk kitapçık + 10 dk Antwortbogen = 2600 sn. Süreler: PAPIER_SECTIONS (task_type_rules).
+id: papier-lesen-kurz
+kind: section_simulation
+section: lesen
+exam_format: papier
+title: "Leseverstehen (papierbasiert) – Kurzer Satz"
+tasks: [lv2-0001, lv3-0001]
+rules:
+  enforce_timing: true
+  timing_scope: section
+  section_seconds: 2600
+  transfer_seconds: 600
+  allow_back: true
+  auto_advance: false
+  show_solutions: after_finish
+score_estimate: papier_linear_v1

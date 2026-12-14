@@ -40,6 +40,25 @@ class TaskAnswer(BaseModel):
     responses: dict[str, Any] = Field(default_factory=dict)
 
 
+class PapierStateOut(BaseModel):
+    """Kâğıt modu (P16-T04): bölümdeki tüm görevler, kitapçık cevapları ve aktarma durumu."""
+
+    phase: str  # booklet | transfer
+    phase_seconds: int  # bu aşamanın toplam süresi (geri sayım çubuğu için)
+    tasks: list[TaskPublic]
+    answers: dict[str, dict[str, Any]]  # task_id → cevaplar (kitapçık)
+    transferred: list[str]  # Antwortbogen'a aktarılan görevler
+
+
+class PapierAnswer(BaseModel):
+    task_index: int = Field(ge=0)
+    responses: dict[str, Any] = Field(default_factory=dict)
+
+
+class PapierTransfer(BaseModel):
+    task_index: int = Field(ge=0)
+
+
 class ExamSessionOut(BaseModel):
     id: uuid.UUID
     exam_set_id: str
@@ -58,6 +77,7 @@ class ExamSessionOut(BaseModel):
     # Hören tek dinleme kuralı: geçerli denemenin stimulus_id → ilk çalınma anı
     audio_played_at: dict[str, str] = Field(default_factory=dict)
     speed: int
+    papier: PapierStateOut | None = None  # yalnızca kâğıt modunda (timing_scope: section)
 
 
 class ExamTaskResult(BaseModel):

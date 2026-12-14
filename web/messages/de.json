@@ -1313,6 +1313,56 @@
       "papierText": "Auf Papier, Lesen und Hören mit Zeit zum Übertragen auf den Antwortbogen.",
       "gespeichert": "Gespeichert.",
       "fehler": "Die Auswahl konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+    },
+    "hinweis": {
+      "text": "Sie sehen Aufgaben für: {version}",
+      "aendern": "Im Profil ändern"
+    },
+    "pruefung": {
+      "phaseHeft": "Aufgabenheft",
+      "phaseBogen": "Antwortbogen",
+      "restzeit": "Restzeit: {zeit}",
+      "texte": "Texte im Aufgabenheft",
+      "text": "Text {n}",
+      "heftHinweis": "Wie im papierbasierten TestDaF: Sie können zwischen den Texten frei wechseln. Ihre Antworten im Aufgabenheft werden nicht bewertet – übertragen Sie sie am Ende auf den Antwortbogen.",
+      "vorherigerText": "Vorheriger Text",
+      "naechsterText": "Nächster Text",
+      "zumBogen": "Zum Antwortbogen",
+      "zumBogenFrage": "Aufgabenheft jetzt beenden? Danach können Sie Ihre Antworten nicht mehr ändern, nur noch übertragen.",
+      "jaZumBogen": "Ja, zum Antwortbogen",
+      "abbrechen": "Abbrechen",
+      "speichernFehler": "Ihre Antworten konnten gerade nicht gespeichert werden. Wir versuchen es erneut.",
+      "bogenTitel": "Antwortbogen",
+      "bogenText": "Übertragen Sie Ihre Antworten aus dem Aufgabenheft, bevor die Zeit abläuft. Nur übertragene Antworten werden bewertet.",
+      "uebertragen": "Übertragen",
+      "uebertragenKnopf": "Antworten übertragen",
+      "abgeben": "Antwortbogen abgeben",
+      "abgebenFrage": "Antwortbogen jetzt abgeben?",
+      "abgebenOffen": "{n, plural, one {# Text ist noch nicht übertragen und wird nicht bewertet.} other {# Texte sind noch nicht übertragen und werden nicht bewertet.}} Trotzdem abgeben?",
+      "jaAbgeben": "Ja, abgeben",
+      "fehler": "Das hat nicht geklappt. Bitte versuchen Sie es erneut.",
+      "regelZeit": "Eine gemeinsame Zeit für den ganzen Prüfungsteil (keine Zeit pro Aufgabe).",
+      "regelFrei": "Sie können zwischen den Texten frei vor- und zurückwechseln.",
+      "regelBogen": "Danach haben Sie 10 Minuten, um Ihre Antworten auf den Antwortbogen zu übertragen.",
+      "regelPunkte": "Nur Antworten auf dem Antwortbogen werden bewertet."
     }
+  },
+  "praesentation": {
+    "praesentieren": "Präsentieren",
+    "material": "Text und Material",
+    "frageVon": "Frage {n} von {total}",
+    "zurueck": "Zurück",
+    "weiter": "Weiter",
+    "loesungAn": "Lösung zeigen",
+    "loesungAus": "Lösung ausblenden",
+    "vollbild": "Vollbild",
+    "beenden": "Präsentation beenden",
+    "liveQuiz": "Als Live-Quiz starten",
+    "quizFehler": "Das Live-Quiz konnte nicht erstellt werden. Bitte versuchen Sie es erneut.",
+    "tasten": "Tasten: → oder Leertaste weiter · ← zurück · L Lösung · F Vollbild",
+    "nurLehrkraft": "Die Präsentation ist nur für Lehrkräfte verfügbar.",
+    "nichtGefunden": "Diese Aufgabe gibt es nicht.",
+    "fehler": "Die Präsentation konnte nicht geladen werden.",
+    "zurAufgabe": "Zur Aufgabe"
   }
 }

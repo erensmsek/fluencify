@@ -41,6 +41,17 @@ export type ExamSession = {
   draft: Record<string, unknown> | null;
   audio_played_at: Record<string, string>;
   speed: number;
+  /** Kâğıt modu (P16-T04); dijital oturumlarda null. */
+  papier?: PapierState | null;
+};
+
+/** Sunucunun kâğıt modu durumu (P16-T04, `ExamSessionOut.papier`). */
+export type PapierState = {
+  phase: "booklet" | "transfer";
+  phase_seconds: number;
+  tasks: TaskPublic[];
+  answers: Record<string, Record<string, unknown>>;
+  transferred: string[];
 };
 
 export type ExamTaskResult = {

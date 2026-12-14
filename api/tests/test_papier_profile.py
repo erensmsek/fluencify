@@ -28,3 +28,13 @@ def test_invalid_or_null_exam_format_rejected(client):
         res = client.patch("/api/auth/me", json={"exam_format": value})
         assert res.status_code == 422, (value, res.text)
     assert client.get("/api/auth/me").json()["exam_format"] == "digital"
+
+
+def test_catalog_filter_keeps_version_independent_tasks(user_client, seeded):
+    """P16-T02: katalog kullanıcının sürümüyle süzülür; GEN-* (exam_format null) her ikisinde."""
+    digital = user_client.get("/api/tasks?exam_format=digital&limit=100").json()["items"]
+    papier = user_client.get("/api/tasks?exam_format=papier&limit=100").json()["items"]
+    assert all(t["exam_format"] in ("digital", None) for t in digital)
+    assert all(t["exam_format"] in ("papier", None) for t in papier)
+    neutral = lambda items: {t["id"] for t in items if t["exam_format"] is None}  # noqa: E731
+    assert neutral(digital) and neutral(digital) == neutral(papier)

@@ -7,9 +7,12 @@ import { useTranslations } from "next-intl";
 import { Loading } from "@/components/common/loading";
 import { StatusPanel } from "@/components/common/status-panel";
 import { PageTitle } from "@/components/layout/page-title";
+import { PapierStartRules } from "@/components/exam/papier-exam-shell";
+import { PapierVersionHint } from "@/components/exam/papier-version-hint";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api";
 import { minutes } from "@/lib/exam-core";
+import { useCurrentUser } from "@/lib/auth";
 import { useExamSets, useStartExam, type ExamSet } from "@/lib/exams";
 
 /**
@@ -19,17 +22,20 @@ import { useExamSets, useStartExam, type ExamSet } from "@/lib/exams";
 export function ExamStart() {
   const t = useTranslations("pruefung.start");
   const sets = useExamSets();
+  const examFormat = useCurrentUser().data?.exam_format; // P16-T02: yalnızca seçilen sürümün setleri
   const speed = Number(useSearchParams().get("speed") ?? "1") || 1;
 
   if (sets.isPending) return <Loading />;
   if (sets.isError) return <StatusPanel title={t("ladefehler")} />;
+  const visible = sets.data.filter((es) => !examFormat || es.exam_format === examFormat);
   return (
     <div className="flex flex-col gap-6">
       <PageTitle title={t("titel")} subtitle={t("beschreibung")} />
-      {sets.data.length === 0 ? (
+      <PapierVersionHint />
+      {visible.length === 0 ? (
         <StatusPanel title={t("keine")} />
       ) : (
-        sets.data.map((es) => (
+        visible.map((es) => (
           <ExamSetCard key={es.id} set={es} speed={speed} />
         ))
       )}
@@ -41,6 +47,7 @@ function ExamSetCard({ set: es, speed }: { set: ExamSet; speed: number }) {
   const t = useTranslations("pruefung.start");
   const router = useRouter();
   const start = useStartExam();
+  const papier = es.exam_format === "papier"; // P16-T04: bölüm süresi, görev süresi yok
   const err =
     start.error instanceof ApiError
       ? start.error.code
@@ -62,12 +69,16 @@ function ExamSetCard({ set: es, speed }: { set: ExamSet; speed: number }) {
           </span>
         </p>
       </div>
-      <ul className="flex list-disc flex-col gap-1 pl-5 text-sm">
-        <li>{t("regelReihenfolge")}</li>
-        <li>{t("regelZeit")}</li>
-        <li>{t("regelZurueck")}</li>
-        <li>{t("regelPause")}</li>
-      </ul>
+      {papier ? (
+        <PapierStartRules />
+      ) : (
+        <ul className="flex list-disc flex-col gap-1 pl-5 text-sm">
+          <li>{t("regelReihenfolge")}</li>
+          <li>{t("regelZeit")}</li>
+          <li>{t("regelZurueck")}</li>
+          <li>{t("regelPause")}</li>
+        </ul>
+      )}
       <ol className="grid gap-1 text-sm sm:grid-cols-2">
         {es.tasks.map((x, i) => (
           <li
@@ -77,9 +88,11 @@ function ExamSetCard({ set: es, speed }: { set: ExamSet; speed: number }) {
             <span>
               {i + 1}. {x.title}
             </span>
-            <span className="text-muted-foreground tabular-nums">
-              {t("minuten", { min: minutes(x.seconds) })}
-            </span>
+            {!papier && (
+              <span className="text-muted-foreground tabular-nums">
+                {t("minuten", { min: minutes(x.seconds) })}
+              </span>
+            )}
           </li>
         ))}
       </ol>

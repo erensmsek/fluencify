@@ -8,8 +8,10 @@ import { useTranslations } from "next-intl";
 import { Loading } from "@/components/common/loading";
 import { PageTitle } from "@/components/layout/page-title";
 import { Button } from "@/components/ui/button";
+import { PapierVersionHint } from "@/components/exam/papier-version-hint";
 import { LevelBadge } from "@/components/ui/level-badge";
 import { ScoreBar, SKILL_STYLE, TaskTypeBadge } from "@/components/ui/skill";
+import { useCurrentUser } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 import { LEVELS, SKILLS, useTasks, type TaskSummary } from "@/lib/tasks";
 
@@ -40,9 +42,11 @@ export function CatalogView() {
   const taskType = params.get("typ") ?? "";
   const level = params.get("niveau") ?? "";
 
+  // P16-T02: katalog profildeki TestDaF sürümüne göre süzülür (GEN-* her iki sürümde).
+  const examFormat = useCurrentUser().data?.exam_format;
   // Seçenekler (görev tipleri) yalnızca beceriye göre; liste ise tüm filtrelere göre gelir.
-  const all = useTasks({ skill });
-  const filtered = useTasks({ skill, task_type: taskType, level });
+  const all = useTasks({ skill, exam_format: examFormat });
+  const filtered = useTasks({ skill, task_type: taskType, level, exam_format: examFormat });
 
   function update(next: Record<string, string>) {
     const qs = new URLSearchParams(params.toString());
@@ -60,6 +64,7 @@ export function CatalogView() {
   return (
     <div className="flex flex-col gap-6">
       <PageTitle title={tn("ueben")} subtitle={t("untertitel")} />
+      <PapierVersionHint />
 
       <div role="tablist" aria-label={t("fertigkeit")} className="flex gap-1 overflow-x-auto border-b">
         {SKILLS.map((s) => {

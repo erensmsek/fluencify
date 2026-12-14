@@ -1,0 +1,145 @@
+id: lv2-0001
+schema_version: 1
+task_type: LV-2
+exam_format: papier
+skill: lesen
+level: B2
+topics: [hochschule_alltag, gesellschaft]
+title: "Reparieren statt wegwerfen"
+instructions: >-
+  Lesen Sie den Zeitungsartikel und die Aufgaben 1–10. Wählen Sie bei jeder Aufgabe die
+  richtige Antwort (A, B oder C). Es gibt jeweils nur eine richtige Lösung.
+  Die Aufgaben folgen der Reihenfolge des Textes.
+stimulus:
+  - id: s1
+    kind: text
+    title: "Schraubenzieher statt Neukauf: Das Repair-Café auf dem Campus"
+    body: |
+      Jeden zweiten Donnerstag verwandelt sich der Aufenthaltsraum im Erdgeschoss der Mensa in eine kleine Werkstatt. Auf den Tischen liegen Lötkolben, Nähmaschinen und Kisten voller Schrauben. Davor stehen Studierende mit Laptops, deren Lüfter nicht mehr anspringen, mit Fahrradlampen, die flackern, oder mit Jacken, deren Reißverschluss klemmt. Das Repair-Café der Universität gibt es seit drei Jahren, und der Andrang ist so groß, dass die Organisatorinnen inzwischen Wartenummern verteilen.
+
+      Die Idee stammt ursprünglich aus den Niederlanden und hat sich in den vergangenen Jahren in vielen Städten verbreitet. An der Hochschule wurde sie von einer Gruppe aus dem Studiengang Umweltingenieurwesen aufgegriffen. „Wir haben uns geärgert, wie viele Geräte im Elektroschrott landen, nur weil ein kleines Teil kaputt ist“, sagt die Mitgründerin Lea Hartmann. Anfangs kamen vor allem Kommilitoninnen und Kommilitonen aus dem eigenen Fachbereich. Heute bringen auch Beschäftigte der Verwaltung und Menschen aus der Nachbarschaft ihre Sachen vorbei.
+
+      Wichtig ist den Ehrenamtlichen, dass niemand seine Geräte einfach abgibt und später abholt. Wer kommt, repariert gemeinsam mit einer erfahrenen Helferin oder einem Helfer. „Wir sind kein kostenloser Reparaturservice“, betont Hartmann. „Die Leute sollen verstehen, wie ihre Geräte funktionieren, und beim nächsten Mal vielleicht selbst zum Schraubenzieher greifen.“ Für viele Besucherinnen und Besucher ist genau das der Reiz. Ein Maschinenbaustudent erzählt, er habe hier zum ersten Mal ein Smartphone von innen gesehen.
+
+      Nicht jede Reparatur gelingt. Nach einer internen Auswertung des Teams kann ungefähr jedes zweite Gerät wieder in Gang gebracht werden. Bei Kleidung und Fahrrädern ist die Quote deutlich höher, bei Elektronik niedriger. Häufig scheitert es nicht am Können, sondern an den Ersatzteilen: Manche Hersteller verkaufen sie gar nicht oder nur zu Preisen, bei denen sich die Reparatur kaum lohnt. Außerdem sind viele Geräte verklebt statt verschraubt, sodass sie sich kaum öffnen lassen, ohne sie zu beschädigen.
+
+      Hier sehen die Engagierten auch die Politik in der Pflicht. Ein Recht auf Reparatur, wie es auf europäischer Ebene diskutiert und schrittweise eingeführt wird, begrüßen sie ausdrücklich. Hersteller sollen danach verpflichtet werden, Ersatzteile und Reparaturanleitungen über mehrere Jahre bereitzuhalten. Ob das im Alltag tatsächlich etwas ändert, bleibt nach Ansicht von Hartmann abzuwarten. „Entscheidend ist, ob die Teile bezahlbar sind.“
+
+      Die Hochschulleitung unterstützt das Projekt, indem sie den Raum kostenlos zur Verfügung stellt und einen kleinen jährlichen Zuschuss für Werkzeug zahlt. Mit Werbung für Nachhaltigkeit in ihren Broschüren ist die Universität dennoch vorsichtig geworden, seit Studierende kritisierten, dass gleichzeitig in mehreren Gebäuden funktionierende Computer ausgetauscht wurden. Das Repair-Café hat daraufhin angeboten, ausgemusterte Geräte zu überprüfen und, wo möglich, an Studierende weiterzugeben.
+
+      Für die Zukunft wünscht sich das Team vor allem mehr Helferinnen und Helfer mit Elektronikkenntnissen. Viele der Gründungsmitglieder stehen kurz vor dem Abschluss und werden die Stadt verlassen. Damit das Angebot weiterbesteht, plant die Gruppe Einführungskurse, in denen Interessierte Grundlagen wie Löten oder die Fehlersuche an Netzteilen lernen können. Die ersten Termine waren innerhalb weniger Stunden ausgebucht.
+items:
+  - id: i1
+    type: single_choice
+    prompt: "Wie ist die Situation im Repair-Café heute?"
+    options:
+      - {id: a, text: "Es kommen so viele Leute, dass man eine Nummer ziehen muss."}
+      - {id: b, text: "Es ist nur noch selten geöffnet, weil Helfer fehlen."}
+      - {id: c, text: "Es ist in eine größere Werkstatt in der Mensa umgezogen."}
+    answer: a
+    explanation: >-
+      „… der Andrang ist so groß, dass die Organisatorinnen inzwischen Wartenummern verteilen.“
+  - id: i2
+    type: single_choice
+    prompt: "Warum wurde das Repair-Café an der Hochschule gegründet?"
+    options:
+      - {id: a, text: "Studierende wollten mit Reparaturen Geld verdienen."}
+      - {id: b, text: "Die Gründer wollten weniger Geräte im Müll sehen."}
+      - {id: c, text: "Der Studiengang brauchte einen Ort für Praktika."}
+    answer: b
+    explanation: >-
+      „Wir haben uns geärgert, wie viele Geräte im Elektroschrott landen, nur weil ein kleines Teil
+      kaputt ist.“
+  - id: i3
+    type: single_choice
+    prompt: "Wer besucht das Repair-Café heute?"
+    options:
+      - {id: a, text: "Fast nur Studierende des Umweltingenieurwesens."}
+      - {id: b, text: "Nur Beschäftigte der Hochschule."}
+      - {id: c, text: "Auch Personen, die nicht an der Hochschule studieren oder arbeiten."}
+    answer: c
+    explanation: >-
+      „Heute bringen auch Beschäftigte der Verwaltung und Menschen aus der Nachbarschaft ihre
+      Sachen vorbei.“
+  - id: i4
+    type: single_choice
+    prompt: "Wie läuft eine Reparatur im Repair-Café ab?"
+    options:
+      - {id: a, text: "Man gibt das Gerät ab und holt es zwei Wochen später ab."}
+      - {id: b, text: "Man repariert das Gerät zusammen mit einer erfahrenen Person."}
+      - {id: c, text: "Eine Fachfirma repariert das Gerät gegen eine kleine Gebühr."}
+    answer: b
+    explanation: >-
+      „Wer kommt, repariert gemeinsam mit einer erfahrenen Helferin oder einem Helfer.“
+  - id: i5
+    type: single_choice
+    prompt: "Was ist das Ziel der Ehrenamtlichen?"
+    options:
+      - {id: a, text: "Die Besucher sollen lernen, Geräte künftig selbst zu reparieren."}
+      - {id: b, text: "Möglichst viele Geräte sollen in kurzer Zeit repariert werden."}
+      - {id: c, text: "Studierende sollen für ein technisches Studium gewonnen werden."}
+    answer: a
+    explanation: >-
+      „Die Leute sollen verstehen, wie ihre Geräte funktionieren, und beim nächsten Mal vielleicht
+      selbst zum Schraubenzieher greifen.“
+  - id: i6
+    type: single_choice
+    prompt: "Was sagt der Text über den Erfolg der Reparaturen?"
+    options:
+      - {id: a, text: "Elektronische Geräte lassen sich am häufigsten reparieren."}
+      - {id: b, text: "Etwa die Hälfte der Geräte funktioniert danach wieder."}
+      - {id: c, text: "Fast alle Reparaturen gelingen beim ersten Versuch."}
+    answer: b
+    explanation: >-
+      „… kann ungefähr jedes zweite Gerät wieder in Gang gebracht werden.“ Bei Elektronik ist die
+      Quote niedriger.
+  - id: i7
+    type: single_choice
+    prompt: "Woran scheitern Reparaturen oft?"
+    options:
+      - {id: a, text: "An fehlendem Wissen der Helferinnen und Helfer."}
+      - {id: b, text: "An fehlendem Werkzeug im Repair-Café."}
+      - {id: c, text: "An Ersatzteilen, die fehlen oder zu teuer sind."}
+    answer: c
+    explanation: >-
+      „Häufig scheitert es nicht am Können, sondern an den Ersatzteilen …“
+  - id: i8
+    type: single_choice
+    prompt: "Wie beurteilt Lea Hartmann das Recht auf Reparatur?"
+    options:
+      - {id: a, text: "Sie findet es gut, aber seine Wirkung hängt von den Preisen ab."}
+      - {id: b, text: "Sie hält es für überflüssig, weil es Repair-Cafés gibt."}
+      - {id: c, text: "Sie glaubt, dass es alle Probleme sofort löst."}
+    answer: a
+    explanation: >-
+      Das Team begrüßt es „ausdrücklich“, aber: „Entscheidend ist, ob die Teile bezahlbar sind.“
+  - id: i9
+    type: single_choice
+    prompt: "Warum ist die Universität mit Werbung für Nachhaltigkeit vorsichtiger geworden?"
+    options:
+      - {id: a, text: "Weil das Repair-Café keinen Zuschuss mehr bekommt."}
+      - {id: b, text: "Weil Studierende den Austausch funktionierender Computer kritisiert haben."}
+      - {id: c, text: "Weil die Broschüren zu teuer waren."}
+    answer: b
+    explanation: >-
+      „… seit Studierende kritisierten, dass gleichzeitig in mehreren Gebäuden funktionierende
+      Computer ausgetauscht wurden.“
+  - id: i10
+    type: single_choice
+    prompt: "Wie will das Team die Zukunft des Repair-Cafés sichern?"
+    options:
+      - {id: a, text: "Es sucht eine Firma, die die Reparaturen übernimmt."}
+      - {id: b, text: "Es bietet Kurse an, um neue Helferinnen und Helfer auszubilden."}
+      - {id: c, text: "Es öffnet nur noch für Studierende der eigenen Hochschule."}
+    answer: b
+    explanation: >-
+      „… plant die Gruppe Einführungskurse, in denen Interessierte Grundlagen wie Löten oder die
+      Fehlersuche an Netzteilen lernen können.“
+scoring:
+  mode: auto
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-14
