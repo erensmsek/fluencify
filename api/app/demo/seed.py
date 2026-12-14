@@ -34,6 +34,15 @@ class DemoUsers:
     lehrkraft: User | None  # "Frau Weber"; DEMO_LEHRKRAFT_PASSWORD boşsa None
     now: datetime
 
+    def get(self, rol: str, default: User | None = None) -> User | None:
+        """Sözlük gibi de okunur (`users.get("fortgeschritten")`): bazı modüller (A6) böyle yazar."""
+        value = (
+            getattr(self, rol, default)
+            if rol in ("lernende", "fortgeschritten", "lehrkraft")
+            else default
+        )
+        return default if value is None else value
+
 
 def seed_functions() -> list[tuple[str, Callable]]:
     """`app.<paket>.demo_data.seed_demo` fonksiyonları, paket adına göre sıralı."""

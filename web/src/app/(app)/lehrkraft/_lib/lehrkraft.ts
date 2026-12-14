@@ -6,8 +6,10 @@ import type { AttemptResult } from "@/lib/tasks";
 import type { Submission } from "@/lib/writing";
 import { klassenBeitrittUrl, oeffentlicheBasis } from "@/app/quiz/_lib/adresse";
 
+import { LEHRKRAFT_ROLES as ROLLEN } from "./live-quiz-anzeige";
+
 /** Öğretmen menüsü ve sayfaları bu rollere açıktır (API'de de aynı kural: classes/deps.py). */
-export const LEHRKRAFT_ROLES: readonly Role[] = ["lehrkraft", "admin"];
+export const LEHRKRAFT_ROLES: readonly Role[] = ROLLEN;
 
 export function isLehrkraft(role: Role | null | undefined): boolean {
   return role != null && LEHRKRAFT_ROLES.includes(role);
@@ -85,11 +87,12 @@ export const klassenApi = {
 export type OffenesQuiz = { pin: string; title: string; state: string; class_name: string | null };
 
 /** Öğrenci: kendi sınıflarındaki açık canlı quizler (PIN hazır katılım). 10 sn'de bir tazelenir. */
-export function useOffeneQuizze() {
+export function useOffeneQuizze(enabled = true) {
   return useQuery({
     queryKey: ["klassen", "live-quiz"],
     queryFn: () => apiFetch<OffenesQuiz[]>("/api/klassen/live-quiz"),
     refetchInterval: 10_000,
+    enabled,
   });
 }
 

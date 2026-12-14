@@ -25,6 +25,12 @@ Demoda her ekran dolu ve gerçekçi görünsün. P07-T02 yalnızca alıştırma 
 
 <!-- En yeni en üstte -->
 
+### 2026-12-14 · yigithan · P24: A6 demo verisi artık kuruluyor
+
+- `app.demo.reset` çıktısında `placement` ve `erklaerungen` için `FEHLER: 'DemoUsers' object has no attribute 'get'` görünüyordu: bu iki modül `users` parametresini sözlük gibi okuyor (`users.get("fortgeschritten")`). `DemoUsers`'a `get()` eklendi, A6 dosyaları değişmedi. Şimdi: `placement: {'placement_attempts': 1, 'level': 'B2'}`, `erklaerungen: {'erklaerung_views': 3}`.
+- `tests/test_demo_reset.py::test_full_reset_creates_clean_demo_state` artık hiçbir modülün `FEHLER` döndürmediğini de kontrol ediyor (bir sonraki uyumsuzluk CI'da kırmızı olur).
+- **Test kaydı:** *Claude, otomatik:* demo reset (dev DB) 5 modül hatasız; API tam test 578 geçti. *Yiğithan, gözle:* yok. *Hiç test edilmedi → Eren:* Docker'da `docker compose exec api python -m app.demo.reset --yes` çıktısında `FEHLER` olmamalı.
+
 ### 2026-12-13 (gece) · yigithan · Sprechen demo verisi eklendi (Eren bulgusu 5)
 
 - **Migrasyon sırası (main birleştirmesi, 13.12 gece):** main'de A5'in `0010_a5_cards`'ı `0009`'dan çıkıyordu; A4 zinciri onun arkasına alındı: `0009 → 0010_a5_cards → 0010_a4_classes → 0010_a4_assignments → 0010_a4_quiz` (tek head). **PR #22'yi daha önce yerelde denediyseniz** veritabanı eski zincirle `0010_a4_quiz`'de kalmıştır ve `decks` tablosu oluşmaz: `docker compose exec api python -m app.demo.reset --yes` (şemayı sıfırlayıp baştan kurar). Bulutta test veritabanında aynısı görüldü, sıfırlayınca 532 test geçti. Sıfırlama Mert'in `app/cards/demo_data.seed_demo`'sunu da kendiliğinden çalıştırır.
