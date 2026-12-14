@@ -33,7 +33,7 @@ items:
   - id: o2
     text: eine Übersicht über Ausbildung und Berufserfahrung
   - id: o3
-    text: eine Reise ans Meer planen
+    text: nur wenige Stunden in der Woche arbeiten
   - id: o4
     text: einen Arbeitsvertrag beenden
   - id: o5
@@ -52,7 +52,7 @@ items:
     t5: o4
     t6: o8
   explanation: 'Jedes Wort passt zu seiner Erklärung. Vorsicht: Das Geld für die Wohnung ist die Miete,
-    nicht das Gehalt.'
+    nicht das Gehalt. „Nur wenige Stunden in der Woche arbeiten“ heißt Teilzeit arbeiten.'
 scoring:
   mode: auto
 strategy_id: GEN-MATCH
@@ -61,6 +61,8 @@ meta:
   authors:
   - Mert Mirzaoğlu
   - Claude (KI-Entwurf)
-  review_status: auto_checked
+  review_status: format_reviewed
+  reviewed_by:
+  - Eren Bağ
   license: internal
   created_at: 2026-12-11
