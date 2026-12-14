@@ -1,10 +1,11 @@
 # Durum Takibi (STATUS)
 
 > Bu dosya projenin canlı durumunu gösterir. Her görev başlangıcında ve bitişinde güncellenir (bkz. [README §5](README.md#5-devam-etme-protokolü)).
-> Son güncelleme: 2026-12-13 (eren: P03-T07 bitti; 21 Lesen görevi `auto_checked`, format incelemesi açık)
+> Son güncelleme: 2026-12-14 (Demo sprinti: A1–A7 dalları `main`'de, son PR #29 emir; durum faz dosyalarındaki işaretlerden derlendi)
 
 ## Genel durum
 
+- **Güncel durum (2026-12-14, demo sprinti):** Tüm akış dalları (eren, mert, kayra, ali, emir, yigithan, erenbag) `main`'de; son birleştirme PR #29 (emir: P18-T03…T05, P22-T03/T07, P24-T02). Alembic zinciri tek uçlu: `0009_user_goals` → `0010_a5_cards`/`0010_a4_classes` → `0010_a4_assignments` → `0010_a4_quiz` → `0010_a7_exam_format` → `0010_a6_placement` → `0010_a6_erklaerungen`. CI yeşil, API 564 test geçiyor. **Açık:** A2 P05-T08 Sprechen içeriği ve süre/mikrofon teyidi (kayra) · A3 P15 cilası 16.12 akşam–17.12 10:00 (erenbag) · A4 P24 demo verisi ve P21 dönüşümü (yigithan) · A5 P11/P20 vitrinlerinin kalanı (mert) · A6 P18-T06 kalibrasyon, P22-T08 uçtan uca kontrol (emir) · A7 P16-T03/T04 ve P13-T04 sunum modu (ali) · A1 P21 aktarımı, P03-T07 format incelemesi (eren) · P07-T04/T06/T07/T08. Teslimler: ara PR 15.12 18:30, son PR 16.12 18:00, kod dondurma 17.12 12:00.
 - **Aktif hedef:** 18.12.2026 demosu (P01–P07; P08 zaman kalırsa).
 - **Kod durumu:** P01 ve P02 bitti: altyapı, kayıt/giriş, içerik şeması + doğrulayıcı + seed, görev kataloğu, 9 item tipiyle alıştırma ve otomatik puanlama. PR #1 ile `main` dalına alındı (2026-12-08). P04-T01 (LLM gateway, `ai_cache`) PR #3 ile `main`'e alındı (2026-12-08). P04-T06/T07, P17 (tasarım dili) ve içerik ekibi rehberi + P21 PR #6 ile `main`'e alındı (2026-12-10).
 - **Sıradaki adım (2026-12-13, erenbag → eren devri):** erenbag'ın işleri (P06-T07, P07-T01/T02/T03/T05 kod, P04-T09) PR #13–#17 ile `main`'de. eren sırasıyla: (1) ✅ P03-T07 içerik üretim aracı + Lesen içeriği + `lesen-sim-01` (format incelemesi açık); (2) P04-T08 Schreiben ve P05-T08 Sprechen içeriği; (3) 15.12 sabahı P08 kararı için durum özeti; (4) P03-T08 Hören, P03-T09 strateji kartları; (5) 17.12 P21 aktarımı, 12:00 kod dondurma. P04-T02/T05 kalibrasyonu ve GEN-MATCH incelemesi erenbag'da.
@@ -20,28 +21,28 @@
 | P00 Planlama | Tamamlandı | 6/6 | Ekip incelemesi bekleniyor |
 | P01 Temel altyapı | Tamamlandı | 8/8 | `main`'de (PR #1). Dal koruması atlandı (ekip kararı) |
 | P02 İçerik modeli ve alıştırma motoru | Tamamlandı | 9/9 | `main`'de (PR #1) |
-| P03 Lesen ve Hören | Devam ediyor | 7/9 | T07 bitti, eren dalında (13.12): `tools/generate_task.py` + 21 Lesen görevi + `lesen-sim-01`; format incelemesi açık. T03 ve T05 `main`'de (PR #11, 11.12). T01, T02, T04, T06 `main`'de (PR #12, 12.12). Kalan: içerik görevleri T07–T09 (11.12'de yigithan'dan geri devralındı). Ekip içeriğinin aktarımı P21'de |
-| P04 KI-Gateway ve Schreiben | Devam ediyor | 6/9 | T09 (sağlamlık, 20/20 ≤ 60 sn) bitti, erenbag'de (13.12). T01 `main`'de (PR #3); T03 ve T04 `main`'de (PR #4); T05 kodu `main`'de (PR #5), kalibrasyon T02 setini bekliyor. T06 ve T07 bitti, `main`'de (PR #6). Sırada T08 (Schreiben içeriği, P03-T06'ya bağlı) ve T09; T02 seti ekipten bekleniyor |
-| P05 Sprechen | Devam ediyor | 4/8 | `main`'de (PR #12). 12.12'de eren başladı: T04, T03, T07, T06 bitti (Groq 60 sn → 2 sn, yerel yedek çalışıyor). T05 kodu bitti (gerçek kayıtlarla kalibrasyon bekliyor). T01 akış tasarımı (süre teyidi demo seslerinden bekliyor), T02 kayıt bileşeni kodu bitti (4 tarayıcıda gerçek mikrofon testi bekliyor). Sırada T08 (içerik) |
+| P03 Lesen ve Hören | Tamamlandı | 9/9 | T01–T09 bitti, `main`'de (Lesen içeriği ve strateji kartları PR #18/#20, Hören PR #24). Ekip içeriğinin aktarımı P21'de |
+| P04 KI-Gateway ve Schreiben | Tamamlandı | 9/9 | T08 Schreiben içeriği (PR #27) ve T02/T05 kalibrasyon (PR #28) `main`'de |
+| P05 Sprechen | Devam ediyor | 4/8 | T03, T04, T06, T07 bitti. T01, T02, T05 yarım (süre teyidi, 4 tarayıcıda mikrofon, gerçek kayıtla kalibrasyon). T08 içerik açık (kayra, A2) |
 | P06 Sınav simülasyonu ve ilerleme | Tamamlandı | 7/7 | T07 (profil ve hedef) bitti, erenbag'de (12.12). T01–T06 `main`'de (PR #12). 12.12'de eren başladı: T01 (oturum backend), T02 (ExamShell), T03 (Lesen simülasyonu, şimdilik `ex-lesen-sim`), T04 (tahmini puan + sonuç ekranı), T05 (ilerleme API'si), T06 (`/fortschritt` paneli) bitti. Karar 10.12: ilerleme grafikleri `/fortschritt`'te, `/dashboard` sade kalır (P06-T06) |
-| P07 Demo hazırlığı | Devam ediyor | 3/8 | T01, T02, T03 `main`'de (PR #13, #14, #15). T05 kod denetimi bitti (erenbag, 12.12), ekibin 30 dk serbest testi bekliyor. Kalan: T04, T06, T07, T08 (ekip/insan işleri) |
-| P08 Öğretmen modülü (temel) | Bekliyor (opsiyonel) | 0/6 | Yalnızca P03–P06 15.12'ye kadar biterse |
+| P07 Demo hazırlığı | Devam ediyor | 3/8 | T01–T03 `main`'de. T05 ekip testi sürüyor. T04, T06, T07, T08 açık |
+| P08 Öğretmen modülü (temel) | Tamamlandı | 6/6 | T01–T06 `main`'de (PR #22, yigithan): rol, sınıf, ödev, sonuç tablosu |
 | P09 TestDaF komplett | Demodan sonra | – | |
 | P10 Öğrenme yolu A1–C1 | Demodan sonra | – | |
-| P11 Kelime kartları | Demodan sonra | – | 11.12: T08 eklendi, `uni-sicher.pdf`'den yalnızca kelimeler (OCR), kaynakça gösterilmez |
-| P12 Canlı quiz ve oyunlaştırma | Demodan sonra | – | |
+| P11 Kelime kartları | Vitrin hazır | 1/8 | T01 bitti; T02 (Leitner) ve T03 (Lernen) vitrin sürümü `main`'de (PR #23, mert). T04–T08 demodan sonra |
+| P12 Canlı quiz ve oyunlaştırma | Vitrin hazır | 4/7 | T01–T04 `main`'de (PR #22, yigithan). T05–T07 demodan sonra |
 | P13 Öğretmen modülü (genişletilmiş) | Demodan sonra | – | |
 | P14 Okul pilotu ve işletme | Demodan sonra | – | |
-| P15 Tasarım ve UI iyileştirme | Bekliyor (opsiyonel) | 0/6 | 13.12: vitrin cilası demoya çekildi (P23, erenbag, 16.12 akşam – 17.12 10:00) |
+| P15 Tasarım ve UI iyileştirme | Sırada (demo) | 0/6 | erenbag: ekran listesi hazır (PR #28); cila 16.12 akşam – 17.12 10:00 |
 | P17 Tasarım dili entegrasyonu (Figma) | Tamamlandı (kod) | 6/6 | T01–T06 bitti, `main`'de (PR #6; T06 = Figma'dan favicon). Açık: yeni ekranların Figma'ya eklenmesi, palet kontrastı kararı (P17 devir notları). Kurallar: `docs/tasarim-sistemi.md` |
-| P18 Seviye tespit testi (Einstufungstest) | Bekliyor | 0/6 | 2026-12-10'da eklendi (önceden P10-T05). Demo, zaman kalırsa P03'ten sonra |
+| P18 Seviye tespit testi (Einstufungstest) | Vitrin hazır | 1/6 | T03 itembank (55 madde), T04 ekranlar, T05 kayıt sonrası teklif `main`'de (PR #29, emir); işaretleri yarım. Açık: T06 kalibrasyon |
 | P19 Kişisel çalışma planı (algoritma) | Bekliyor | 0/6 | 2026-12-10'da eklendi (önceden P10-T08). P18 ve P06'dan sonra |
-| P20 Ana sayfa "Heute" | Bekliyor | 0/6 | 2026-12-10'da eklendi. P19'dan sonra; `/dashboard` ↔ `/fortschritt` düzeni P06 ile konuşulacak |
+| P20 Ana sayfa "Heute" | Devam ediyor | 0/6 | T02 vitrin (basit kurallı bugün listesi) `main`'de (PR #23, mert). Kalanı demodan sonra |
 | P21 İçerik ekibi aktarımı | Devam ediyor | 0/8 | 2026-12-10'da eklendi. Ekip 16.12'ye kadar belge yüklüyor; aktarım P03–P06'dan sonra (en erken 17.12) |
-| P22 Konu anlatımları | Bekliyor | 0/8 | 2026-12-10'da eklendi. Demodan sonra, P21'den sonra ve P10'dan önce. `/erklaerungen` + alıştırmalardan bağlantılar. **13.12: vitrin sürümü demoya çekildi (P23, emir)** |
+| P22 Konu anlatımları | Vitrin hazır | 1/8 | Model, API, ekranlar ve 24 anlatım (A1/A2/B1) `main`'de (PR #29, emir). Açık: T08 uçtan uca kontrol |
 | P23 Demo sprinti (14–17.12) | Başlıyor | – | 2026-12-13'te eklendi. 7 paralel akış, her kişi kendi dalında. Vitrin sürümleri: P08, P11, P12, P13-T04, P15, P16, P18, P20, P22. Son PR 16.12 18:00, kod dondurma 17.12 12:00 |
-| P24 Demo verisi | Bekliyor | 0/4 | 2026-12-13'te eklendi. 17.12 sabah (yigithan); her akış kendi `seed_demo`'sunu yazar |
-| P16 Kâğıt tabanlı TestDaF | Bekliyor | 0/7 | Demodan sonra; şema alanları (`exam_format`, `listen_count`) P02-T01'de baştan eklenir |
+| P24 Demo verisi | Devam ediyor | 1/4 | T02: A4 (öğretmen/quiz), A5 ve A6 `seed_demo`'ları `main`'de. 17.12 08:00–11:00 yigithan birleştirir, T04 kontrol |
+| P16 Kâğıt tabanlı TestDaF | Devam ediyor | 1/7 | T01 bitti; T02 profilde sürüm seçimi ve katalog filtresi `main`'de (PR #26, `exam_format`). Sırada T03 LV içerikleri, T04 kâğıt sınav modu (ali) |
 
 ## Şu an üzerinde çalışılan
 
