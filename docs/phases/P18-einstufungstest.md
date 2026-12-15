@@ -27,7 +27,7 @@ Bu görev önce P10-T05 olarak planlanmıştı. 2026-12-10'da ayrı faza alınd�
 - [x] **P18-T03 – Veri modeli ve API.** `placement_attempts` (kullanıcı, başlangıç/bitiş, durum) ve `placement_answers` tabloları; `users.level` ve `users.level_source` (`placement` / `manual`). Uçlar: `POST /api/placement` (başlat), `GET /api/placement/{id}/next` (sıradaki blok), `POST /api/placement/{id}/answers`, `POST /api/placement/{id}/finish`. Doğru cevaplar istemciye gönderilmez. Alembic migration. **Kabul:** Durma kuralı ve seviye hesabı birim testleriyle (5 profil) doğrulandı. Yarıda bırakılan test kaldığı yerden sürüyor.
 - [~] **P18-T04 – Test ekranları.** Giriş ekranı (süre, ne ölçüldüğü, "Später machen"), test ekranı (ilerleme çubuğu, test sırasında doğru/yanlış gösterilmez, geri dönülmez), sonuç ekranı (seviye rozeti, beceri bazında kısa döküm, "Mit diesen Aufgaben beginnen" → seviyeye göre filtrelenmiş Üben). P17 tasarım diliyle; metinler `de.json`'da. Figma'ya da eklenir. **Kabul:** Masaüstü ve mobilde (375 px) uçtan uca tamamlanabiliyor. Klavyeyle kullanılabiliyor.
 - [~] **P18-T05 – Akışa bağlama.** Kayıttan sonra test teklif edilir (zorunlu değil). Test yapılmadıysa panelde "Einstufungstest machen" kartı. Profilde sonuç, tarih ve "Test wiederholen" (en erken 7 gün sonra) ile "Niveau selbst wählen". Üben kataloğunun varsayılan seviye filtresi `users.level`'dan gelir (URL'deki filtre her zaman önceliklidir). **Kabul:** Yeni kullanıcı kayıt → test → sonuç → kendi seviyesindeki görevler akışını kesintisiz yaşıyor. Testi atlayan kullanıcı her şeyi eskisi gibi kullanabiliyor.
-- [ ] **P18-T06 – Kalibrasyon ve kontrol.** Seviyesi bilinen en az 8 kişi (ekip, öğretmenin tanıdığı öğrenciler) testi çözer. Sonuçlar bilinen seviyeyle karşılaştırılır; eşikler ve maddeler gerekirse düzeltilir. **Kabul:** Kişilerin ≥ %80'inde sonuç bilinen seviyeden en fazla bir seviye uzakta. Ortalama süre ≤ 15 dk. Karşılaştırma tablosu Devir notlarında (isimsiz).
+- [~] **P18-T06 – Kalibrasyon ve kontrol.** Seviyesi bilinen en az 8 kişi (ekip, öğretmenin tanıdığı öğrenciler) testi çözer. Sonuçlar bilinen seviyeyle karşılaştırılır; eşikler ve maddeler gerekirse düzeltilir. **Kabul:** Kişilerin ≥ %80'inde sonuç bilinen seviyeden en fazla bir seviye uzakta. Ortalama süre ≤ 15 dk. Karşılaştırma tablosu Devir notlarında (isimsiz).
 
 ## Fazın kabul kriterleri
 
@@ -38,6 +38,16 @@ Bu görev önce P10-T05 olarak planlanmıştı. 2026-12-10'da ayrı faza alınd�
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-14 · emir · P18-T06 kalibrasyon aracı (veri bekleniyor)
+
+- **Durum:** Araç hazır, ölçüm yapılmadı. Kabul için seviyesi bilinen ≥ 8 kişinin testi çözmesi gerekiyor; bu yapılmadan T06 [x] olmaz.
+- **Araç:** `api/app/placement/calibration.py`. Girdi CSV `email,bekannt` (ör. `ali@example.de,B1`), her kişinin son bitmiş testini alır, İSİMSİZ Markdown tablo üretir: kişi no, bilinen seviye, test sonucu, fark, süre (başlangıçtan son cevaba, dk), soru sayısı. Altında özet ve "BESTANDEN / NICHT BESTANDEN" (≥ 8 kişi, ≥ %80'i ±1 seviye, ortalama ≤ 15 dk). Herkesin doğru ya da herkesin yanlış yaptığı maddeler (≥ 3 cevap) düzeltme adayı olarak listelenir.
+- **Kullanım:** CSV'yi git'e girmeyen `tmp/` klasörüne koy (e-postalar kişisel veri):
+  `docker compose exec -T api python -m app.placement.calibration < tmp/kalibrasyon.csv`
+  Çıktıdaki tabloyu buraya yapıştır. Sonuç tutmazsa `engine.py` eşikleri (%60 / %40) ve işaretlenen maddeler düzeltilir.
+- **Testler:** `api/tests/test_placement_calibration.py` (CSV okuma, kabul hesabı, isimsiz çıktı).
+- **Sonraki pencerede:** 8 kişinin sonucu gelince komutu çalıştır, tabloyu bu nota ekle, gerekirse eşik/madde düzelt.
 
 ### 2026-12-13 · emir · P18-T05 akışa bağlama (vitrin kısmı)
 
