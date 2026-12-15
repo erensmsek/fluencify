@@ -175,10 +175,10 @@ P04-T01 (gateway), P04-T03 (LanguageTool), P04-T04 (worker ve gönderimler). T06
 
 | Tarayıcı | İzin isteği | Kayıt + dinleme | Otomatik durma | İzin reddi mesajı | Kim / tarih |
 |---|---|---|---|---|---|
-| Chrome (macOS/Win) | ☐ | ☐ | ☐ | ☐ | |
-| Edge | ☐ | ☐ | ☐ | ☐ | |
-| Firefox | ☐ | ☐ | ☐ | ☐ | |
-| Safari (macOS/iOS) | ☐ | ☐ | ☐ | ☐ | |
+| Chrome (macOS/Win) | ✓ | ✓ | ? | ? | kayra, 15.12, Windows (kayıt + gönderim çalışıyor; otomatik durma ve red mesajı ayrıca işaretlenmedi) |
+| Edge | ✓ | ✓ | ? | ? | kayra, 15.12, Windows (aynı not) |
+| Firefox | ✓ | ✓ | ? | ? | kayra, 15.12, Windows (aynı not) |
+| Safari (macOS/iOS) | ☐ | ☐ | ☐ | ☐ | açık: Mac/iPhone olan biri denemeli |
 
 Yükleme sütunu T03 bitince eklenecek. Not: mikrofon yalnızca https veya localhost'ta çalışır.
 
