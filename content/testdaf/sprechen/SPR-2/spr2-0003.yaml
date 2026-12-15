@@ -13,10 +13,10 @@ instructions: >-
   nötig. Oder die psychologische Beratung wird um zwei Stellen erweitert; derzeit warten
   Studierende dort etwa acht Wochen auf einen ersten Termin. Ihr Kollege Mark aus dem
   Studierendenrat bittet Sie um Ihre Einschätzung. Wägen Sie beide Vorschläge ab und begründen
-  Sie, welchen Sie unterstützen würden. Sie haben 60 Sekunden Zeit zur Vorbereitung und sprechen
+  Sie, welchen Sie unterstützen würden. Sie haben 45 Sekunden Zeit zur Vorbereitung und sprechen
   dann 90 Sekunden.
 timing:
-  prep_seconds: 60
+  prep_seconds: 45
   answer_seconds: 90
 items:
   - id: i1

@@ -11,10 +11,10 @@ instructions: >-
   Möglichkeiten: einen Intensivkurs an einer Sprachschule in München (vier Wochen, jeden Tag vier
   Stunden Unterricht, 1.200 € mit Zimmer) oder einen Online-Kurs von zu Hause aus (acht Wochen,
   dreimal pro Woche abends, 300 €). Sara fragt Sie um Rat. Sagen Sie, was für und was gegen die
-  beiden Möglichkeiten spricht, und was Sie an ihrer Stelle machen würden und warum. Sie haben 60
+  beiden Möglichkeiten spricht, und was Sie an ihrer Stelle machen würden und warum. Sie haben 45
   Sekunden Zeit zur Vorbereitung und sprechen dann 90 Sekunden.
 timing:
-  prep_seconds: 60
+  prep_seconds: 45
   answer_seconds: 90
 items:
   - id: i1
