@@ -1,0 +1,43 @@
+id: spr3-0002
+schema_version: 1
+task_type: SPR-3
+exam_format: digital
+skill: sprechen
+level: B2
+topics: [hochschule_alltag, essen]
+title: "Weniger Fleisch in der Mensa"
+instructions: >-
+  Sie bereiten mit Ihrer Lerngruppe eine Diskussion vor. Lesen Sie den Text. Sie haben dafür vier
+  Minuten Zeit. Danach wird der Text ausgeblendet. Fassen Sie den Text für Ihre Lerngruppe
+  zusammen: Worum geht es, und was sind die wichtigsten Aussagen? Sie sprechen zwei Minuten.
+timing:
+  prep_seconds: 30
+  answer_seconds: 120
+  stimulus_visible_seconds: 240
+stimulus:
+  - id: s1
+    kind: text
+    title: "Weniger Fleisch in der Mensa"
+    body: |
+      Viele Mensen in Deutschland verändern ihr Angebot: Fleischgerichte werden seltener, vegetarische und vegane Gerichte häufiger. In einigen Großstädten gibt es an mehreren Tagen pro Woche überhaupt kein Fleisch mehr. Vor zehn Jahren war noch fast jedes zweite Gericht ein Fleischgericht, heute ist es an vielen Standorten nur noch etwa jedes vierte.
+
+      Die Studierendenwerke begründen den Wandel vor allem mit der Nachfrage. Bei Befragungen gibt ein wachsender Anteil der Studierenden an, sich überwiegend vegetarisch zu ernähren. Hinzu kommen Umweltgründe: Für die Herstellung von Fleisch werden deutlich mehr Wasser und Fläche benötigt als für pflanzliche Lebensmittel. Zudem entstehen bei der Tierhaltung mehr Treibhausgase, die zum Klimawandel beitragen. Auch die Kosten spielen eine Rolle, denn die Preise für Fleisch sind in den letzten Jahren stark gestiegen.
+
+      Nicht alle sind mit der Entwicklung zufrieden. Kritikerinnen und Kritiker werfen den Mensen vor, die Studierenden bevormunden zu wollen: Jeder solle selbst entscheiden, was er isst. Manche befürchten außerdem, dass sportlich aktive Studierende ohne Fleisch nicht genug Eiweiß bekommen. Ernährungsfachleute halten diese Sorge allerdings für unbegründet, solange die Gerichte Hülsenfrüchte, Nüsse oder Milchprodukte enthalten.
+
+      Interessant ist, wie die Studierenden tatsächlich reagieren. In einer Mensa, die ihr Angebot ein Jahr lang umgestellt hat, sank die Zahl der verkauften Essen zunächst leicht, stieg nach einigen Monaten aber wieder auf das alte Niveau. Besonders gut kamen Gerichte an, die nicht als Ersatz für Fleisch beworben wurden, sondern als eigenständige Speisen.
+
+      Die meisten Studierendenwerke planen deshalb kein vollständiges Fleischverbot. Sie setzen vielmehr auf ein vielfältiges Angebot, in dem pflanzliche Gerichte der Normalfall sind. Ganz verschwinden sollen Fleischgerichte also nicht, sie werden nur seltener angeboten.
+items:
+  - id: i1
+    type: speech
+    prompt: "Fassen Sie den Text für Ihre Lerngruppe zusammen."
+scoring:
+  mode: rubric_ai
+  rubric_id: SPR-3
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)", "kayra"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-15

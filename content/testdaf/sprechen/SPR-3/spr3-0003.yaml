@@ -1,0 +1,43 @@
+id: spr3-0003
+schema_version: 1
+task_type: SPR-3
+exam_format: digital
+skill: sprechen
+level: C1
+topics: [forschung, gesellschaft]
+title: "Forschung für alle?"
+instructions: >-
+  Sie bereiten mit Ihrer Lerngruppe eine Diskussion vor. Lesen Sie den Text. Sie haben dafür vier
+  Minuten Zeit. Danach wird der Text ausgeblendet. Fassen Sie den Text für Ihre Lerngruppe
+  zusammen: Worum geht es, und was sind die wichtigsten Aussagen? Sie sprechen zwei Minuten.
+timing:
+  prep_seconds: 30
+  answer_seconds: 120
+  stimulus_visible_seconds: 240
+stimulus:
+  - id: s1
+    kind: text
+    title: "Forschung für alle?"
+    body: |
+      Wissenschaftliche Erkenntnisse entstehen zu einem großen Teil an öffentlich finanzierten Hochschulen. Veröffentlicht wurden sie jedoch lange vor allem in Fachzeitschriften, deren Artikel nur über teure Abonnements zugänglich sind. Hochschulbibliotheken geben dafür jedes Jahr Millionenbeträge aus. Die sogenannte Open-Access-Bewegung fordert deshalb, dass Forschungsergebnisse kostenlos im Internet für alle zugänglich sein sollen.
+
+      Befürworter argumentieren, die Öffentlichkeit bezahle Forschung gewissermaßen doppelt: zunächst über Steuern für die Arbeit der Forschenden und anschließend über die Abonnements der Bibliotheken. Zudem profitierten Forschende in Ländern mit geringeren Mitteln, die sich teure Zeitschriften nicht leisten können. Untersuchungen deuten außerdem darauf hin, dass frei zugängliche Artikel häufiger gelesen und zitiert werden.
+
+      Inzwischen verlangen viele Förderorganisationen, dass die von ihnen finanzierten Studien frei veröffentlicht werden. Gelöst ist das Problem damit allerdings nicht. Zahlreiche Verlage haben lediglich ihr Geschäftsmodell umgestellt: Statt der Lesenden zahlen nun die Autorinnen und Autoren beziehungsweise ihre Institutionen eine Gebühr, die bei renommierten Zeitschriften mehrere tausend Euro betragen kann. Kritiker befürchten neue Ungleichheiten, weil sich nicht jede Forschungsgruppe solche Summen leisten kann.
+
+      Hinzu kommt ein Qualitätsproblem. Da manche Anbieter an jeder veröffentlichten Arbeit verdienen, sind Zeitschriften entstanden, die Beiträge gegen Bezahlung nahezu ungeprüft annehmen. Für Außenstehende ist kaum erkennbar, ob ein Artikel ein sorgfältiges Begutachtungsverfahren durchlaufen hat. Das schadet nicht nur dem Ruf seriöser Open-Access-Zeitschriften, sondern auch dem Vertrauen der Öffentlichkeit in wissenschaftliche Ergebnisse insgesamt.
+
+      Fachleute sehen die Lösung daher weniger in einem einzelnen Modell als in öffentlich getragenen Plattformen, die weder von den Lesenden noch von den Autorinnen und Autoren Gebühren verlangen. Solche Angebote existieren bereits, sind jedoch auf eine langfristig gesicherte Finanzierung angewiesen. Ob sich dieses Modell durchsetzt, ist daher letztlich eine politische Frage.
+items:
+  - id: i1
+    type: speech
+    prompt: "Fassen Sie den Text für Ihre Lerngruppe zusammen."
+scoring:
+  mode: rubric_ai
+  rubric_id: SPR-3
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)", "kayra"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-15

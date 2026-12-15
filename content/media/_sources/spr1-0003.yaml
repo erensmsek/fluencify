@@ -1,0 +1,7 @@
+# Sprechen SPR-1 (P05-T08, kayra). Üretmek için:
+#   docker compose --profile tools run --rm tools python tools/tts_generate.py content/media/_sources/spr1-0003.yaml
+id: spr1-0003
+task: content/testdaf/sprechen/SPR-1/spr1-0003.yaml
+stimulus: s1
+dialog: |
+  Daniel (E): Hallo, hier ist Daniel. Du, ich brauche mal deinen Rat. Nächste Woche muss ich im Seminar ein Referat halten, und zwar vor knapp vierzig Leuten. Inhaltlich bin ich eigentlich gut vorbereitet, aber sobald ich vor einer Gruppe stehe, bekomme ich Herzklopfen und verliere den Faden. Beim letzten Mal habe ich praktisch nur von meinen Notizen vorgelesen, und die Rückmeldung der Dozentin war entsprechend kritisch. Ohne das Referat kann ich das Modul allerdings nicht bestehen. Wie würdest du an meiner Stelle vorgehen?

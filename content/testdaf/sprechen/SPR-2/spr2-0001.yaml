@@ -1,0 +1,31 @@
+id: spr2-0001
+schema_version: 1
+task_type: SPR-2
+exam_format: digital
+skill: sprechen
+level: B1
+topics: [bildung, reisen]
+title: "Deutschkurs im Sommer"
+instructions: >-
+  Ihre Freundin Sara möchte in den Sommerferien ihr Deutsch verbessern. Sie hat zwei
+  Möglichkeiten: einen Intensivkurs an einer Sprachschule in München (vier Wochen, jeden Tag vier
+  Stunden Unterricht, 1.200 € mit Zimmer) oder einen Online-Kurs von zu Hause aus (acht Wochen,
+  dreimal pro Woche abends, 300 €). Sara fragt Sie um Rat. Sagen Sie, was für und was gegen die
+  beiden Möglichkeiten spricht, und was Sie an ihrer Stelle machen würden und warum. Sie haben 60
+  Sekunden Zeit zur Vorbereitung und sprechen dann 90 Sekunden.
+timing:
+  prep_seconds: 60
+  answer_seconds: 90
+items:
+  - id: i1
+    type: speech
+    prompt: "Sara: „Was denkst du, was ist besser für mich?“"
+scoring:
+  mode: rubric_ai
+  rubric_id: SPR-2
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)", "kayra"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-15

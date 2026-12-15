@@ -1,0 +1,7 @@
+# Sprechen SPR-1 (P05-T08, kayra). Üretmek için:
+#   docker compose --profile tools run --rm tools python tools/tts_generate.py content/media/_sources/spr1-0001.yaml
+id: spr1-0001
+task: content/testdaf/sprechen/SPR-1/spr1-0001.yaml
+stimulus: s1
+dialog: |
+  Tobias (E): Hallo, hier ist Tobias. Hast du kurz Zeit? Ich bin jetzt seit sechs Wochen hier in der Stadt, aber ich kenne noch fast niemanden. In den Vorlesungen sitzen so viele Leute, da spricht man kaum miteinander. Am Wochenende bin ich meistens allein in meinem Zimmer und telefoniere mit meiner Familie. Das macht mich ein bisschen traurig. Hast du eine Idee, was ich machen kann?

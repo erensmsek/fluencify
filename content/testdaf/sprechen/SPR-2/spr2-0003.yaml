@@ -1,0 +1,33 @@
+id: spr2-0003
+schema_version: 1
+task_type: SPR-2
+exam_format: digital
+skill: sprechen
+level: C1
+topics: [hochschule_alltag, gesellschaft]
+title: "Wohin mit dem Geld?"
+instructions: >-
+  Sie sind Mitglied im Studierendenrat Ihrer Hochschule. Im nächsten Jahr stehen zusätzlich 50.000
+  € zur Verfügung. Zur Wahl stehen zwei Vorschläge: Die Bibliothek könnte in den Prüfungswochen
+  rund um die Uhr geöffnet bleiben; dafür wären zusätzliches Personal und ein Sicherheitsdienst
+  nötig. Oder die psychologische Beratung wird um zwei Stellen erweitert; derzeit warten
+  Studierende dort etwa acht Wochen auf einen ersten Termin. Ihr Kollege Mark aus dem
+  Studierendenrat bittet Sie um Ihre Einschätzung. Wägen Sie beide Vorschläge ab und begründen
+  Sie, welchen Sie unterstützen würden. Sie haben 60 Sekunden Zeit zur Vorbereitung und sprechen
+  dann 90 Sekunden.
+timing:
+  prep_seconds: 60
+  answer_seconds: 90
+items:
+  - id: i1
+    type: speech
+    prompt: "Mark: „Wofür sollten wir das Geld deiner Meinung nach ausgeben?“"
+scoring:
+  mode: rubric_ai
+  rubric_id: SPR-2
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)", "kayra"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-15

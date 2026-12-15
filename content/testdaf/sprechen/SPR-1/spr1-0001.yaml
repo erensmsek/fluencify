@@ -1,0 +1,35 @@
+id: spr1-0001
+schema_version: 1
+task_type: SPR-1
+exam_format: digital
+skill: sprechen
+level: B1
+topics: [hochschule_alltag, freizeit]
+title: "Neu in der Stadt"
+instructions: >-
+  Ihr Kommilitone Tobias ist neu in der Stadt und ruft Sie an. Hören Sie, was Tobias sagt, und
+  geben Sie ihm Rat. Sie haben 30 Sekunden Zeit zur Vorbereitung und sprechen dann 45 Sekunden.
+timing:
+  prep_seconds: 30
+  answer_seconds: 45
+stimulus:
+  - id: s1
+    kind: audio
+    title: "Tobias (Kommilitone)"
+    # Erzeugt mit tools/tts_generate.py aus content/media/_sources/spr1-0001.yaml (P05-T08).
+    src: audio/spr1-0001.mp3
+    transcript: |
+      Tobias: Hallo, hier ist Tobias. Hast du kurz Zeit? Ich bin jetzt seit sechs Wochen hier in der Stadt, aber ich kenne noch fast niemanden. In den Vorlesungen sitzen so viele Leute, da spricht man kaum miteinander. Am Wochenende bin ich meistens allein in meinem Zimmer und telefoniere mit meiner Familie. Das macht mich ein bisschen traurig. Hast du eine Idee, was ich machen kann?
+items:
+  - id: i1
+    type: speech
+    prompt: "Tobias: „Hast du eine Idee, was ich machen kann?“"
+scoring:
+  mode: rubric_ai
+  rubric_id: SPR-1
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)", "kayra"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-15

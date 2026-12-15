@@ -70,7 +70,7 @@ P04-T01 (gateway), P04-T03 (LanguageTool), P04-T04 (worker ve gönderimler). T06
     - "KI-Einschätzung" rozeti ve "Aussprache wird nicht bewertet" bilgi notu.
   - **Kabul:** Örnek verilerle görsel kontrol, mobilde okunaklı.
 
-- [ ] **P05-T08 – Sprechen içeriği**
+- [x] **P05-T08 – Sprechen içeriği** (15.12, kayra)
   - **Ne:** SPR-1, SPR-2, SPR-3 için **3–4'er görev (B1 · B2 · C1)**: durum metni, muhatap girdisi (TTS sesi), SPR-3 için 250–300 kelimelik okuma metni, göreve özgü rubrik beklentileri. Görevler `format_reviewed` seviyesine getirilir.
   - **Bağımlılık:** P03-T05 (TTS).
   - **Kabul:** 9–12 görev doğrulamadan geçer, katalogda görünür ve uçtan uca geri bildirim üretir.
@@ -83,6 +83,13 @@ P04-T01 (gateway), P04-T03 (LanguageTool), P04-T04 (worker ve gönderimler). T06
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-15 · kayra · P05-T08 bitti (Sprechen içeriği)
+
+- 9 görev `content/testdaf/sprechen/SPR-1|2|3/`: her tipten B1/B2/C1. Süreler 02 §4'teki geçici değerler (SPR-1 30+45 sn, SPR-2 60+90 sn, SPR-3 metin 240 sn görünür + 30 + 120 sn); P05-T01 teyidiyle değişirse `timing` alanları güncellenir.
+- SPR-1: muhatabın sesli mesajı Piper ile (`content/media/_sources/spr1-*.yaml` → `content/media/audio/spr1-*.mp3`), Hören'deki ses kuralı geçerli (yalnızca kerstin + thorsten). SPR-2 yalnızca durum metni. SPR-3 okuma metinleri 256–269 kelime, özgün.
+- `check --promote` 9/9 temiz (konuşma görevlerinde çözüm testi yok, 0/0 normal), doğrulayıcı 0 hata. kayra SPR-1 seslerini dinledi, sayfaları ve bir kaydı denedi → `format_reviewed`.
+- Sonraki pencerede: P05-T01/T02 test talimatı (süre teyidi, 4 tarayıcıda mikrofon testi).
 
 ### 2026-12-12 · eren · P05-T06: SOPI akışı
 
