@@ -94,7 +94,7 @@ Her anlatım kısa ve görseldir: kural, tablo, vurgulu örnekler, "Merke" kutus
     3. Eren format ve doğruluk incelemesi yapar.
   - Resmi kaynaklardan kopyalama yok. Örnek cümleler özgün olur.
   - **Kabul:** 37 anlatım `format_reviewed`. Her birinin mini kontrolü var.
-- [ ] **P22-T08 – Kontrol.** Uçtan uca akış: alıştırmada hata → anlatım → mini kontrol → "Jetzt üben". Mobil, erişilebilirlik ve boş durumlar (aramada sonuç yok) kontrol edilir.
+- [~] **P22-T08 – Kontrol.** Uçtan uca akış: alıştırmada hata → anlatım → mini kontrol → "Jetzt üben". Mobil, erişilebilirlik ve boş durumlar (aramada sonuç yok) kontrol edilir.
   - **Kabul:** E2E testi yeşil, ekran görüntüleri Devir notlarında.
 
 ## Fazın kabul kriterleri
@@ -106,6 +106,12 @@ Her anlatım kısa ve görseldir: kural, tablo, vurgulu örnekler, "Merke" kutus
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-14 · emir · P22-T08 uçtan uca kontrol
+
+- **E2E testi:** `web/e2e/erklaerungen.spec.ts` (2 test). (1) Liste → aramada sonuç yok ("Keine Erklärung gefunden", "Filter zurücksetzen") → "Konnektoren" arama → anlatım → mini kontrol (tümü cevaplanmadan düğme kapalı; 1 bilerek yanlış → "7 von 8 richtig", "Leider falsch", "Diesen Teil noch einmal lesen" → `#block-3`) → yenileyince "Ihr letztes Ergebnis" → "Jetzt üben / Aufgabe 1" → `/aufgabe/ex-gap-select` → listede "Kontrolle: 7/8". (2) 375 px: yatay kaydırma yok, tablolar klavyeyle odaklanan kendi içinde kayan bölge. `E2E_SCREENSHOTS=<klasör>` verilirse ekran görüntüsü alır.
+- **Elle kontrol (14.12, uygulama içi tarayıcı):** yukarıdaki adımların hepsi aynı sonuçla geçti; mobilde `scrollWidth = 375`.
+- **Açık:** Playwright tarayıcısı (chromium) bu makinede kurulu değil, bu yüzden spec henüz Playwright ile koşulmadı ve ekran görüntüleri eklenmedi. "Alıştırmada hata → anlatım" bağlantısı Üben/Aufgabe ekranına (başka akışın dosyası) dokunduğu için yapılmadı; eren'e soruldu/sorulacak.
 
 ### 2026-12-13 · emir · P22-T07: Emir'in Dilbilgisi A1/A2/B1 belgeleri aktarıldı
 
