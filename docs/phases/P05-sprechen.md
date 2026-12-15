@@ -21,7 +21,7 @@ P04-T01 (gateway), P04-T03 (LanguageTool), P04-T04 (worker ve gönderimler). T06
   - **Ne:** Resmi demo sürümündeki Sprechen ses kayıtlarını ([research §5](../research/01-testdaf-sinav-analizi.md#5-konuşma-sprechen--7-görev-35-dk)) dinleyip 7 görevin hazırlık sürelerini çıkar. [02 §4](../02-icerik-modeli-ve-mufredat.md#4-testdaf-görev-tipleri-23) tablosundaki geçici değerleri güncelle. SOPI ekran akışını (durumlar ve geçişler) kısa bir diyagramla Devir notlarına ekle.
   - **Kabul:** 7 görevin hazırlık ve konuşma süreleri kaynaklı olarak dokümanda. Akış diyagramı ekipçe onaylandı.
 
-- [~] **P05-T02 – Kayıt bileşeni (`Recorder`)**
+- [x] **P05-T02 – Kayıt bileşeni (`Recorder`)**
   - **Ne:**
     - MediaRecorder; tarayıcıya göre MIME seçimi (Chrome/Firefox `audio/webm`, Safari `audio/mp4`).
     - Mikrofon izni ve reddedilme durumunda Almanca yönlendirme.
@@ -180,9 +180,9 @@ P04-T01 (gateway), P04-T03 (LanguageTool), P04-T04 (worker ve gönderimler). T06
 
 | Tarayıcı | İzin isteği | Kayıt + dinleme | Otomatik durma | İzin reddi mesajı | Kim / tarih |
 |---|---|---|---|---|---|
-| Chrome (macOS/Win) | ✓ | ✓ | ? | ? | kayra, 15.12, Windows (kayıt + gönderim çalışıyor; otomatik durma ve red mesajı ayrıca işaretlenmedi) |
-| Edge | ✓ | ✓ | ? | ? | kayra, 15.12, Windows (aynı not) |
-| Firefox | ✓ | ✓ | ? | ? | kayra, 15.12, Windows (aynı not) |
+| Chrome (macOS/Win) | ✓ | ✓ | ✓ | ✓ | kayra, 15.12, Windows |
+| Edge | ✓ | ✓ | ✓ | ✓ | kayra, 15.12, Windows |
+| Firefox | ✓ | ✓ | ✓ | ✓ | kayra, 15.12, Windows |
 | Safari (macOS/iOS) | ✓ | ✓ | ? | ? | kayra, 15.12, iPhone Safari (geçici https tüneli üzerinden; kayıt + gönderim çalışıyor) |
 
 Yükleme sütunu T03 bitince eklenecek. Not: mikrofon yalnızca https veya localhost'ta çalışır.
