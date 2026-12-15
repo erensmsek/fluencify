@@ -15,8 +15,10 @@ import { cn } from "@/lib/utils";
 const NAV = [
   { href: "/ueben", key: "ueben" },
   { href: "/karteikarten", key: "karteikarten" },
+  { href: "/erklaerungen", key: "erklaerungen" }, // P22 (A6)
   { href: "/pruefung", key: "pruefung" },
   { href: "/fortschritt", key: "fortschritt" },
+  { href: "/einstufung", key: "einstufung" }, // P18 (A6)
   { href: "/profil", key: "profil" },
 ] as const;
 
@@ -73,7 +75,7 @@ export function AppHeader() {
         <Logo href="/dashboard" className="md:hidden" size="sm" />
         <Logo href="/dashboard" className="max-md:hidden" />
 
-        <nav aria-label={t("hauptnavigation")} className="hidden items-center gap-1 md:flex">
+        <nav aria-label={t("hauptnavigation")} className="hidden items-center gap-1 lg:flex">
           {links}
           <span aria-hidden className="mx-1 h-5 w-px bg-border" />
           <button
@@ -88,7 +90,7 @@ export function AppHeader() {
         <Button
           variant="ghost"
           size="icon"
-          className="md:hidden"
+          className="lg:hidden"
           aria-label={open ? t("menueSchliessen") : t("menueOeffnen")}
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
@@ -102,14 +104,14 @@ export function AppHeader() {
       {open && (
         <div
           aria-hidden
-          className="absolute inset-x-0 top-full -z-10 h-[calc(100dvh-3.5rem)] bg-canvas/70 md:hidden"
+          className="absolute inset-x-0 top-full -z-10 h-[calc(100dvh-3.5rem)] bg-canvas/70 lg:hidden"
           onClick={() => setOpen(false)}
         />
       )}
       {open && (
         <nav
           aria-label={t("hauptnavigation")}
-          className="flex flex-col gap-1 border-t bg-surface px-4 py-3 shadow-sm md:hidden [&>a]:rounded-[10px] [&>a]:px-3.5 [&>a]:py-3 [&>a]:text-base [&>a:not([aria-current])]:text-foreground"
+          className="flex flex-col gap-1 border-t bg-surface px-4 py-3 shadow-sm lg:hidden [&>a]:rounded-[10px] [&>a]:px-3.5 [&>a]:py-3 [&>a]:text-base [&>a:not([aria-current])]:text-foreground"
         >
           {links}
           <hr className="my-1.5 border-border" />
