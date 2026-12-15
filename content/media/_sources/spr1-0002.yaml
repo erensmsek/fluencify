@@ -1,0 +1,7 @@
+# Sprechen SPR-1 (P05-T08, kayra). Üretmek için:
+#   docker compose --profile tools run --rm tools python tools/tts_generate.py content/media/_sources/spr1-0002.yaml
+id: spr1-0002
+task: content/testdaf/sprechen/SPR-1/spr1-0002.yaml
+stimulus: s1
+dialog: |
+  Mira (K): Hey, hier ist Mira. Ich muss dir mal etwas erzählen. Seit diesem Semester arbeite ich zwanzig Stunden pro Woche in einem Café, weil meine Miete gestiegen ist. Das Geld brauche ich wirklich. Aber inzwischen komme ich kaum noch zum Lernen, und in der letzten Klausur bin ich zum ersten Mal durchgefallen. Meine Eltern können mich leider nicht unterstützen. Ich weiß nicht, wie ich das alles schaffen soll. Was würdest du an meiner Stelle tun?

@@ -1,0 +1,36 @@
+id: spr1-0002
+schema_version: 1
+task_type: SPR-1
+exam_format: digital
+skill: sprechen
+level: B2
+topics: [hochschule_alltag, arbeit]
+title: "Zu viel Nebenjob"
+instructions: >-
+  Ihre Freundin Mira studiert mit Ihnen und ruft Sie an, weil sie ein Problem hat. Hören Sie, was
+  Mira sagt, und geben Sie ihr Rat. Sie haben 30 Sekunden Zeit zur Vorbereitung und sprechen dann
+  45 Sekunden.
+timing:
+  prep_seconds: 30
+  answer_seconds: 45
+stimulus:
+  - id: s1
+    kind: audio
+    title: "Mira (Freundin)"
+    # Erzeugt mit tools/tts_generate.py aus content/media/_sources/spr1-0002.yaml (P05-T08).
+    src: audio/spr1-0002.mp3
+    transcript: |
+      Mira: Hey, hier ist Mira. Ich muss dir mal etwas erzählen. Seit diesem Semester arbeite ich zwanzig Stunden pro Woche in einem Café, weil meine Miete gestiegen ist. Das Geld brauche ich wirklich. Aber inzwischen komme ich kaum noch zum Lernen, und in der letzten Klausur bin ich zum ersten Mal durchgefallen. Meine Eltern können mich leider nicht unterstützen. Ich weiß nicht, wie ich das alles schaffen soll. Was würdest du an meiner Stelle tun?
+items:
+  - id: i1
+    type: speech
+    prompt: "Mira: „Was würdest du an meiner Stelle tun?“"
+scoring:
+  mode: rubric_ai
+  rubric_id: SPR-1
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)", "kayra"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-15

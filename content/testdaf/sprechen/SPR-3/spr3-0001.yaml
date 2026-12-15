@@ -1,0 +1,43 @@
+id: spr3-0001
+schema_version: 1
+task_type: SPR-3
+exam_format: digital
+skill: sprechen
+level: B1
+topics: [hochschule_alltag, umwelt]
+title: "Mit dem Leihrad zur Hochschule"
+instructions: >-
+  Sie bereiten mit Ihrer Lerngruppe eine Diskussion vor. Lesen Sie den Text. Sie haben dafür vier
+  Minuten Zeit. Danach wird der Text ausgeblendet. Fassen Sie den Text für Ihre Lerngruppe
+  zusammen: Worum geht es, und was sind die wichtigsten Aussagen? Sie sprechen zwei Minuten.
+timing:
+  prep_seconds: 30
+  answer_seconds: 120
+  stimulus_visible_seconds: 240
+stimulus:
+  - id: s1
+    kind: text
+    title: "Mit dem Leihrad zur Hochschule"
+    body: |
+      Seit einem Jahr können Studierende an einer Hochschule in Mitteldeutschland kostenlos Fahrräder ausleihen. An zwölf Stationen auf dem Campus und in der Stadt stehen insgesamt 300 Räder. Man öffnet das Schloss mit dem Studierendenausweis und darf das Rad bis zu 24 Stunden behalten. Das Projekt wird von der Hochschule und der Stadt gemeinsam bezahlt.
+
+      Die Idee hatten Studierende aus dem Fach Stadtplanung. Sie wollten, dass weniger Menschen mit dem Auto zur Hochschule kommen. Vor dem Projekt gab es am Campus jeden Morgen lange Staus, und die Parkplätze waren schnell voll. Außerdem kamen die Busse in der Hauptverkehrszeit oft zu spät. Ein weiterer Grund war der Umweltschutz: Wer mit dem Rad fährt, produziert keine Abgase und braucht keinen Parkplatz.
+
+      Die erste Bilanz ist positiv. Im Durchschnitt werden die Räder 1.500 Mal pro Tag ausgeliehen. Bei einer Umfrage sagten 40 Prozent der Nutzerinnen und Nutzer, dass sie früher mit dem Auto oder dem Bus gefahren sind. Viele finden es praktisch, dass sie kein eigenes Fahrrad kaufen und reparieren müssen.
+
+      Es gibt aber auch Probleme. Im Winter werden die Räder deutlich weniger genutzt. Außerdem gehen jeden Monat etwa zehn Räder kaputt, und manche werden gestohlen. Die Reparaturen kosten mehr Geld als geplant. Einige Studierende beschweren sich auch, dass mittags an den Stationen in der Nähe der Mensa oft kein Rad mehr frei ist.
+
+      Die Hochschule möchte das Projekt trotzdem fortsetzen. Im nächsten Jahr sollen 100 neue Räder dazukommen, darunter auch einige Elektroräder für längere Strecken. Außerdem plant man eine App, die zeigt, an welcher Station gerade Räder frei sind.
+items:
+  - id: i1
+    type: speech
+    prompt: "Fassen Sie den Text für Ihre Lerngruppe zusammen."
+scoring:
+  mode: rubric_ai
+  rubric_id: SPR-3
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)", "kayra"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-15

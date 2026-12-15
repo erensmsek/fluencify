@@ -1,0 +1,33 @@
+id: spr2-0002
+schema_version: 1
+task_type: SPR-2
+exam_format: digital
+skill: sprechen
+level: B2
+topics: [hochschule_alltag, wirtschaft]
+title: "Bachelorarbeit: Firma oder Uni?"
+instructions: >-
+  Ihre Kommilitonin Anna studiert Wirtschaftsinformatik und plant ihre Bachelorarbeit. Ein
+  Softwareunternehmen in Stuttgart bietet ihr ein praktisches Thema an: Sie würde sechs Monate in
+  der Firma arbeiten und 900 € im Monat verdienen, an der Universität wird sie aber nur per
+  Videogespräch betreut. Alternativ kann sie die Arbeit am Lehrstuhl ihrer Professorin schreiben:
+  ein eher theoretisches Thema ohne Bezahlung, aber mit Besprechungen jede Woche und der Chance
+  auf eine spätere Stelle als studentische Hilfskraft. Anna fragt Sie um Rat. Wägen Sie die Vor-
+  und Nachteile ab und sagen Sie, wofür Sie sich an ihrer Stelle entscheiden würden und warum. Sie
+  haben 60 Sekunden Zeit zur Vorbereitung und sprechen dann 90 Sekunden.
+timing:
+  prep_seconds: 60
+  answer_seconds: 90
+items:
+  - id: i1
+    type: speech
+    prompt: "Anna: „Was meinst du, wofür soll ich mich entscheiden?“"
+scoring:
+  mode: rubric_ai
+  rubric_id: SPR-2
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)", "kayra"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-15

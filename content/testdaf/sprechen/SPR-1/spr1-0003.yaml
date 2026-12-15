@@ -1,0 +1,36 @@
+id: spr1-0003
+schema_version: 1
+task_type: SPR-1
+exam_format: digital
+skill: sprechen
+level: C1
+topics: [hochschule_alltag, bildung]
+title: "Angst vor dem Referat"
+instructions: >-
+  Ihr Kommilitone Daniel muss bald ein Referat halten und ruft Sie an. Hören Sie, was Daniel sagt,
+  und geben Sie ihm Rat. Sie haben 30 Sekunden Zeit zur Vorbereitung und sprechen dann 45
+  Sekunden.
+timing:
+  prep_seconds: 30
+  answer_seconds: 45
+stimulus:
+  - id: s1
+    kind: audio
+    title: "Daniel (Kommilitone)"
+    # Erzeugt mit tools/tts_generate.py aus content/media/_sources/spr1-0003.yaml (P05-T08).
+    src: audio/spr1-0003.mp3
+    transcript: |
+      Daniel: Hallo, hier ist Daniel. Du, ich brauche mal deinen Rat. Nächste Woche muss ich im Seminar ein Referat halten, und zwar vor knapp vierzig Leuten. Inhaltlich bin ich eigentlich gut vorbereitet, aber sobald ich vor einer Gruppe stehe, bekomme ich Herzklopfen und verliere den Faden. Beim letzten Mal habe ich praktisch nur von meinen Notizen vorgelesen, und die Rückmeldung der Dozentin war entsprechend kritisch. Ohne das Referat kann ich das Modul allerdings nicht bestehen. Wie würdest du an meiner Stelle vorgehen?
+items:
+  - id: i1
+    type: speech
+    prompt: "Daniel: „Wie würdest du an meiner Stelle vorgehen?“"
+scoring:
+  mode: rubric_ai
+  rubric_id: SPR-1
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)", "kayra"]
+  review_status: format_reviewed
+  license: internal
+  created_at: 2026-12-15
