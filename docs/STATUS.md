@@ -47,17 +47,17 @@
 
 ## Test günü (17.12, 13:00–18:00, kod dondurmadan sonra)
 
-Herkes **başka birinin** modülünü test eder. Hatalar P07 Devir notlarına yazılır; yalnızca demoyu bozan hatalar düzeltilir (düzeltmeyi modül sahibi yapar, eren birleştirir). Bu tablo P07-T04 ve P24-T04'ü de kapatır.
+Platformun **tamamı** test edilir; ayrıntılı kontrol listeleri ve hata bildirme kuralları: **[test-gunu-17-12.md](test-gunu-17-12.md)**. Herkes başkasının modülünü test eder. eren sunumu hazırlar (prova P07-T06 ve yedek video P07-T07 sunumla birlikte), yigithan test etmez, kendi modüllerinde çıkan kritik hataları düzeltir. Bu tablo P07-T04, P07-T05 ve P24-T04'ü de kapatır.
 
-| Test eden | Neyi test eder | Hesap / cihaz |
+| Test eden | Neyi test eder (kimin işi) | Hesap / cihaz |
 |---|---|---|
-| eren | Demo senaryosu tam prova (P07-T06), yedek video (P07-T07), Docker kurulumu (`alembic upgrade head`, `app.demo.reset --yes` çıktısında FEHLER yok) **ve Sprechen, Hören (kayra)**. P12-T04 telefon testi 16.12 gecesi | Demo bilgisayarı, Chrome + Firefox, mikrofon |
-| kayra | Kâğıt TestDaF, sunum modu (ali) | demo.fortgeschritten, masaüstü |
-| erenbag | Öğretmen modülü, canlı quiz, panel quiz kartı (yigithan) | demo.lehrkraft + 2–3 telefon |
-| yigithan | Test etmez. Öğretmen modülü, canlı quiz ve P24 demo verisinde çıkan hataları düzeltir | – |
-| mert | Seviye testi, Erklärungen ve bağlantıları (emir) | demo.lernende, telefon (390 px) |
-| emir | Kelime kartları, "Heute" (mert) | Yeni kayıt + demo.fortgeschritten |
-| ali | Lesen, Schreiben, Prüfung simülasyonu, UI cilası (eren, erenbag) | demo.fortgeschritten, masaüstü + telefon |
+| kayra | Schreiben (erenbag) · Kâğıt TestDaF, sunum modu (ali) | demo.fortgeschritten, demo.lehrkraft, LLM anahtarı |
+| erenbag | Sıfırdan kurulum ve `app.demo.reset` (eren) · Öğretmen modülü, canlı quiz (yigithan) | demo.lehrkraft + 2–3 telefon, IP adresiyle |
+| mert | Kayıt, giriş, profil (eren) · Seviye testi, Erklärungen (emir) | Yeni hesap + telefon |
+| emir | Kelime kartları, "Heute" (mert) · Hören, Sprechen (kayra) | Yeni hesap + demo.fortgeschritten, Chrome + Firefox, mikrofon |
+| ali | Üben (Lesen, Wortschatz, Grammatik), Prüfungssimulation, Fortschritt, genel görünüm (eren) | demo.fortgeschritten, masaüstü + telefon |
+| eren | Test etmez: sunum, prova, yedek video | – |
+| yigithan | Test etmez: öğretmen modülü, quiz ve demo verisi hatalarını düzeltir | – |
 
 ## Şu an üzerinde çalışılan
 
