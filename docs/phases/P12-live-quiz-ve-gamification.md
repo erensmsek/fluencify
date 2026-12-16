@@ -24,6 +24,12 @@ F-80, F-81, F-82.
 
 <!-- En yeni en üstte -->
 
+### 2026-12-16 · eren · P12-T04 telefon testi (yigithan'dan devralındı)
+
+- Docker'da güncel `main` + PR #41, `app.demo.reset`, web `ALLOWED_DEV_ORIGINS=<Mac IP>` ile. Tahta `localhost`'ta demo.lehrkraft ile („Wortschatz B2" → Live starten → PIN, QR, „Auf dem Handy nicht erreichbar" uyarısı doğru). Öğrenci ayrı origin'den (`http://<IP>:3000/quiz?pin=…`, 360 × 740): PIN hazır gelir, takma adla katılım, tahtada sayı artar, soru + 4 büyük renkli düğme + geri sayım, cevapta anlık „Richtig! +873", „Platz 1 von 1". Hata yok.
+- **Açık (gerçek cihaz, test günü):** projeksiyondaki QR'ı telefon kamerasıyla okutma (tahta IP adresiyle açılmalı), iPhone Safari, 2–3 telefon aynı anda.
+- Not: öğrenci ekranı „du" ile hitap ediyor (oyun bağlamı), paneldeki quiz kartı „Sie". Bilinçli bırakıldı.
+
 ### 2026-12-14 · yigithan · P12: panelde "Live-Quiz beitreten" kartı + ikinci oturum engeli
 
 - **Panel kartı (Eren onayladı):** öğrenci panelinde, Mert'in "Heute für Sie" kutusunun hemen altında `/klassen`'deki kartın aynısı (`LiveQuizKarte`, endpoint `GET /api/klassen/live-quiz`, yeni metin yok: `lehrkraft.meine.liveQuiz`). Sınıfında açık oturum varsa "Jetzt läuft ein Quiz – beitreten" + PIN düğmesi (`/quiz?pin=…`), yoksa sade kart → `/quiz`. Öğretmen/yönetici hesabında kart çizilmez ve sorgu atılmaz (`LiveQuizKarteFuerLernende`).
