@@ -12,9 +12,9 @@ instructions: >-
   Zimmer in einer Wohngemeinschaft mit drei Berufstätigen in der Innenstadt (390 € im Monat,
   20 Minuten mit der Straßenbahn zur Uni). Er fragt Sie um Rat. Wägen Sie die Vor- und Nachteile
   beider Möglichkeiten ab und sagen Sie, wofür Sie sich an seiner Stelle entscheiden würden und
-  warum. Sie haben 60 Sekunden Zeit zur Vorbereitung und sprechen dann 90 Sekunden.
+  warum. Sie haben 45 Sekunden Zeit zur Vorbereitung und sprechen dann 90 Sekunden.
 timing:
-  prep_seconds: 60
+  prep_seconds: 45
   answer_seconds: 90
 items:
   - id: i1
