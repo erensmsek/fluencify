@@ -53,4 +53,7 @@ F-60…F-63.
 - *Claude, otomatik:* `api/tests/test_cards.py` (14 test) + bütün API testleri, ruff; web lint, tsc, `npm test` (session-core, heute-core), `npm run build`. Yerel Postgres'te reset + seed_demo + Playwright: Deniz ve Lena ile panel, deste listesi, tekrar (Gewusst/Nochmal sayaçları), Lernen (375 px). Konsol temiz.
 - *Hiç test edilmedi → Eren:* Docker'da `docker compose up` (yeni seed satırı), 0010 zincirinin diğer akışlarla sıraya konması.
 
-**Sonraki pencerede:** Mert gözle kontrol eder ("Şimdi kontrol etmen gerekenler"), onay verirse `mert` dalına push + PR. Kalan P11 işleri (FSRS, diğer modlar, ses) sprint dışı (P23 §6).
+**Son kontrol (16.12, main `a111212` üzerinde, Mert + Claude):** PR #23 main'de. Docker'da `docker compose up -d --build db api web` temiz açıldı (migrasyonlar, 6 deste / 150 kart seed). Bütün API testleri ve web `npm test` (105/105) yeşil; Kartlar ve Heute klasörlerinde eslint ve `tsc` temiz. Tarayıcıda yeni hesapla: deste listesi (neu/fällig sayıları), Wiederholen (Umdrehen, Gewusst, Nochmal; Nochmal kartı sıraya geri dönüyor, klavye 1/2/Boşluk), Lernen (çevirme, ←/→), 375 px'de taşma yok. Hata bulunmadı.
+- Not: klavyede "1/2" kart çevrilmeden basılırsa yok sayılıyor (bilinçli; önce Boşluk ile çevrilmeli).
+
+**Sonraki pencerede:** A5 vitrini bitti, açık iş yok. Kalan P11 işleri (FSRS, diğer modlar, ses) sprint dışı (P23 §6).
