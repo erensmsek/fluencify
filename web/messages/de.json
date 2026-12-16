@@ -1085,7 +1085,7 @@
       "alle": "Alle anzeigen",
       "liveQuiz": {
         "titel": "Live-Quiz beitreten",
-        "text": "Spielt deine Lehrkraft gerade ein Quiz an der Tafel? Mit der PIN von der Tafel bist du dabei.",
+        "text": "Spielt Ihre Lehrkraft gerade ein Quiz an der Tafel? Mit der PIN von der Tafel sind Sie dabei.",
         "beitreten": "Live-Quiz beitreten",
         "laeuft": "Jetzt läuft ein Quiz – beitreten",
         "laeuftText": "„{title}“{klasse, select, none {} other { · {klasse}}}",

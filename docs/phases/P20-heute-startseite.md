@@ -45,3 +45,4 @@ Giriş yapan öğrencinin ilk gördüğü sayfayı (`/dashboard`, "Übersicht") 
 - Tek ana eylem: ilk açık öğenin "Starten"i Primary, diğerleri Secondary. Kart serisi varsa başlıkta "N Tage in Folge".
 - Metinler `de.json` › `heute`. Test: `heute-core.test.ts`.
 - Sprint dışı kalanlar: T01 Figma, T03 haftalık şerit, T04 seviye testi/plan kartları (P18/P19'a bağlı), "Überspringen", otomatik işaretleme (P19-T04).
+- **Son kontrol (16.12, main `a111212` üzerinde):** Yeni hesapla `/dashboard`'da "Heute für Sie" 2 öğe gösteriyor ("Neue Wörter lernen: Essen und Einkaufen" → `/karteikarten/a1-essen-einkaufen/wiederholen`, "Erste Leseaufgabe machen" → `/ueben?fertigkeit=lesen`); bağlantılar doğru sayfayı açıyor, `heute-core.test.ts` yeşil. Bilinen sınır: seviye testi sonucu henüz listeye yansımıyor (T04, P18/P19'a bağlı, sprint dışı).
