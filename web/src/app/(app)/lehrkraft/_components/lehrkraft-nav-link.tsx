@@ -32,7 +32,7 @@ export function LehrkraftNavLink({ pathname, onNavigate }: { pathname: string; o
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "rounded-sm px-3 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        "rounded-sm px-3 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 xl:px-2.5",
         active
           ? "bg-primary-subtle font-semibold text-primary"
           : "text-muted-foreground hover:bg-subtle hover:text-foreground",
