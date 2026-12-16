@@ -152,7 +152,7 @@ Kaynak: [research/01-testdaf-sinav-analizi.md](research/01-testdaf-sinav-analizi
 | SPR-6 | Argumente wiedergeben, Stellung nehmen | 2:00 | Uzun seminer konuşması (ses) | Evet | – |
 | SPR-7 | Maßnahmen kritisieren | 1:30 | Duyuru/program | Evet | – |
 
-> **Hazırlık süreleri** resmi demo ses kayıtlarında söyleniyor, yazılı kaynaklarda yok. P05-T01'de demo ses kayıtlarından teyit edilip `timing.prep_seconds` alanına yazılacak. O zamana kadar geçici değerler: SPR-1 30 sn, SPR-2/4/7 60 sn, SPR-3 için metin 4 dk görünür + 30 sn, SPR-5 90 sn, SPR-6 60 sn.
+> **Hazırlık süreleri** resmi demo ses kayıtlarında söyleniyor, yazılı kaynaklarda yok. P05-T01'de demo ses kayıtlarından teyit edildi (15.12, kayra): SPR-1 30 sn, SPR-2 45 sn, SPR-3 metin 4 dk görünür (ayrı hazırlık yok), SPR-4 90 sn, SPR-5 120 sn, SPR-6 90 sn, SPR-7 90 sn. `timing.prep_seconds` bu değerlerle yazılır.
 
 ## 4b. Kâğıt tabanlı TestDaF görev tipleri (14)
 

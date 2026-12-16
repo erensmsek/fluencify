@@ -17,11 +17,11 @@ P04-T01 (gateway), P04-T03 (LanguageTool), P04-T04 (worker ve gönderimler). T06
 
 ## Görevler
 
-- [~] **P05-T01 – Hazırlık sürelerinin teyidi ve SOPI akış tasarımı**
+- [~] **P05-T01 – Hazırlık sürelerinin teyidi ve SOPI akış tasarımı** (süreler teyit edildi 15.12, kayra; akış diyagramı ekip onayı bekliyor)
   - **Ne:** Resmi demo sürümündeki Sprechen ses kayıtlarını ([research §5](../research/01-testdaf-sinav-analizi.md#5-konuşma-sprechen--7-görev-35-dk)) dinleyip 7 görevin hazırlık sürelerini çıkar. [02 §4](../02-icerik-modeli-ve-mufredat.md#4-testdaf-görev-tipleri-23) tablosundaki geçici değerleri güncelle. SOPI ekran akışını (durumlar ve geçişler) kısa bir diyagramla Devir notlarına ekle.
   - **Kabul:** 7 görevin hazırlık ve konuşma süreleri kaynaklı olarak dokümanda. Akış diyagramı ekipçe onaylandı.
 
-- [~] **P05-T02 – Kayıt bileşeni (`Recorder`)**
+- [x] **P05-T02 – Kayıt bileşeni (`Recorder`)**
   - **Ne:**
     - MediaRecorder; tarayıcıya göre MIME seçimi (Chrome/Firefox `audio/webm`, Safari `audio/mp4`).
     - Mikrofon izni ve reddedilme durumunda Almanca yönlendirme.
@@ -83,6 +83,11 @@ P04-T01 (gateway), P04-T03 (LanguageTool), P04-T04 (worker ve gönderimler). T06
 ## Devir notları
 
 <!-- En yeni en üstte -->
+
+### 2026-12-15 · kayra · P05-T01: süreler teyit edildi
+
+- kayra dijital TestDaF demo sürümünün Sprechen bölümünü dinledi (testdaf.de). Hazırlık + konuşma: A1 0:30+0:45 · A2 **0:45**+1:30 · A3 4:00 (metin görünür) + 2:00 · A4 **1:30**+1:30 · A5 **2:00**+2:30 · A6 **1:30**+2:00 · A7 **1:30**+1:30. Konuşma süreleri resmi sitedeki tabloyla da aynı. Kalın olanlar geçici değerden farklı; tablo aşağıda güncellendi, 02 §4 notu da.
+- `spr2-000*` görevleri 45 sn hazırlığa çekildi. **eren için açık:** `content/_examples/ex-spr2.yaml` (60 sn) ve `content/strategies/SPR-2.yaml` ("etwa 60 Sekunden") hâlâ eski değerde; SPR-3'te demo metin kapandıktan sonra ayrı hazırlık vermiyor, bizim görevlerde `prep_seconds: 30` duruyor (0 yapılırsa `TimingLine` "Vorbereitung: 0 Sek." gösterir) – istenirse arayüzle birlikte düzeltilir. SPR-4…7 içeriği demoda yok, değerler yalnızca kayıt için.
 
 ### 2026-12-15 · kayra · P05-T08 bitti (Sprechen içeriği)
 
@@ -175,10 +180,10 @@ P04-T01 (gateway), P04-T03 (LanguageTool), P04-T04 (worker ve gönderimler). T06
 
 | Tarayıcı | İzin isteği | Kayıt + dinleme | Otomatik durma | İzin reddi mesajı | Kim / tarih |
 |---|---|---|---|---|---|
-| Chrome (macOS/Win) | ✓ | ✓ | ? | ? | kayra, 15.12, Windows (kayıt + gönderim çalışıyor; otomatik durma ve red mesajı ayrıca işaretlenmedi) |
-| Edge | ✓ | ✓ | ? | ? | kayra, 15.12, Windows (aynı not) |
-| Firefox | ✓ | ✓ | ? | ? | kayra, 15.12, Windows (aynı not) |
-| Safari (macOS/iOS) | ☐ | ☐ | ☐ | ☐ | açık: Mac/iPhone olan biri denemeli |
+| Chrome (macOS/Win) | ✓ | ✓ | ✓ | ✓ | kayra, 15.12, Windows |
+| Edge | ✓ | ✓ | ✓ | ✓ | kayra, 15.12, Windows |
+| Firefox | ✓ | ✓ | ✓ | ✓ | kayra, 15.12, Windows |
+| Safari (macOS/iOS) | ✓ | ✓ | ? | ? | kayra, 15.12, iPhone Safari (geçici https tüneli üzerinden; kayıt + gönderim çalışıyor) |
 
 Yükleme sütunu T03 bitince eklenecek. Not: mikrofon yalnızca https veya localhost'ta çalışır.
 
@@ -189,13 +194,13 @@ Yükleme sütunu T03 bitince eklenecek. Not: mikrofon yalnızca https veya local
 
 | Görev | Hazırlık (geçici) | Konuşma | Özel | Teyit (demo sesi, dk:sn) |
 |---|---|---|---|---|
-| SPR-1 Rat geben | 30 sn | 0:45 | puanlanmaz | ☐ |
-| SPR-2 Optionen abwägen | 60 sn | 1:30 | | ☐ |
-| SPR-3 Text zusammenfassen | metin 4 dk görünür + 30 sn | 2:00 | metin hazırlıktan sonra gizlenir | ☐ |
-| SPR-4 Informationen abgleichen | 60 sn | 1:30 | grafik + yorum | ☐ |
-| SPR-5 Thema präsentieren | 90 sn | 2:30 | slayt/el notu | ☐ |
-| SPR-6 Argumente wiedergeben | 60 sn | 2:00 | önce uzun ses | ☐ |
-| SPR-7 Maßnahmen kritisieren | 60 sn | 1:30 | duyuru/program | ☐ |
+| SPR-1 Rat geben | 30 sn | 0:45 | puanlanmaz | ✓ 0:30 + 0:45 |
+| SPR-2 Optionen abwägen | 60 sn | 1:30 | | ✓ **0:45** + 1:30 (görevler 45 sn'ye çekildi) |
+| SPR-3 Text zusammenfassen | metin 4 dk görünür + 30 sn | 2:00 | metin hazırlıktan sonra gizlenir | ✓ 4:00 (metin görünür) + 2:00; ayrı +30 sn yok |
+| SPR-4 Informationen abgleichen | 60 sn | 1:30 | grafik + yorum | ✓ **1:30** + 1:30 |
+| SPR-5 Thema präsentieren | 90 sn | 2:30 | slayt/el notu | ✓ **2:00** + 2:30 |
+| SPR-6 Argumente wiedergeben | 60 sn | 2:00 | önce uzun ses | ✓ **1:30** + 2:00 |
+| SPR-7 Maßnahmen kritisieren | 60 sn | 1:30 | duyuru/program | ✓ **1:30** + 1:30 |
 
 **SOPI ekran akışı (T06 bunu uygular; ekip onayı bekliyor).**
 

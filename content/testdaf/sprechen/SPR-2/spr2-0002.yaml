@@ -14,9 +14,9 @@ instructions: >-
   ein eher theoretisches Thema ohne Bezahlung, aber mit Besprechungen jede Woche und der Chance
   auf eine spätere Stelle als studentische Hilfskraft. Anna fragt Sie um Rat. Wägen Sie die Vor-
   und Nachteile ab und sagen Sie, wofür Sie sich an ihrer Stelle entscheiden würden und warum. Sie
-  haben 60 Sekunden Zeit zur Vorbereitung und sprechen dann 90 Sekunden.
+  haben 45 Sekunden Zeit zur Vorbereitung und sprechen dann 90 Sekunden.
 timing:
-  prep_seconds: 60
+  prep_seconds: 45
   answer_seconds: 90
 items:
   - id: i1
