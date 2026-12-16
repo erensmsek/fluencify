@@ -1,11 +1,12 @@
 # Durum Takibi (STATUS)
 
 > Bu dosya projenin canlı durumunu gösterir. Her görev başlangıcında ve bitişinde güncellenir (bkz. [README §5](README.md#5-devam-etme-protokolü)).
-> Son güncelleme: 2026-12-15 (Demo sprinti: PR #31–#35 `main`'de; test günü 17.12 öğleden sonra)
+> Son güncelleme: 2026-12-16 akşam (Demo sprinti: PR #36–#40 `main`'de; bu gece eren P15 cilası, sabah yigithan P24, 12:00 kod dondurma, öğleden sonra test günü)
 
 ## Genel durum
 
-- **Güncel durum (2026-12-15, demo sprinti):** PR #31 (erenbag: P21-T03 GEN-MATCH, P15 Schreiben mobil), #32 (yigithan: P12 panel kartı "Live-Quiz beitreten", önizlemede ikinci "Live starten" yok, P24 `DemoUsers.get`), #33 (ali: P16-T02…T04, P13-T04, P24-T02), #34 (kayra: P05-T08 Sprechen SPR-1/2/3, P05-T02 tarayıcı tablosu), #35 (emir: P18-T06, P22-T08) `main`'de; açık dal farkı yok. CI yeşil. **Docker'da yerel test (migrasyon, `app.demo.reset`, tarayıcı) henüz yapılmadı**, test gününde. **Kalan geliştirme:** P15 cilası (erenbag, 17.12 10:00) · P21 dönüşümü (yigithan) ve aktarım incelemesi (eren) · P24 birleştirme (yigithan, 17.12 11:00) · P03-T07 format incelemesi (eren) · P05-T01/T02/T05 insan kontrolleri (kayra, erenbag) · emir: Üben→Grammatik ve menüden `/erklaerungen` bağlantısı (15.12'de onaylandı, catalog-view.tsx'te yalnızca bu bağlantı). Son PR 16.12 18:00, kod dondurma 17.12 12:00, ardından test günü (aşağıda).
+- **Güncel durum (2026-12-16 akşam, demo sprinti):** PR #36 (eren: STATUS), #37 (erenbag: menüde Erklärungen ve Einstufungstest), #38 (kayra: P05-T01 süreler teyit, SPR-2 45 sn; P05-T02 tarayıcı tablosu), #39 (eren: SPR-2 örnek ve strateji kartı 45 sn), #40 (mert: P11/P20 son kontrol, Live-Quiz kartı "Sie") `main`'de. Açık PR ve dal farkı yok. Diğer akışların vitrin işleri bitti. **Yeni iş bölümü (eren, 16.12):** (1) bu gece **eren**: P15 UI cilası (erenbag'dan devralındı), ardından P12-T04 canlı quiz telefon testi; (2) 17.12 08:00–11:00 **yigithan**: yalnızca P24 demo verisi (demo hesapları), PR 11:00; (3) 11:00–12:00 eren birleştirir, demo bilgisayarında `app.demo.reset --yes`, 12:00 kod dondurma; (4) 13:00–18:00 test günü (aşağıdaki tablo; yigithan test etmez, kendi modüllerindeki hataları düzeltir). **P21 dönüşümü (`content-inbox` → YAML) demodan sonraya kaldı.** P03-T07 Lesen format incelemesi 14.12'de bitmişti (21 görev `format_reviewed`).
+- **Önceki durum (2026-12-15):** PR #31 (erenbag: P21-T03 GEN-MATCH, P15 Schreiben mobil), #32 (yigithan: P12 panel kartı "Live-Quiz beitreten", önizlemede ikinci "Live starten" yok, P24 `DemoUsers.get`), #33 (ali: P16-T02…T04, P13-T04, P24-T02), #34 (kayra: P05-T08 Sprechen SPR-1/2/3, P05-T02 tarayıcı tablosu), #35 (emir: P18-T06, P22-T08) `main`'de; açık dal farkı yok. CI yeşil. **Docker'da yerel test (migrasyon, `app.demo.reset`, tarayıcı) henüz yapılmadı**, test gününde. **Kalan geliştirme:** P15 cilası (erenbag, 17.12 10:00) · P21 dönüşümü (yigithan) ve aktarım incelemesi (eren) · P24 birleştirme (yigithan, 17.12 11:00) · P03-T07 format incelemesi (eren) · P05-T01/T02/T05 insan kontrolleri (kayra, erenbag) · emir: Üben→Grammatik ve menüden `/erklaerungen` bağlantısı (15.12'de onaylandı, catalog-view.tsx'te yalnızca bu bağlantı). Son PR 16.12 18:00, kod dondurma 17.12 12:00, ardından test günü (aşağıda).
 - **Aktif hedef:** 18.12.2026 demosu (P01–P07; P08 zaman kalırsa).
 - **Kod durumu:** P01 ve P02 bitti: altyapı, kayıt/giriş, içerik şeması + doğrulayıcı + seed, görev kataloğu, 9 item tipiyle alıştırma ve otomatik puanlama. PR #1 ile `main` dalına alındı (2026-12-08). P04-T01 (LLM gateway, `ai_cache`) PR #3 ile `main`'e alındı (2026-12-08). P04-T06/T07, P17 (tasarım dili) ve içerik ekibi rehberi + P21 PR #6 ile `main`'e alındı (2026-12-10).
 - **Sıradaki adım (2026-12-13, erenbag → eren devri):** erenbag'ın işleri (P06-T07, P07-T01/T02/T03/T05 kod, P04-T09) PR #13–#17 ile `main`'de. eren sırasıyla: (1) ✅ P03-T07 içerik üretim aracı + Lesen içeriği + `lesen-sim-01` (format incelemesi açık); (2) P04-T08 Schreiben ve P05-T08 Sprechen içeriği; (3) 15.12 sabahı P08 kararı için durum özeti; (4) P03-T08 Hören, P03-T09 strateji kartları; (5) 17.12 P21 aktarımı, 12:00 kod dondurma. P04-T02/T05 kalibrasyonu ve GEN-MATCH incelemesi erenbag'da.
@@ -23,22 +24,22 @@
 | P02 İçerik modeli ve alıştırma motoru | Tamamlandı | 9/9 | `main`'de (PR #1) |
 | P03 Lesen ve Hören | Tamamlandı | 9/9 | T01–T09 bitti, `main`'de (Lesen içeriği ve strateji kartları PR #18/#20, Hören PR #24). Ekip içeriğinin aktarımı P21'de |
 | P04 KI-Gateway ve Schreiben | Tamamlandı | 9/9 | T08 Schreiben içeriği (PR #27) ve T02/T05 kalibrasyon (PR #28) `main`'de |
-| P05 Sprechen | Devam ediyor | 5/8 | T03, T04, T06, T07, T08 bitti (T08 PR #34, kayra). T01, T02, T05 yarım (süre teyidi, mikrofon testinin kalanı, gerçek kayıtla kalibrasyon) |
+| P05 Sprechen | Devam ediyor | 6/8 | T02, T03, T04, T06, T07, T08 bitti (T08 PR #34, T02 PR #38, kayra). T01: süreler teyit edildi (PR #38), akış diyagramına ekip onayı açık. T05: gerçek kayıtla kalibrasyon açık |
 | P06 Sınav simülasyonu ve ilerleme | Tamamlandı | 7/7 | T07 (profil ve hedef) bitti, erenbag'de (12.12). T01–T06 `main`'de (PR #12). 12.12'de eren başladı: T01 (oturum backend), T02 (ExamShell), T03 (Lesen simülasyonu, şimdilik `ex-lesen-sim`), T04 (tahmini puan + sonuç ekranı), T05 (ilerleme API'si), T06 (`/fortschritt` paneli) bitti. Karar 10.12: ilerleme grafikleri `/fortschritt`'te, `/dashboard` sade kalır (P06-T06) |
 | P07 Demo hazırlığı | Devam ediyor | 3/8 | T01–T03 `main`'de. T05 ekip testi sürüyor. T04, T06, T07, T08 açık |
 | P08 Öğretmen modülü (temel) | Tamamlandı | 6/6 | T01–T06 `main`'de (PR #22, yigithan): rol, sınıf, ödev, sonuç tablosu |
 | P09 TestDaF komplett | Demodan sonra | – | |
 | P10 Öğrenme yolu A1–C1 | Demodan sonra | – | |
-| P11 Kelime kartları | Vitrin hazır | 1/8 | T01 bitti; T02 (Leitner) ve T03 (Lernen) vitrin sürümü `main`'de (PR #23, mert). T04–T08 demodan sonra |
+| P11 Kelime kartları | Vitrin hazır | 1/8 | T01 bitti; T02 (Leitner) ve T03 (Lernen) vitrin sürümü `main`'de (PR #23, mert). T04–T08 demodan sonra. 16.12 son kontrol: Docker, testler, tarayıcı turu temiz (PR #40) |
 | P12 Canlı quiz ve oyunlaştırma | Vitrin hazır | 4/7 | T01–T04 `main`'de (PR #22). PR #32: öğrenci panelinde "Live-Quiz beitreten" kartı, açık oturumda önizlemede "Live starten" gizli. T05–T07 demodan sonra |
 | P13 Öğretmen modülü (genişletilmiş) | Demodan sonra | 1/8 | T04 sunum modu (`/praesentieren`) `main`'de (PR #33, ali). Kalanı demodan sonra |
 | P14 Okul pilotu ve işletme | Demodan sonra | – | |
-| P15 Tasarım ve UI iyileştirme | Sırada (demo) | 0/6 | erenbag: ekran listesi hazır (PR #28); cila 16.12 akşam – 17.12 10:00 |
+| P15 Tasarım ve UI iyileştirme | Devam ediyor (demo) | 0/6 | **16.12'de erenbag'dan eren'e devredildi.** Ekran listesi P15 devir notlarında (erenbag, 14.12); Schreiben mobil kısmı PR #31 ile `main`'de. Kalan: panel, katalog, simülasyon sonucu, geri bildirim boşlukları. Bu gece, en geç 17.12 10:00 |
 | P17 Tasarım dili entegrasyonu (Figma) | Tamamlandı (kod) | 6/6 | T01–T06 bitti, `main`'de (PR #6; T06 = Figma'dan favicon). Açık: yeni ekranların Figma'ya eklenmesi, palet kontrastı kararı (P17 devir notları). Kurallar: `docs/tasarim-sistemi.md` |
 | P18 Seviye tespit testi (Einstufungstest) | Vitrin hazır | 1/6 | T03–T05 (PR #29) ve T06 kalibrasyon aracı (PR #35, emir) `main`'de. Açık: T06 için seviyesi bilinen ≥ 8 kişiyle gerçek koşu |
 | P19 Kişisel çalışma planı (algoritma) | Bekliyor | 0/6 | 2026-12-10'da eklendi (önceden P10-T08). P18 ve P06'dan sonra |
 | P20 Ana sayfa "Heute" | Devam ediyor | 0/6 | T02 vitrin (basit kurallı bugün listesi) `main`'de (PR #23, mert). Kalanı demodan sonra |
-| P21 İçerik ekibi aktarımı | Devam ediyor | 0/8 | 2026-12-10'da eklendi. Ekip 16.12'ye kadar belge yüklüyor; aktarım P03–P06'dan sonra (en erken 17.12) |
+| P21 İçerik ekibi aktarımı | Demodan sonra | 0/8 | T03 (GEN-MATCH) PR #31 ile `main`'de. Teslimler `content-inbox/`'ta (emir, mert). **Dönüşüm (T01/T02, yigithan) 16.12'de demodan sonraya bırakıldı** |
 | P22 Konu anlatımları | Vitrin hazır | 1/8 | Model, API, ekranlar, 24 anlatım (PR #29) ve T08 E2E testi (PR #35, emir) `main`'de. Açık: Üben/menü bağlantısı (emir) |
 | P23 Demo sprinti (14–17.12) | Başlıyor | – | 2026-12-13'te eklendi. 7 paralel akış, her kişi kendi dalında. Vitrin sürümleri: P08, P11, P12, P13-T04, P15, P16, P18, P20, P22. Son PR 16.12 18:00, kod dondurma 17.12 12:00 |
 | P24 Demo verisi | Devam ediyor | 1/4 | T02: A4, A5, A6, A7 `seed_demo`'ları `main`'de; `DemoUsers.get` düzeltmesi (PR #32) ile A6 verisi artık hatasız. 17.12 08:00–11:00 yigithan birleştirir, T04 test gününde |
@@ -50,10 +51,10 @@ Herkes **başka birinin** modülünü test eder. Hatalar P07 Devir notlarına ya
 
 | Test eden | Neyi test eder | Hesap / cihaz |
 |---|---|---|
-| eren | Demo senaryosu tam prova (P07-T06), yedek video (P07-T07), Docker kurulumu (`alembic upgrade head`, `app.demo.reset --yes` çıktısında FEHLER yok) | Demo bilgisayarı |
+| eren | Demo senaryosu tam prova (P07-T06), yedek video (P07-T07), Docker kurulumu (`alembic upgrade head`, `app.demo.reset --yes` çıktısında FEHLER yok) **ve Sprechen, Hören (kayra)**. P12-T04 telefon testi 16.12 gecesi | Demo bilgisayarı, Chrome + Firefox, mikrofon |
 | kayra | Kâğıt TestDaF, sunum modu (ali) | demo.fortgeschritten, masaüstü |
 | erenbag | Öğretmen modülü, canlı quiz, panel quiz kartı (yigithan) | demo.lehrkraft + 2–3 telefon |
-| yigithan | Sprechen, Hören (kayra) | Chrome + Firefox, mikrofon |
+| yigithan | Test etmez. Öğretmen modülü, canlı quiz ve P24 demo verisinde çıkan hataları düzeltir | – |
 | mert | Seviye testi, Erklärungen ve bağlantıları (emir) | demo.lernende, telefon (390 px) |
 | emir | Kelime kartları, "Heute" (mert) | Yeni kayıt + demo.fortgeschritten |
 | ali | Lesen, Schreiben, Prüfung simülasyonu, UI cilası (eren, erenbag) | demo.fortgeschritten, masaüstü + telefon |
@@ -62,16 +63,18 @@ Herkes **başka birinin** modülünü test eder. Hatalar P07 Devir notlarına ya
 
 | Görev | Kim (= dal adı) | Başlangıç | Not |
 |---|---|---|---|
-| P03-T07 format incelemesi (21 Lesen görevi `auto_checked` → `format_reviewed`) | Eren Şimşek | 2026-12-13 | `content/testdaf/lesen/`. İnceleme bitmeden görevler katalogda görünmez (`seed --include-drafts` ile yerelde görülür). Kontrol listesi: docs/05 §3 |
+| P15 UI cilası, ardından P12-T04 telefon testi | eren | 2026-12-16 | Kendi dalında (`eren`), `web/src/` stil değişiklikleri, mantık değişmez. PR 17.12 10:00'dan önce |
+| P24 demo verisi (birleştirme, demo hesapları) | yigithan | 2026-12-17 08:00 | Yalnızca P24; PR 11:00 |
 | P23 akışları A1–A7 (14–17.12) | eren, kayra, erenbag, yigithan, mert, emir, ali | 2026-12-14 | Kim neyi yapıyor ve hangi klasörlere dokunuyor: [P23 §3](phases/P23-demo-sprinti.md#3-akışlar-her-satır-bir-kişi-aynı-anda-yürür). Akış sahipleri bu tabloya yazmaz |
 | P07-T05 ekip serbest testi (30 dk/kişi) | ekip | 2026-12-12 | Kod denetimi ve düzeltmeler bitti (erenbag). Bulunan hatalar P07 devir notlarına |
-| P21-T03 (Mert'in GEN-MATCH alıştırmaları) format incelemesi | Eren Bağ | 2026-12-12 | 12 YAML `content/uebungen/wortschatz/GEN-MATCH/` PR #14 ile `main`'de (PR #10 kapatıldı), `auto_checked`; inceleme sonrası `format_reviewed` |
-| P04-T02 + P04-T05 (kalibrasyon) | erenbag (10.12'de eren'den geri devredildi) | 2026-12-08 | Kod `main`'de (PR #5); kalan: kalibrasyon seti (SA metinleri) ve ≥ %70 bant uyumu. Plan: P04 devir notları 09.12 ve 10.12 |
 
 ## Son tamamlananlar
 
 | Tarih | Görev | Kim | Not |
 |---|---|---|---|
+| 2026-12-16 | P11/P20 son kontrol, Live-Quiz kartı "Sie" | mert | PR #40 |
+| 2026-12-16 | P05-T01 süreler, SPR-2 45 sn | kayra, eren | PR #38, #39 |
+| 2026-12-15 | P18/P22 menü bağlantıları | erenbag | PR #37 |
 | 2026-12-15 | P05-T08, P05-T02 (tablo) | kayra | PR #34: SPR-1/2/3 × B1/B2/C1, Windows'ta Chrome/Edge/Firefox mikrofon tablosu |
 | 2026-12-15 | P18-T06 (araç), P22-T08 | emir | PR #35: anonim kalibrasyon tablosu + kabul kontrolü, Erklärungen E2E testi |
 | 2026-12-14 | P16-T02…T04, P13-T04, P24-T02 | ali | PR #33: kâğıt sınav modu, sunum modu, A7 demo verisi |

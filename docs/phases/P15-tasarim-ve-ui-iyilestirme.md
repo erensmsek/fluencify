@@ -32,6 +32,11 @@ En az P06'nın ekranları (panel, sınav kabuğu) mevcut olmalı. Demodan önce 
 
 <!-- En yeni en üstte -->
 
+### 2026-12-16 · eren · P15 erenbag'dan eren'e devredildi
+
+- Ekip kararı (16.12 akşam): P15 cilasını eren yapıyor, erenbag'ın 14.12 ekran listesi esas. Schreiben mobil kısmı (madde 1) PR #31 ile `main`'de.
+- Kalan sırası: 2 panel (`/dashboard`), 3 katalog (`/ueben`), 4 simülasyon sonucu ve geri bildirim boşluk ritmi. Yalnızca stil, mantık değişmez.
+
 ### 2026-12-14 · erenbag · P15-T02 (1/4): Schreiben ekranı cilası
 
 - `writing-task.tsx`: kaynaklı görevlerde (SCH-1/SCH-2) mobilde kaynağın üstünde "Zum Schreibfeld springen ↓" bağlantısı (`schreiben.zumSchreibfeld`, yalnızca yazarken, `lg:hidden`); masaüstünde yapışkan kaynak sütunu `max-h` `100vh-6rem` (önceki `100vh-2rem` + `top-20` sütunu ekranın altına 3rem taşırıyordu). Mantık değişmedi.
