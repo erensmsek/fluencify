@@ -66,7 +66,7 @@ export function CatalogView() {
       <PageTitle title={tn("ueben")} subtitle={t("untertitel")} />
       <PapierVersionHint />
 
-      <div role="tablist" aria-label={t("fertigkeit")} className="flex gap-1 overflow-x-auto border-b">
+      <div role="tablist" aria-label={t("fertigkeit")} className="flex gap-1 overflow-x-auto overflow-y-hidden border-b [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-sm:[mask-image:linear-gradient(to_right,black_85%,transparent)]">
         {SKILLS.map((s) => {
           const Icon = SKILL_STYLE[s].icon;
           const active = s === skill;

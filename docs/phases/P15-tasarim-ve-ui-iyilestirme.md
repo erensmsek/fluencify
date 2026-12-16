@@ -32,6 +32,19 @@ En az P06'nın ekranları (panel, sınav kabuğu) mevcut olmalı. Demodan önce 
 
 <!-- En yeni en üstte -->
 
+### 2026-12-16 · eren · P15-T02 cila (panel, katalog, simülasyon sonucu)
+
+- **Üst menü:** 9 öğe 1024 px'e sığmıyordu, logo „Üben"in üstüne biniyordu (her sayfada). Logo `shrink-0`, bağlantılar `xl:px-2.5`, tam menü artık `xl`'den (≥ 1280 px), başlık şeridi orada `max-w-6xl`; altında hamburger menü. 1280 ve 1100 px'te kontrol edildi.
+- **Katalog (`/ueben`):** `PapierVersionHint` sunucuda boş, tarayıcıda dolu çiziliyordu → hydration hatası ve dev modunda sol altta „1 Issue" rozeti. İpucu artık yalnızca tarayıcıda çiziliyor. Sekme satırındaki dikey kaydırma çubuğu gizlendi; mobilde sağ kenarda solma (kaydırılabildiği belli).
+- **Simülasyon sonucu:** ayrıntısız oturumlarda (demo verisi) „Ergebnis nach Aufgabentyp" ve „Lösungen ansehen" boş başlık olarak görünüyordu; liste boşsa bölüm çizilmiyor.
+- Panel: menü dışında sorun görülmedi (Willkommen bandı dolu hesapta yok). Schreiben geri bildirimi: demo hesabında hazır geri bildirim yok, canlı gönderimde bakılacak (test günü).
+- Kontrol: eslint + `tsc` temiz, web `npm test` 105/105.
+
+### 2026-12-16 · eren · P15 erenbag'dan eren'e devredildi
+
+- Ekip kararı (16.12 akşam): P15 cilasını eren yapıyor, erenbag'ın 14.12 ekran listesi esas. Schreiben mobil kısmı (madde 1) PR #31 ile `main`'de.
+- Kalan sırası: 2 panel (`/dashboard`), 3 katalog (`/ueben`), 4 simülasyon sonucu ve geri bildirim boşluk ritmi. Yalnızca stil, mantık değişmez.
+
 ### 2026-12-14 · erenbag · P15-T02 (1/4): Schreiben ekranı cilası
 
 - `writing-task.tsx`: kaynaklı görevlerde (SCH-1/SCH-2) mobilde kaynağın üstünde "Zum Schreibfeld springen ↓" bağlantısı (`schreiben.zumSchreibfeld`, yalnızca yazarken, `lg:hidden`); masaüstünde yapışkan kaynak sütunu `max-h` `100vh-6rem` (önceki `100vh-2rem` + `top-20` sütunu ekranın altına 3rem taşırıyordu). Mantık değişmedi.

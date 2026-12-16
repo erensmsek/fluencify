@@ -37,16 +37,19 @@ export function ExamResultView({ sessionId }: { sessionId: string }) {
   return (
     <div className="flex flex-col gap-8 pt-8">
       <ScoreCard result={r} />
-      <section aria-labelledby="typen" className="flex flex-col gap-3">
-        <h2 id="typen" className="text-h3">
-          {t("nachTyp")}
-        </h2>
-        <ul className="flex flex-col gap-2">
-          {r.by_type.map((x) => (
-            <TypeRow key={x.task_type} stat={x} />
-          ))}
-        </ul>
-      </section>
+      {/* Ayrıntısı olmayan oturumlarda (ör. demo verisi) boş başlık gösterilmez. */}
+      {r.by_type.length > 0 && (
+        <section aria-labelledby="typen" className="flex flex-col gap-3">
+          <h2 id="typen" className="text-h3">
+            {t("nachTyp")}
+          </h2>
+          <ul className="flex flex-col gap-2">
+            {r.by_type.map((x) => (
+              <TypeRow key={x.task_type} stat={x} />
+            ))}
+          </ul>
+        </section>
+      )}
       {weak.length > 0 && (
         <section aria-labelledby="empfehlung" className="flex flex-col gap-3">
           <h2 id="empfehlung" className="text-h3">
@@ -66,16 +69,18 @@ export function ExamResultView({ sessionId }: { sessionId: string }) {
           </div>
         </section>
       )}
-      <section aria-labelledby="loesungen" className="flex flex-col gap-3">
-        <h2 id="loesungen" className="text-h3">
-          {t("loesungen")}
-        </h2>
-        <div className="flex flex-col gap-2">
-          {r.tasks.map((x) => (
-            <ReviewRow key={x.index} task={x} />
-          ))}
-        </div>
-      </section>
+      {r.tasks.length > 0 && (
+        <section aria-labelledby="loesungen" className="flex flex-col gap-3">
+          <h2 id="loesungen" className="text-h3">
+            {t("loesungen")}
+          </h2>
+          <div className="flex flex-col gap-2">
+            {r.tasks.map((x) => (
+              <ReviewRow key={x.index} task={x} />
+            ))}
+          </div>
+        </section>
+      )}
       <Link
         href="/pruefung"
         className={buttonVariants({

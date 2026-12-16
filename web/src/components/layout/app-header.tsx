@@ -34,7 +34,7 @@ function NavLinks({ pathname, onNavigate }: { pathname: string; onNavigate: () =
         onClick={onNavigate}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "rounded-sm px-3 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+          "rounded-sm px-3 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 xl:px-2.5",
           active
             ? "bg-primary-subtle font-semibold text-primary"
             : "text-muted-foreground hover:bg-subtle hover:text-foreground",
@@ -71,17 +71,18 @@ export function AppHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b bg-surface/95 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4 md:h-16">
-        <Logo href="/dashboard" className="md:hidden" size="sm" />
-        <Logo href="/dashboard" className="max-md:hidden" />
+      {/* 9 menü öğesi 1024 px'e sığmıyor (logo "Üben"in üstüne biniyordu): tam menü xl'den itibaren, başlık şeridi orada biraz daha geniş. */}
+      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4 md:h-16 xl:max-w-6xl">
+        <Logo href="/dashboard" className="shrink-0 md:hidden" size="sm" />
+        <Logo href="/dashboard" className="shrink-0 max-md:hidden" />
 
-        <nav aria-label={t("hauptnavigation")} className="hidden items-center gap-1 lg:flex">
+        <nav aria-label={t("hauptnavigation")} className="hidden items-center gap-0.5 xl:flex">
           {links}
           <span aria-hidden className="mx-1 h-5 w-px bg-border" />
           <button
             type="button"
             onClick={() => logout.mutate()}
-            className="rounded-sm px-3 py-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:bg-subtle hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="rounded-sm px-3 py-2 text-sm font-medium text-muted-foreground transition-colors outline-none xl:px-2.5 hover:bg-subtle hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             {t("abmelden")}
           </button>
@@ -90,7 +91,7 @@ export function AppHeader() {
         <Button
           variant="ghost"
           size="icon"
-          className="lg:hidden"
+          className="xl:hidden"
           aria-label={open ? t("menueSchliessen") : t("menueOeffnen")}
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
@@ -104,14 +105,14 @@ export function AppHeader() {
       {open && (
         <div
           aria-hidden
-          className="absolute inset-x-0 top-full -z-10 h-[calc(100dvh-3.5rem)] bg-canvas/70 lg:hidden"
+          className="absolute inset-x-0 top-full -z-10 h-[calc(100dvh-3.5rem)] bg-canvas/70 xl:hidden"
           onClick={() => setOpen(false)}
         />
       )}
       {open && (
         <nav
           aria-label={t("hauptnavigation")}
-          className="flex flex-col gap-1 border-t bg-surface px-4 py-3 shadow-sm lg:hidden [&>a]:rounded-[10px] [&>a]:px-3.5 [&>a]:py-3 [&>a]:text-base [&>a:not([aria-current])]:text-foreground"
+          className="flex flex-col gap-1 border-t bg-surface px-4 py-3 shadow-sm xl:hidden [&>a]:rounded-[10px] [&>a]:px-3.5 [&>a]:py-3 [&>a]:text-base [&>a:not([aria-current])]:text-foreground"
         >
           {links}
           <hr className="my-1.5 border-border" />
