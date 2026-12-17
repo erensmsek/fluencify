@@ -2,6 +2,8 @@
 
 > **Karar (2026-12-13, Eren Şimşek):** Ders sunumu (18.12) için demo sonrası fazların bir kısmı **küçük, çalışan "vitrin" sürümleriyle** demoya çekildi: öğretmen modülü, Kahoot tarzı canlı quiz, kâğıt TestDaF, kelime kartları, seviye testi, konu anlatımları, "Heute" ana sayfası. Büyük kısımlar demo sunumunda **gelecek vizyonu** olarak anlatılır (§6). 7 kişinin hepsi Claude ile, kendi dalında, aynı anda çalışır.
 
+> **17.12 12:00'den sonra: kod dondu, test günü (13:00–18:00).** Her kişinin test listesi: **[docs/test-gunu-17-12.md §3](../test-gunu-17-12.md#3-kontrol-listeleri)** (kayra, erenbag, mert, emir, ali; eren ve yigithan test etmez). Demo hesapları ve sunum akışı: [SUNUM.md](../../SUNUM.md). Hatalar [P07 Devir notları](P07-demo-hazirligi.md)'na; yalnızca kritik hatalar düzeltilir.
+
 ## 1. Amaç
 
 17.12 12:00'deki kod dondurmaya kadar: demo çekirdeği gerçek içerikle dolu, vitrin sürümleri uçtan uca çalışıyor, demo hesapları dolu görünüyor (P24).
