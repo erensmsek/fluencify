@@ -97,6 +97,8 @@ Bu tarihler arasında [docs/phases/P23-demo-sprinti.md](docs/phases/P23-demo-spr
 | A6 | `emir` | Seviye testi vitrini (P18), konu anlatımları vitrini (P22) |
 | A7 | `ali` | Kâğıt TestDaF vitrini (P16-T01…T04), sunum modu (P13-T04) |
 
+**17.12 test günü (13:00–18:00):** Kişi test edeceğini söylerse ("Ben kayra, testlerime başlayalım") Claude kişinin listesini [docs/test-gunu-17-12.md](docs/test-gunu-17-12.md) §3'ten açar, hazırlığı §1'e göre yaptırır ve hataları §4'e göre P07 Devir notlarına yazdırır. Hesaplar ve şifrelerin yeri: [SUNUM.md](SUNUM.md). Kod dondu: kod değişikliği yalnızca kritik hata için, eren'e sorarak.
+
 Claude bu sprintte şunlara uyar:
 
 - **Yalnızca kişinin kendi akışı ve kendi klasörleri.** Başka akışın dosyası gerekiyorsa önce eren'e sorulur. STATUS.md'yi yalnızca eren günceller; diğerleri durumu kendi faz dosyasındaki `[ ]/[~]/[x]` ve Devir notlarıyla bildirir.
