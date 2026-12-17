@@ -140,22 +140,22 @@ Her maddede **ne yapacağın** ve **ne görmen gerektiği** yazıyor. Beklenende
 ### emir: Kelime kartları, "Heute", Hören, Sprechen, Tarayıcılar
 
 **Kelime kartları** (`demo.fortgeschritten` ve yeni hesap)
-- [ ] Menü → Karteikarten: 6 deste, "neu" ve "fällig" sayıları görünüyor.
-- [ ] Bir destede "Wiederholen": kartı çevir (Boşluk), "Gewusst"/"Nochmal" (1/2). "Nochmal" kartı sıraya geri dönüyor, bitince özet.
-- [ ] "Lernen": kart çevirme, ←/→ ile gezinme.
-- [ ] Telefonda (375 px) taşma yok, düğmeler parmakla rahat basılıyor.
+- [x] Menü → Karteikarten: 6 deste, "neu" ve "fällig" sayıları görünüyor.
+- [x] Bir destede "Wiederholen": kartı çevir (Boşluk), "Gewusst"/"Nochmal" (1/2). "Nochmal" kartı sıraya geri dönüyor, bitince özet.
+- [x] "Lernen": kart çevirme, ←/→ ile gezinme.
+- [x] Telefonda (375 px) taşma yok, düğmeler parmakla rahat basılıyor.
 
 **"Heute für Sie"** (yeni hesap ve `demo.fortgeschritten`)
-- [ ] Yeni hesapta panelde 2 öneri: ilk kelime kartları ve ilk okuma görevi; "Starten" doğru sayfayı açıyor.
-- [ ] Dolu hesapta öneriler farklı (fällig kartlar, zayıf beceri). Seri rozeti ("… Tage in Folge") görünüyor.
+- [x] Yeni hesapta panelde 2 öneri: ilk kelime kartları ve ilk okuma görevi; "Starten" doğru sayfayı açıyor.
+- [x] Dolu hesapta öneriler farklı (fällig kartlar, zayıf beceri). Seri rozeti ("… Tage in Folge") görünüyor.
 
 **Hören** (`demo.fortgeschritten`, kulaklık)
-- [ ] Üben → Hören → HOE-1, HOE-4, HOE-6, HOE-7'den birer görev çöz. Ses çalıyor, sorular sesle eşleşiyor, cevaptan sonra çözüm ve transkript görünüyor.
-- [ ] Prüfung/tek dinleme modunda ses yalnızca bir kez çalınabiliyor, soruları önceden okuma süresi var.
+- [x] Üben → Hören → HOE-1, HOE-4, HOE-6, HOE-7'den birer görev çöz. Ses çalıyor, sorular sesle eşleşiyor, cevaptan sonra çözüm ve transkript görünüyor.
+- [x] Prüfung/tek dinleme modunda ses yalnızca bir kez çalınabiliyor, soruları önceden okuma süresi var.
 
 **Sprechen** (`demo.fortgeschritten`, mikrofon, **Chrome ve Firefox**)
 - [ ] SPR-1, SPR-2, SPR-3'ten birer görev. Hazırlık geri sayımı (SPR-2'de 45 sn) → kayıt otomatik başlıyor → süre dolunca duruyor.
-- [ ] Mikrofon iznini reddet: Almanca, tarayıcıya göre yol gösteren uyarı çıkıyor.
+- [x] Mikrofon iznini reddet: Almanca, tarayıcıya göre yol gösteren uyarı çıkıyor.
 - [ ] Gönderimden sonra transkript, akıcılık bilgileri, rubrik puanları ve **"KI-Einschätzung"** etiketi görünüyor.
 - [ ] Kayıt yerine ses dosyası yükleme seçeneği varsa ("Datei hochladen") bir mp3/webm yükle: aynı geri bildirim geliyor.
 - [ ] Kaydı yarıda durdur / sayfayı yenile: anlaşılır durum, takılı kalan ekran yok.
@@ -163,6 +163,8 @@ Her maddede **ne yapacağın** ve **ne görmen gerektiği** yazıyor. Beklenende
 **Farklı tarayıcılar** (Firefox, varsa Safari/iPhone)
 - [ ] Firefox'ta giriş → panel → bir Lesen, bir Hören, bir Sprechen görevi → Karteikarten: hepsi Chrome'daki gibi çalışıyor.
 - [ ] Safari (Mac veya iPhone) varsa aynı turu yap; özellikle ses çalma ve mikrofon.
+
+Bitti: 9/15 madde, 0 hata. Açık kalanlar: Sprechen geri bildirimi ve dosya yükleme sonucu (GROQ_API_KEY boş, "Spracherkennung nicht erreichbar" mesajı doğru çıkıyor), mikrofonla gerçek kayıt, kaydı yarıda bırakma, Firefox ve Safari turu. Ayrıntı: P07 Devir notları 17.12 · emir.
 
 ### ali: Üben, Prüfungssimulation, Fortschritt, Deniz'in verisi, genel görünüm
 

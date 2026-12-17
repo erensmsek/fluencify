@@ -75,6 +75,16 @@ P03, P04, P05, P06'nın "M" görevleri.
 
 <!-- En yeni en üstte -->
 
+### 2026-12-17 · emir · Test günü: Kelime kartları, Heute, Hören, Sprechen
+
+- **Hata:** yok (0 kritik, 0 orta, 0 küçük).
+- **Ortam:** güncel `main` (5bf0ae1), `docker compose up -d --build`, `demo.reset --yes` FEHLER yok, `DEMO_MODE=true`. Chrome tabanlı tarayıcı, masaüstü + 375 px.
+- **Geçenler (9):** Karteikarten 6 deste ve neu/fällig sayıları · Wiederholen (Boşluk çevirir, 1 = Nochmal kartı sıraya geri koyar, 2 = Gewusst, sonda "Runde geschafft!" ve "Schwierige Wörter") · Lernen ←/→ · 375 px taşma yok, düğmeler 54 px · Heute: Lena'da 2 başlangıç önerisi, Deniz'de fällig kartlar + en zayıf tip (LES-6) ve "6 Tage in Folge" · Hören HOE-1/4/6/7 ses çalıyor, puan, çözüm ve transkript (tam dinledikten sonra) · Prüfungsmodus: 1:00 okuma süresi, ses kendiliğinden başlıyor, kontrol yok, yenileyince baştan başlamıyor · Mikrofon reddi: Almanca, adres çubuğunu gösteren uyarı.
+- **Test edilemeyenler (hata değil):**
+  - 17.12 · emir · Sprechen SPR-2 · demo ses dosyası yüklendi → "Die Spracherkennung ist gerade nicht erreichbar …" + "Erneut auswerten / Neu aufnehmen" (beklenen: GROQ_API_KEY olmadan bu mesaj; transkript, puan ve KI-Einschätzung anahtarla tekrar denenmeli) · önem: –
+  - Mikrofonla gerçek kayıt (hazırlık → otomatik kayıt → süre sonu), kaydı yarıda bırakma, Firefox ve Safari turu: bu makinede yapılmadı.
+- **Bilgi:** `GET /api/demo/answers/<id>` hazır demo cevabı olmayan görevlerde 404 döner (konsolda görünür); sayfa etkilenmiyor.
+
 ### 2026-12-12 · erenbag · P07-T05: kod denetimi (ekip serbest testi bekliyor)
 
 Görev `[~]`: Claude ile yapılan otomatik denetim ve düzeltmeler bitti. Ekibin 30 dakikalık serbest testi (T06 provasıyla birleştirilebilir) hâlâ yapılmalı; bulunan hatalar buraya yazılır.
