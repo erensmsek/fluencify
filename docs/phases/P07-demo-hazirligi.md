@@ -75,6 +75,18 @@ P03, P04, P05, P06'nın "M" görevleri.
 
 <!-- En yeni en üstte -->
 
+
+### 2026-12-17 · ali · Test günü: Üben, Prüfungssimulation, Fortschritt, Deniz, genel görünüm
+
+- 17.12 · ali · `/ueben?fertigkeit=grammatik` · Grammatik sekmesini açtım → "0 Aufgaben / Keine passende Aufgabe" (beklenen: en az bir Grammatik alıştırması). Sebep: tek Grammatik görevi `content/_examples/`'ta, `CONTENT_INCLUDE_EXAMPLES=false` ile gizleniyor · önem: orta
+- 17.12 · ali · `/pruefung/<Deniz'in kâğıt LV sonucu>` · "Leseverstehen 2: Multiple-Choice üben"e tıkladım → katalog "0 Aufgaben" (beklenen: LV-2 görevleri). Sebep: Deniz `digital`, katalog kâğıt görevlerini gizliyor · önem: küçük (A7, demodan sonra)
+- 17.12 · ali · `/aufgabe/les7-0001` · grafiğe baktım → x ekseninde "Freunde treffen" ile "Medien und Internet" yazıları bitişik; grafik başlığı resmin üstünde ikinci kez görünüyor (beklenen: ayrı etiketler, tek başlık) · önem: küçük
+- 17.12 · ali · Deniz'in 2 Lesen simülasyonu · "Hier lohnt sich Üben" eski simülasyonda LES-3 + LES-4, yenisinde LES-5 + LES-6'da (test listesinde beklenen: LES-3 ve LES-5). Uygulama her sonuçta en zayıf 2 tipi işaretliyor, yani hata değil, test listesindeki beklenti farklı · önem: küçük (doküman)
+- Not: Fortschritt'te Deniz'in 2 dijital simülasyonunun yanında kâğıt LV sonucu da var (3 satır; P24-T02 A7 demo verisi, beklenen). Simülasyonlar listede 0–20 tahmini puanla görünüyor (7/20, 13/20), ham puan (12/35, 22/35) sonuç sayfasında.
+- Not: testlerim Deniz'in verisini değiştirdi (yeni 0/35 simülasyon → Lesen TDN 3'e düştü). Demodan önce `python -m app.demo.reset --yes` yeniden çalıştırılmalı.
+- Geçenler: katalog sekmeleri ve filtreleri (Wortschatz 12 → B2 3), LES-1…LES-7 (puan, doğru/yanlış, çözüm ve açıklama; strateji kartı; LES-7 grafiği okunaklı), GEN-MATCH, kırmızı "Issue" yok · simülasyon (sayaç, sabit sıra, geri yok, sayfadan çıkınca süre devam ediyor ve cevaplar duruyor, süre bitince otomatik geçiş, sonuç + TDN + çözümler) · yeni sonuç Fortschritt'te · Deniz: Fortschritt, sonuç sayfaları, "Lösungen ansehen" puanla tutarlı, panel (hedef, 30 gün geri sayım, 5 günlük seri, "Heute für Sie"), Hausaufgaben (Hören "Offen"), "(Beispiel)" yok · 1366 px'te menü tek satır, dar ekranda ☰ açılıp kapanıyor, 375 px'te panel/katalog/görev/sonuç/Fortschritt'te yatay taşma yok.
+- **Bitti: 15/16 madde, 2 hata (orta: Grammatik boş; küçük: kâğıt sonucunun "üben" bağlantısı) + 2 küçük not (LES-7 grafik etiketi, test listesindeki beklenti).**
+
 ### 17.12 · yigithan · test günü: öğretmen modülü, canlı quiz, demo verisi (kendi ön kontrolü, bulut)
 
 `main` (5bf0ae1) + gruptaki `.env` (DEMO_MODE=true, CONTENT_INCLUDE_EXAMPLES=false, şifreler) ile `app.demo.reset` FEHLER'siz (3,3 sn). Test planı §3 erenbag'in yigithan maddeleri Playwright ile koşuldu: öğretmen modülü (sınıf, yeni sınıf + kod, Lena katılımı, ödev atama, sonuç tablosu), canlı quiz (QR, 3 telefon, Deniz panel kartından, yanlış PIN, 6 soru, tahta yenileme, podium, Quiz beenden, yeni quiz), Frau Weber verisi. **Hepsi geçti.** Bulgular:
@@ -83,6 +95,7 @@ P03, P04, P05, P06'nın "M" görevleri.
 - 17.12 · yigithan · Live-Quiz → „Konnektoren – Wiederholung“ önizlemesi → 6 sorudan 1'i bağlaç, 5'i Hören (Lukas/Finnland) (beklenen: bağlaç soruları) · önem: küçük (örnek görevler kapalıyken bankada tek bağlaç sorusu var; demoda canlı oynanan „Wortschatz B2“ etkilenmiyor) · demodan sonra
 - 17.12 · yigithan · Canlı quiz başladıktan sonra QR ile katılım → oyuncu o anki sorudan 0 puanla giriyor (beklenen: test planındaki „ne oluyor?“ sorusunun cevabı) · önem: yok, bilerek böyle
 - Bilinen (dokunulmadı): öğretmenin `/dashboard`'unda „Sie haben noch keine Aufgabe abgegeben.“ (ortak dashboard).
+
 
 ### 2026-12-12 · erenbag · P07-T05: kod denetimi (ekip serbest testi bekliyor)
 
