@@ -5,7 +5,7 @@ level: B2
 category: akademisch
 summary: "Im TestDaF beschreiben Sie Grafiken sachlich und genau. Eine feste Reihenfolge und passende Redemittel helfen Ihnen, schnell einen klaren Text zu schreiben."
 topics: [grafik, diagramm, redemittel, schreiben, statistik, prozent]
-related_tasks: [ex-les7, les7-0002]
+related_tasks: [les7-0002]
 blocks:
   - type: text
     text: "Eine gute Grafikbeschreibung beantwortet drei Fragen: **Worum geht es?** **Was fällt auf?** **Was bedeutet das?** Ihre eigene Meinung gehört hier noch nicht hinein."

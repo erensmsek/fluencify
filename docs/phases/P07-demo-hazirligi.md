@@ -75,6 +75,24 @@ P03, P04, P05, P06'nın "M" görevleri.
 
 <!-- En yeni en üstte -->
 
+### 2026-12-17 · mert · Test günü (docs/test-gunu-17-12.md §3)
+
+Ortam: güncel `main` (5bf0ae1), `docker compose up -d --build`, `app.demo.reset --yes` FEHLER yok, `DEMO_MODE=true`, `CONTENT_INCLUDE_EXAMPLES=false`, Chrome masaüstü + 375 px. Yeni hesap: `mert.testtag1@example.de`. Not: bu bilgisayarda LLM/STT anahtarları boş, KI-Einschätzung denenemedi.
+
+- 17.12 · mert · /ueben (GEN, Grammatik) · Üben'de Grammatik sekmesini açtım, Niveau'yu A1…C1 tek tek seçtim → Grammatik "0 Aufgaben"; GEN-READ, GEN-LISTEN, GEN-GAP, GEN-ORDER, GEN-WRITE, GEN-SPEAK hiçbir seviyede yok (hepsi yalnızca `content/_examples` içinde, `CONTENT_INCLUDE_EXAMPLES=false` ile yüklenmiyor). Toplam görev: A1 4, A2 2 (yalnızca GEN-MATCH), B1 18, B2 20, C1 18 (beklenen: her seviyede görev, listedeki GEN tipleri açılabiliyor) · önem: kritik
+- 17.12 · mert · /erklaerungen/konnektoren · "Jetzt üben → Aufgabe 1"e tıkladım → "Diese Aufgabe gibt es nicht" (`ex-gap-select`). Aynısı /erklaerungen/grafik-beschreiben → Aufgabe 1 (`ex-les7`) (beklenen: ilgili alıştırma açılır) · önem: kritik · **düzeltildi (mert dalı): `related_tasks` içinden `ex-gap-select` ve `ex-les7` silindi**
+- 17.12 · mert · /dashboard · Yeni hesapla "Später machen" dedim, ayrıca Lena ile girdim → panelde "Einstufungstest machen" kartı/önerisi yok (beklenen: test yapılmadıysa kart; P18-T05 açık) · önem: orta
+- 17.12 · mert · /profil, /ueben · Seviye testini bitirdim (20/20 → C1) → profilde sonuç ve tarih yok, Üben'in Niveau filtresi hâlâ "Alle" (beklenen: profilde sonuç + tarih, Üben varsayılan C1; P18-T05 açık) · önem: orta
+- 17.12 · mert · /erklaerungen · C1, Wortschatz ve Prüfungswissen filtrelerini seçtim → hepsi "Keine Erklärung gefunden"; 25 anlatımın 8'i A1, 8'i A2, 8'i B1, 1'i B2, C1 yok; 23'ünde "Jetzt üben" bölümü yok (`related_tasks: []`) (beklenen: TestDaF seviyesinde B2/C1 içerik, boş filtre düğmesi olmaması) · önem: orta
+- 17.12 · mert · /erklaerungen · Üben → Grammatik'ten anlatıma bağlantıyı denemek istedim → Grammatik sekmesi boş olduğu için denenemedi (ilk maddeye bağlı) · önem: orta
+- 17.12 · mert · /dev/items · Çıkış yapmış ve öğrenciyken adresi yazdım → sayfa açılıyor (Docker'da web `next dev` ile çalıştığı için `NODE_ENV=development`) (beklenen: açılmaz) · önem: küçük
+- 17.12 · mert · Menü (öğrenci) · Menüde Hausaufgaben/Klassen bağlantısı aradım → yok, /klassen'e yalnızca adres yazarak ulaşılıyor (beklenen: öğrenci ödevlerine menüden ulaşır) · önem: küçük
+- 17.12 · mert · /profil → Abmelden · Profilden çıkış yaptım, başka hesapla girdim → `?next=/profil` yüzünden panel yerine profil açıldı (beklenen: başka kullanıcı panele düşer) · önem: küçük
+
+Sorunsuz: giriş sayfası (düğmeler, footer), kayıt → "Hallo, Mert!" + seviye testi teklifi ("Später machen"), boş panel, çıkış/yanlış şifre ("E-Mail oder Passwort ist falsch.")/giriş, profilde hedef TDN + sınav tarihi (yenileyince duruyor, panelde "Noch 65 Tage"), seviye testi (ilerleme, doğru/yanlış gösterilmiyor, yenileyince Frage 2'den devam, sonuç C1 + açıklama), Erklärungen arama ve "keine Ergebnisse" mesajı, mini kontrol (7/8, yanlışta "Diesen Teil noch einmal lesen" → ilgili blok), 375 px görünüm, çıkışta /dashboard, /ueben, /lehrkraft → /login, öğrenciyle /lehrkraft ve /lehrkraft/quiz → "Kein Zugriff", /abc → 404 sayfası, /aufgabe/yok-123 → "Diese Aufgabe gibt es nicht", iki sekmede çıkış → /login, Lena'nın Fortschritt, Karteikarten ve Hausaufgaben boş durumları.
+
+Bitti: 21/21 madde, 9 hata
+
 ### 2026-12-12 · erenbag · P07-T05: kod denetimi (ekip serbest testi bekliyor)
 
 Görev `[~]`: Claude ile yapılan otomatik denetim ve düzeltmeler bitti. Ekibin 30 dakikalık serbest testi (T06 provasıyla birleştirilebilir) hâlâ yapılmalı; bulunan hatalar buraya yazılır.
