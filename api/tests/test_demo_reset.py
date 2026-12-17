@@ -130,3 +130,36 @@ def test_engine_still_usable_after_reset():
     reset.run(settings=_settings(), terminate_others=False, log=lambda _: None)
     with engine.connect() as conn:
         assert conn.scalar(text("SELECT count(*) FROM users")) == 2
+
+
+def test_reset_without_examples_uses_real_tasks():
+    """P24-T04: CONTENT_INCLUDE_EXAMPLES=false → katalogda "(Beispiel)" yok; demo verisi
+    (Deniz'in simülasyonları, sınıfın ödevleri) aynı tipteki gerçek görevlerle kurulur."""
+    from app.classes.models import Assignment
+    from app.exams.models import ExamSession
+
+    summary = reset.run(
+        settings=_settings(content_include_examples=False, demo_lehrkraft_password="lehrkraft-1"),
+        terminate_others=False,
+        log=lambda _: None,
+    )
+    fehler = {k: v for k, v in summary["module"].items() if str(v).startswith("FEHLER")}
+    assert fehler == {}
+    with SessionLocal() as db:
+        assert db.scalar(select(func.count()).where(TaskRow.is_example.is_(True))) == 0
+        assert not db.scalar(select(func.count()).where(Attempt.task_id.like("ex-%")))
+        titles = {a.task_id or a.exam_set_id for a in db.scalars(select(Assignment))}
+        assert titles and not any(t.startswith("ex-") for t in titles)
+        assert len(titles) == 5  # Lesen, Schreiben, Hören, Sprechen, Simulation
+        sims = db.scalars(
+            select(ExamSession).where(ExamSession.exam_set_id == "lesen-sim-01")
+        ).all()
+        assert len(sims) == 2
+        for s in sims:
+            # Görev ayrıntısı: sonuç sayfasında "Ergebnis nach Aufgabentyp" dolu
+            attempts = db.scalars(select(Attempt).where(Attempt.exam_session_id == s.id)).all()
+            assert len(attempts) == len(s.task_ids) == 7
+            assert s.raw_score == sum(a.raw_score for a in attempts)
+            assert all(a.responses for a in attempts)  # "Lösungen ansehen" puanla tutarlı
+        first, last = sorted(sims, key=lambda s: s.finished_at)
+        assert last.raw_score > first.raw_score  # gelişme görünür

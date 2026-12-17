@@ -4,10 +4,11 @@ from pathlib import Path
 
 import httpx
 import pytest
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 
 from app.ai import stt_gateway
 from app.ai.cache import AiCacheRow, DbCache
+from app.attempts.models import Attempt
 from app.auth.models import User
 from app.core.config import Settings, get_settings
 from app.demo import warm_cache
@@ -98,6 +99,9 @@ def test_demo_answers_file():
     spr = answers["ex-spr2"]
     assert spr.kind == "speaking" and spr.audio.is_file()
     assert spr.audio_url == "/media/audio/demo-spr2-antwort.mp3"
+    # P24: echte Aufgaben für CONTENT_INCLUDE_EXAMPLES=false
+    assert answers["sch2-0002"].kind == "writing" and answers["sch2-0002"].text
+    assert answers["spr2-0002"].audio.is_file()
 
 
 def test_demo_answer_route_only_in_demo_mode(client, seeded, monkeypatch):
@@ -117,6 +121,11 @@ def test_demo_answer_route_requires_login(client, monkeypatch):
     assert client.get("/api/demo/answers/ex-sch2").status_code == 401
 
 
+def _example_answers():
+    """Test içeriği (`seeded`) yalnızca örnek görevleri yükler: o görevlerin hazır cevapları."""
+    return {k: v for k, v in load_answers(CONTENT_ROOT).items() if k.startswith("ex-")}
+
+
 def test_warm_runs_each_answer_and_removes_temp_user(db, seeded, tmp_path, monkeypatch):
     monkeypatch.setattr(get_settings(), "speech_upload_dir", str(tmp_path))
     seen = []
@@ -125,7 +134,7 @@ def test_warm_runs_each_answer_and_removes_temp_user(db, seeded, tmp_path, monke
         seen.append((sub.kind, sub.text, sub.audio_path))
         return Feedback(score=3, summary="ok", criteria={}, model="fake")
 
-    answers = load_answers(CONTENT_ROOT)
+    answers = _example_answers()
     logs = []
     results = warm_cache.warm(db, answers, {"writing": fake, "speaking": fake}, log=logs.append)
     assert [r["status"] for r in results] == ["done", "done"]
@@ -145,7 +154,7 @@ def test_warm_reports_failures(db, seeded, tmp_path, monkeypatch):
         raise JobError("LLM_UNAVAILABLE")
 
     results = warm_cache.warm(
-        db, load_answers(CONTENT_ROOT), {"writing": broken, "speaking": broken}, log=lambda _: None
+        db, _example_answers(), {"writing": broken, "speaking": broken}, log=lambda _: None
     )
     assert {r["error"] for r in results} == {"LLM_UNAVAILABLE"}
     assert db.scalar(select(func.count()).where(User.email == warm_cache.WARM_EMAIL)) == 0
@@ -154,3 +163,19 @@ def test_warm_reports_failures(db, seeded, tmp_path, monkeypatch):
 def test_main_refuses_without_demo_mode(monkeypatch):
     monkeypatch.setattr(get_settings(), "demo_mode", False)
     assert warm_cache.main([]) == 2
+
+
+def test_warm_skips_answers_for_missing_tasks(db, seeded, tmp_path, monkeypatch):
+    """P24: örnek görevler yüklü değilken komut düşmez, cevap "skipped" olarak raporlanır."""
+    from app.content.models import TaskRow
+
+    monkeypatch.setattr(get_settings(), "speech_upload_dir", str(tmp_path))
+    answers = _example_answers()
+    db.execute(delete(Attempt).where(Attempt.task_id == "ex-sch2"))
+    db.execute(delete(TaskRow).where(TaskRow.id == "ex-sch2"))
+    db.commit()
+    logs = []
+    fake = lambda db_, sub: Feedback(score=3, summary="ok", criteria={}, model="fake")  # noqa: E731
+    results = warm_cache.warm(db, answers, {"writing": fake, "speaking": fake}, log=logs.append)
+    assert [r["status"] for r in results] == ["skipped", "done"]
+    assert "übersprungen" in logs[0]

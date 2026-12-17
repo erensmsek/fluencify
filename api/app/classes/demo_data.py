@@ -14,6 +14,10 @@ sabit `B2KURS` (demoda canlı katılım için). Sınıfta 8 kurgusal öğrenci +
 5. Sprechen "Wohnheim oder WG?" (`ex-spr2`): 2 gün sonra → 5 kayıt (Deniz dahil) transkript,
    konuşma ölçüleri ve KI-Einschätzung ile; anahtarsız demoda da tam görünür.
 
+Örnek görevler (`ex-…`) yüklü değilse (`CONTENT_INCLUDE_EXAMPLES=false`) aynı tipteki gerçek B2
+görevleri kullanılır (`app.demo.aufgaben`); ödev başlıkları görevin başlığından gelir, Schreiben ve
+Sprechen için konuya uyan örnek metinler `WRITING_JE_AUFGABE` / `SPEAKING_JE_AUFGABE`'dedir.
+
 Bütün adlar kurgusal, e-postalar example.de. Sabit tohum: her sıfırlamada aynı veri.
 """
 
@@ -32,9 +36,10 @@ from app.attempts.router import grade_attempt
 from app.attempts.scoring import solution_for
 from app.auth.models import User
 from app.classes.models import Assignment, ClassMember, SchoolClass
-from app.content.models import ExamSetRow, TaskRow
+from app.content.models import TaskRow
 from app.content.schema import Task
 from app.core.security import hash_password
+from app.demo.aufgaben import demo_aufgabe, demo_simulation
 from app.demo.seed import DemoUsers
 from app.submissions.models import Feedback, SpeechMetricsRow, Submission
 
@@ -129,11 +134,85 @@ SPEAKING = [
 ]
 
 
+# Örnek görevler yüklü değilse (CONTENT_INCLUDE_EXAMPLES=false) gerçek B2 görevleri kullanılır;
+# onlar için de konuya uyan özgün örnekler (P24). Anahtar: görev id'si.
+WRITING_ONLINE = [
+    (
+        4,
+        "Der Text und die Grafik beschäftigen sich mit der Frage, in welcher Form Lehrveranstaltungen "
+        "an Hochschulen stattfinden. Laut der Grafik waren 2018 noch 92 Prozent der Veranstaltungen in "
+        "Präsenz. Im Jahr 2020 fanden wegen der Pandemie 85 Prozent online statt. Danach kehrten viele "
+        "Kurse in die Hörsäle zurück, 2026 sind es 63 Prozent. Gleichzeitig ist der Anteil hybrider "
+        "Formate von 3 auf 27 Prozent gestiegen. Im Text wird erklärt, dass Studierende vor allem die "
+        "zeitliche Flexibilität schätzen. Allerdings fehlt bei reinen Online-Kursen oft der Kontakt. "
+        "Deshalb setzen viele Hochschulen heute auf hybride Formate.",
+        "Inhalt und Grafik werden vollständig und gut verknüpft wiedergegeben. Die Gliederung ist klar. "
+        "Einige Wiederholungen (z. B. „Prozent“) – variieren Sie die Zahlenangaben.",
+    ),
+    (
+        3,
+        "In der Grafik man sieht die Lehrveranstaltungen von 2018 bis 2026. 2018 fast alles war in "
+        "Präsenz. 2020 die meisten Kurse waren online, weil die Pandemie war. Danach gibt es wieder mehr "
+        "Präsenz, aber auch hybrid wird mehr, 2026 sind es 27 Prozent. Im Text steht, dass die "
+        "Studierende flexibel sein wollen. Aber online man hat weniger Kontakt mit andere Studenten. "
+        "Die Hochschulen machen jetzt oft hybrid.",
+        "Die wichtigsten Informationen sind vorhanden, aber die Verknüpfung von Text und Grafik bleibt "
+        "einfach. Achten Sie auf die Verbstellung im Hauptsatz (z. B. „2018 war fast alles …“).",
+    ),
+    (
+        5,
+        "Ob Hörsaal oder Bildschirm – die Pandemie hat die Hochschullehre nachhaltig verändert. Die "
+        "Grafik verdeutlicht, dass der Anteil der Präsenzveranstaltungen 2020 schlagartig von 92 auf "
+        "8 Prozent eingebrochen ist, während reine Online-Formate kurzzeitig dominierten. Seitdem hat "
+        "sich die Präsenzlehre bei rund 63 Prozent eingependelt; bemerkenswert ist vor allem der "
+        "kontinuierliche Zuwachs hybrider Formate auf zuletzt 27 Prozent. Der Text liefert hierfür eine "
+        "Erklärung: Studierende schätzen zwar die zeitliche Flexibilität, vermissen jedoch den "
+        "persönlichen Austausch. Hybride Modelle verbinden beide Vorteile.",
+        "Sehr präzise und gut strukturierte Zusammenfassung mit treffenden Konnektoren. Text und Grafik "
+        "sind souverän miteinander verbunden.",
+    ),
+]
+SPEAKING_BACHELOR = [
+    (
+        4,
+        "Also Anna, ich verstehe, dass die Entscheidung schwer ist. Die Firma in Stuttgart bietet dir "
+        "ein praktisches Thema und neunhundert Euro im Monat, das ist natürlich attraktiv. Außerdem "
+        "sammelst du Berufserfahrung. Andererseits wirst du an der Uni nur per Video betreut. Am "
+        "Lehrstuhl bekommst du kein Geld, aber du hast jede Woche eine Besprechung und vielleicht "
+        "später eine Stelle als Hilfskraft. An deiner Stelle würde ich trotzdem die Firma nehmen, weil "
+        "die Erfahrung für den Berufseinstieg sehr wichtig ist.",
+        "Situation und Rolle gut getroffen, Vor- und Nachteile klar abgewogen, flüssig gesprochen.",
+    ),
+    (
+        3,
+        "Ja also äh die Firma ist gut, weil du bekommst Geld, neunhundert Euro. Und das Thema ist "
+        "praktisch. Aber die Betreuung ist nur mit Video, das ist nicht so gut. An der Uni du hast "
+        "jede Woche Termin mit der Professorin. Ich glaube äh die Firma ist besser für dich, weil "
+        "du brauchst Geld.",
+        "Die wichtigsten Punkte sind da, die Begründung bleibt kurz. Achten Sie auf die "
+        "Wortstellung nach „weil“.",
+    ),
+    (
+        5,
+        "Hm, gute Frage, Anna. Wenn ich die beiden Angebote vergleiche, spricht für die Firma vor "
+        "allem, dass du praxisnah arbeitest und nebenbei gut verdienst. Allerdings darf man nicht "
+        "unterschätzen, wie wertvoll eine regelmäßige Betreuung ist, gerade bei der ersten großen "
+        "wissenschaftlichen Arbeit. Trotzdem würde ich dir zur Firma raten: Die Berufserfahrung "
+        "öffnet dir später viele Türen, und wenn du die Videogespräche gut vorbereitest, ist die "
+        "Betreuung sicher ausreichend.",
+        "Sehr differenzierte Abwägung mit treffenden Redemitteln; Empfehlung überzeugend begründet.",
+    ),
+]
+WRITING_JE_AUFGABE = {"ex-sch2": WRITING, "sch2-0002": WRITING_ONLINE}
+SPEAKING_JE_AUFGABE = {"ex-spr2": SPEAKING, "spr2-0002": SPEAKING_BACHELOR}
+
+
 def _pick_task(db: Session, preferred: list[str]) -> TaskRow | None:
+    """İlk var olan görev; örnek görevler (`ex-…`) yüklü değilse aynı tipteki gerçek B2 görevi."""
     for tid in preferred:
-        row = db.get(TaskRow, tid)
-        if row is not None and row.active:
-            return row
+        found = demo_aufgabe(db, tid)
+        if found is not None:
+            return db.get(TaskRow, found)
     return None
 
 
@@ -285,9 +364,13 @@ def seed_demo(db: Session, users: DemoUsers) -> dict | None:
 
     lesen = _pick_task(db, ["ex-les1"])
     schreiben = _pick_task(db, ["ex-sch2"])
+    if schreiben is not None and schreiben.id not in WRITING_JE_AUFGABE:
+        schreiben = None  # uygun örnek metin yok
     hoeren = _pick_task(db, ["ex-hoe6", "ex-hoe7"])
-    sim = db.get(ExamSetRow, "ex-kurz-sim")
-    sprechen = _pick_task(db, ["ex-spr2", "ex-spr3"])
+    sim = demo_simulation(db, "ex-kurz-sim")
+    sprechen = _pick_task(db, ["ex-spr2"])
+    if sprechen is not None and sprechen.id not in SPEAKING_JE_AUFGABE:
+        sprechen = None  # uygun örnek transkript yok
 
     def assignment(title, *, task=None, exam_set=None, mode="practice", start_days, due_days):
         a = Assignment(
@@ -307,7 +390,7 @@ def seed_demo(db: Session, users: DemoUsers) -> dict | None:
     made = 0
     # 1) Lesen: süresi doldu. Son öğrenci yapmadı (überfällig), sondan bir önceki geç teslim.
     if lesen:
-        a = assignment("Lesen: Lernen in der Gruppe", task=lesen, start_days=12, due_days=-7)
+        a = assignment(f"Lesen: {lesen.title}", task=lesen, start_days=12, due_days=-7)
         task = Task.model_validate(lesen.content)
         difficulty = {it.id: rng.uniform(-0.1, 0.35) for it in task.items}
         for i, (u, ability) in enumerate(students):
@@ -320,19 +403,18 @@ def seed_demo(db: Session, users: DemoUsers) -> dict | None:
 
     # 2) Schreiben: KI-Einschätzung kayıtlı. 6 öğrenci (Deniz dahil).
     if schreiben:
-        a = assignment(
-            "Schreiben: Jobben neben dem Studium", task=schreiben, start_days=9, due_days=-2
-        )
+        a = assignment(f"Schreiben: {schreiben.title}", task=schreiben, start_days=9, due_days=-2)
+        texte = WRITING_JE_AUFGABE[schreiben.id]
         writers = [s for s in students if s[1] >= 0.6][:6]
         for u, ability in writers:
-            sample = WRITING[2] if ability >= 0.8 else WRITING[0] if ability >= 0.7 else WRITING[1]
+            sample = texte[2] if ability >= 0.8 else texte[0] if ability >= 0.7 else texte[1]
             end = now - timedelta(days=rng.randint(3, 6), hours=rng.randint(1, 9))
             _writing(db, u, schreiben, a, sample, end, rng)
             made += 1
 
     # 3) Hören: açık; Deniz henüz yapmadı.
     if hoeren:
-        a = assignment("Hören: Lernen im Schlaf?", task=hoeren, start_days=3, due_days=4)
+        a = assignment(f"Hören: {hoeren.title}", task=hoeren, start_days=3, due_days=4)
         task = Task.model_validate(hoeren.content)
         difficulty = {it.id: rng.uniform(-0.05, 0.3) for it in task.items}
         for u, ability in [s for s in students if s[0] is not deniz][:5]:
@@ -342,13 +424,18 @@ def seed_demo(db: Session, users: DemoUsers) -> dict | None:
 
     # 5) Sprechen: kayıtlı transkript + ölçüler + KI-Einschätzung; 5 öğrenci (Deniz dahil).
     if sprechen:
-        a = assignment("Sprechen: Wohnheim oder WG?", task=sprechen, start_days=5, due_days=2)
+        a = assignment(f"Sprechen: {sprechen.title}", task=sprechen, start_days=5, due_days=2)
+        transkripte = SPEAKING_JE_AUFGABE[sprechen.id]
         speakers = [s for s in students if s[0] is deniz] + [
             s for s in students if s[0] is not deniz and s[1] >= 0.55
         ][:4]
         for u, ability in speakers:
             sample = (
-                SPEAKING[2] if ability >= 0.8 else SPEAKING[0] if ability >= 0.65 else SPEAKING[1]
+                transkripte[2]
+                if ability >= 0.8
+                else transkripte[0]
+                if ability >= 0.65
+                else transkripte[1]
             )
             end = now - timedelta(days=rng.randint(0, 3), hours=rng.randint(1, 9))
             _speaking(db, u, sprechen, a, sample, end, rng)
@@ -356,7 +443,8 @@ def seed_demo(db: Session, users: DemoUsers) -> dict | None:
 
     # 4) Prüfungssimulation: yeni verildi, henüz kimse başlamadı.
     if sim:
-        assignment("Prüfungssimulation Lesen (kurz)", exam_set=sim, start_days=1, due_days=10)
+        titel = "Lesen (kurz)" if sim.id == "ex-kurz-sim" else sim.title
+        assignment(f"Prüfungssimulation: {titel}", exam_set=sim, start_days=1, due_days=10)
 
     db.flush()
     return {"klasse": CLASS_NAME, "code": JOIN_CODE, "lernende": len(students), "ergebnisse": made}

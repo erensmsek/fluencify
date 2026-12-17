@@ -10,3 +10,11 @@ answers:
   - task_id: ex-spr2
     kind: speaking
     audio: media/audio/demo-spr2-antwort.mp3   # aus content/media/_sources/demo-spr2-antwort.yaml (Piper)
+  # P24: dieselben Demo-Schritte mit echten Aufgaben, wenn die Beispielaufgaben nicht geladen sind
+  # (CONTENT_INCLUDE_EXAMPLES=false auf dem Demo-Rechner). Eigene Texte, mit absichtlichen Fehlern.
+  - task_id: sch2-0002
+    kind: writing
+    text_file: sch2-0002.txt
+  - task_id: spr2-0002
+    kind: speaking
+    audio: media/audio/demo-spr2-0002-antwort.mp3   # aus content/media/_sources/demo-spr2-0002-antwort.yaml (Piper)
