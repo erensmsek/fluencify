@@ -75,6 +75,15 @@ P03, P04, P05, P06'nın "M" görevleri.
 
 <!-- En yeni en üstte -->
 
+### 17.12 · yigithan · test günü: öğretmen modülü, canlı quiz, demo verisi (kendi ön kontrolü, bulut)
+
+`main` (5bf0ae1) + gruptaki `.env` (DEMO_MODE=true, CONTENT_INCLUDE_EXAMPLES=false, şifreler) ile `app.demo.reset` FEHLER'siz (3,3 sn). Test planı §3 erenbag'in yigithan maddeleri Playwright ile koşuldu: öğretmen modülü (sınıf, yeni sınıf + kod, Lena katılımı, ödev atama, sonuç tablosu), canlı quiz (QR, 3 telefon, Deniz panel kartından, yanlış PIN, 6 soru, tahta yenileme, podium, Quiz beenden, yeni quiz), Frau Weber verisi. **Hepsi geçti.** Bulgular:
+
+- 17.12 · yigithan · Ödev sonucu → Schreiben/Sprechen öğrenci satırını aç → metnin üstünde kırmızı ✗ ile „Ihr Text: Antwort: keine Antwort“ (beklenen: yalnızca KI-Einschätzung, puan, metin/transkript) · önem: orta (demoda öğrenci yazmamış gibi görünüyor; Sprechen'de gerçek teslimlerde de) · **düzeltme `yigithan` dalında, PR açık — birleştirme kararı eren'in**
+- 17.12 · yigithan · Live-Quiz → „Konnektoren – Wiederholung“ önizlemesi → 6 sorudan 1'i bağlaç, 5'i Hören (Lukas/Finnland) (beklenen: bağlaç soruları) · önem: küçük (örnek görevler kapalıyken bankada tek bağlaç sorusu var; demoda canlı oynanan „Wortschatz B2“ etkilenmiyor) · demodan sonra
+- 17.12 · yigithan · Canlı quiz başladıktan sonra QR ile katılım → oyuncu o anki sorudan 0 puanla giriyor (beklenen: test planındaki „ne oluyor?“ sorusunun cevabı) · önem: yok, bilerek böyle
+- Bilinen (dokunulmadı): öğretmenin `/dashboard`'unda „Sie haben noch keine Aufgabe abgegeben.“ (ortak dashboard).
+
 ### 2026-12-12 · erenbag · P07-T05: kod denetimi (ekip serbest testi bekliyor)
 
 Görev `[~]`: Claude ile yapılan otomatik denetim ve düzeltmeler bitti. Ekibin 30 dakikalık serbest testi (T06 provasıyla birleştirilebilir) hâlâ yapılmalı; bulunan hatalar buraya yazılır.

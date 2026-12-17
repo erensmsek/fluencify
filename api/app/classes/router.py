@@ -284,6 +284,10 @@ def assignment_result_detail(
             .where(Attempt.exam_session_id == c.exam_session_id, Attempt.status == "submitted")
             .order_by(Attempt.started_at)
         ).all()
+    elif c.submission_id is not None:
+        # Yazma/konuşma: puan ve metin KI tesliminden gelir (aşağıda). Denemenin otomatik
+        # puanlanan satırı ("Ihr Text: keine Antwort", kırmızı ✗) yanıltıcı olurdu.
+        attempts = []
     else:
         attempts = [db.get(Attempt, c.attempt_id)]
     for att in attempts:
