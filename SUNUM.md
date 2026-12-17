@@ -23,11 +23,13 @@ Sınıftaki 8 öğrencinin (Mira Hoffmann, Can Demir, Elif Yıldız …) **şifr
   DEMO_LEHRKRAFT_PASSWORD=...
   ```
   En az 8 karakter. Şifreleri **eren** belirler ve ekibe grupta **özel mesajla** iletir. `.env` asla commit edilmez.
-- `DEMO_LEHRKRAFT_PASSWORD` boşsa öğretmen hesabı **hiç oluşturulmaz** (sınıf, ödevler ve quiz de gelmez). `.env.example`'da bu satır eksik, elle eklenmeli.
+- `DEMO_LEHRKRAFT_PASSWORD` boşsa öğretmen hesabı **hiç oluşturulmaz** (sınıf, ödevler ve quiz de gelmez). Satır `.env.example`'da var, değeri doldurulmalı.
 - E-postalar isteğe bağlı olarak `DEMO_*_EMAIL` ile değiştirilebilir; varsayılanlar yukarıdaki tablodadır.
 - Şifre `.env`'de değiştirilirse `app.demo.reset` yeniden çalıştırılmalıdır.
 
 ## 2. Sunum bilgisayarının hazırlığı
+
+> **Bir gün önceden dene.** Boş bir bilgisayarda ilk `docker compose up -d --build` paketleri indirir ve önbellekli kurulumdan (≈1 dk) çok daha uzun sürer; sunum sabahına bırakma. Fluencify bilgisayarda başka bir klasörde de çalışıyorsa önce orada `docker compose down` çalıştır, yoksa 3000/8000 portları çakışır. (Test günü sıfırdan kurulum notları: P07 Devir notları, 17.12 erenbag.)
 
 1. Güncel `main`:
    ```bash

@@ -84,7 +84,7 @@ cd web && npm install && npm run lint && npx tsc --noEmit   # frontend kontrolle
 
 Demodan önce tek komutla temiz durum (2–3 sn). **Veritabanındaki bütün hesapları ve sonuçları siler**; yapay zekâ önbelleği (`ai_cache`) korunur.
 
-1. `.env` → `DEMO_MODE=true`, `DEMO_LERNENDE_PASSWORD=…`, `DEMO_FORTGESCHRITTEN_PASSWORD=…` (en az 8 karakter; e-postalar isteğe bağlı, varsayılanlar `.env.example`'da). Sonra `docker compose up -d` (yeni ayarlar okunsun).
+1. `.env` → `DEMO_MODE=true`, `CONTENT_INCLUDE_EXAMPLES=false`, `DEMO_LERNENDE_PASSWORD=…`, `DEMO_FORTGESCHRITTEN_PASSWORD=…`, `DEMO_LEHRKRAFT_PASSWORD=…` (şifreler en az 8 karakter; öğretmen şifresi boşsa öğretmen hesabı, sınıf ve quiz oluşmaz; e-postalar isteğe bağlı, varsayılanlar `.env.example`'da). Sonra `docker compose up -d` (yeni ayarlar okunsun).
 2. Sıfırla:
 
 ```bash
@@ -92,7 +92,7 @@ docker compose exec api python -m app.demo.reset --yes                 # önbell
 docker compose exec api python -m app.demo.reset --yes --clear-cache   # önbellek de silinir
 ```
 
-Sonuç: `demo.lernende@example.de` (boş hesap, "Lena") ve `demo.fortgeschritten@example.de` ("Deniz": 30 günlük geçmiş, 2 simülasyon, hedef TDN 4 + Schreiben TDN 5, sınava 30 gün). `DEMO_MODE=false` iken ya da `--yes` olmadan hiçbir şey silinmez.
+Sonuç: `demo.lernende@example.de` (boş hesap, "Lena") `demo.fortgeschritten@example.de` ("Deniz": 30 günlük geçmiş, 2 simülasyon, hedef TDN 4 + Schreiben TDN 5, sınava 30 gün) ve `demo.lehrkraft@example.de` ("Frau Weber": "TestDaF-Kurs B2", ödevler, 2 quiz). `DEMO_MODE=false` iken ya da `--yes` olmadan hiçbir şey silinmez.
 
 ### Demo güvencesi: önbellek ve internetsiz demo (P07-T01)
 

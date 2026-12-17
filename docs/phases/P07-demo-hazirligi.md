@@ -75,6 +75,24 @@ P03, P04, P05, P06'nın "M" görevleri.
 
 <!-- En yeni en üstte -->
 
+### 17.12 · erenbag · Test günü: öğretmen modülü, canlı quiz (telefonsuz), Frau Weber'in verisi
+
+`main` (5ca1303, #46 ve #47 dahil) + gruptaki `.env` satırları; `docker compose up -d --build`, `app.demo.reset --yes` FEHLER'siz. Masaüstü Chrome (Claude tarayıcısı), `demo.lehrkraft` ve `demo.lernende`.
+
+- **Frau Weber'in verisi (5/5):** 9 öğrenci, kod B2KURS; 5 ödev doğru: Lesen (Noah „Überfällig“, Zeynep geç teslim), Schreiben 6/9, Hören açık ve Deniz yapmamış, Sprechen 5/9, Prüfungssimulation 0/9. Başlıklarda „(Beispiel)“ yok. Schreiben (Can) ve Sprechen (Can) satırı açılınca KI-Einschätzung 4/5, yorum, metin/transkript görünüyor; #47 sonrası „keine Antwort“ yok. Geçmiş 2 quiz listede, „Konnektoren – Wiederholung“ sıralaması açılıyor (Elif 1.).
+- **Öğretmen modülü (4/4):** Yeni sınıf „Testtag Klasse“ → kod üretildi. Lena `/klassen/beitreten` ile kodla katıldı → öğretmen listesinde. Ödev (`mm-a1-wohnen-artikel`) atandı → Lena'nın „Meine Hausaufgaben“ında „Offen“ → çözdü (12/12) → öğretmen tablosunda „Erledigt 12/12, 100 %“.
+- **Canlı quiz (1/9 tam, 3 kısmen; telefonlar bu oturumda yoktu):** Yeni quiz („Testtag Quiz“, 3 soru) oluştu, listede. Tahtada PIN ve QR var; lobi ekranında yenileme sonrası quiz sürüyor; „Quiz beenden“ onaylı kapatıyor. `/quiz`'de yanlış PIN → „Zu dieser PIN läuft kein Quiz…“ (anlaşılır). Telefonla katılım, sorular, sıralama, sınıf üyesinin PIN'siz katılımı ve oyun sırasında yenileme **test edilmedi** (yigithan'ın ön kontrolünde geçmişti, yukarıda).
+- **Sıfırdan kurulum (4/4):** Repo boş klasöre (`C:\Users\erenb\fluencify-kurulum-test`) `gh repo clone` ile klonlandı, `.env.example` → `.env` (anahtarlar + 5 demo satırı), `docker compose up -d --build` hatasız (41 sn; Docker katmanları önbellekteydi, temiz bir bilgisayarda ilk kurulum çok daha uzun sürer, onu ölçmedim), api 41 sn'de, web 62 sn'de hazır. `alembic upgrade head` → `0010_a6_erklaerungen (head)`, `app.demo.reset --yes` FEHLER'siz (sınıf, 2 quiz, Deniz). `CONTENT_INCLUDE_EXAMPLES=false` ile `/ueben` ve `/pruefung`'da „Beispiel“ yok, veritabanında 62 etkin görevden 0'ının başlığında „Beispiel“ var. Test kurulumu sonra `docker compose down -v` ile kaldırıldı.
+  - **Takıldığım yerler (sunum günü için):** (1) `DEMO_LEHRKRAFT_PASSWORD` `.env.example`'da yok ve README'nin demo bölümünde (§87) anılmıyor; yalnızca SUNUM.md'de yazıyor → elle eklenmeli. (2) `.env.example`'da `CONTENT_INCLUDE_EXAMPLES=true` ve `DEMO_MODE=false`; ikisi de değiştirilmeli. (3) Proje klasörü başka bir yerde çalışıyorsa önce o yığın `docker compose down` ile durdurulmalı (3000/8000 portları çakışır).
+
+Bulgular:
+
+- 17.12 · erenbag · Live-Quiz → „Wortschatz B2“ önizlemesi → 6 sorudan 4'ü kelime, 5. ve 6. Hören (Campusgarten) (beklenen: yalnızca kelime soruları) · önem: küçük (yigithan'ın „Konnektoren“ bulgusuyla aynı sebep; demoda oynanırsa göze batabilir)
+- 17.12 · erenbag · Ödev sonucu „Ohne Abgabefrist“ → „Mit Lernenden teilen“ kutusu „Dort steht diese Aufgabe mit Frist.“ diyor (beklenen: süresiz ödevde „mit Frist“ yazmaması) · önem: küçük
+- Bilinen: öğretmenin `/dashboard`'u öğrenci paneli („Erste Leseaufgabe machen“, „Sie haben noch keine Aufgabe abgegeben.“) · önem: orta (zaten listede)
+- Not: test sırasında „Testtag Klasse“, „Testtag Quiz“ oluştu ve Lena bir sınıfa katıldı; testlerin sonunda `app.demo.reset --yes` ile temizlendi. Başkaları da test ettiği için **demodan önce reset yine çalıştırılmalı.**
+
+Bitti: 14/22 madde, 2 hata (küçük), kritik yok. (Kalan 8: canlı quiz'in telefonla yapılan kısımları.)
 
 ### 2026-12-17 · ali · Test günü: Üben, Prüfungssimulation, Fortschritt, Deniz, genel görünüm
 
