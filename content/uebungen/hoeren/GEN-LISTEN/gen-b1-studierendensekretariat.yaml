@@ -1,0 +1,57 @@
+id: gen-b1-studierendensekretariat
+schema_version: 1
+task_type: GEN-LISTEN
+exam_format: null
+skill: hoeren
+level: B1
+topics: [hochschule_alltag]
+title: "Ein Gespräch im Studierendensekretariat"
+instructions: >-
+  Sie hören ein Gespräch. Lesen Sie zuerst die Aufgaben. Hören Sie dann das Gespräch
+  und wählen Sie bei jeder Aufgabe die richtige Antwort.
+timing:
+  work_seconds: 180
+  preview_seconds: 30
+  review_seconds: 20
+  listen_count: 1
+stimulus:
+  - id: s1
+    kind: audio
+    title: "Im Studierendensekretariat"
+    # Erzeugt mit tools/tts_generate.py aus content/media/_sources/ex-audio.yaml (P03-T05).
+    src: audio/ex-audio.mp3
+    transcript: |
+      Mitarbeiterin: Guten Morgen, was kann ich für Sie tun?
+      Student: Guten Morgen. Ich möchte mich für das nächste Semester zurückmelden, aber die Online-Anmeldung funktioniert nicht.
+      Mitarbeiterin: Das Portal wird gerade gewartet. Ab Donnerstag ist es wieder erreichbar.
+      Student: Und bis wann muss ich mich zurückmelden?
+      Mitarbeiterin: Bis zum fünfzehnten Februar. Danach kostet es eine Gebühr von zwanzig Euro.
+      Student: Gut, dann mache ich das am Donnerstag. Vielen Dank!
+items:
+  - id: i1
+    type: single_choice
+    prompt: "Warum kann sich der Student nicht online zurückmelden?"
+    options:
+      - {id: a, text: "Er hat sein Passwort vergessen."}
+      - {id: b, text: "Das Portal wird gerade gewartet."}
+      - {id: c, text: "Die Frist ist schon abgelaufen."}
+    answer: b
+    explanation: "„Das Portal wird gerade gewartet.“"
+  - id: i2
+    type: single_choice
+    prompt: "Bis wann muss er sich ohne Gebühr zurückmelden?"
+    options:
+      - {id: a, text: "bis Donnerstag"}
+      - {id: b, text: "bis zum 15. Februar"}
+      - {id: c, text: "bis zum 20. Februar"}
+    answer: b
+    explanation: "„Bis zum fünfzehnten Februar. Danach kostet es eine Gebühr …“"
+scoring:
+  mode: auto
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: format_reviewed
+  reviewed_by: ["Claude (Format-Check nach docs/05 §3, 17.12.2026 – menschliche Prüfung ausstehend)"]
+  license: internal
+  created_at: 2026-12-10

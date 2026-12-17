@@ -1,0 +1,51 @@
+id: gen-b1-mensa-aushang
+schema_version: 1
+task_type: GEN-READ
+exam_format: null
+skill: lesen
+level: B1
+topics: [hochschule_alltag, essen]
+title: "Aushang der Mensa"
+instructions: >-
+  Lesen Sie den Aushang. Beantworten Sie die Fragen mit wenigen Wörtern (höchstens fünf).
+timing:
+  work_seconds: 240
+stimulus:
+  - id: s1
+    kind: text
+    title: "Mensa am Campus Nord – Umbau"
+    body: |
+      Wegen Umbauarbeiten bleibt die Mensa vom 3. bis zum 14. Juni geschlossen. In dieser Zeit können Sie in der Cafeteria im Hauptgebäude essen. Dort gibt es täglich zwei warme Gerichte, eines davon vegetarisch. Bitte beachten Sie: In der Cafeteria ist nur Kartenzahlung möglich. Ab dem 17. Juni ist die Mensa wieder wie gewohnt von 11 bis 14:30 Uhr geöffnet.
+items:
+  - id: i1
+    type: short_answer
+    prompt: "Wo kann man während des Umbaus essen?"
+    accepted: ["in der Cafeteria", "Cafeteria", "Cafeteria im Hauptgebäude", "in der Cafeteria im Hauptgebäude"]
+    keywords_all: ["Cafeteria"]
+    max_words: 5
+    explanation: "„In dieser Zeit können Sie in der Cafeteria im Hauptgebäude essen.“"
+  - id: i2
+    type: short_answer
+    prompt: "Wie kann man in der Cafeteria bezahlen?"
+    accepted: ["mit Karte", "Karte", "Kartenzahlung", "nur mit Karte"]
+    keywords_any: ["Karte", "Kartenzahlung", "EC-Karte"]
+    keywords_all: []
+    max_words: 5
+    explanation: "„In der Cafeteria ist nur Kartenzahlung möglich.“"
+  - id: i3
+    type: short_answer
+    prompt: "Ab wann ist die Mensa wieder geöffnet?"
+    accepted: ["ab dem 17. Juni", "17. Juni", "am 17. Juni", "ab 17. Juni", "17.6."]
+    keywords_all: ["17"]
+    max_words: 5
+    explanation: "„Ab dem 17. Juni ist die Mensa wieder … geöffnet.“"
+scoring:
+  mode: short_answer
+strategy_id: GEN-READ
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: format_reviewed
+  reviewed_by: ["Claude (Format-Check nach docs/05 §3, 17.12.2026 – menschliche Prüfung ausstehend)"]
+  license: internal
+  created_at: 2026-12-07

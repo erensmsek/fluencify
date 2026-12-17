@@ -1,0 +1,42 @@
+id: gen-b2-stadtbaeume-zusammenfassung
+schema_version: 1
+task_type: GEN-READ
+exam_format: null
+skill: lesen
+level: B2
+topics: [umwelt, forschung]
+title: "Fehler in der Zusammenfassung"
+instructions: >-
+  Lesen Sie den Text und die Zusammenfassung. Zwei Sätze der Zusammenfassung stimmen nicht mit dem
+  Text überein. Markieren Sie diese Sätze.
+timing:
+  work_seconds: 300
+stimulus:
+  - id: s1
+    kind: text
+    title: "Stadtbäume gegen Hitze"
+    body: |
+      Eine Studie aus Leipzig zeigt, dass Straßen mit vielen Bäumen an heißen Sommertagen bis zu vier Grad kühler sind als Straßen ohne Bäume. Besonders wirksam sind große, alte Bäume, weil ihre Kronen viel Schatten werfen. Junge Bäume brauchen dagegen in den ersten Jahren regelmäßig Wasser und kühlen ihre Umgebung noch kaum. Die Forschenden empfehlen deshalb, bestehende alte Bäume besser zu schützen, statt sie für Baustellen zu fällen.
+items:
+  - id: i1
+    type: text_select
+    prompt: "Klicken Sie auf die zwei falschen Sätze."
+    segments:
+      - {id: z1, text: "Laut einer Leipziger Studie sind Straßen mit Bäumen im Sommer deutlich kühler."}
+      - {id: z2, text: "Junge Bäume haben den stärksten Kühleffekt."}
+      - {id: z3, text: "Große Bäume spenden viel Schatten."}
+      - {id: z4, text: "Die Forschenden raten, mehr alte Bäume zu fällen."}
+    answer: [z2, z4]
+    explanation: >-
+      z2 ist falsch: Junge Bäume kühlen „noch kaum“. z4 ist falsch: Alte Bäume sollen geschützt und
+      nicht gefällt werden.
+scoring:
+  mode: auto
+strategy_id: GEN-READ
+meta:
+  origin: ai_draft
+  authors: ["Claude (KI-Entwurf)"]
+  review_status: format_reviewed
+  reviewed_by: ["Claude (Format-Check nach docs/05 §3, 17.12.2026 – menschliche Prüfung ausstehend)"]
+  license: internal
+  created_at: 2026-12-07
