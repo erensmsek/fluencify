@@ -1,0 +1,6 @@
+# Demo (P24): vorbereitete Antwort auf spr2-0002 (SPR-2 "Bachelorarbeit: Firma oder Uni?"), wird als
+# Demo-Aufnahme hochgeladen, wenn die Beispielaufgaben nicht geladen sind (CONTENT_INCLUDE_EXAMPLES=false).
+# Erzeugen: docker compose --profile tools run --rm tools python tools/tts_generate.py content/media/_sources/demo-spr2-0002-antwort.yaml
+id: demo-spr2-0002-antwort
+dialog: |
+  Deniz (E): Also, Anna, ich finde, beide Möglichkeiten haben Vor- und Nachteile. Die Firma in Stuttgart bietet dir ein praktisches Thema, und du verdienst neunhundert Euro im Monat. Du sammelst also Geld und auch Berufserfahrung, das ist für den Berufseinstieg sehr wichtig. Ein Nachteil ist, dass du an der Uni nur per Videogespräch betreut wirst. Am Lehrstuhl ist das Thema dagegen eher theoretisch, und du bekommst kein Geld. Aber du hast jede Woche eine Besprechung mit deiner Professorin, und vielleicht bekommst du später eine Stelle als Hilfskraft. An deiner Stelle würde ich die Arbeit in der Firma schreiben, weil die praktische Erfahrung später viele Türen öffnet. Wenn du die Videogespräche gut vorbereitest, ist die Betreuung sicher genug.

@@ -22,6 +22,7 @@ from sqlalchemy.orm import Session
 from app.ai.cache import AiCacheRow
 from app.attempts.models import Attempt
 from app.auth.models import User
+from app.content.models import TaskRow
 from app.core.config import get_settings
 from app.core.db import SessionLocal
 from app.demo.answers import DemoAnswer, load_answers
@@ -69,6 +70,22 @@ def warm(
     results = []
     try:
         for answer in answers.values():
+            # Görev yüklü değilse (ör. CONTENT_INCLUDE_EXAMPLES=false iken `ex-…`) atlanır;
+            # yoksa deneme kaydı yabancı anahtar hatasıyla bütün komutu düşürürdü (P24).
+            if db.get(TaskRow, answer.task_id) is None:
+                results.append(
+                    {
+                        "task_id": answer.task_id,
+                        "kind": answer.kind,
+                        "status": "skipped",
+                        "error": None,
+                        "score": None,
+                        "new_cache_rows": 0,
+                        "seconds": 0.0,
+                    }
+                )
+                log(f"{answer.task_id} ({answer.kind}): übersprungen – Aufgabe nicht geladen")
+                continue
             before = _cache_rows(db)
             t0 = time.monotonic()
             sub = _submission(db, user, answer)

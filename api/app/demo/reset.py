@@ -7,7 +7,8 @@ Adımlar:
 1. Veritabanı şeması silinip yeniden kurulur (`alembic upgrade head`).
    Yapay zekâ önbelleği (`ai_cache`) korunur; P07-T01'deki ısıtılmış yanıtlar kaybolmaz.
    Önbelleği de silmek için `--clear-cache`.
-2. İçerik yüklenir (örnek görevler dahil: demo şimdilik `content/_examples` ile çalışıyor).
+2. İçerik yüklenir. Örnek görevler (`content/_examples`) yalnızca `CONTENT_INCLUDE_EXAMPLES=true`
+   iken; demo verisi onlar yoksa gerçek görevleri kullanır (`app.demo.aufgaben`).
 3. Demo hesapları oluşturulur (e-posta ve şifreler .env'den):
    - `DEMO_LERNENDE_*`: boş hesap (ilk giriş akışı için).
    - `DEMO_FORTGESCHRITTEN_*`: 30 günlük geçmiş, iki simülasyon, hedef TDN 4 ve sınav tarihi.
@@ -155,12 +156,13 @@ def run(
     _restore_cache(eng, cache)
 
     log("2/4 Inhalte werden geladen …")
-    bundle = load_content(Path(settings.content_dir), include_examples=True)
+    examples = settings.content_include_examples
+    bundle = load_content(Path(settings.content_dir), include_examples=examples)
     for issue in bundle.errors:
         log(f"  Übersprungen: {issue}")
     with SessionLocal() as db:
         stats = seed_bundle(
-            db, bundle, include_drafts=settings.content_include_drafts, include_examples=True
+            db, bundle, include_drafts=settings.content_include_drafts, include_examples=examples
         )
 
         log("3/4 Demo-Konten werden angelegt …")
