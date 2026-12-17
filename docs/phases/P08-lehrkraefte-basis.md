@@ -51,6 +51,11 @@ P02 (görevler ve denemeler). Öğrenci ekranları için P03 ve P04'ün çalış
 
 <!-- En yeni en üstte -->
 
+### 2026-12-17 · yigithan · P08: KI teslimli sonuçta yanıltıcı „keine Antwort“ satırı kaldırıldı
+
+- `GET /api/lehrkraft/hausaufgaben/{id}/ergebnisse/{user_id}`: tamamlanma bir KI teslimiyle (yazma/konuşma) olduysa `attempts` boş döner; arayüz yalnızca KI-Einschätzung, puan, yorum ve metin/transkripti gösterir (önceden üstte kırmızı ✗ ile „Ihr Text: Antwort: keine Antwort“ vardı — konuşmada gerçek teslimlerde de, çünkü arayüz `responses: {}` gönderir). Web değişmedi (`ergebnisse.tsx` bu durumu zaten destekliyor). Değişen satır: `api/app/classes/router.py` `assignment_result_detail` içinde `elif c.submission_id is not None: attempts = []`.
+- **Test kaydı:** *Claude, otomatik:* `test_hausaufgaben_ki.py` yazma ve konuşma testlerine `detail["attempts"] == []` eklendi; API 597 geçti / 4 atlandı, ruff temiz. Playwright (DEMO_MODE, örnek görevler kapalı): Schreiben ve Sprechen sonucunda satır açılınca „keine Antwort“ yok, KI 4/5 + yorum + metin/transkript var. *Yiğithan, gözle:* yok. *Hiç test edilmedi → Eren:* Docker'da aynı ekran.
+
 ### 2026-12-13 (gece) · yigithan · Eren'in bulguları 4–5: link kopyalama, yazma/konuşma ödevi uçtan uca
 
 - **4) Link kopyalama:** `navigator.clipboard` yalnızca HTTPS/localhost'ta var; okulda `http://192.168.x.x` ile yoktu ve hata sessizce yutuluyordu. Yeni `_lib/kopieren.ts`: önce Clipboard API, olmazsa gizli textarea + `execCommand("copy")`, o da olmazsa "Kopieren nicht möglich – Link markieren" ve link seçili gösterilir (sessiz hata yok, + test). Yeni bileşen `link-teilen.tsx`: link seçilebilir alanda + büyük "Link kopieren" düğmesi + "Kopiert" geri bildirimi (`aria-live`). Sınıf "Code" kartında ("Einladungslink") ve **ödev sonuç sayfasında** yeni "Mit Lernenden teilen" bölümü: "Hausaufgaben-Link" + **"Hausaufgabe teilen"** düğmesi. Link sayfanın adresiyle oluşur (telefona IP adresinden açılan sayfada IP'li link). Katılım sayfası: zaten üye olan veya yeni katılan öğrenciye "Zu den Hausaufgaben" düğmesi (link her iki durumda da işe yarar).

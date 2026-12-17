@@ -99,6 +99,8 @@ def test_writing_assignment_end_to_end(db, setup, fake_writing):  # noqa: F811
     assert sub["id"] == sub_id and sub["status"] == "done" and sub["text"] == TEXT
     assert sub["feedback"]["score"] == row["ki_score"]
     assert sub["feedback"]["summary"]
+    # Metin KI bloğunda; otomatik puanlanan "Ihr Text: keine Antwort / ✗" satırı gelmez (17.12)
+    assert detail["attempts"] == []
 
 
 def test_writing_without_keys_shows_error_not_stuck(db, setup, monkeypatch):  # noqa: F811
@@ -214,6 +216,7 @@ def test_speaking_assignment_end_to_end(db, setup, speech_dir, tmp_path, monkeyp
     assert sub["kind"] == "speaking" and sub["transcript"] == words
     assert sub["feedback"]["score"] == row["ki_score"] and sub["feedback"]["summary"]
     assert sub["speech_metrics"]["word_count"] == len(words.split())
+    assert detail["attempts"] == []  # transkript KI bloğunda, "keine Antwort" satırı yok
     assert list(speech_dir.iterdir()) == []  # ses işlendikten sonra silinir
 
 
