@@ -11,7 +11,7 @@ Kod dondurmadan (12:00) sonra platformun **tamamı** baştan sona test edilir. H
    docker compose exec api python -m app.demo.reset --yes
    ```
    Son satırda `FEHLER` yazmamalı. Yazıyorsa ekran görüntüsünü gruba at.
-2. `.env`'de kendi ücretsiz anahtarların (LLM, STT) dolu olmalı. Ayrıca `DEMO_LERNENDE_PASSWORD`, `DEMO_FORTGESCHRITTEN_PASSWORD` ve `DEMO_LEHRKRAFT_PASSWORD` satırları eren'in verdiği şifrelerle dolu olmalı (`DEMO_LEHRKRAFT_PASSWORD` `.env.example`'da yok, elle ekle; boşsa öğretmen hesabı, sınıf ve quiz oluşmaz). `CONTENT_INCLUDE_EXAMPLES=false` yap. Schreiben ve Sprechen geri bildirimi bunlar olmadan gelmez (P23 §5).
+2. `.env`'de kendi ücretsiz anahtarların (LLM, STT) dolu olmalı. Ayrıca `DEMO_LERNENDE_PASSWORD`, `DEMO_FORTGESCHRITTEN_PASSWORD` ve `DEMO_LEHRKRAFT_PASSWORD` satırları eren'in verdiği şifrelerle dolu olmalı (`DEMO_LEHRKRAFT_PASSWORD` boşsa öğretmen hesabı, sınıf ve quiz oluşmaz). `CONTENT_INCLUDE_EXAMPLES=false` yap. Schreiben ve Sprechen geri bildirimi bunlar olmadan gelmez (P23 §5).
 3. **Hesaplar** (şifreler eren'den, grupta özel mesajla):
    - `demo.lernende@example.de`: boş öğrenci hesabı
    - `demo.fortgeschritten@example.de`: dolu öğrenci hesabı ("Deniz", sonuçlar ve simülasyonlar var)
